@@ -52,7 +52,8 @@
                 (input) => input?.getAttribute('aria-invalid') === 'true',
             );
         const comparacao = IntercambioCalculos.comparar(editais, { curso: $('geralCurso')?.value || '', ira, ipf });
-        const selecionados = comparacao.filter((e) => !$('editalGeral').value || e.slug === $('editalGeral').value);
+        const editalFiltro = $('editalGeral')?.value || '';
+        const selecionados = comparacao.filter((e) => !editalFiltro || e.slug === editalFiltro);
         if (mostrarReferencias) renderizarReferencias(selecionados);
         const buscaAlocacao = CalculosUnB.normalizar($('buscaAlocacao')?.value.trim() || '');
         const alocados = $('alocadosGerais')?.querySelector('tbody');
@@ -173,11 +174,12 @@
                     o.value = c;
                     $(id)?.append(o);
                 });
-            editais.forEach((e) => {
-                const o = el('option', '', e.titulo);
-                o.value = e.slug;
-                $('editalGeral').append(o);
-            });
+            if ($('editalGeral'))
+                editais.forEach((e) => {
+                    const o = el('option', '', e.titulo);
+                    o.value = e.slug;
+                    $('editalGeral').append(o);
+                });
             restaurarPerfil();
             if ($('geralCurso')) AppUnB.iniciarCurso($('geralCurso'));
             if ($('cursoAlocados')) AppUnB.iniciarCurso($('cursoAlocados'), false);

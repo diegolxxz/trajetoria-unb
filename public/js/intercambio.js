@@ -324,6 +324,99 @@
         renderizarTabela();
     }
 
+    function configurarRolagemTabela() {
+        const container = document.querySelector('.tabela-scroll');
+        if (!container) return;
+        let alvoPagina = null;
+        let ultimoPagina = null;
+        let quadro = 0;
+        let ultimoQuadro = 0;
+
+        const cancelar = () => {
+            if (quadro && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(quadro);
+            quadro = 0;
+            alvoPagina = null;
+            ultimoPagina = null;
+            ultimoQuadro = 0;
+        };
+
+        const aplicarPagina = (topo) => {
+            const destino = Math.max(0, topo);
+            if (typeof window.scrollTo === 'function') window.scrollTo({ top: destino, behavior: 'instant' });
+            else if (typeof window.scrollBy === 'function') window.scrollBy(0, destino - (window.scrollY || 0));
+            ultimoPagina = window.scrollY || 0;
+        };
+
+        const animar = (agora) => {
+            if (alvoPagina == null) {
+                cancelar();
+                return;
+            }
+            const atual = window.scrollY || 0;
+            if (ultimoPagina != null && Math.abs(atual - ultimoPagina) > 2) {
+                cancelar();
+                return;
+            }
+            const dt = ultimoQuadro ? Math.min(Math.max(agora - ultimoQuadro, 4), 50) : 16.67;
+            ultimoQuadro = agora;
+            const falta = alvoPagina - atual;
+            if (Math.abs(falta) <= 1.25) {
+                aplicarPagina(alvoPagina);
+                cancelar();
+                return;
+            }
+            const passo = falta * (1 - Math.exp(-0.024 * dt));
+            const passoEfetivo = Math.abs(passo) < 1 ? Math.sign(falta) : passo;
+            const antes = atual;
+            aplicarPagina(atual + passoEfetivo);
+            if ((window.scrollY || 0) === antes) {
+                cancelar();
+                return;
+            }
+            quadro = requestAnimationFrame(animar);
+        };
+
+        window.addEventListener('pointerdown', cancelar, { passive: true });
+        window.addEventListener('touchstart', cancelar, { passive: true });
+        window.addEventListener('keydown', cancelar, { passive: true });
+
+        container.addEventListener(
+            'wheel',
+            (event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+                if (container.scrollHeight - container.clientHeight <= 1) return;
+                let deltaY = event.deltaY;
+                if (event.deltaMode === 1) deltaY *= 40;
+                else if (event.deltaMode === 2) deltaY *= window.innerHeight || 600;
+                if (deltaY >= 0 || container.scrollTop > 0) {
+                    cancelar();
+                    return;
+                }
+                const atual = window.scrollY || 0;
+                if (atual <= 0) {
+                    cancelar();
+                    return;
+                }
+                event.preventDefault();
+                const reduzido = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+                const continuo = event.deltaMode === 0 && Math.abs(deltaY) < 48;
+                if (continuo || reduzido || typeof requestAnimationFrame !== 'function') {
+                    cancelar();
+                    aplicarPagina(atual + deltaY);
+                    return;
+                }
+                alvoPagina = Math.max(0, (alvoPagina == null ? atual : alvoPagina) + deltaY);
+                if (!quadro) {
+                    ultimoPagina = atual;
+                    ultimoQuadro = 0;
+                    quadro = requestAnimationFrame(animar);
+                }
+            },
+            { passive: false },
+        );
+    }
+
     async function inicializar() {
         try {
             if (!slug) {
@@ -408,6 +501,7 @@
                     `${dados.resultados.length} registros · ${dados.cursos.length} cursos · ${dados.resultados.filter((r) => CalculosUnB.alocado(r.alocacao)).length} alocados.${descricao ? ` ${descricao}` : ''}`;
             simular();
             renderizarTabela();
+            configurarRolagemTabela();
             $('carregando').hidden = true;
             $('conteudoEdital').hidden = false;
         } catch (erro) {

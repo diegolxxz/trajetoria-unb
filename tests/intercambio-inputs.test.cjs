@@ -47,12 +47,42 @@ async function pagina(
         storageInicial ??
         new Map(legado ? [['calculadora-ira-unb', JSON.stringify(legado)]] : [[chave, JSON.stringify(perfil)]]);
     const notas = [];
+    const chamadasScroll = [];
+    const quadros = new Map();
+    const ouvintesJanela = new Map();
+    let idQuadro = 0;
     const context = vm.createContext({
         document: d,
         URL,
         location: { href: `https://example.org/intercambio/${caminho}/` },
         localStorage: { getItem: (k) => storage.get(k), setItem: (k, v) => storage.set(k, v) },
-        window: { addEventListener() {} },
+        window: {
+            scrollY: 0,
+            innerHeight: 800,
+            addEventListener(tipo, fn) {
+                if (!ouvintesJanela.has(tipo)) ouvintesJanela.set(tipo, []);
+                ouvintesJanela.get(tipo).push(fn);
+            },
+            dispatchEvent(evento) {
+                for (const fn of ouvintesJanela.get(evento.type) || []) fn(evento);
+                return !evento.defaultPrevented;
+            },
+            scrollTo(opcoes) {
+                chamadasScroll.push(opcoes);
+                this.scrollY = Math.max(0, Math.round(opcoes.top));
+            },
+            scrollBy(x, y) {
+                this.scrollY = Math.max(0, this.scrollY + y);
+            },
+        },
+        requestAnimationFrame(fn) {
+            const id = ++idQuadro;
+            quadros.set(id, fn);
+            return id;
+        },
+        cancelAnimationFrame(id) {
+            quadros.delete(id);
+        },
         console,
         CalculosUnB: {
             ...calc,
@@ -85,7 +115,16 @@ async function pagina(
         Object.defineProperty(evento, 'inputType', { value: tipo });
         input.dispatchEvent(evento);
     };
-    return { d, Event, storage, notas, app, ira, ipf, editar };
+    const avancarQuadros = (qtd = 40, passoMs = 16.67) => {
+        let tempo = 0;
+        for (let i = 0; i < qtd && quadros.size; i++) {
+            tempo += passoMs;
+            const fila = [...quadros.entries()];
+            quadros.clear();
+            for (const [, fn] of fila) fn(tempo);
+        }
+    };
+    return { d, Event, storage, notas, app, ira, ipf, editar, win: context.window, chamadasScroll, avancarQuadros };
 }
 
 test('perfil exibe IRA com quatro e IPF com duas casas e conserva valores exatos ao carregar ou alterar outro campo', async () => {
@@ -392,4 +431,40 @@ test('seletores dos editais salvam novo curso e oferecem usar curso salvo nos ou
         assert.equal(botaoFiltro.hidden, false);
         assert.equal(JSON.parse(a.storage.get(chave)).curso, 'DIREITO');
     }
+});
+
+test('rolagem ao topo da tabela dos editais sobe a página sem interceptar o restante', async () => {
+    const a = await pagina('individual');
+    const container = a.d.querySelector('.tabela-scroll');
+    Object.defineProperty(container, 'scrollHeight', { configurable: true, value: 1200 });
+    Object.defineProperty(container, 'clientHeight', { configurable: true, value: 500 });
+    const dispararWheel = (deltaY) => {
+        const evento = new a.Event('wheel', { cancelable: true });
+        Object.assign(evento, { deltaX: 0, deltaY, deltaMode: 0, ctrlKey: false, metaKey: false, shiftKey: false });
+        container.dispatchEvent(evento);
+        return evento;
+    };
+
+    // Meio da tabela ou descendo: não intercepta rolagem nativa
+    container.scrollTop = 200;
+    a.win.scrollY = 400;
+    assert.equal(dispararWheel(-100).defaultPrevented, false);
+    container.scrollTop = 0;
+    assert.equal(dispararWheel(100).defaultPrevented, false);
+    assert.equal(a.win.scrollY, 400);
+
+    // No topo da tabela subindo: repassa para o topo da página de forma fluida com behavior instant
+    a.chamadasScroll.length = 0;
+    assert.equal(dispararWheel(-100).defaultPrevented, true);
+    assert.equal(dispararWheel(-100).defaultPrevented, true);
+    a.avancarQuadros();
+    assert.equal(a.win.scrollY, 200);
+    assert.ok(a.chamadasScroll.length > 1);
+    assert.ok(a.chamadasScroll.every((c) => c.behavior === 'instant'));
+
+    // Trackpad (deltas pequenos): aplica 1:1 imediatamente
+    a.chamadasScroll.length = 0;
+    assert.equal(dispararWheel(-16).defaultPrevented, true);
+    assert.equal(a.win.scrollY, 184);
+    assert.equal(a.chamadasScroll.length, 1);
 });

@@ -387,18 +387,20 @@ test('referências condicionais acompanham filtros sem duplicar curso', async ()
         (e) => {
             e.cursos[0].nome = e.slug === 'a' ? 'Direito' : 'DIREITO';
             if (e.slug === 'a') e.cursos[0].variantes = [{ media: 3, desvio: 1 }];
+            e.cursos.push({ nome: 'SIMPLES', variantes: [{ media: 3.5, desvio: 1 }] });
             return e;
         },
         'medias',
         { curso: ' direito ', ipf: 50 },
     );
+    assert.equal(d.getElementById('editalGeral'), null);
     assert.equal([...d.getElementById('geralCurso').options].filter((o) => o.value === 'DIREITO').length, 1);
     assert.equal(d.getElementById('geralCurso').value, 'DIREITO');
     assert.equal(cabecalho(d, 'Referência').hidden, false);
     assert.equal(celulaResumo(d, 'Referência').textContent, '—');
     assert.equal(celulaResumo(d, 'Referência', 1).textContent, 'Referência 1');
-    d.getElementById('editalGeral').value = 'a';
-    d.getElementById('editalGeral').dispatchEvent(new Event('change'));
+    d.getElementById('geralCurso').value = 'SIMPLES';
+    d.getElementById('geralCurso').dispatchEvent(new Event('change'));
     assert.equal(cabecalho(d, 'Referência').hidden, true);
     assert.doesNotMatch(d.querySelector('#referenciasGerais').textContent, /≈/);
 });
@@ -408,6 +410,7 @@ test('curso ausente oculta linhas e restaura tudo ao trocar filtros', async () =
         [],
         (e) => {
             if (e.slug === 'a') e.cursos = [];
+            e.resultados.push({ curso: 'SEM MEDIA', alocacao: 'n/a' });
             return e;
         },
         'medias',
@@ -418,10 +421,9 @@ test('curso ausente oculta linhas e restaura tudo ao trocar filtros', async () =
         d.getElementById(id).value = valor;
         d.getElementById(id).dispatchEvent(new Event('change'));
     };
-    mudar('editalGeral', 'a');
+    mudar('geralCurso', 'SEM MEDIA');
     assert.equal(d.getElementById('resumoGerais').hidden, true);
     assert.match(d.getElementById('vazioReferencias').textContent, /Sem dados/);
-    mudar('editalGeral', '');
     mudar('geralCurso', '');
     assert.match(d.getElementById('vazioReferencias').textContent, /Selecione um curso/);
     mudar('geralCurso', 'CURSO');
