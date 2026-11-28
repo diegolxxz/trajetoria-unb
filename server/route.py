@@ -79,6 +79,7 @@ def pagina(edital=None):
 @route("/apple-touch-icon.png")
 @route("/icon-192.png")
 @route("/icon-512.png")
+@route("/og-image.png")
 @route("/site.webmanifest")
 @route("/robots.txt")
 @route("/sitemap.xml")
