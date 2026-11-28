@@ -138,3 +138,245 @@ test('Turmas disables selection without valid entries', async () => {
     assert.equal(document.getElementById('semestreTurmas').options.length, 0);
     assert.equal(requisicoes.length, 3);
 });
+
+test('filtro de departamentos ignora acentos, aceita siglas/abreviações e permite selecionar sugestão', async () => {
+    const root = path.join(__dirname, '../public');
+    const { document, Event } = parseHTML(fs.readFileSync(path.join(root, 'turmas/index.html'), 'utf8'));
+    const dados = {
+        'index.json': {
+            semestres: [{ semestre: '2026.2', arquivo: '2026-2.json', atualizadoEm: '2026-10-20T00:00:00Z' }],
+        },
+        'unidades.json': {
+            unidades: {
+                508: 'DEPTO CIÊNCIAS DA COMPUTAÇÃO - BRASÍLIA',
+                518: 'DEPARTAMENTO DE MATEMÁTICA - BRASÍLIA',
+                524: 'INSTITUTO DE FÍSICA - BRASÍLIA',
+                393: 'FACULDADE DE EDUCAÇÃO FÍSICA - BRASÍLIA',
+                424: 'DEPTO NUTRICAO - BRASÍLIA',
+                760: 'DEPTO ENGENHARIA DE PRODUCAO - BRASÍLIA',
+                672: 'CAMPUS UNB CEILÂNDIA: FACULDADE DE CIÊNCIAS E TECNOLOGIAS EM SAÚDE - BRASÍLIA',
+            },
+        },
+        'componentes.json': { componentes: {} },
+        '2026-2.json': {
+            disciplinas: [
+                {
+                    codigo: 'CIC0004',
+                    nome: 'ALGORITMOS',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['A'],
+                            horarios: ['24M12'],
+                            local: 'CIC',
+                            vagas: 40,
+                            matriculados: 10,
+                            unidades: ['508'],
+                        },
+                    ],
+                },
+                {
+                    codigo: 'MAT0025',
+                    nome: 'CÁLCULO 1',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['B'],
+                            horarios: ['24M34'],
+                            local: 'ICC',
+                            vagas: 60,
+                            matriculados: 20,
+                            unidades: ['518'],
+                        },
+                    ],
+                },
+                {
+                    codigo: 'IFD0171',
+                    nome: 'FÍSICA 1',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['C'],
+                            horarios: ['35M12'],
+                            local: 'IF',
+                            vagas: 50,
+                            matriculados: 15,
+                            unidades: ['524'],
+                        },
+                    ],
+                },
+                {
+                    codigo: 'FEF0001',
+                    nome: 'ATIVIDADE FÍSICA',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['D'],
+                            horarios: ['35T12'],
+                            local: 'FEF',
+                            vagas: 30,
+                            matriculados: 5,
+                            unidades: ['393'],
+                        },
+                    ],
+                },
+                {
+                    codigo: 'NUT0010',
+                    nome: 'NUTRIÇÃO BÁSICA',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['E'],
+                            horarios: ['24T12'],
+                            local: 'FS',
+                            vagas: 30,
+                            matriculados: 5,
+                            unidades: ['424'],
+                        },
+                    ],
+                },
+                {
+                    codigo: 'EPR0001',
+                    nome: 'INTRODUÇÃO À ENGENHARIA DE PRODUÇÃO',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['F'],
+                            horarios: ['35T34'],
+                            local: 'FT',
+                            vagas: 40,
+                            matriculados: 5,
+                            unidades: ['760'],
+                        },
+                    ],
+                },
+                {
+                    codigo: 'FCE0001',
+                    nome: 'SAÚDE COLETIVA',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['G'],
+                            horarios: ['24M12'],
+                            local: 'UAC',
+                            vagas: 40,
+                            matriculados: 10,
+                            unidades: ['672'],
+                        },
+                        {
+                            numero: '02',
+                            professores: ['G'],
+                            horarios: ['24M34'],
+                            local: 'UAC',
+                            vagas: 40,
+                            matriculados: 10,
+                            unidades: ['672'],
+                        },
+                    ],
+                },
+                {
+                    codigo: 'FCT0001',
+                    nome: 'BIOESTATÍSTICA',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['H'],
+                            horarios: ['35M12'],
+                            local: 'UAC',
+                            vagas: 40,
+                            matriculados: 10,
+                            unidades: ['672'],
+                        },
+                    ],
+                },
+                {
+                    codigo: 'FCTS001',
+                    nome: 'TERAPIA OCUPACIONAL',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['I'],
+                            horarios: ['35T12'],
+                            local: 'UAC',
+                            vagas: 40,
+                            matriculados: 10,
+                            unidades: ['672'],
+                        },
+                    ],
+                },
+            ],
+        },
+    };
+    const context = vm.createContext({
+        document,
+        URL,
+        location: { href: 'https://exemplo.test/turmas/' },
+        localStorage: { getItem: () => null },
+        IntersectionObserver: class {
+            observe() {}
+            disconnect() {}
+        },
+        fetch: async (url) => ({ ok: true, json: async () => dados[url.pathname.split('/').at(-1)] }),
+    });
+    for (const file of ['common.js', 'turmas.js'])
+        vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    const input = document.getElementById('departamentoTurmas');
+    const lista = document.getElementById('listaDepartamentosTurmas');
+    const limpar = document.getElementById('limparDepartamentoTurmas');
+    const codigosVisiveis = () => [...document.querySelectorAll('.turma-materia-codigo')].map((el) => el.textContent);
+
+    // Sem acento encontra departamento com acento na lista de sugestões e nos resultados
+    input.value = 'matematica';
+    input.dispatchEvent(new Event('input'));
+    assert.equal(lista.hidden, false);
+    assert.equal(lista.querySelectorAll('.turmas-sugestao').length, 1);
+    assert.match(lista.textContent, /MATEMÁTICA/);
+    assert.deepEqual(codigosVisiveis(), ['MAT0025']);
+    assert.equal(limpar.hidden, false);
+
+    // Com acento encontra departamento sem acento no SIGAA
+    input.value = 'nutrição';
+    input.dispatchEvent(new Event('input'));
+    assert.deepEqual(codigosVisiveis(), ['NUT0010']);
+
+    // Sigla de prefixo (CIC) encontra Departamento de Computação
+    input.value = 'cic';
+    input.dispatchEvent(new Event('input'));
+    assert.deepEqual(codigosVisiveis(), ['CIC0004']);
+
+    // Múltiplas palavras sem preposição e sem acento + expansão de depto -> departamento
+    input.value = 'departamento computacao';
+    input.dispatchEvent(new Event('input'));
+    assert.deepEqual(codigosVisiveis(), ['CIC0004']);
+
+    input.value = 'engenharia producao';
+    input.dispatchEvent(new Event('input'));
+    assert.deepEqual(codigosVisiveis(), ['EPR0001']);
+
+    // Selecionar uma sugestão específica restringe exatamente àquela unidade
+    input.value = 'fisica';
+    input.dispatchEvent(new Event('input'));
+    assert.equal(codigosVisiveis().length, 2);
+    const opcaoIf = [...lista.querySelectorAll('.turmas-sugestao')].find((el) =>
+        el.textContent.includes('INSTITUTO DE FÍSICA'),
+    );
+    assert.ok(opcaoIf);
+    opcaoIf.dispatchEvent(new Event('click', { bubbles: true }));
+    assert.equal(lista.hidden, true);
+    assert.deepEqual(codigosVisiveis(), ['IFD0171']);
+
+    // Ceilândia exibe FCTS no distintivo junto com FCE e FCT e responde à busca por fcts
+    input.value = 'fcts';
+    input.dispatchEvent(new Event('input'));
+    assert.deepEqual(codigosVisiveis(), ['FCE0001', 'FCT0001', 'FCTS001']);
+    assert.match(lista.querySelector('.turmas-sugestao-sigla').textContent, /FCE · FCT · FCTS/);
+
+    // Botão limpar restaura todas as disciplinas
+    limpar.dispatchEvent(new Event('click', { bubbles: true }));
+    assert.equal(input.value, '');
+    assert.equal(limpar.hidden, true);
+    assert.equal(codigosVisiveis().length, 9);
+});

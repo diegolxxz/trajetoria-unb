@@ -2,6 +2,8 @@
     const semestreSelect = document.getElementById('semestreTurmas');
     const busca = document.getElementById('buscaTurmas');
     const departamento = document.getElementById('departamentoTurmas');
+    const limparDepartamento = document.getElementById('limparDepartamentoTurmas');
+    const listaDepartamentos = document.getElementById('listaDepartamentosTurmas');
     const horario = document.getElementById('horarioTurmas');
     const lotacao = document.getElementById('lotacaoTurmas');
     const lista = document.getElementById('listaDisciplinas');
@@ -10,8 +12,48 @@
     const atualizacao = document.getElementById('atualizacaoTurmas');
     const sentinela = document.getElementById('sentinelaTurmas');
     const passo = 24;
+    const conectores = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'em', 'para', 'a', 'o', 'ao']);
+    const expansoes = {
+        depto: ['departamento'],
+        arq: ['arquitetura'],
+        urban: ['urbanismo'],
+        urbanism: ['urbanismo'],
+        expres: ['expressao'],
+        repres: ['representacao'],
+        publ: ['publicas'],
+        multidisciplin: ['multidisciplinares'],
+        ling: ['linguas', 'linguistica'],
+        port: ['portugues'],
+    };
+    const apelidosUnidade = [
+        ['relacoes internacionais', ['irel']],
+        ['ciencia politica', ['ipol']],
+        ['ciencias da saude', ['fs', 'fcs']],
+        ['ciencias biologicas', ['ib', 'icb']],
+        ['ciencias humanas', ['ih', 'ich']],
+        ['ciencias exatas', ['ie', 'ice']],
+        ['ciencias da computacao', ['cic']],
+        ['estudos avancados multidisciplin', ['ceam']],
+        ['campus unb gama', ['fga', 'fcte']],
+        ['campus unb ceilandia', ['fce', 'fcts']],
+        ['faculdade de planaltina', ['fup']],
+        ['faculdade de tecnologia', ['ft']],
+        ['faculdade de direito', ['fd']],
+        ['faculdade de educacao fisica', ['fef']],
+        ['faculdade de medicina', ['fm']],
+        ['instituto de fisica', ['if']],
+        ['instituto de quimica', ['iq']],
+        ['instituto de geociencias', ['ig']],
+        ['instituto de letras', ['il']],
+        ['instituto de psicologia', ['ip']],
+        ['instituto de artes', ['ida']],
+    ];
     let disciplinas = [];
     let unidades = {};
+    let catalogoDepartamentos = [];
+    let sugestoesAtuais = [];
+    let indiceAtivo = -1;
+    let unidadeSelecionadaId = '';
     let componentes = {};
     let semestresPorArquivo = new Map();
     let arquivoSelecionado = '';
@@ -31,6 +73,207 @@
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '')
             .toLocaleLowerCase('pt-BR');
+    }
+
+    function normalizarBusca(valor) {
+        return normalizar(valor)
+            .replace(/[^a-z0-9]+/g, ' ')
+            .trim();
+    }
+
+    function distanciaEdicao(a, b) {
+        if (Math.abs(a.length - b.length) > 1) return 2;
+        const linhas = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+        for (let i = 0; i <= a.length; i++) linhas[i][0] = i;
+        for (let j = 0; j <= b.length; j++) linhas[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+            for (let j = 1; j <= b.length; j++) {
+                linhas[i][j] = Math.min(
+                    linhas[i - 1][j] + 1,
+                    linhas[i][j - 1] + 1,
+                    linhas[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+                );
+                if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+                    linhas[i][j] = Math.min(linhas[i][j], linhas[i - 2][j - 2] + 1);
+            }
+        }
+        return linhas[a.length][b.length];
+    }
+
+    function limparNomeUnidade(nome) {
+        return String(nome ?? '')
+            .replace(/\s*-\s*BRAS[IÍ]LIA\s*$/i, '')
+            .trim();
+    }
+
+    function construirCatalogoDepartamentos() {
+        const prefixosPorUnidade = new Map();
+        for (const disciplina of disciplinas) {
+            const prefixo = disciplina.codigo?.match(/^[A-Za-z]+/)?.[0]?.toUpperCase();
+            for (const turma of disciplina.turmas || []) {
+                for (const id of turma.unidades || []) {
+                    if (!prefixosPorUnidade.has(id)) prefixosPorUnidade.set(id, new Map());
+                    if (prefixo) {
+                        const mapa = prefixosPorUnidade.get(id);
+                        mapa.set(prefixo, (mapa.get(prefixo) || 0) + 1);
+                    }
+                }
+            }
+        }
+        const idsDisponiveis =
+            disciplinas.length > 0 && prefixosPorUnidade.size > 0
+                ? [...prefixosPorUnidade.keys()].filter((id) => unidades[id])
+                : Object.keys(unidades);
+
+        catalogoDepartamentos = idsDisponiveis
+            .map((id) => {
+                const nomeOriginal = unidades[id];
+                const rotulo = limparNomeUnidade(nomeOriginal) || nomeOriginal;
+                const normalizado = normalizarBusca(nomeOriginal);
+                const palavrasBase = normalizado.split(' ').filter(Boolean);
+                const palavras = new Set(palavrasBase);
+                for (const palavra of palavrasBase) {
+                    for (const extra of expansoes[palavra] || []) palavras.add(extra);
+                }
+                const prefixosOrdenados = [...(prefixosPorUnidade.get(id)?.entries() || [])]
+                    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+                    .map(([codigo]) => codigo);
+                const siglas = new Set(prefixosOrdenados.map((p) => p.toLowerCase()));
+                const apelidosDaUnidade = [];
+                for (const [trecho, extras] of apelidosUnidade) {
+                    if (normalizado.includes(trecho)) {
+                        for (const sigla of extras) {
+                            siglas.add(sigla);
+                            apelidosDaUnidade.push(sigla.toUpperCase());
+                        }
+                    }
+                }
+                if (normalizado.includes('faculdade de educacao') && !normalizado.includes('educacao fisica')) {
+                    siglas.add('fe');
+                }
+                const iniciais = normalizarBusca(rotulo)
+                    .split(' ')
+                    .filter((p) => p && !conectores.has(p) && p !== 'depto' && p !== 'departamento')
+                    .map((p) => p[0])
+                    .join('');
+                if (iniciais.length >= 2 && iniciais.length <= 5) siglas.add(iniciais);
+                for (const sigla of siglas) palavras.add(sigla);
+                const distintivos = [];
+                const incluirDistintivo = (codigo) => {
+                    if (codigo && !distintivos.includes(codigo)) distintivos.push(codigo);
+                };
+                for (const codigo of prefixosOrdenados.slice(0, 2)) incluirDistintivo(codigo);
+                const campusComNovaSigla =
+                    normalizado.includes('campus unb ceilandia') || normalizado.includes('campus unb gama');
+                for (const sigla of apelidosDaUnidade) {
+                    if (prefixosOrdenados.includes(sigla) || campusComNovaSigla) incluirDistintivo(sigla);
+                }
+                return {
+                    id,
+                    nome: nomeOriginal,
+                    rotulo,
+                    distintivo: distintivos.join(' · '),
+                    busca: [...palavras].join(' '),
+                    palavras: [...palavras],
+                    siglas: [...siglas],
+                };
+            })
+            .sort((a, b) => a.rotulo.localeCompare(b.rotulo, 'pt-BR'));
+    }
+
+    function pontuarDepartamento(item, tokens, consultaNormalizada) {
+        if (!tokens.length) return 1;
+        let pontos = 0;
+        for (const token of tokens) {
+            if (item.siglas.includes(token)) pontos += 120;
+            else if (item.siglas.some((s) => s.startsWith(token))) pontos += 90;
+            else if (item.palavras.includes(token)) pontos += 80;
+            else if (item.palavras.some((p) => p.startsWith(token))) pontos += 50;
+            else if (item.busca.includes(token)) pontos += 25;
+            else if (token.length >= 5 && item.palavras.some((p) => distanciaEdicao(token, p) <= 1)) pontos += 10;
+            else return 0;
+        }
+        if (item.busca.startsWith(consultaNormalizada)) pontos += 30;
+        return pontos;
+    }
+
+    function buscarDepartamentos(consulta) {
+        const normalizada = normalizarBusca(consulta);
+        const brutos = normalizada ? normalizada.split(' ').filter(Boolean) : [];
+        const relevantes = brutos.filter((t) => !conectores.has(t));
+        const tokens = relevantes.length ? relevantes : brutos;
+        if (!tokens.length) return catalogoDepartamentos;
+        return catalogoDepartamentos
+            .map((item) => ({ item, pontos: pontuarDepartamento(item, tokens, normalizada) }))
+            .filter((entrada) => entrada.pontos > 0)
+            .sort((a, b) => b.pontos - a.pontos || a.item.rotulo.localeCompare(b.item.rotulo, 'pt-BR'))
+            .map((entrada) => entrada.item);
+    }
+
+    function atualizarBotaoLimpar() {
+        if (limparDepartamento) limparDepartamento.hidden = !departamento.value;
+    }
+
+    function fecharSugestoesDepartamento() {
+        if (!listaDepartamentos) return;
+        listaDepartamentos.hidden = true;
+        departamento.setAttribute('aria-expanded', 'false');
+        departamento.removeAttribute('aria-activedescendant');
+        indiceAtivo = -1;
+    }
+
+    function atualizarSelecaoAtiva() {
+        if (!listaDepartamentos) return;
+        const opcoes = [...listaDepartamentos.querySelectorAll('.turmas-sugestao')];
+        opcoes.forEach((opcao, indice) => {
+            opcao.setAttribute('aria-selected', String(indice === indiceAtivo));
+        });
+        const ativa = opcoes[indiceAtivo];
+        if (ativa) {
+            departamento.setAttribute('aria-activedescendant', ativa.id);
+            ativa.scrollIntoView?.({ block: 'nearest' });
+        } else {
+            departamento.removeAttribute('aria-activedescendant');
+        }
+    }
+
+    function selecionarDepartamento(item) {
+        if (!item) return;
+        unidadeSelecionadaId = item.id;
+        departamento.value = item.rotulo;
+        atualizarBotaoLimpar();
+        fecharSugestoesDepartamento();
+        filtrar();
+    }
+
+    function renderizarSugestoesDepartamento() {
+        if (!listaDepartamentos || departamento.disabled) return;
+        sugestoesAtuais = buscarDepartamentos(departamento.value);
+        indiceAtivo = -1;
+        departamento.removeAttribute('aria-activedescendant');
+        listaDepartamentos.replaceChildren();
+        if (!sugestoesAtuais.length) {
+            listaDepartamentos.append(
+                AppUnB.elemento('p', 'turmas-sugestoes-vazio', 'Nenhum departamento encontrado.'),
+            );
+        } else {
+            const fragmento = document.createDocumentFragment();
+            sugestoesAtuais.forEach((item, indice) => {
+                const opcao = AppUnB.elemento('button', 'turmas-sugestao');
+                opcao.type = 'button';
+                opcao.id = `sugestaoDepartamento-${indice}`;
+                opcao.tabIndex = -1;
+                opcao.dataset.indice = String(indice);
+                opcao.setAttribute('role', 'option');
+                opcao.setAttribute('aria-selected', 'false');
+                if (item.distintivo) opcao.append(AppUnB.elemento('span', 'turmas-sugestao-sigla', item.distintivo));
+                opcao.append(AppUnB.elemento('span', '', item.rotulo));
+                fragmento.append(opcao);
+            });
+            listaDepartamentos.append(fragmento);
+        }
+        listaDepartamentos.hidden = false;
+        departamento.setAttribute('aria-expanded', 'true');
     }
 
     function mostrarEstado(titulo, descricao = '') {
@@ -137,7 +380,13 @@
 
     function filtrar() {
         const termo = normalizar(busca.value.trim());
-        const unidadeSelecionada = normalizar(departamento.value.trim());
+        const consultaDepartamento = departamento.value.trim();
+        const unidadeNormalizada = normalizar(consultaDepartamento);
+        const idsDepartamento = unidadeSelecionadaId
+            ? new Set([unidadeSelecionadaId])
+            : consultaDepartamento
+              ? new Set(buscarDepartamentos(consultaDepartamento).map((item) => item.id))
+              : null;
         const codigoHorario = normalizar(horario.value.trim());
         const filtroLotacao = lotacao.value;
         gruposFiltrados = [];
@@ -152,9 +401,14 @@
             let encontrouProfessor = false;
 
             for (const turma of disciplina.turmas || []) {
-                const nomesUnidades = (turma.unidades || []).map((id) => unidades[id] || id);
-                if (unidadeSelecionada && !nomesUnidades.some((nome) => normalizar(nome).includes(unidadeSelecionada)))
-                    continue;
+                if (idsDepartamento) {
+                    const listaUnidades = turma.unidades || [];
+                    const correspondePorId = listaUnidades.some((id) => idsDepartamento.has(id));
+                    const correspondePorNome =
+                        !unidadeSelecionadaId &&
+                        listaUnidades.some((id) => normalizar(unidades[id] || id).includes(unidadeNormalizada));
+                    if (!correspondePorId && !correspondePorNome) continue;
+                }
                 if (codigoHorario && !(turma.horarios || []).some((item) => normalizar(item).includes(codigoHorario)))
                     continue;
 
@@ -215,14 +469,19 @@
         } else {
             atualizacao.hidden = true;
         }
+        fecharSugestoesDepartamento();
         for (const controle of [semestreSelect, busca, departamento, horario, lotacao]) controle.disabled = true;
+        if (limparDepartamento) limparDepartamento.disabled = true;
         try {
             const response = await fetch(new URL(`data/turmas/${arquivo}`, AppUnB.raiz));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data = await response.json();
             if (!Array.isArray(data.disciplinas)) throw new Error('Formato de dados inválido.');
             disciplinas = data.disciplinas;
+            construirCatalogoDepartamentos();
             for (const controle of [semestreSelect, busca, departamento, horario, lotacao]) controle.disabled = false;
+            if (limparDepartamento) limparDepartamento.disabled = false;
+            atualizarBotaoLimpar();
             filtrar();
         } catch {
             mostrarEstado('Não foi possível carregar as turmas.', 'Tente atualizar a página em alguns instantes.');
@@ -243,6 +502,7 @@
             const [indice, cadastro] = await Promise.all([indiceResponse.json(), unidadesResponse.json()]);
             unidades = cadastro.unidades || {};
             componentes = carga.componentes || {};
+            construirCatalogoDepartamentos();
             const semestres = (Array.isArray(indice.semestres) ? indice.semestres : []).filter(itemValido);
             semestreSelect.replaceChildren();
             semestreSelect.disabled = !semestres.length;
@@ -256,11 +516,6 @@
                 const option = AppUnB.elemento('option', '', `Semestre ${item.semestre}`);
                 option.value = item.arquivo;
                 semestreSelect.append(option);
-            }
-            const opcoesDepartamento = document.getElementById('listaDepartamentosTurmas');
-            opcoesDepartamento.replaceChildren();
-            for (const [, nome] of Object.entries(unidades).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'))) {
-                opcoesDepartamento.append(AppUnB.elemento('option', '', nome));
             }
 
             await carregarSemestre(semestres[0].arquivo);
@@ -288,9 +543,80 @@
             painelFiltros.hidden = aberto;
         });
         semestreSelect.addEventListener('change', () => carregarSemestre(semestreSelect.value));
-        for (const controle of [busca, departamento, horario, lotacao]) {
+        for (const controle of [busca, horario, lotacao]) {
             controle.addEventListener(controle.tagName === 'SELECT' ? 'change' : 'input', filtrar);
         }
+        departamento.addEventListener('focus', renderizarSugestoesDepartamento);
+        departamento.addEventListener('click', () => {
+            if (listaDepartamentos?.hidden) renderizarSugestoesDepartamento();
+        });
+        departamento.addEventListener('input', () => {
+            unidadeSelecionadaId = '';
+            atualizarBotaoLimpar();
+            renderizarSugestoesDepartamento();
+            filtrar();
+        });
+        departamento.addEventListener('keydown', (evento) => {
+            if (!listaDepartamentos || listaDepartamentos.hidden) {
+                if (evento.key === 'ArrowDown') {
+                    evento.preventDefault();
+                    renderizarSugestoesDepartamento();
+                    if (sugestoesAtuais.length) {
+                        indiceAtivo = 0;
+                        atualizarSelecaoAtiva();
+                    }
+                }
+                return;
+            }
+            if (evento.key === 'Escape' || evento.key === 'Tab') {
+                fecharSugestoesDepartamento();
+            } else if (evento.key === 'ArrowDown' || evento.key === 'ArrowUp') {
+                if (!sugestoesAtuais.length) return;
+                evento.preventDefault();
+                indiceAtivo =
+                    indiceAtivo < 0
+                        ? evento.key === 'ArrowDown'
+                            ? 0
+                            : sugestoesAtuais.length - 1
+                        : (indiceAtivo + (evento.key === 'ArrowDown' ? 1 : sugestoesAtuais.length - 1)) %
+                          sugestoesAtuais.length;
+                atualizarSelecaoAtiva();
+            } else if (evento.key === 'Enter') {
+                const alvo =
+                    indiceAtivo >= 0
+                        ? sugestoesAtuais[indiceAtivo]
+                        : departamento.value.trim()
+                          ? sugestoesAtuais[0]
+                          : null;
+                if (alvo) {
+                    evento.preventDefault();
+                    selecionarDepartamento(alvo);
+                }
+            }
+        });
+        departamento.addEventListener('blur', fecharSugestoesDepartamento);
+        listaDepartamentos?.addEventListener('pointerdown', (evento) => {
+            if (evento.target.closest('.turmas-sugestao')) evento.preventDefault();
+        });
+        listaDepartamentos?.addEventListener('click', (evento) => {
+            const opcao = evento.target.closest('.turmas-sugestao');
+            if (opcao) selecionarDepartamento(sugestoesAtuais[Number(opcao.dataset.indice)]);
+        });
+        limparDepartamento?.addEventListener('click', () => {
+            unidadeSelecionadaId = '';
+            departamento.value = '';
+            atualizarBotaoLimpar();
+            fecharSugestoesDepartamento();
+            filtrar();
+        });
+        document.addEventListener('pointerdown', (evento) => {
+            if (
+                evento.target !== departamento &&
+                !listaDepartamentos?.contains(evento.target) &&
+                evento.target !== limparDepartamento
+            )
+                fecharSugestoesDepartamento();
+        });
         iniciar();
     });
 })();

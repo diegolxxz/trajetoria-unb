@@ -1303,11 +1303,100 @@ body.pagina-glossario main.pagina-conteudo {
     margin-top: 0.25rem;
 }
 .turmas-filtro-departamento {
-    width: min(100%, 340px);
-    flex: 1 1 240px;
+    width: min(100%, 380px);
+    flex: 1 1 260px;
 }
-.turmas-filtro-departamento .form-control {
+.turmas-combobox {
+    position: relative;
+}
+.turmas-combobox .form-control {
     font-size: 0.8125rem;
+    padding-right: 2.75rem;
+}
+.turmas-combobox .form-control::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+.turmas-limpar-departamento {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--pilot-muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.turmas-sugestoes {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    max-height: min(20rem, 45dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--pilot-border);
+    border-radius: 8px;
+    background: var(--pilot-surface);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+}
+.turmas-sugestao {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--pilot-border);
+    background: transparent;
+    color: var(--pilot-text);
+    text-align: left;
+    font: inherit;
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.turmas-sugestao:last-child {
+    border-bottom: 0;
+}
+.turmas-sugestao[aria-selected='true'],
+.turmas-sugestao:active {
+    background: var(--pilot-field);
+}
+.turmas-sugestao-sigla {
+    flex-shrink: 0;
+    padding: 0.08rem 0.4rem;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--pilot-accent) 14%, transparent);
+    color: var(--pilot-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.turmas-sugestoes-vazio {
+    margin: 0;
+    padding: 0.75rem;
+    color: var(--pilot-muted);
+    font-size: 0.8125rem;
+}
+@media (hover: hover) and (pointer: fine) {
+    .turmas-sugestao:hover {
+        background: var(--pilot-field);
+    }
+    .turmas-limpar-departamento:hover {
+        color: var(--pilot-text);
+    }
 }
 .turmas-filtros-acoes {
     display: grid;
