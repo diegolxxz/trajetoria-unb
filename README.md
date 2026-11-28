@@ -1,8 +1,8 @@
-# Trajetória Unb
+# Trajetória UnB
 
-O Trajetória Unb reúne ferramentas para acompanhar a vida acadêmica na
+O Trajetória UnB reúne ferramentas para acompanhar a vida acadêmica na
 Universidade de Brasília. É um projeto independente, sem vínculo oficial com a
-Unb.
+UnB.
 
 ## O que tem no site
 

@@ -166,7 +166,7 @@ def load_data():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Servidor local do Trajetória Unb, com histórico em dados.json.")
+    parser = argparse.ArgumentParser(description="Servidor local do Trajetória UnB, com histórico em dados.json.")
     parser.add_argument("--host", default="127.0.0.1", help="Endereço de escuta (padrão: 127.0.0.1).")
     parser.add_argument("--port", type=int, default=8082, help="Porta HTTP (padrão: 8080).")
     parser.add_argument("--debug", action="store_true", help="Exibir detalhes de erros do servidor.")
@@ -190,7 +190,7 @@ def main():
     url_host = "127.0.0.1" if args.host == "0.0.0.0" else args.host
     url = f"http://{url_host}:{args.port}"
     print(
-        f"\nTrajetória Unb | servidor local\n\n"
+        f"\nTrajetória UnB | servidor local\n\n"
         f"  Início       {url}/\n"
         f"  Calculadora  {url}/ira/\n"
         f"  Intercâmbio  {url}/intercambio/\n"

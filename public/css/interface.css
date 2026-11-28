@@ -545,6 +545,14 @@ html {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
 }
+.interface-unb .form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.25rem;
+}
 .interface-unb input::placeholder {
     color: var(--pilot-muted);
 }
@@ -1230,7 +1238,20 @@ html[data-tema='claro'] {
         grid-column: 1 / -1;
         grid-row: 2;
         justify-self: start;
-        flex-wrap: wrap;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+    .interface-unb .cabecalho .topo-site nav::-webkit-scrollbar {
+        display: none;
+    }
+    .interface-unb .cabecalho nav a {
+        flex-shrink: 0;
+        white-space: nowrap;
     }
     .interface-unb .cabecalho #ira-mp {
         grid-column: 2;
@@ -2593,12 +2614,18 @@ body.pagina-glossario main.pagina-conteudo {
         font-size: 16px;
     }
 }
-@media (max-width: 420px) {
-    .interface-unb .cabecalho nav a {
-        padding-inline: 0.35rem;
-        font-size: 0.8125rem;
-    }
+@media (max-width: 640px) {
     .interface-unb .cabecalho .topo-site nav {
-        gap: 0.1rem;
+        gap: 0.25rem;
+    }
+    .interface-unb .cabecalho nav a {
+        padding: 0.5rem 0.55rem;
+        font-size: 0.9375rem;
+    }
+}
+@media (max-width: 390px) {
+    .interface-unb .cabecalho nav a {
+        padding-inline: 0.5rem;
+        font-size: 0.875rem;
     }
 }
