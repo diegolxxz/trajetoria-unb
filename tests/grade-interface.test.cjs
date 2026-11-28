@@ -29,6 +29,7 @@ async function interfaceGrade(
     oferta = [disciplina],
     semestres = [{ semestre: '2026.2', arquivo: '2026-2.json' }],
     modo = 'gerador',
+    componentes = {},
 ) {
     const requisicoes = [];
     const { document, HTMLElement, Event } = parseHTML(
@@ -68,7 +69,7 @@ async function interfaceGrade(
                     url.pathname.endsWith('index.json')
                         ? { semestres }
                         : url.pathname.endsWith('componentes.json')
-                          ? { componentes: {} }
+                          ? { componentes }
                           : { disciplinas: oferta },
             };
         },
@@ -663,4 +664,15 @@ test('grade semanal exibe primeiro nome dos professores com limite para múltipl
     assert.equal(porCodigo.get('MAT0004').querySelector('.grade-evento-prof'), null);
     assert.equal(porCodigo.get('MAT0005').querySelector('.grade-evento-prof'), null);
     assert.equal(porCodigo.get('MAT0005').querySelector('.grade-evento-turma').textContent, 'T.05 · Érica');
+});
+
+test('lista de disciplinas e busca exibem a carga horária após o nome da matéria', async () => {
+    const { document, buscar } = await interfaceGrade(undefined, undefined, [disciplina], undefined, 'manual', {
+        MAT0026: { nome: 'CÁLCULO 2', cargaHoraria: 90 },
+    });
+    const botaoAdicionar = buscar('MAT0026');
+    assert.match(document.querySelector('.grade-busca-item .grade-horas').textContent, /– 90 h/);
+    botaoAdicionar.onclick();
+    assert.equal(document.querySelector('.grade-disciplina-linha h3').textContent, 'CÁLCULO 2');
+    assert.equal(document.querySelector('.grade-disciplina-linha .grade-horas').textContent, '– 90 h');
 });

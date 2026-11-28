@@ -374,6 +374,14 @@
 .grade-disciplina-linha h3 {
     overflow-wrap: anywhere;
 }
+.grade-horas {
+    color: var(--pilot-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
 .grade-codigo {
     display: inline-block;
     padding: 0.08rem 0.4rem;

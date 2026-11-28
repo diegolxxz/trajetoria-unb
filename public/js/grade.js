@@ -251,9 +251,11 @@
         for (const d of encontrados.slice(0, 12)) {
             const linha = el('div', 'grade-busca-item');
             const texto = el('p');
+            const horasTexto = horasCurta(d.codigo);
             texto.append(
                 el('strong', '', d.codigo),
                 ` · ${d.nome}`,
+                ...(horasTexto ? [el('span', 'grade-horas', ` – ${horasTexto}`)] : []),
                 el('small', '', `${d.turmas.length} ${d.turmas.length === 1 ? 'turma' : 'turmas'}`),
             );
             const jaNoPlano = escolhidas.has(d.codigo);
@@ -292,9 +294,9 @@
             );
     }
 
-    function carga(codigo) {
+    function horasCurta(codigo) {
         const horas = componentes[codigo]?.cargaHoraria;
-        return Number.isFinite(horas) ? `${AppUnB.numero(horas)} h · ${AppUnB.numero(horas / 15)} créd.` : '';
+        return Number.isFinite(horas) ? `${AppUnB.numero(horas)} h` : '';
     }
 
     function elegiveis(codigo, restrita = true) {
@@ -792,9 +794,11 @@
             toggle.setAttribute('aria-expanded', String(aberta));
             toggle.setAttribute('aria-controls', corpoId);
             const linhaTitulo = el('span', 'grade-disciplina-linha');
+            const horasTexto = horasCurta(pedido.codigo);
             linhaTitulo.append(
                 el('span', 'grade-codigo', pedido.codigo),
                 el('h3', '', d?.nome || salva?.nome || pedido.codigo),
+                ...(horasTexto ? [el('span', 'grade-horas', `– ${horasTexto}`)] : []),
             );
             let textoSubtitulo = '';
             let subtituloOk = false;
@@ -807,13 +811,11 @@
                 }
             } else {
                 const total = d?.turmas.length || 0;
-                const infoPermitidas = selecaoLimpa.has(pedido.codigo)
+                textoSubtitulo = selecaoLimpa.has(pedido.codigo)
                     ? `0 de ${total} · fora do gerador`
                     : pedido.permitidas == null
                       ? `Todas (${disponiveis.length}/${total})`
                       : `${pedido.permitidas.length} de ${total} permitida(s)`;
-                const infoCarga = carga(pedido.codigo);
-                textoSubtitulo = infoCarga ? `${infoPermitidas} · ${infoCarga}` : infoPermitidas;
             }
             toggle.append(
                 linhaTitulo,
