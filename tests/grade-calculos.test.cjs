@@ -392,3 +392,34 @@ test('compatibilidade usa orçamento agregado e mantém desconhecidas as candida
     assert.ok(enorme.estados.every((e) => e.estado === 'desconhecido'));
     assert.equal(enorme.truncado, true);
 });
+
+test('gerarGrades filtra turnos e dias bloqueados e ordena por menos dias ou menos janelas', () => {
+    const pedidos = [
+        {
+            codigo: 'A',
+            obrigatoria: true,
+            turmas: [turma('1', ['24M12']), turma('2', ['2N12']), turma('3', ['6M12'])],
+        },
+        {
+            codigo: 'B',
+            obrigatoria: true,
+            turmas: [turma('1', ['24M34']), turma('2', ['24T56']), turma('3', ['35M12'])],
+        },
+    ];
+    const semNoite = calc.gerarGrades(pedidos, { turnos: ['M', 'T'], diasBloqueados: [6] });
+    assert.ok(semNoite.grupos.length > 0);
+    for (const grupo of semNoite.grupos) {
+        for (const item of grupo) {
+            const blocos = calc.parseHorario(item.turmas[0].horarios).blocos;
+            assert.ok(blocos.every((b) => b.periodo[0] !== 'N' && b.dia !== 6));
+        }
+    }
+    const menosDias = calc.gerarGrades(pedidos, { turnos: ['M', 'T'], diasBloqueados: [6], ordenar: 'menos-dias' });
+    assert.equal(calc.avaliarGrade(menosDias.grupos[0]).dias, 2);
+    const menosJanelas = calc.gerarGrades(pedidos, {
+        turnos: ['M', 'T'],
+        diasBloqueados: [6],
+        ordenar: 'menos-janelas',
+    });
+    assert.equal(calc.avaliarGrade(menosJanelas.grupos[0]).janelas, 0);
+});

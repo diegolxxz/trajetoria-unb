@@ -1,118 +1,50 @@
 # Grade pessoal
 
-A lista de disciplinas é comum às duas formas de montagem. Disciplina
-é a matéria; turma é uma das opções de professor e horário daquela matéria.
-A busca serve para adicionar disciplinas, escolhendo Obrigatória ou Extra antes
-de adicionar. Em “Escolher turmas”, todas ficam abertas em tabelas com professor,
-horário e local; + verde escolhe a turma e − vermelho retira a escolha. A carga
-em créditos não aparece nessa lista. Obrigatórias vêm antes das extras, e o botão
-de prioridade no cabeçalho permite mudar a classificação depois. A coluna de
-vagas mostra matriculados/total e some por disciplina quando todas
-as turmas exibidas têm zero matriculados e total de vagas conhecido e positivo.
-Cada disciplina tem contorno próprio e código junto ao nome. O seletor de semestre
-fica no topo, sem repetir o semestre no nome dos planos. Os controles de
-inclusão, prioridade e restrições também ficam dentro da disciplina nas
-combinações, mantendo os cabeçalhos recolhidos simples.
+A lista de disciplinas é comum às duas formas de montagem (`Escolher turmas` e
+`Gerar combinações`), que alternam instantaneamente sem recarregar a página.
+A busca funciona a partir de 2 caracteres (com múltiplas palavras e sem acento)
+e adiciona a disciplina em 1 clique.
 
-“Escolher turmas” abre por padrão e permite
-adicionar uma disciplina, comparar professores/horários e escolher uma turma.
-A semana de segunda a sábado aparece abaixo após a primeira escolha e acompanha
-as alterações, sem sair da lista. Trocar ou retirar uma turma atualiza a semana.
-“Gerar combinações” mostra participação, o botão Obrigatória/Extra e o editor de
-turmas permitidas. As combinações já aparecem expandidas; usar uma delas atualiza
-a mesma grade salva. Alternar o modo não muda os dados nem ocupa o histórico.
-As duas formas aparecem no topo, separadas dos filtros. Os filtros ficam sempre
-visíveis junto à busca: “Ocultar conflitos de horário”, “Apenas turmas com vagas”
-e “Ocultar extras não usadas”. A lista não exibe os antigos textos de orientação.
+Em **Escolher turmas**, cada disciplina fica em um cartão recolhível com rolagem
+interna limitada (e filtro rápido de professor/horário quando há mais de 8 turmas).
+Ao adicionar uma disciplina, ela abre pronta para escolha e permanece aberta ao
+selecionar uma turma (`+`), permitindo comparar ou trocar facilmente e recolher
+quando quiser (exibindo o resumo da turma escolhida no cabeçalho). No desktop, a
+semana fica fixa ao lado direito em layout de duas colunas, oculta sábado quando
+não há aulas nesse dia, mostra nome da disciplina, turma e professor no tooltip e
+exibe disciplina, turma, professor e local na visualização específica por dia.
 
-O seletor contém “Criar nova grade”. Novas grades recebem um nome local como
-“Grade · 28/10 14:35”, com sufixo se necessário; nomes de backups antigos são
-preservados. O semestre fica no seletor do topo. Desfazer, Refazer,
-Importar, Exportar e Excluir ficam visíveis na barra. O JSON contém todas as
-grades; o botão “Baixar imagem PNG” fica junto à semana atual.
-Ctrl/Cmd+Z desfaz, Ctrl/Cmd+Shift+Z ou Ctrl/Cmd+Y refaz. Os atalhos não interferem
-na edição de inputs, selects, textareas ou conteúdo editável. Limites de 20
-disciplinas e 20 planos continuam valendo, sem contador permanente na interface.
+Em **Gerar combinações**, cada cartão já exibe no cabeçalho o checkbox `Incluir`,
+o botão `Obrigatória`/`Extra`, o botão para abrir a lista de turmas e `×` para
+remover. Ao expandir, todas as turmas aparecem marcadas quando não há restrição;
+marcar ou desmarcar salva direto no plano (com suporte a Desfazer/Refazer), sem
+modo de rascunho travado. O gerador oferece filtros rápidos de turnos (`Manhã`,
+`Tarde`, `Noite`), dias da semana e critério de ordenação (`Variedade`, `Menos dias`,
+`Menos janelas`, `Mais cedo`). As sugestões aparecem em um explorador paginado
+(`Opção 1 de N`) com prévia ao vivo na grade semanal; aplicar uma opção não apaga
+as demais alternativas geradas.
 
-“Ocultar extras não usadas” considera a forma de montagem atual: na escolha
-manual, mantém extras com turma salva; no gerador, mantém também as incluídas
-nas combinações ou ainda em edição. Não apaga disciplinas nem suas restrições.
-Os filtros ficam visíveis; no celular usam os rótulos curtos “Sem conflitos”,
-“Com vagas” e “Ocultar extras”, na mesma linha.
-
-No celular, cada linha de turma reúne professor, horário, local e ocupação;
-não exige arrastar a tabela na horizontal. No computador, permanecem as colunas
-separadas. Desfazer e Refazer continuam visíveis junto ao seletor de plano.
-O menu de três pontos reúne Importar, Exportar e Excluir grade em telas estreitas;
-Escape ou um toque fora fecha o menu. Ao haver turmas escolhidas, os atalhos
-inferiores levam à lista de disciplinas e à semana. Eles somem durante a busca
-para não disputar espaço com o teclado. Os planos e o formato do backup são os mesmos.
+O seletor de planos permite criar novas grades, e o menu `⋯` reúne `Renomear grade`,
+`Importar JSON`, `Exportar JSON` e `Excluir grade`. `Ctrl/Cmd+Z` desfaz e
+`Ctrl/Cmd+Shift+Z` ou `Ctrl/Cmd+Y` refaz. Limites de 20 disciplinas e 20 planos
+continuam valendo.
 
 As páginas `/grade/` e `/gerador-grade/` reutilizam o índice de semestres e a oferta em
 `public/data/turmas/`. Não faz buscas ao SIGAA durante o uso. Uma alteração na
 oferta só aparece após nova coleta e publicação do site.
 
-Cada matéria tem três escolhas independentes: ficar na lista de comparação,
-participar do gerador e ser necessária ou extra. Desmarcar “Usar no gerador” não
-remove a matéria da lista. “Ocultar extras” só muda a exibição. Ao adicionar uma
-matéria, todas as turmas são permitidas; “Escolher turmas” permite marcar apenas
-as desejadas em uma tabela com os mesmos campos da escolha manual. Aplicar substitui a restrição; cancelar preserva a anterior. Uma
-restrição vazia não pode ser aplicada. “Permitir todas no gerador” remove a
-restrição sem alterar a turma da grade salva.
-
-As marcações ainda não aplicadas sobrevivem a mudanças de filtros, prioridade,
-participação e escolha manual no mesmo plano enquanto a página estiver aberta.
-Reabrir o editor não as apaga. Recolher a seta também mantém as marcações, sem
-aplicar mudanças automaticamente.
-Antes de editar outra matéria, aplique ou cancele o rascunho atual. Aplicar,
-cancelar, permitir todas para essa matéria, remover a matéria, trocar de plano
-ou semestre, usar o histórico ou importar um backup encerram a edição. Os
-rascunhos não entram no arquivo salvo. Ao concluir a edição, o foco retorna ao
-botão da matéria ou à busca, se a matéria deixou de aparecer pelos filtros.
-
-“Com vagas” afeta a consulta e a geração, sem apagar escolhas salvas. No modo
-manual, “Ocultar conflitos de horário” compara a candidata com as turmas já escolhidas
-das outras matérias, incluindo extras e matérias desativadas no gerador. Ignora
-a própria matéria para permitir trocas. Horários incompletos continuam disponíveis
-com aviso; restrições do gerador não limitam as alternativas manuais. Uma escolha
-salva continua acessível mesmo se seus filtros não mostrarem nenhuma alternativa.
-
-Escolher uma turma com conflito abre uma confirmação com os nomes das disciplinas.
-Confirmar substitui as escolhas conflitantes; cancelar, pressionar Escape ou clicar
-fora mantém a grade anterior. A semana e o PNG exibem até T5 por padrão. T6 e
-cada período noturno aparecem somente quando ocupados por uma turma selecionada.
-Remover uma disciplina também exige confirmação; cancelar não altera o plano
-nem o histórico. Após confirmar, Desfazer restaura a disciplina e suas escolhas.
-
-No gerador, o mesmo filtro testa cada candidata junto às matérias necessárias
-ativadas. Essas verificações rodam num Worker separado; mudar escolhas cancela a verificação
-antiga. Há um orçamento agregado de 25 mil tentativas, contando a preparação;
-até 500 candidatas são verificadas por atualização. Turmas ainda desconhecidas
-permanecem visíveis e identificadas, em vez de serem consideradas incompatíveis.
-
-O gerador primeiro tenta incluir todas as matérias ativadas; só se não encontrar
-uma solução e ainda tiver orçamento permite omitir extras. Horários iguais da
-mesma matéria são agrupados antes da busca, com suas opções de professor/turma
-dentro do resultado. Há até 20 grades distintas e até 500 variantes retidas por
-matéria; o aviso de busca parcial indica limites atingidos. O botão de alternativas
-parciais só gera prévias mediante pedido, identificando as matérias omitidas.
-
 O formato de backup continua na versão 1 e aceita campos opcionais nas matérias:
 `ativa` (ausente equivale a true) e `permitidas` (ausente ou null equivale a todas;
 uma lista não vazia guarda as identidades estáveis das turmas aceitas). Os filtros
 podem ser guardados no plano em `filtros`. Backups antigos mantêm seus campos e
-suas escolhas manuais, que não passam a ser restrições do gerador automaticamente.
-
-Adicionar disciplinas sem escolher turmas mantém a semana recolhida. Ao abrir
-uma grade já salva, a semana aparece com suas escolhas. Trocar planos e usar o
-histórico também atualiza a prévia. Nenhum modo exige uma etapa separada para
-montar ou voltar à edição.
+suas escolhas manuais.
 
 - `grade-calculos.js`: interpreta os códigos SIGAA, identifica variantes de
-  turma, detecta conflitos e gera combinações. Não depende do DOM.
+  turma, detecta conflitos, avalia métricas (dias/janelas) e gera combinações.
 - `grade-arquivos.js`: valida backups, mantém até 50 passos de histórico e
   exporta calendário com recorrência semanal.
-- `grade.js`: busca disciplinas, controla os planos e desenha a semana e o PNG.
+- `grade.js`: busca disciplinas, controla os planos, gerencia os cartões
+  recolhíveis, o explorador paginado e desenha a semana e o PNG.
 - `grade-worker.js`: executa a busca fora da interface, limitada a 20 resultados
   e 25 mil tentativas. Cancelar encerra o Worker.
 
@@ -127,8 +59,6 @@ interface informa a diferença.
 plano; não indica sua classificação no currículo do curso. Turmas sem horário
 válido podem ser escolhidas manualmente, com aviso, mas não entram no gerador.
 O filtro de vagas exclui turmas lotadas e vagas desconhecidas quando marcado.
-As sugestões não são um ranking e a busca limitada não garante encontrar
-todas as possibilidades.
 
 Backups JSON são validados antes de substituir os planos. Há limite de 1 MB,
 20 planos e 20 disciplinas por plano. A importação também entra no histórico
@@ -148,7 +78,7 @@ créditos nas [dúvidas frequentes do Portal SIG](https://portalsig.unb.br/duvid
 Valores são mostrados com até quatro casas decimais e somados apenas quando
 todas as disciplinas escolhidas têm carga informada.
 
-Os horários dos blocos seguem as tabelas oficiais da Unb, incluindo os turnos
+Os horários dos blocos seguem as tabelas oficiais da UnB, incluindo os turnos
 matutino, vespertino e noturno. Referências:
 [tabela do PPG-CDC](https://cdc.unb.br/wp-content/uploads/2024/09/OFERTA_DE_DISCIPLINAS_PPG-CDC_2024_1_-_23_de_fev.pdf)
 e [salas da Prefeitura](https://prefeitura.unb.br/images/phocadownload/Contempladas.pdf).
