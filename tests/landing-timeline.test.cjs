@@ -19,9 +19,9 @@ test('portal preserva a passagem visual sem sobrepor títulos', () => {
 });
 test('a saída mantém a ação final e não reintroduz os desenhos rejeitados', () => {
     const e = estado(duracao);
-    assert.equal(e.ativo, 3);
+    assert.equal(e.ativo, 4);
     assert.equal(e.opacidade, 0);
-    assert.equal(e.paineis[3].texto, 1);
+    assert.equal(e.paineis[4].texto, 1);
     assert.equal(e.etapa, 0);
     assert.equal(e.progresso, 1);
 });
@@ -29,7 +29,8 @@ test('rolar dentro do capítulo avança a demonstração sem deslocar a leitura 
     for (const [inicio, fim, capitulo] of [
         [2.3, 2.95, 1],
         [4.2, 4.85, 2],
-        [6.1, 6.8, 3],
+        [6.1, 6.75, 3],
+        [8.0, 8.7, 4],
     ]) {
         const a = estado(inicio),
             b = estado(fim);
@@ -48,7 +49,7 @@ test('depois do portal não há intervalo sem capítulo visual durante a passage
 test('linha do tempo é reversível e respeita limites em todos os canais', () => {
     assert.deepEqual(estado(-10), estado(0));
     assert.deepEqual(estado(100), estado(duracao));
-    const tempos = Array.from({ length: 721 }, (_, i) => i * 0.01);
+    const tempos = Array.from({ length: Math.round(duracao * 100) + 1 }, (_, i) => i * 0.01);
     const ida = tempos.map(estado);
     tempos.reverse().forEach((t) => {
         const e = estado(t);

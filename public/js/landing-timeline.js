@@ -1,12 +1,12 @@
 const LandingTimeline = (() => {
-    const duracao = 7.2;
-    const destinos = [0, 2.95, 4.85, 6.8];
+    const duracao = 9.1;
+    const destinos = [0, 2.95, 4.85, 6.75, 8.7];
     const limitar = (valor) => Math.min(1, Math.max(0, valor));
     const suave = (a, b, valor) => {
         const t = limitar((valor - a) / (b - a));
         return limitar(t * t * t * (t * (t * 6 - 15) + 10));
     };
-    const inicios = [0, 1.55, 3.45, 5.35];
+    const inicios = [0, 1.55, 3.45, 5.35, 7.25];
     function estado(tempo) {
         const t = Math.min(duracao, Math.max(0, tempo));
         const paineis = inicios.map((inicio, i) => {

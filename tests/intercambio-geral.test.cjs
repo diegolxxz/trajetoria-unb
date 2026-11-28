@@ -484,6 +484,11 @@ test('home apresenta as ferramentas com acesso direto e mantém conteúdo sem de
     assert.equal(d.querySelector('button#movimentoInicio'), null);
     assert.equal(d.querySelector('audio, video'), null);
     assert.match(d.querySelector('.jornada-glossario').textContent, /siglas e termos/);
+    assert.equal(d.querySelectorAll('.jornada-palco [data-cena]').length, 5);
+    assert.equal(d.querySelectorAll('.jornada-capitulos button').length, 5);
+    assert.equal(d.querySelector('.jornada-palco [data-cena="4"]').id, 'glossarioInicio');
+    assert.ok(d.querySelector('.previa-grade .previa-grade-selo'));
+    assert.ok(d.querySelectorAll('.previa-grade .previa-aula').length >= 6);
     assert.doesNotMatch(d.querySelector('main').textContent, /modo avançado/);
 });
 

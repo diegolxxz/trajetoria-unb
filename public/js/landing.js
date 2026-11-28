@@ -332,7 +332,9 @@
         } else medir();
     });
     const resolverAncora = () => {
-        if (fixo && location.hash === '#planejar') navegar(LandingTimeline.destinos[1], false);
+        if (!fixo) return;
+        if (location.hash === '#planejar') navegar(LandingTimeline.destinos[1], false);
+        else if (location.hash === '#glossarioInicio') navegar(LandingTimeline.destinos[4], false);
     };
     addEventListener('hashchange', resolverAncora);
     document.fonts?.ready.then(() => {

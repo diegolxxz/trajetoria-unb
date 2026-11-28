@@ -164,24 +164,11 @@
     color: var(--pilot-muted);
     font-size: 0.8125rem;
 }
-.jornada-glossario,
 .jornada-duvidas,
 .jornada-final {
     margin-inline: max(4vw, 20px);
     padding-block: clamp(2rem, 5vw, 4rem);
     border-top: 1px solid var(--pilot-border);
-}
-.jornada-glossario {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    align-items: center;
-}
-.jornada-glossario p {
-    max-width: 45ch;
-    font-size: 1.0625rem;
-    color: var(--pilot-muted);
-    line-height: 1.7;
 }
 .jornada-duvidas {
     display: grid;
@@ -210,14 +197,52 @@
     margin-top: 0.75rem;
 }
 .jornada-final {
-    text-align: center;
+    border-top: 0;
+    padding-top: 0;
 }
-.jornada-final .jornada-acoes {
-    justify-content: center;
+.jornada-final-caixa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding: clamp(1.35rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--pilot-border);
+    border-radius: 14px;
+    background: var(--pilot-surface);
+}
+.interface-unb.pagina-inicial .jornada-final h2 {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    letter-spacing: -0.025em;
+    margin: 0 0 0.35rem;
+}
+.jornada-final-texto p {
+    margin: 0;
+    color: var(--pilot-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+.jornada-final-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.jornada-final-acoes .jornada-botao:not(.jornada-botao-principal) {
+    background: var(--pilot-bg);
+}
+.interface-unb .jornada-botao-principal {
+    background: var(--pilot-text);
+    color: var(--pilot-bg);
+    border-color: var(--pilot-text);
 }
 @media (hover: hover) and (pointer: fine) {
     .jornada-botao:hover {
         background: var(--pilot-field);
+    }
+    .interface-unb .jornada-botao-principal:hover {
+        background: var(--pilot-text);
+        color: var(--pilot-bg);
+        opacity: 0.88;
     }
     .jornada-atalhos a:hover,
     .jornada-base a:hover {
@@ -261,7 +286,6 @@
     .jornada-legenda {
         display: none;
     }
-    .jornada-glossario,
     .jornada-duvidas {
         grid-template-columns: 1fr;
         gap: 1rem;
@@ -298,9 +322,6 @@
     }
     .jornada-beneficios li {
         margin-block: 0.4rem;
-    }
-    .jornada-glossario p {
-        font-size: 1rem;
     }
     .jornada-atalhos .jornada-botao {
         gap: 0.4rem;
@@ -427,11 +448,20 @@
     }
     .jornada-capitulos {
         width: 100%;
+        flex-wrap: nowrap;
         justify-content: space-between;
-        gap: 0.1rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 0.15rem;
+    }
+    .jornada-capitulos::-webkit-scrollbar {
+        display: none;
     }
     .jornada-capitulos button {
-        padding-inline: 0.5rem;
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding-inline: 0.45rem;
+        font-size: 0.75rem;
     }
     .jornada-pular {
         min-height: 44px;
@@ -493,89 +523,276 @@
         rotateY(calc((1 - var(--entrada, 1)) * -8deg)) scale(calc(0.94 + var(--entrada, 1) * 0.06));
     transform-origin: center;
 }
-.previa-semana {
-    position: relative;
-    padding: 0 0 0 2rem;
+.previa-grade-caixa,
+.previa-glossario-caixa {
+    border: 1px solid var(--pilot-border);
+    border-radius: 12px;
+    background: var(--pilot-surface);
+    overflow: hidden;
 }
-.previa-dias {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding-block: 0.75rem;
-    color: var(--pilot-muted);
-    font-size: 0.8125rem;
-    text-align: center;
-}
-.previa-horarios {
-    position: absolute;
-    inset: 2.9rem auto 0 0;
-    display: grid;
-    grid-template-rows: repeat(3, 1fr);
-    color: var(--pilot-muted);
+.previa-grade-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--pilot-border);
+    background: var(--pilot-field);
     font-size: 0.75rem;
 }
-.previa-aulas {
+.previa-grade-resumo {
+    color: var(--pilot-muted);
+}
+.previa-grade-resumo strong {
+    color: var(--pilot-text);
+    font-weight: 600;
+}
+.previa-grade-selo {
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pilot-success) 16%, transparent);
+    color: var(--pilot-success);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: calc(0.2 + var(--conclusao, 1) * 0.8);
+    transform: scale(calc(0.92 + var(--conclusao, 1) * 0.08));
+}
+.previa-semana {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-template-rows: repeat(3, 76px);
-    gap: 0.4rem;
-    background: repeating-linear-gradient(
-        to bottom,
-        transparent 0 78px,
-        var(--pilot-border) 78px 79px,
-        transparent 79px 82px
-    );
-    border-top: 1px solid var(--pilot-border);
-    padding-top: 0.4rem;
+    grid-template-columns: 3.1rem repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto repeat(3, minmax(66px, auto));
+    background: var(--pilot-bg);
+}
+.previa-canto,
+.previa-dia {
+    padding: 0.45rem 0.25rem;
+    border-bottom: 1px solid var(--pilot-border);
+    border-right: 1px solid color-mix(in srgb, var(--pilot-border) 55%, transparent);
+    background: var(--pilot-surface);
+    color: var(--pilot-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-align: center;
+}
+.previa-dia:last-of-type {
+    border-right: 0;
+}
+.previa-hora {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+    padding: 0.35rem 0.2rem;
+    border-right: 1px solid var(--pilot-border);
+    border-bottom: 1px solid color-mix(in srgb, var(--pilot-border) 55%, transparent);
+    color: var(--pilot-muted);
+    font-size: 0.6875rem;
+    line-height: 1.2;
+}
+.previa-hora strong {
+    color: var(--pilot-text);
+    font-size: 0.6875rem;
+    font-weight: 500;
+}
+.hora-1 {
+    grid-row: 2;
+}
+.hora-2 {
+    grid-row: 3;
+}
+.hora-3 {
+    grid-row: 4;
+    border-bottom: 0;
 }
 .previa-aula {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    padding: 0.35rem;
-    border: 1px solid var(--pilot-border);
+    gap: 0.1rem;
+    margin: 0.25rem;
+    padding: 0.35rem 0.4rem;
     border-radius: 6px;
-    background: var(--pilot-field);
-    font-size: clamp(0.625rem, 0.95vw, 0.8125rem);
-    text-align: center;
-    overflow-wrap: anywhere;
-    opacity: calc(0.25 + var(--demonstracao, 1) * 0.75);
+    border-left: 3px solid var(--aula-cor, var(--pilot-accent));
+    background: color-mix(in srgb, var(--aula-cor, var(--pilot-accent)) 14%, var(--pilot-surface));
+    color: var(--pilot-text);
+    min-width: 0;
+    line-height: 1.2;
+    opacity: calc(0.2 + var(--demonstracao, 1) * 0.8);
     transform: translate3d(
-        calc((1 - var(--demonstracao, 1)) * var(--origem-x)),
-        calc((1 - var(--demonstracao, 1)) * var(--origem-y)),
-        0
-    );
+            calc((1 - var(--demonstracao, 1)) * var(--origem-x)),
+            calc((1 - var(--demonstracao, 1)) * var(--origem-y)),
+            0
+        )
+        scale(calc(0.92 + var(--demonstracao, 1) * 0.08));
 }
-.aula-a {
-    --origem-x: 42px;
-    --origem-y: 24px;
-    grid-area: 1 / 1;
+.previa-aula strong,
+.previa-aula-nome,
+.previa-aula-prof {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-.aula-b {
-    --origem-x: -28px;
-    --origem-y: -32px;
+.previa-aula strong {
+    font-size: 0.6875rem;
+    font-weight: 650;
+}
+.previa-aula-nome {
+    font-size: 0.65rem;
+    color: var(--pilot-text);
+    opacity: 0.9;
+}
+.previa-aula-prof {
+    font-size: 0.625rem;
+    color: var(--pilot-muted);
+}
+.aula-mat1,
+.aula-mat2,
+.aula-mat3 {
+    --aula-cor: #81b4ff;
+}
+.aula-cic1,
+.aula-cic2 {
+    --aula-cor: #7fd8a6;
+}
+.aula-ifd1,
+.aula-ifd2 {
+    --aula-cor: #f5c16c;
+}
+.aula-est1,
+.aula-est2 {
+    --aula-cor: #c6a4ff;
+}
+[data-tema='claro'] .aula-mat1,
+[data-tema='claro'] .aula-mat2,
+[data-tema='claro'] .aula-mat3 {
+    --aula-cor: #1d63cc;
+}
+[data-tema='claro'] .aula-cic1,
+[data-tema='claro'] .aula-cic2 {
+    --aula-cor: #158049;
+}
+[data-tema='claro'] .aula-ifd1,
+[data-tema='claro'] .aula-ifd2 {
+    --aula-cor: #b4690e;
+}
+[data-tema='claro'] .aula-est1,
+[data-tema='claro'] .aula-est2 {
+    --aula-cor: #6f42c1;
+}
+.aula-mat1 {
+    --origem-x: -24px;
+    --origem-y: -22px;
     grid-area: 2 / 2;
+}
+.aula-mat2 {
+    --origem-x: 12px;
+    --origem-y: -30px;
+    grid-area: 2 / 4;
+}
+.aula-mat3 {
+    --origem-x: 28px;
+    --origem-y: -18px;
+    grid-area: 2 / 6;
+}
+.aula-cic1 {
+    --origem-x: -26px;
+    --origem-y: 16px;
+    grid-area: 3 / 3;
+}
+.aula-cic2 {
+    --origem-x: 24px;
+    --origem-y: -18px;
+    grid-area: 3 / 5;
+}
+.aula-ifd1 {
+    --origem-x: -18px;
+    --origem-y: 28px;
+    grid-area: 4 / 2;
+}
+.aula-ifd2 {
+    --origem-x: 14px;
+    --origem-y: 34px;
+    grid-area: 4 / 4;
+}
+.aula-est1 {
+    --origem-x: -20px;
+    --origem-y: 24px;
+    grid-area: 4 / 3;
+}
+.aula-est2 {
+    --origem-x: 26px;
+    --origem-y: 26px;
+    grid-area: 4 / 5;
+}
+.previa-glossario-busca {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--pilot-border);
+    background: var(--pilot-field);
+    color: var(--pilot-muted);
+    font-size: 0.8125rem;
+}
+.previa-glossario-busca svg {
+    flex-shrink: 0;
     color: var(--pilot-accent);
 }
-.aula-c {
-    --origem-x: 10px;
-    --origem-y: 76px;
-    grid-area: 1 / 3;
+.previa-glossario-contagem {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--pilot-muted);
+    white-space: nowrap;
 }
-.aula-d {
-    --origem-x: -32px;
-    --origem-y: -60px;
-    grid-area: 3 / 4;
+.previa-glossario-lista {
+    display: grid;
 }
-.aula-e {
-    --origem-x: -92px;
-    --origem-y: -28px;
-    grid-area: 2 / 5;
+.previa-verbete {
+    padding: 0.85rem 0.95rem;
+    border-bottom: 1px solid var(--pilot-border);
+    opacity: calc(0.2 + var(--demonstracao, 1) * 0.8);
+    transform: translate3d(calc((1 - var(--demonstracao, 1)) * var(--origem-x)), 0, 0);
+}
+.previa-verbete:last-child {
+    border-bottom: 0;
+}
+.verbete-1 {
+    --origem-x: -22px;
+}
+.verbete-2 {
+    --origem-x: 26px;
+}
+.verbete-3 {
+    --origem-x: -18px;
+}
+.previa-verbete-topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+.previa-verbete-topo strong {
+    padding: 0.08rem 0.45rem;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--pilot-accent) 14%, transparent);
     color: var(--pilot-accent);
+    font-size: 0.78rem;
+    font-weight: 650;
 }
-.aula-f {
-    --origem-x: -46px;
-    --origem-y: -80px;
-    grid-area: 3 / 2;
+.previa-verbete-topo span {
+    color: var(--pilot-muted);
+    font-size: 0.72rem;
+}
+.previa-verbete p {
+    margin: 0;
+    color: var(--pilot-text);
+    font-size: 0.8125rem;
+    line-height: 1.45;
 }
 .previa-periodo,
 .previa-simulacao {
@@ -719,20 +936,48 @@
         margin-top: 0.5rem;
         font-size: 0.6875rem;
     }
-    .previa-aulas {
-        grid-template-rows: repeat(3, 40px);
-        background: none;
-    }
-    .previa-horarios {
-        font-size: 0.625rem;
-    }
-    .previa-dias {
-        padding-block: 0.4rem;
+    .previa-grade-topo {
+        padding: 0.45rem 0.65rem;
         font-size: 0.6875rem;
     }
+    .previa-semana {
+        grid-template-columns: 2.3rem repeat(5, minmax(0, 1fr));
+        grid-template-rows: auto repeat(3, 44px);
+    }
+    .previa-dia {
+        padding: 0.3rem 0.15rem;
+        font-size: 0.65rem;
+    }
+    .previa-hora {
+        padding: 0.2rem 0.1rem;
+        font-size: 0.5625rem;
+    }
+    .previa-hora strong {
+        font-size: 0.6rem;
+    }
     .previa-aula {
-        padding: 0.2rem;
-        font-size: 0.625rem;
+        margin: 0.15rem;
+        padding: 0.2rem 0.25rem;
+    }
+    .previa-aula strong {
+        font-size: 0.58rem;
+    }
+    .previa-aula-nome {
+        font-size: 0.55rem;
+    }
+    .previa-aula-prof {
+        display: none;
+    }
+    .previa-glossario-busca {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.75rem;
+    }
+    .previa-verbete {
+        padding: 0.5rem 0.7rem;
+    }
+    .previa-verbete p {
+        font-size: 0.75rem;
+        line-height: 1.35;
     }
     .previa-linha {
         grid-template-columns: minmax(0, 1fr) 3rem 3rem;
