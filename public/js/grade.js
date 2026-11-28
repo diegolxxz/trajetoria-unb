@@ -507,15 +507,26 @@
         } else {
             conjunto.delete(idAlvo);
             if (!conjunto.size) {
-                mensagem('Mantenha ao menos uma turma permitida ou desmarque Incluir.');
-                renderizarDisciplinas(atual());
+                selecaoLimpa.add(pedido.codigo);
+                if (pedido.ativa !== false) {
+                    alterar(
+                        (p) => {
+                            p.disciplinas.find((d) => d.codigo === pedido.codigo).ativa = false;
+                        },
+                        { preservarLimpa: true },
+                    );
+                } else {
+                    renderizarDisciplinas(atual());
+                }
                 return;
             }
         }
         const todasMarcadas = todosIds.length > 0 && todosIds.every((id) => conjunto.has(id));
         const proximoPermitidas = todasMarcadas ? null : [...conjunto];
         alterar((p) => {
-            p.disciplinas.find((d) => d.codigo === pedido.codigo).permitidas = proximoPermitidas;
+            const alvo = p.disciplinas.find((d) => d.codigo === pedido.codigo);
+            alvo.permitidas = proximoPermitidas;
+            alvo.ativa = true;
         });
     }
 
@@ -670,7 +681,9 @@
                         selecaoLimpa.delete(pedido.codigo);
                         const idSalva = GradeCalculos.idTurma(pedido.codigo, salva.turma);
                         alterar((p) => {
-                            p.disciplinas.find((d) => d.codigo === pedido.codigo).permitidas = [idSalva];
+                            const alvo = p.disciplinas.find((d) => d.codigo === pedido.codigo);
+                            alvo.permitidas = [idSalva];
+                            alvo.ativa = true;
                         });
                     };
                     links.append(btnFixar);
@@ -681,7 +694,9 @@
                 btnTodas.onclick = () => {
                     selecaoLimpa.delete(pedido.codigo);
                     alterar((p) => {
-                        p.disciplinas.find((d) => d.codigo === pedido.codigo).permitidas = null;
+                        const alvo = p.disciplinas.find((d) => d.codigo === pedido.codigo);
+                        alvo.permitidas = null;
+                        alvo.ativa = true;
                     });
                 };
                 const btnLimpar = el('button', 'grade-link-acao', 'Desmarcar todas');
@@ -689,7 +704,16 @@
                 btnLimpar.id = `limparTurmasGrade-${pedido.codigo}`;
                 btnLimpar.onclick = () => {
                     selecaoLimpa.add(pedido.codigo);
-                    renderizarDisciplinas(atual());
+                    if (pedido.ativa !== false) {
+                        alterar(
+                            (p) => {
+                                p.disciplinas.find((d) => d.codigo === pedido.codigo).ativa = false;
+                            },
+                            { preservarLimpa: true },
+                        );
+                    } else {
+                        renderizarDisciplinas(atual());
+                    }
                 };
                 links.append(btnTodas, btnLimpar);
                 ferramentas.append(links);
@@ -702,7 +726,7 @@
                 el(
                     'p',
                     'grade-muted grade-aviso-card',
-                    'Marque as turmas que você aceita nesta disciplina. Enquanto nenhuma estiver marcada, a seleção anterior continua valendo.',
+                    'Nenhuma turma marcada — disciplina desativada no gerador. Marque uma turma para reativá-la.',
                 ),
             );
         }
@@ -726,7 +750,7 @@
             const ocultaPorExtra =
                 $('ocultarExtrasGrade').checked &&
                 !pedido.obrigatoria &&
-                (modo === 'manual' ? !salva : pedido.ativa === false && !salva);
+                (modo === 'manual' ? !salva : pedido.ativa === false && !salva && !abertas.has(pedido.codigo));
             const ocultaPorFiltro =
                 !disponiveis.length &&
                 ($('encaixeGrade').checked || $('somenteVagasGrade').checked) &&
@@ -751,10 +775,12 @@
                 usar.type = 'checkbox';
                 usar.checked = pedido.ativa !== false;
                 usar.setAttribute('aria-label', `Incluir ${d?.nome || pedido.codigo} nas combinações`);
-                usar.onchange = () =>
+                usar.onchange = () => {
+                    if (usar.checked) selecaoLimpa.delete(pedido.codigo);
                     alterar((plano) => {
                         plano.disciplinas.find((x) => x.codigo === pedido.codigo).ativa = usar.checked;
                     });
+                };
                 usarRotulo.append(usar);
                 cabecalho.append(usarRotulo);
             }
@@ -782,7 +808,7 @@
             } else {
                 const total = d?.turmas.length || 0;
                 const infoPermitidas = selecaoLimpa.has(pedido.codigo)
-                    ? '0 marcadas · selecione abaixo'
+                    ? `0 de ${total} · fora do gerador`
                     : pedido.permitidas == null
                       ? `Todas (${disponiveis.length}/${total})`
                       : `${pedido.permitidas.length} de ${total} permitida(s)`;

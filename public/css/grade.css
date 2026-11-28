@@ -339,7 +339,8 @@
     border-color: color-mix(in srgb, var(--grade-cor, var(--pilot-accent)) 55%, var(--pilot-border));
 }
 .grade-materia-inativa {
-    opacity: 0.68;
+    opacity: 0.58;
+    filter: grayscale(0.75);
 }
 .grade-materia-cabecalho {
     display: flex;

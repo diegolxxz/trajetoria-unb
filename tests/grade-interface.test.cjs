@@ -217,21 +217,26 @@ test('no gerador todas as turmas iniciam marcadas e desmarcar salva direto sem r
     let plano = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
     assert.equal(plano.disciplinas[0].permitidas.length, 1);
 
-    // Tentar desmarcar a última turma mantém a restrição anterior com aviso
+    // Desmarcar a última turma deixa 0 marcadas e desativa a disciplina no gerador (card cinza)
     const restante = document.querySelectorAll('.grade-candidata input[type="checkbox"]')[0];
     restante.checked = false;
     restante.onchange();
-    assert.match(document.getElementById('mensagemGrade').textContent, /ao menos uma turma/i);
+    assert.equal(document.getElementById('mensagemGrade').textContent, '');
+    assert.ok(document.querySelector('.grade-materia').classList.contains('grade-materia-inativa'));
+    assert.equal(document.getElementById('usarGrade0').checked, false);
+    assert.ok([...document.querySelectorAll('.grade-candidata input[type="checkbox"]')].every((c) => !c.checked));
     plano = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
-    assert.equal(plano.disciplinas[0].permitidas.length, 1);
+    assert.equal(plano.disciplinas[0].ativa, false);
 
-    // Permitir todas remove a restrição
+    // Permitir todas reativa a disciplina e remove a restrição
     document.querySelector('.grade-todas').onclick();
     plano = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
     assert.equal(plano.disciplinas[0].permitidas, null);
+    assert.equal(plano.disciplinas[0].ativa, true);
+    assert.equal(document.querySelector('.grade-materia').classList.contains('grade-materia-inativa'), false);
 });
 
-test('desmarcar todas no gerador permite selecionar rapidamente poucas turmas', async () => {
+test('desmarcar todas no gerador desativa a disciplina até marcar novas turmas', async () => {
     const duas = {
         ...disciplina,
         turmas: [
@@ -243,12 +248,18 @@ test('desmarcar todas no gerador permite selecionar rapidamente poucas turmas', 
     buscar().onclick();
     document.querySelector('.grade-escolher').onclick();
     document.getElementById('limparTurmasGrade-MAT0026').onclick();
+    assert.ok(document.querySelector('.grade-materia').classList.contains('grade-materia-inativa'));
+    assert.equal(document.getElementById('usarGrade0').checked, false);
+    let plano = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
+    assert.equal(plano.disciplinas[0].ativa, false);
     const checks = [...document.querySelectorAll('.grade-candidata input[type="checkbox"]')];
     assert.ok(checks.every((c) => !c.checked));
     checks[1].checked = true;
     checks[1].onchange();
-    const plano = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
+    plano = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
     assert.equal(plano.disciplinas[0].permitidas.length, 1);
+    assert.equal(plano.disciplinas[0].ativa, true);
+    assert.equal(document.querySelector('.grade-materia').classList.contains('grade-materia-inativa'), false);
 });
 
 test('explorador paginado pré-visualiza na semana e preserva opções ao aplicar uma grade', async () => {
