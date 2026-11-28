@@ -2544,6 +2544,41 @@ body.pagina-glossario main.pagina-conteudo {
 .glossario-mapas a:active {
     opacity: 0.65;
 }
+.interface-unb .ira-guia {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--pilot-border);
+    max-width: 52rem;
+}
+.interface-unb .ira-guia h2 {
+    font-size: 1.125rem;
+    margin-bottom: 0.65rem;
+}
+.interface-unb .ira-guia > p {
+    color: var(--pilot-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+.interface-unb .ira-duvidas details {
+    border-bottom: 1px solid var(--pilot-border);
+    padding: 0.25rem 0;
+}
+.interface-unb .ira-duvidas summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--pilot-text);
+}
+.interface-unb .ira-duvidas p {
+    margin: 0 0 0.75rem;
+    color: var(--pilot-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
 @media (max-width: 768px) {
     .interface-unb .filtros-medias {
         grid-template-columns: repeat(2, minmax(0, 1fr));

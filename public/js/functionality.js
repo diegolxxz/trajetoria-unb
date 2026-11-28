@@ -36,11 +36,10 @@ document.addEventListener('DOMContentLoaded', inicializar);
 
 async function inicializar() {
     document.getElementById('desfazerExclusao').addEventListener('click', desfazerExclusao);
-    const modo = AppUnB.ler('calculadora-unb:visualizacao-ira', 'expandido');
-    document.querySelector(
-        `[name="visualizacaoIra"][value="${modo === 'compacto' ? 'compacto' : 'expandido'}"]`,
-    ).checked = true;
-    document.body.classList.toggle('ira-compacto', modo === 'compacto');
+    const modo = AppUnB.ler('calculadora-unb:visualizacao-ira', 'compacto');
+    const compacto = modo !== 'expandido';
+    document.querySelector(`[name="visualizacaoIra"][value="${compacto ? 'compacto' : 'expandido'}"]`).checked = true;
+    document.body.classList.toggle('ira-compacto', compacto);
     document.querySelectorAll('[name="visualizacaoIra"]').forEach((input) =>
         input.addEventListener('change', () => {
             document.body.classList.toggle('ira-compacto', input.value === 'compacto');
@@ -275,7 +274,7 @@ function adicionarDisciplina(periodoEl, dados = null) {
         <div class="row g-2 align-items-center">
             <div class="col-lg-4 col-md-4 col-sm-12 ira-nome-campo">
                 <input type="text" class="form-control form-control-sm input-nome"
-                       placeholder="Nome ou código da disciplina" aria-label="Nome ou código da disciplina"
+                       placeholder="Nome ou código da disciplina (opcional)" aria-label="Nome ou código da disciplina (opcional)"
                        title="Sugestões a partir de 3 caracteres. Você também pode escrever livremente."
                        role="combobox" aria-autocomplete="list" aria-expanded="false"
                        aria-controls="sugestoesDisciplinas" autocomplete="off" >

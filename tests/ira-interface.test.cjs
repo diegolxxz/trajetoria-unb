@@ -116,3 +116,34 @@ test('IRA e MP acumulados exibem até quatro casas sem alterar histórico', asyn
         assert.doesNotMatch(el.textContent, /\d,\d{5}/);
     assert.equal(a.storage.get('calculadora-ira-unb')[2][1][2], 3);
 });
+
+test('inicia no modo resumido por padrão e sinaliza nome da disciplina como opcional', async () => {
+    const app = await interfaceIra();
+    assert.equal(app.document.body.classList.contains('ira-compacto'), true);
+    assert.equal(app.document.querySelector('[name="visualizacaoIra"][value="compacto"]').checked, true);
+    const inputNome = app.document.querySelector('.input-nome');
+    assert.match(inputNome.getAttribute('placeholder'), /\(opcional\)/i);
+    assert.match(inputNome.getAttribute('aria-label'), /\(opcional\)/i);
+});
+
+test('página da calculadora de IRA é indexável e expõe metadados, dados estruturados e guia explicativo', () => {
+    const html = fs.readFileSync('public/ira/index.html', 'utf8');
+    const { document } = parseHTML(html);
+    assert.equal(
+        document.querySelector('link[rel="canonical"]').getAttribute('href'),
+        'https://trajetoriaunb.vercel.app/ira/',
+    );
+    const robots = document.querySelector('meta[name="robots"]').getAttribute('content');
+    assert.match(robots, /\bindex\b/);
+    assert.doesNotMatch(robots, /\bnoindex\b/);
+    assert.equal(document.querySelector('title').textContent, 'Calculadora de IRA e MP UnB | Trajetória UnB');
+    assert.match(document.querySelector('meta[name="description"]').getAttribute('content'), /IRA.*UnB/i);
+    const ldJson = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+    const tipos = ldJson['@graph'].map((item) => item['@type']);
+    assert.deepEqual(tipos, ['WebApplication', 'BreadcrumbList', 'FAQPage']);
+    assert.equal(ldJson['@graph'][0].name, 'Calculadora de IRA e MP UnB');
+    assert.equal(document.querySelectorAll('.ira-duvidas details').length, 3);
+    assert.equal(ldJson['@graph'][2].mainEntity.length, 3);
+    assert.equal(document.querySelector('.ira-mencoes'), null);
+    assert.equal(document.querySelector('.ira-proximos-passos'), null);
+});
