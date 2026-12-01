@@ -15,7 +15,7 @@ UnB.
   disciplina, veja também suas horas e créditos, quando publicados.
 - **Grade:** escolha turmas, visualize sua semana e encontre combinações sem
   conflitos. Guarde planos por semestre, desfaça escolhas e exporte os planos
-  em JSON, a grade em imagem ou os horários para seu calendário.
+  em JSON ou a grade em imagem PNG.
 
 As páginas funcionam em computador e celular. Os dados de editais e turmas são
 organizados por seleção e semestre para facilitar as atualizações. A
@@ -27,11 +27,11 @@ A grade usa a mesma oferta da consulta de turmas. Você pode escolher as turmas
 uma a uma e acompanhar a semana abaixo ou pedir ao gerador combinações sem
 conflito. As grades ficam no navegador; os botões Importar e Exportar permitem
 transferi-las em JSON. Desfazer e Refazer também funcionam por atalhos de teclado.
-O gerador inclui as disciplinas obrigatórias ativadas e pode deixar extras de
-fora, com limites para manter a página responsiva. A
-exportação de calendário pede o primeiro e o último dia das aulas e não exclui
-feriados ou recessos. Horas e créditos vêm da carga curricular do SIGAA, quando
-disponível; não são deduzidos dos horários do professor.
+O gerador prioriza as disciplinas obrigatórias ativadas e depois as extras dentro
+dos filtros escolhidos, exibindo automaticamente grades parciais com aviso do que
+ficou de fora quando nem tudo couber, com limites para manter a página responsiva.
+Horas e créditos vêm da carga curricular do SIGAA, quando disponível; não são
+deduzidos dos horários do professor.
 
 ## Rodar no computador
 

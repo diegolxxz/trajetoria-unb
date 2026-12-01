@@ -16,14 +16,14 @@
         <meta name="app-root" content="/" />
         <meta
             name="description"
-            content="Monte sua grade da UnB, compare turmas e gere combinações sem conflitos. Salve planos no navegador e exporte para calendário ou imagem."
+            content="Monte sua grade da UnB, compare turmas e gere combinações sem conflitos. Salve planos no navegador e exporte em JSON ou imagem PNG."
         />
         <title>Grade | Trajetória UnB</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
         <link rel="stylesheet" href="/css/style.css" />
         <link rel="stylesheet" href="/css/intercambio.css" />
         <link rel="stylesheet" href="/css/interface.css" />
-        <link rel="stylesheet" href="/css/grade.css" />
+        <link rel="stylesheet" href="/css/grade.css?v=2" />
         <link rel="canonical" href="https://trajetoriaunb.vercel.app/gerador-grade/" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Trajetória UnB" />
@@ -195,26 +195,42 @@
             <p id="mensagemGrade" class="grade-mensagem" role="status" hidden></p>
             <div class="grade-layout">
                 <section class="grade-disciplinas" aria-label="Disciplinas e turmas da grade">
-                    <label class="visually-hidden" for="buscaGrade"
-                        >Adicionar disciplina por nome, código ou professor</label
-                    >
-                    <input
-                        id="buscaGrade"
-                        class="form-control"
-                        type="search"
-                        placeholder="Buscar disciplina, código ou professor"
-                        autocomplete="off"
-                        enterkeyhint="search"
-                        disabled
-                        aria-describedby="ajudaBuscaGrade"
-                    />
+                    <div class="grade-busca-barra">
+                        <div class="grade-busca-campo">
+                            <label class="visually-hidden" for="buscaGrade"
+                                >Adicionar disciplina por nome, código, professor ou unidade</label
+                            >
+                            <input
+                                id="buscaGrade"
+                                class="form-control"
+                                type="search"
+                                placeholder="Buscar disciplina, código ou professor"
+                                autocomplete="off"
+                                enterkeyhint="search"
+                                disabled
+                                aria-describedby="ajudaBuscaGrade"
+                            />
+                        </div>
+                        <div id="unidadeBuscaWrapGrade" class="grade-busca-unidade" hidden>
+                            <label class="visually-hidden" for="unidadeGrade">Priorizar unidade na busca</label>
+                            <select
+                                id="unidadeGrade"
+                                class="form-select"
+                                title="Prioriza resultados desta unidade e mostra as demais abaixo"
+                                disabled
+                            >
+                                <option value="">Todas as unidades</option>
+                            </select>
+                        </div>
+                    </div>
                     <p id="ajudaBuscaGrade" class="visually-hidden">
-                        Digite ao menos 2 caracteres para adicionar uma disciplina.
+                        Digite ao menos 2 caracteres para adicionar uma disciplina, ou escolha uma unidade para
+                        priorizar resultados.
                     </p>
                     <div id="resultadosBuscaGrade" class="grade-busca-resultados" aria-live="polite"></div>
                     <div class="grade-filtros-painel" role="group" aria-label="Filtrar turmas">
                         <div class="grade-filtros">
-                            <label class="grade-pill-check">
+                            <label id="filtroEncaixeGrade" class="grade-pill-check" hidden>
                                 <input id="encaixeGrade" type="checkbox" aria-label="Ocultar conflitos de horário" />
                                 <span id="rotuloEncaixeGrade">Sem conflitos</span>
                             </label>
@@ -226,13 +242,12 @@
                                 <input
                                     id="ocultarExtrasGrade"
                                     type="checkbox"
-                                    aria-label="Ocultar disciplinas extras não usadas nesta forma de montagem"
+                                    aria-label="Ocultar extras e removê-las ao gerar combinações"
                                 />
                                 <span>Ocultar extras</span>
                             </label>
                         </div>
                     </div>
-                    <p id="estadoEncaixeGrade" class="grade-muted" role="status"></p>
                     <div id="disciplinasGrade"></div>
                     <p id="planoVazioGrade" class="grade-vazio">
                         Adicione as disciplinas que pretende cursar. Depois escolha uma turma ou gere combinações.
@@ -309,17 +324,16 @@
                                 Encontrar grades possíveis
                             </button>
                             <button id="cancelarGrade" class="grade-botao" type="button" hidden>Cancelar</button>
-                            <button id="parciaisGrade" class="grade-botao" type="button" hidden>
-                                Ver alternativas parciais
-                            </button>
                         </div>
                         <p id="estadoGeradorGrade" class="grade-muted" role="status"></p>
                         <div id="combinacoesGrade"></div>
                         <details class="grade-ajuda">
                             <summary>Como funciona?</summary>
                             <p class="grade-muted">
-                                Inclui todas as obrigatórias marcadas em Incluir. As extras podem ficar de fora se não
-                                couberem. São até 20 sugestões; turmas sem horário informado ficam fora da busca.
+                                Tenta encaixar todas as disciplinas marcadas em Incluir, priorizando as obrigatórias e
+                                depois as extras dentro dos turnos e dias escolhidos. Quando alguma não couber, mostra
+                                as melhores grades parciais e avisa o que ficou de fora. São até 20 sugestões; turmas
+                                sem horário informado ficam fora da busca.
                             </p>
                             <p class="grade-muted">
                                 “Obrigatória” e “extra” definem a prioridade neste plano, não o currículo do curso.
@@ -388,8 +402,8 @@
             </nav>
         </footer>
         <script src="/js/common.js"></script>
-        <script src="/js/grade-calculos.js?v=2"></script>
+        <script src="/js/grade-calculos.js?v=3"></script>
         <script src="/js/grade-arquivos.js"></script>
-        <script src="/js/grade.js?v=8"></script>
+        <script src="/js/grade.js?v=9"></script>
     </body>
 </html>

@@ -30,6 +30,7 @@ async function interfaceGrade(
     semestres = [{ semestre: '2026.2', arquivo: '2026-2.json' }],
     modo = 'gerador',
     componentes = {},
+    unidades = {},
 ) {
     const requisicoes = [];
     const { document, HTMLElement, Event } = parseHTML(
@@ -70,7 +71,9 @@ async function interfaceGrade(
                         ? { semestres }
                         : url.pathname.endsWith('componentes.json')
                           ? { componentes }
-                          : { disciplinas: oferta },
+                          : url.pathname.endsWith('unidades.json')
+                            ? { unidades }
+                            : { disciplinas: oferta },
             };
         },
     });
@@ -209,12 +212,14 @@ test('no gerador todas as turmas iniciam marcadas e desmarcar salva direto sem r
     };
     const { document, buscar, storage } = await interfaceGrade(undefined, undefined, [duas], undefined, 'gerador');
     buscar().onclick();
+    assert.equal(document.querySelector('.grade-materia-subtitulo').textContent, '2/2 turmas');
     document.querySelector('.grade-escolher').onclick();
     const checks = [...document.querySelectorAll('.grade-candidata input[type="checkbox"]')];
     assert.equal(checks.length, 2);
     assert.ok(checks.every((c) => c.checked));
     checks[1].checked = false;
     checks[1].onchange();
+    assert.equal(document.querySelector('.grade-materia-subtitulo').textContent, '1/2 turmas');
     let plano = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
     assert.equal(plano.disciplinas[0].permitidas.length, 1);
 
@@ -224,6 +229,7 @@ test('no gerador todas as turmas iniciam marcadas e desmarcar salva direto sem r
     restante.onchange();
     assert.equal(document.getElementById('mensagemGrade').textContent, '');
     assert.ok(document.querySelector('.grade-materia').classList.contains('grade-materia-inativa'));
+    assert.equal(document.querySelector('.grade-materia-subtitulo').textContent, 'Fora');
     assert.equal(document.getElementById('usarGrade0').checked, false);
     assert.ok([...document.querySelectorAll('.grade-candidata input[type="checkbox"]')].every((c) => !c.checked));
     plano = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
@@ -306,55 +312,153 @@ test('explorador paginado pré-visualiza na semana e preserva opções ao aplica
     assert.equal(document.getElementById('previaBannerGrade').hidden, true);
     assert.match(document.querySelector('.grade-explorador-contador').textContent, /Opção 2 de 2/);
     assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].selecionadas[0].turma.numero, '02');
+
+    // Navegar para Opção 1 ativa prévia; voltar para Opção 2 (já salva) oculta o banner de prévia
+    document.getElementById('anteriorCombinacaoGrade').onclick();
+    assert.equal(document.getElementById('previaBannerGrade').hidden, false);
+    document.getElementById('proximaCombinacaoGrade').onclick();
+    assert.equal(document.getElementById('previaBannerGrade').hidden, true);
 });
 
-test('gerar não cancela a verificação de encaixes que está em andamento', async () => {
+test('Sem conflitos fica oculto no gerador sem criar Worker extra e volta no modo manual', async () => {
     const trabalhos = [];
     class Worker {
         constructor() {
             trabalhos.push(this);
-            this.encerrado = false;
         }
         postMessage(dados) {
             this.dados = dados;
         }
-        terminate() {
-            this.encerrado = true;
-        }
+        terminate() {}
     }
-    const { document, buscar } = await interfaceGrade(undefined, Worker);
-    buscar().onclick();
-    const filtro = document.getElementById('encaixeGrade');
-    filtro.checked = true;
-    filtro.onchange();
-    const encaixe = trabalhos.at(-1);
-    assert.equal(encaixe.dados.tipo, 'compatibilidade');
-    document.getElementById('gerarGrade').onclick();
-    assert.equal(encaixe.encerrado, false);
-    trabalhos.at(-1).onmessage({ data: { resultado: { grupos: [], truncado: false, diagnostico: 'Sem solução' } } });
-    assert.equal(encaixe.encerrado, false);
+    const outra = {
+        codigo: 'FIS0001',
+        nome: 'FÍSICA',
+        turmas: [
+            { ...disciplina.turmas[0], numero: '01', horarios: ['24M12'] },
+            { ...disciplina.turmas[0], numero: '02', horarios: ['35M34'] },
+        ],
+    };
+    const plano = {
+        id: 'sem-conflitos-modo',
+        nome: 'Modos',
+        semestre: '2026.2',
+        inicio: '',
+        fim: '',
+        disciplinas: [
+            { codigo: disciplina.codigo, obrigatoria: true },
+            { codigo: outra.codigo, obrigatoria: true },
+        ],
+        selecionadas: [{ codigo: disciplina.codigo, nome: disciplina.nome, turma: disciplina.turmas[0] }],
+        filtros: { vagas: false, encaixe: true, extras: false },
+    };
+    const { document } = await interfaceGrade(
+        { versao: 1, ativo: plano.id, planos: [plano] },
+        Worker,
+        [disciplina, outra],
+        undefined,
+        'gerador',
+    );
+    assert.equal(document.getElementById('filtroEncaixeGrade').hidden, true);
+    assert.equal(trabalhos.length, 0);
+    // No gerador, todas as turmas da disciplina seguem visíveis para seleção manual de permitidas
+    document.querySelector('[data-codigo="FIS0001"] .grade-materia-toggle').onclick();
+    assert.equal(document.querySelectorAll('[data-codigo="FIS0001"] .grade-candidata').length, 2);
+
+    // Ao trocar para Escolher turmas, Sem conflitos reaparece marcado e oculta a turma conflitante
+    document.getElementById('modoManualGrade').onclick();
+    assert.equal(document.getElementById('filtroEncaixeGrade').hidden, false);
+    assert.equal(document.getElementById('encaixeGrade').checked, true);
+    document.querySelector('[data-codigo="FIS0001"] .grade-materia-toggle').onclick();
+    assert.equal(document.querySelectorAll('[data-codigo="FIS0001"] .grade-selecionar-turma').length, 1);
+
+    // A página /gerador-grade/ já nasce com Sem conflitos oculto no HTML inicial
+    const htmlGerador = fs.readFileSync(path.join(publicRoot, 'gerador-grade/index.html'), 'utf8');
+    assert.match(htmlGerador, /id="filtroEncaixeGrade"[^>]*hidden/);
 });
 
-test('ocultar extras preserva as ativadas no gerador e as selecionadas no modo manual', async () => {
+test('ocultar extras remove extras da geração no gerador e mantém selecionadas no modo manual', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            trabalhos.push(this);
+        }
+        postMessage(dados) {
+            this.dados = dados;
+        }
+        terminate() {}
+    }
+    const extra = {
+        codigo: 'CIC0004',
+        nome: 'ALGORITMOS',
+        turmas: [{ ...disciplina.turmas[0], numero: '01', horarios: ['35M12'] }],
+    };
     const base = {
         id: 'extras',
         nome: 'Extras',
         semestre: '2026.2',
-        disciplinas: [{ codigo: disciplina.codigo, obrigatoria: false, ativa: true }],
+        disciplinas: [{ codigo: extra.codigo, obrigatoria: false, ativa: true }],
         selecionadas: [],
         inicio: '',
         fim: '',
         filtros: { vagas: false, encaixe: false, extras: true },
     };
-    const { document } = await interfaceGrade({ versao: 1, ativo: base.id, planos: [base] });
-    assert.equal(document.querySelectorAll('.grade-materia').length, 1);
-    const usar = document.querySelector('.grade-usar input');
-    usar.checked = false;
-    usar.onchange();
+    const { document } = await interfaceGrade({ versao: 1, ativo: base.id, planos: [base] }, Worker, [
+        disciplina,
+        extra,
+    ]);
+    // Só existe extra e Ocultar extras está marcado: card oculto e botão de gerar desabilitado
     assert.equal(document.querySelectorAll('.grade-materia').length, 0);
+    assert.equal(document.getElementById('gerarGrade').disabled, true);
 
-    document.getElementById('modoManualGrade').onclick();
-    assert.equal(document.querySelectorAll('.grade-materia').length, 0);
+    // Com uma obrigatória + uma extra, Ocultar extras envia só a obrigatória e não exibe Grade parcial
+    const planoMisto = {
+        ...base,
+        id: 'extras-misto',
+        disciplinas: [
+            { codigo: disciplina.codigo, obrigatoria: true, ativa: true },
+            { codigo: extra.codigo, obrigatoria: false, ativa: true },
+        ],
+        selecionadas: [{ codigo: extra.codigo, nome: extra.nome, turma: extra.turmas[0] }],
+    };
+    const { document: docMisto } = await interfaceGrade(
+        { versao: 1, ativo: planoMisto.id, planos: [planoMisto] },
+        Worker,
+        [disciplina, extra],
+    );
+    assert.equal(docMisto.querySelectorAll('.grade-materia').length, 1);
+    assert.equal(docMisto.getElementById('gerarGrade').disabled, false);
+    docMisto.getElementById('gerarGrade').onclick();
+    assert.deepEqual(
+        Array.from(trabalhos.at(-1).dados.pedidos, (p) => p.codigo),
+        ['MAT0026'],
+    );
+    trabalhos.at(-1).onmessage({
+        data: {
+            resultado: {
+                grupos: [[{ codigo: 'MAT0026', turmas: [disciplina.turmas[0]] }]],
+                truncado: false,
+                diagnostico: '',
+            },
+        },
+    });
+    assert.equal(docMisto.querySelector('.grade-explorador-parcial'), null);
+
+    // Desmarcar Ocultar extras traz a extra de volta mantendo ativa = true
+    docMisto.getElementById('ocultarExtrasGrade').checked = false;
+    docMisto.getElementById('ocultarExtrasGrade').onchange();
+    assert.equal(docMisto.querySelectorAll('.grade-materia').length, 2);
+    docMisto.getElementById('gerarGrade').onclick();
+    assert.deepEqual(
+        Array.from(trabalhos.at(-1).dados.pedidos, (p) => p.codigo),
+        ['MAT0026', 'CIC0004'],
+    );
+
+    // No modo manual, Ocultar extras mantém visível a extra que já está selecionada na semana
+    docMisto.getElementById('ocultarExtrasGrade').checked = true;
+    docMisto.getElementById('ocultarExtrasGrade').onchange();
+    docMisto.getElementById('modoManualGrade').onclick();
+    assert.equal(docMisto.querySelectorAll('.grade-materia').length, 2);
 });
 
 test('remover disciplina exige confirmação e cancelar preserva escolhas e histórico', async () => {
@@ -821,4 +925,298 @@ test('PNG detalhado exibe nome da disciplina, turma com professor e local como n
     assert.match(tudo, /Turma 02 · MARCELO MANDELLI/);
     assert.match(tudo, /BSA N A1/);
     assert.equal(textos.includes('M1'), true);
+});
+
+test('explorador destaca aviso de Grade parcial com nomes omitidos por opção e sem botão extra', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            trabalhos.push(this);
+        }
+        postMessage(dados) {
+            this.dados = dados;
+        }
+        terminate() {}
+    }
+    const oferta = [
+        {
+            codigo: 'EST0023',
+            nome: 'ESTATÍSTICA',
+            turmas: [{ ...disciplina.turmas[0], numero: '01', horarios: ['24M12'] }],
+        },
+        {
+            codigo: 'MAT0026',
+            nome: 'CÁLCULO 2',
+            turmas: [{ ...disciplina.turmas[0], numero: '01', horarios: ['24M12'] }],
+        },
+        {
+            codigo: 'CIC0004',
+            nome: 'ALGORITMOS',
+            turmas: [{ ...disciplina.turmas[0], numero: '01', horarios: ['35M12'] }],
+        },
+    ];
+    const plano = {
+        id: 'parcial-ui',
+        nome: 'Parcial UI',
+        semestre: '2026.2',
+        inicio: '',
+        fim: '',
+        disciplinas: [
+            { codigo: 'EST0023', obrigatoria: true },
+            { codigo: 'MAT0026', obrigatoria: true },
+            { codigo: 'CIC0004', obrigatoria: false },
+        ],
+        selecionadas: [],
+    };
+    const { document } = await interfaceGrade({ versao: 1, ativo: plano.id, planos: [plano] }, Worker, oferta);
+
+    // Botão antigo "Ver alternativas parciais" não existe mais nas duas páginas
+    assert.equal(document.getElementById('parciaisGrade'), null);
+    const htmlGerador = fs.readFileSync(path.join(publicRoot, 'gerador-grade/index.html'), 'utf8');
+    assert.equal(htmlGerador.includes('parciaisGrade'), false);
+
+    // Gera com 3 opções: completa, 1 omitida e 2 omitidas
+    document.getElementById('gerarGrade').onclick();
+    const ultimaBusca = trabalhos.at(-1);
+    assert.equal(ultimaBusca.dados.tipo, 'gerar');
+    assert.equal('parcial' in ultimaBusca.dados, false);
+    ultimaBusca.onmessage({
+        data: {
+            resultado: {
+                grupos: [
+                    [
+                        { codigo: 'EST0023', turmas: [oferta[0].turmas[0]] },
+                        { codigo: 'CIC0004', turmas: [oferta[2].turmas[0]] },
+                    ],
+                    [{ codigo: 'CIC0004', turmas: [oferta[2].turmas[0]] }],
+                    [
+                        { codigo: 'EST0023', turmas: [oferta[0].turmas[0]] },
+                        { codigo: 'MAT0026', turmas: [oferta[1].turmas[0]] },
+                        { codigo: 'CIC0004', turmas: [oferta[2].turmas[0]] },
+                    ],
+                ],
+                truncado: false,
+                diagnostico: '',
+            },
+        },
+    });
+
+    // Opção 1: 1 matéria omitida logo abaixo do topo (antes das métricas)
+    let card = document.querySelector('.grade-explorador');
+    let filhos = [...card.children].map((n) => n.className);
+    assert.equal(filhos.indexOf('grade-explorador-parcial'), filhos.indexOf('grade-explorador-topo') + 1);
+    assert.ok(filhos.indexOf('grade-explorador-parcial') < filhos.indexOf('grade-explorador-metricas'));
+    assert.equal(card.querySelector('.grade-explorador-parcial-titulo').textContent, 'Grade parcial');
+    assert.equal(card.querySelector('.grade-explorador-parcial-texto').textContent, 'Ficou de fora: CÁLCULO 2.');
+
+    // Opção 2: 2 matérias omitidas com "e"
+    document.getElementById('proximaCombinacaoGrade').onclick();
+    card = document.querySelector('.grade-explorador');
+    assert.equal(
+        card.querySelector('.grade-explorador-parcial-texto').textContent,
+        'Ficaram de fora: ESTATÍSTICA e CÁLCULO 2.',
+    );
+
+    // Opção 3: todas incluídas -> aviso some
+    document.getElementById('proximaCombinacaoGrade').onclick();
+    card = document.querySelector('.grade-explorador');
+    assert.equal(card.querySelector('.grade-explorador-parcial'), null);
+
+    // Depois de uma busca com 0 resultados, alterar filtro de turno refaz a busca automaticamente
+    ultimaBusca.onmessage({ data: { resultado: { grupos: [], truncado: false, diagnostico: '' } } });
+    document.getElementById('gerarGrade').onclick();
+    trabalhos.at(-1).onmessage({ data: { resultado: { grupos: [], truncado: false, diagnostico: 'Sem turmas.' } } });
+    const antes = trabalhos.length;
+    const turnoNoite = document.querySelector('input[name="turnoGrade"][value="N"]');
+    turnoNoite.checked = false;
+    turnoNoite.dispatchEvent(new document.defaultView.Event('change'));
+    assert.equal(trabalhos.length, antes + 1);
+});
+
+test('busca ranqueia correspondência exata primeiro, suporta Mostrar mais e prioriza unidade sem esconder o geral', async () => {
+    const distrações = Array.from({ length: 14 }, (_, i) => ({
+        codigo: `FEF01${String(i).padStart(2, '0')}`,
+        nome: `EDUCAÇÃO FÍSICA APLICADA ${i + 10}`,
+        turmas: [{ ...disciplina.turmas[0], unidades: ['400'] }],
+    }));
+    const oferta = [
+        ...distrações,
+        {
+            codigo: 'CIC0004',
+            nome: 'ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES',
+            turmas: [{ ...disciplina.turmas[0], unidades: ['508'] }],
+        },
+        {
+            codigo: 'FGA0124',
+            nome: 'PROJETO DE ALGORITMOS',
+            turmas: [{ ...disciplina.turmas[0], unidades: ['673'] }],
+        },
+        {
+            codigo: 'IFD0171',
+            nome: 'FISICA 1',
+            turmas: [{ ...disciplina.turmas[0], unidades: ['440'] }],
+        },
+    ];
+    const unidades = {
+        400: 'FACULDADE DE EDUCAÇÃO FÍSICA - BRASÍLIA',
+        440: 'INSTITUTO DE FÍSICA - BRASÍLIA',
+        508: 'DEPTO CIÊNCIAS DA COMPUTAÇÃO - BRASÍLIA',
+        673: 'CAMPUS UNB GAMA: FACULDADE DE CIÊNCIAS E TECNOLOGIAS EM ENGENHARIA - BRASÍLIA',
+    };
+    const { document, buscar } = await interfaceGrade(undefined, undefined, oferta, undefined, 'manual', {}, unidades);
+
+    // Correspondência exata "fisica 1" fica em 1º lugar (antes das 14 distrações com "1" no código)
+    buscar('fisica 1');
+    const codigosFisica = [...document.querySelectorAll('.grade-busca-item strong')].map((n) => n.textContent);
+    assert.equal(codigosFisica[0], 'IFD0171');
+    assert.equal(codigosFisica.length, 12);
+    assert.match(document.querySelector('.grade-busca-item small').textContent, /INSTITUTO DE FÍSICA/);
+
+    // Botão Mostrar mais expande o limite de resultados
+    document.querySelector('.grade-busca-mais').onclick();
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 15);
+
+    // Filtro de prioridade por unidade: Gama (673) coloca FGA primeiro e mantém CIC abaixo
+    const selectUnidade = document.getElementById('unidadeGrade');
+    assert.equal(document.getElementById('unidadeBuscaWrapGrade').hidden, false);
+    document.getElementById('buscaGrade').value = '';
+    selectUnidade.value = '673';
+    selectUnidade.dispatchEvent(new document.defaultView.Event('change'));
+    assert.deepEqual(
+        [...document.querySelectorAll('.grade-busca-item strong')].map((n) => n.textContent),
+        ['FGA0124'],
+    );
+
+    buscar('algoritmos');
+    const secoes = [...document.querySelectorAll('.grade-busca-secao')].map((n) => n.textContent);
+    assert.deepEqual(secoes, ['Nesta unidade (1)', 'Em outras unidades (1)']);
+    assert.deepEqual(
+        [...document.querySelectorAll('.grade-busca-item strong')].map((n) => n.textContent),
+        ['FGA0124', 'CIC0004'],
+    );
+
+    // Sem resultado na unidade escolhida, mostra automaticamente resultados gerais
+    buscar('fisica 1');
+    assert.match(document.querySelector('.grade-busca-secao').textContent, /Nada em .*Resultados gerais/i);
+    assert.equal(document.querySelector('.grade-busca-item strong').textContent, 'IFD0171');
+
+    // Busca direta por sigla/apelido da unidade também funciona sem filtro selecionado
+    selectUnidade.value = '';
+    selectUnidade.dispatchEvent(new document.defaultView.Event('change'));
+    buscar('algoritmos fcte');
+    assert.deepEqual(
+        [...document.querySelectorAll('.grade-busca-item strong')].map((n) => n.textContent),
+        ['FGA0124'],
+    );
+});
+
+test('corrige filtros no gerador, troca de modo, validação de dias, prioridade e conflitos lado a lado', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            trabalhos.push(this);
+        }
+        postMessage(dados) {
+            this.dados = dados;
+        }
+        terminate() {}
+    }
+    const lotada = {
+        codigo: 'MAT0026',
+        nome: 'CÁLCULO 2',
+        turmas: [{ ...disciplina.turmas[0], numero: '01', horarios: ['24M12'], vagas: 30, matriculados: 30 }],
+    };
+    const livre = {
+        codigo: 'CIC0004',
+        nome: 'ALGORITMOS',
+        turmas: [{ ...disciplina.turmas[0], numero: '01', horarios: ['24M12'], vagas: 30, matriculados: 10 }],
+    };
+    const plano = {
+        id: 'fixes',
+        nome: 'Correções',
+        semestre: '2026.2',
+        inicio: '',
+        fim: '',
+        disciplinas: [
+            { codigo: 'MAT0026', obrigatoria: true },
+            { codigo: 'CIC0004', obrigatoria: false },
+        ],
+        selecionadas: [],
+        filtros: { vagas: true, encaixe: false, extras: false },
+    };
+    const { document } = await interfaceGrade({ versao: 1, ativo: plano.id, planos: [plano] }, Worker, [lotada, livre]);
+
+    // No gerador, matéria ativa sem turmas com vaga continua visível com aviso (não vira fantasma)
+    assert.equal(document.querySelectorAll('.grade-materia').length, 2);
+    assert.match(document.querySelector('[data-codigo="MAT0026"] .grade-aviso-filtros').textContent, /filtros atuais/i);
+
+    // Botão Obrigatória destaca obrigatória (sem aria-pressed invertido) e inclui texto visível no aria-label
+    const btnObrig = document.getElementById('obrigatoriaGrade0');
+    const btnExtra = document.getElementById('obrigatoriaGrade1');
+    assert.equal(btnObrig.classList.contains('grade-prioridade-obrigatoria'), true);
+    assert.equal(btnExtra.classList.contains('grade-prioridade-obrigatoria'), false);
+    assert.equal(btnObrig.getAttribute('aria-pressed'), null);
+    assert.match(btnObrig.getAttribute('aria-label'), /^Obrigatória/);
+
+    // Desmarcar todos os 6 dias valida imediatamente sem criar Worker
+    const antesDias = trabalhos.length;
+    for (const input of document.querySelectorAll('input[name="diaAceitoGrade"]')) input.checked = false;
+    document.getElementById('gerarGrade').onclick();
+    assert.equal(trabalhos.length, antesDias);
+    assert.match(document.getElementById('mensagemGrade').textContent, /pelo menos um dia/i);
+    for (const input of document.querySelectorAll('input[name="diaAceitoGrade"]')) input.checked = true;
+
+    // Gerar -> ir para Escolher turmas -> voltar para Gerar ressincroniza a prévia semanal
+    document.getElementById('gerarGrade').onclick();
+    trabalhos.at(-1).onmessage({
+        data: {
+            resultado: {
+                grupos: [[{ codigo: 'CIC0004', turmas: [livre.turmas[0]] }]],
+                truncado: false,
+                diagnostico: '',
+            },
+        },
+    });
+    assert.equal(document.getElementById('previaBannerGrade').hidden, false);
+    document.getElementById('modoManualGrade').onclick();
+    assert.equal(document.getElementById('previaBannerGrade').hidden, true);
+    document.getElementById('modoGeradorGrade').onclick();
+    assert.equal(document.getElementById('previaBannerGrade').hidden, false);
+
+    // Zerar turnos após já ter resultados limpa as combinações antigas e a prévia
+    for (const input of document.querySelectorAll('input[name="turnoGrade"]')) input.checked = false;
+    document.querySelector('input[name="turnoGrade"]').dispatchEvent(new document.defaultView.Event('change'));
+    assert.equal(document.querySelector('.grade-explorador'), null);
+    assert.equal(document.getElementById('previaBannerGrade').hidden, true);
+    assert.match(document.getElementById('mensagemGrade').textContent, /pelo menos um turno/i);
+    for (const input of document.querySelectorAll('input[name="turnoGrade"]')) input.checked = true;
+
+    // No modo manual, se todas as matérias forem ocultas pelos filtros, exibe aviso claro em vez de tela vazia
+    document.getElementById('modoManualGrade').onclick();
+    document.getElementById('ocultarExtrasGrade').checked = true;
+    document.getElementById('ocultarExtrasGrade').onchange();
+    assert.equal(document.querySelectorAll('.grade-materia').length, 0);
+    assert.match(document.getElementById('disciplinasGrade').textContent, /Nenhuma das 2 disciplina/);
+
+    // Backup com conflito renderiza blocos em faixas lado a lado no DOM semanal
+    const planoConflito = {
+        ...plano,
+        id: 'conflito-dom',
+        selecionadas: [
+            { codigo: 'MAT0026', nome: lotada.nome, turma: lotada.turmas[0] },
+            { codigo: 'CIC0004', nome: livre.nome, turma: livre.turmas[0] },
+        ],
+        filtros: { vagas: false, encaixe: false, extras: false },
+    };
+    const { document: docConf } = await interfaceGrade(
+        { versao: 1, ativo: planoConflito.id, planos: [planoConflito] },
+        undefined,
+        [lotada, livre],
+        undefined,
+        'manual',
+    );
+    const blocos = [...docConf.querySelectorAll('#semanaGrade .grade-evento')];
+    assert.equal(blocos.length, 4);
+    assert.ok(blocos.every((b) => b.style.width.includes('50%')));
+    assert.ok(blocos.some((b) => b.style.marginLeft.includes('50%')));
 });

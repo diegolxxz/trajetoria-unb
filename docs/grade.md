@@ -2,8 +2,11 @@
 
 A lista de disciplinas é comum às duas formas de montagem (`Escolher turmas` e
 `Gerar combinações`), que alternam instantaneamente sem recarregar a página.
-A busca funciona a partir de 2 caracteres (com múltiplas palavras e sem acento)
-e adiciona a disciplina em 1 clique.
+A busca funciona a partir de 2 caracteres (com múltiplas palavras, sem acento e
+ranqueamento por relevância), aceita sigla/nome da unidade e adiciona a disciplina em
+1 clique. O seletor de unidade funciona como prioridade: mostra primeiro as disciplinas
+da unidade escolhida e lista as demais logo abaixo (`Em outras unidades`, ou resultados
+gerais quando não houver correspondência naquela unidade).
 
 Em **Escolher turmas**, cada disciplina fica em um cartão recolhível com rolagem
 interna limitada (e filtro rápido de professor/horário quando há mais de 8 turmas).
@@ -23,9 +26,12 @@ remover. Ao expandir, todas as turmas aparecem marcadas quando não há restriç
 marcar ou desmarcar salva direto no plano (com suporte a Desfazer/Refazer), sem
 modo de rascunho travado. O gerador oferece filtros rápidos de turnos (`Manhã`,
 `Tarde`, `Noite`), dias da semana e critério de ordenação (`Variedade`, `Menos dias`,
-`Menos janelas`, `Mais cedo`). As sugestões aparecem em um explorador paginado
-(`Opção 1 de N`) com prévia ao vivo na grade semanal; aplicar uma opção não apaga
-as demais alternativas geradas.
+`Menos janelas`, `Mais cedo`). As sugestões respeitam os filtros escolhidos e
+priorizam o maior número de obrigatórias, seguido das extras; quando nem todas as
+disciplinas marcadas couberem, gera automaticamente as melhores grades parciais e
+exibe em cada opção o aviso `Grade parcial` com os nomes das matérias que ficaram de
+fora. As sugestões aparecem em um explorador paginado (`Opção 1 de N`) com prévia ao
+vivo na grade semanal; aplicar uma opção não apaga as demais alternativas geradas.
 
 O seletor de planos permite criar novas grades, e o menu `⋯` reúne `Renomear grade`,
 `Importar JSON`, `Exportar JSON` e `Excluir grade`. `Ctrl/Cmd+Z` desfaz e
@@ -58,10 +64,13 @@ não muda a identidade da turma. Mudanças de professor, local ou horário podem
 tornar uma escolha ausente da oferta atual: o snapshot é preservado e a
 interface informa a diferença.
 
-“Obrigatória” significa que a disciplina deve aparecer nas combinações daquele
-plano; não indica sua classificação no currículo do curso. Turmas sem horário
-válido podem ser escolhidas manualmente, com aviso, mas não entram no gerador.
-O filtro de vagas exclui turmas lotadas e vagas desconhecidas quando marcado.
+“Obrigatória” indica prioridade máxima ao gerar combinações daquele plano; não indica
+sua classificação no currículo do curso. Turmas sem horário válido podem ser
+escolhidas manualmente, com aviso, mas não entram no gerador. O filtro `Sem conflitos` fica disponível apenas em **Escolher turmas** (o gerador já
+evita choques automaticamente), preservando a preferência salva ao trocar de modo.
+Em **Gerar combinações**, `Ocultar extras` também remove as disciplinas extras da
+geração sem perder a marcação `Incluir` quando desativado. O filtro de vagas exclui
+turmas lotadas e vagas desconhecidas quando marcado.
 
 Backups JSON são validados antes de substituir os planos. Há limite de 1 MB,
 20 planos e 20 disciplinas por plano. A importação também entra no histórico
@@ -86,11 +95,13 @@ matutino, vespertino e noturno. Referências:
 [tabela do PPG-CDC](https://cdc.unb.br/wp-content/uploads/2024/09/OFERTA_DE_DISCIPLINAS_PPG-CDC_2024_1_-_23_de_fev.pdf)
 e [salas da Prefeitura](https://prefeitura.unb.br/images/phocadownload/Contempladas.pdf).
 
-A exportação ICS usa o fuso `America/Sao_Paulo`, começa na primeira ocorrência
-de cada dia a partir da data indicada e repete semanalmente até o último dia
-inclusive. Blocos separados por intervalos geram eventos separados. Exige
-datas reais, em ordem, a partir de 2020 e com intervalo máximo de 366 dias.
-Não conhece feriados, recessos ou aulas canceladas.
+A função `GradeArquivos.calendario` (exportação ICS) permanece no módulo para
+compatibilidade de formato e testes — usando o fuso `America/Sao_Paulo`, começando na
+primeira ocorrência de cada dia a partir da data indicada e repetindo semanalmente até
+o último dia inclusive — enquanto a interface atual prioriza a exportação em imagem PNG
+e backup JSON. Blocos separados por intervalos geram eventos separados. Exige datas
+reais, em ordem, a partir de 2020 e com intervalo máximo de 366 dias. Não conhece
+feriados, recessos ou aulas canceladas.
 
 ## Verificação
 
