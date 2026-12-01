@@ -5,7 +5,33 @@
     const chave = 'trajetoria-unb:grade:v1';
     const dias = [2, 3, 4, 5, 6, 7];
     const nomesDias = { 2: 'Segunda', 3: 'Terça', 4: 'Quarta', 5: 'Quinta', 6: 'Sexta', 7: 'Sábado' };
-    const cores = ['#81b4ff', '#87d6a6', '#d5b4ff', '#f0c785', '#f5a9ce', '#8dd4dc'];
+    const cores = [
+        '#6cb2ff',
+        '#4ade80',
+        '#fb923c',
+        '#ca94ff',
+        '#f984c4',
+        '#22d3ee',
+        '#facc15',
+        '#a3e635',
+        '#ee82fb',
+        '#9aa8ff',
+    ];
+    const misturarHex = (baseHex, corHex, proporcao) => {
+        const lerRgb = (hex) => {
+            const n = parseInt(hex.slice(1), 16);
+            return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        };
+        const base = lerRgb(baseHex);
+        const cor = lerRgb(corHex);
+        return (
+            '#' +
+            base
+                .map((v, i) => Math.round(v * (1 - proporcao) + cor[i] * proporcao))
+                .map((v) => v.toString(16).padStart(2, '0'))
+                .join('')
+        );
+    };
     const normalizar = (s) =>
         String(s ?? '')
             .normalize('NFD')
@@ -23,6 +49,43 @@
         if (!nomes.length) return '';
         if (nomes.length <= 2) return nomes.join(', ');
         return `${nomes.slice(0, 2).join(', ')} +${nomes.length - 2}`;
+    };
+    const palavrasIgnoradasAbrev = new Set([
+        'DE',
+        'DA',
+        'DO',
+        'DAS',
+        'DOS',
+        'E',
+        'EM',
+        'A',
+        'AS',
+        'O',
+        'OS',
+        'AO',
+        'AOS',
+        'PARA',
+        'COM',
+        'NA',
+        'NAS',
+        'NO',
+        'NOS',
+    ]);
+    const abreviarMateria = (nome, codigo = '') => {
+        const limpo = normalizar(nome).toUpperCase().trim();
+        if (!limpo || (codigo && limpo === normalizar(codigo).toUpperCase().trim())) return '';
+        const tokens = limpo
+            .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+            .split(/\s+/)
+            .filter(Boolean);
+        if (!tokens.length) return '';
+        const palavras = tokens.filter((p) => !palavrasIgnoradasAbrev.has(p));
+        if (!palavras.length) return tokens.join('').slice(0, 10);
+        if (palavras.length === 1) return palavras[0].slice(0, 10);
+        return palavras
+            .map((p) => (/^\d+$/.test(p) || /^(?:II|III|IV|VI|VII|VIII|IX)$/.test(p) ? p : p[0]))
+            .join('')
+            .slice(0, 10);
     };
     const hora = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
     const copiar = (v) => JSON.parse(JSON.stringify(v));
@@ -1175,11 +1238,17 @@
                 const profCurto = primeirosNomesProfessores(evento.turma);
                 const linhas = evento.ultimaLinha - evento.primeiraLinha + 1;
                 if (linhas >= 2) {
+                    const abrev = abreviarMateria(evento.nome, evento.codigo);
                     bloco.append(
                         el('strong', '', evento.codigo),
                         el('span', 'grade-evento-turma', `T.${evento.turma.numero}`),
                     );
                     if (profCurto) bloco.append(el('span', 'grade-evento-prof', profCurto));
+                    if (abrev) {
+                        const sigla = el('span', 'grade-evento-abrev', abrev);
+                        sigla.setAttribute('aria-hidden', 'true');
+                        bloco.append(sigla, el('span', 'visually-hidden', evento.nome));
+                    }
                 } else {
                     bloco.append(
                         el('strong', '', evento.codigo),
@@ -1329,66 +1398,334 @@
         const p = atual();
         const itens = selecionadasAtuais(p);
         const periodos = periodosDaGrade(itens);
-        const fimQuadro = 120 + periodos.length * 52;
-        const canvas = el('canvas');
-        canvas.width = 1540;
-        canvas.height = fimQuadro + Math.min(10, itens.length) * 25 + 70;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#111215';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#f0f1f4';
-        ctx.font = 'bold 28px system-ui';
-        ctx.fillText(p.nome, 28, 42, 1480);
-        ctx.font = '16px system-ui';
-        ctx.fillStyle = '#adb2bd';
-        ctx.fillText('Trajetória UnB · Planejamento pessoal', 28, 70);
         const todosEventos = eventos(p, itens);
         const diasImagem = todosEventos.some((e) => e.dia === 7) ? dias : dias.filter((d) => d !== 7);
-        const left = 90,
-            top = 120,
-            col = (canvas.width - left - 50) / diasImagem.length,
-            row = 52;
-        diasImagem.forEach((d, i) => ctx.fillText(nomesDias[d], left + i * col + 8, top - 16));
+        const conflitantesPng = new Set();
+        itens.forEach((a, i) => {
+            for (const b of itens.slice(i + 1)) {
+                if (GradeCalculos.haConflito(a.turma.horarios, b.turma.horarios)) {
+                    conflitantesPng.add(a.codigo);
+                    conflitantesPng.add(b.codigo);
+                }
+            }
+        });
+        const left = 98;
+        const right = 42;
+        const top = 136;
+        const row = 64;
+        const larguraCanvas = 1640;
+        const larguraQuadro = larguraCanvas - left - right;
+        const col = larguraQuadro / diasImagem.length;
+        const fimQuadro = top + periodos.length * row;
+        const colunasLegenda = itens.length > 4 ? 2 : 1;
+        const linhasLegenda = Math.ceil(itens.length / colunasLegenda);
+        const textoConflitos = $('conflitosGrade').textContent.trim();
+        const alturaLinhaLegenda = 36;
+        const alturaRodape = 48 + linhasLegenda * alturaLinhaLegenda + (textoConflitos ? 34 : 0) + 20;
+        const canvas = el('canvas');
+        canvas.width = larguraCanvas;
+        canvas.height = fimQuadro + alturaRodape;
+        const ctx = canvas.getContext('2d');
+        const fundoCanvas = '#0d1016';
+        const fundoQuadro = '#131720';
+        const fundoBaseCard = '#0e1117';
+        const medir = (texto) =>
+            typeof ctx.measureText === 'function' ? ctx.measureText(texto).width : String(texto).length * 7.5;
+        const desenharCaixa = (x, y, w, h, raio, preenchimento, borda, espessuraBorda = 1) => {
+            const arredondado = typeof ctx.roundRect === 'function';
+            if (preenchimento) {
+                ctx.fillStyle = preenchimento;
+                if (arredondado && raio > 0 && typeof ctx.fill === 'function') {
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, w, h, raio);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(x, y, w, h);
+                }
+            }
+            if (borda) {
+                ctx.strokeStyle = borda;
+                ctx.lineWidth = espessuraBorda;
+                ctx.beginPath();
+                if (arredondado && raio > 0) {
+                    ctx.roundRect(x, y, w, h, raio);
+                } else {
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(x + w, y);
+                    ctx.lineTo(x + w, y + h);
+                    ctx.lineTo(x, y + h);
+                    ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.lineWidth = 1;
+            }
+        };
+        const truncarLinha = (texto, maxLargura) => {
+            const bruto = String(texto ?? '').trim();
+            if (!bruto || medir(bruto) <= maxLargura) return bruto;
+            let fim = bruto.length;
+            while (fim > 1 && medir(`${bruto.slice(0, fim).trimEnd()}…`) > maxLargura) fim--;
+            return `${bruto.slice(0, fim).trimEnd()}…`;
+        };
+        const quebrarTexto = (texto, maxLargura, maxLinhas) => {
+            const limpo = String(texto ?? '')
+                .trim()
+                .replace(/\s+/g, ' ');
+            if (!limpo || maxLinhas <= 0) return [];
+            if (maxLinhas === 1 || medir(limpo) <= maxLargura) return [truncarLinha(limpo, maxLargura)];
+            const palavras = limpo.split(' ');
+            const linhas = [];
+            let atualLinha = '';
+            for (let i = 0; i < palavras.length; i++) {
+                const palavra = palavras[i];
+                const tentativa = atualLinha ? `${atualLinha} ${palavra}` : palavra;
+                if (medir(tentativa) <= maxLargura) {
+                    atualLinha = tentativa;
+                    continue;
+                }
+                if (linhas.length + 1 === maxLinhas) {
+                    const restante = [atualLinha, ...palavras.slice(i)].filter(Boolean).join(' ');
+                    linhas.push(truncarLinha(restante, maxLargura));
+                    return linhas;
+                }
+                if (atualLinha) {
+                    linhas.push(atualLinha);
+                    atualLinha = palavra;
+                    if (medir(atualLinha) > maxLargura) {
+                        if (linhas.length + 1 === maxLinhas) {
+                            linhas.push(truncarLinha(palavras.slice(i).join(' '), maxLargura));
+                            return linhas;
+                        }
+                        linhas.push(truncarLinha(atualLinha, maxLargura));
+                        atualLinha = '';
+                    }
+                } else {
+                    linhas.push(truncarLinha(palavra, maxLargura));
+                }
+            }
+            if (atualLinha) linhas.push(truncarLinha(atualLinha, maxLargura));
+            return linhas.slice(0, maxLinhas);
+        };
+        const alocarFaixas = (listaDia) => {
+            const ordenados = [...listaDia].sort(
+                (a, b) => a.primeiraLinha - b.primeiraLinha || a.ultimaLinha - b.ultimaLinha,
+            );
+            const grupos = [];
+            for (const ev of ordenados) {
+                const ultimoGrupo = grupos.at(-1);
+                if (ultimoGrupo && ev.primeiraLinha <= ultimoGrupo.maxFim) {
+                    ultimoGrupo.itens.push(ev);
+                    ultimoGrupo.maxFim = Math.max(ultimoGrupo.maxFim, ev.ultimaLinha);
+                } else {
+                    grupos.push({ itens: [ev], maxFim: ev.ultimaLinha });
+                }
+            }
+            const posicionados = [];
+            for (const grupo of grupos) {
+                const finsFaixa = [];
+                const alocados = grupo.itens.map((ev) => {
+                    let faixa = finsFaixa.findIndex((fim) => fim < ev.primeiraLinha);
+                    if (faixa === -1) {
+                        faixa = finsFaixa.length;
+                        finsFaixa.push(ev.ultimaLinha);
+                    } else {
+                        finsFaixa[faixa] = ev.ultimaLinha;
+                    }
+                    return { ev, faixa };
+                });
+                const totalFaixas = Math.max(1, finsFaixa.length);
+                for (const item of alocados) posicionados.push({ ...item, totalFaixas });
+            }
+            return posicionados;
+        };
+
+        ctx.fillStyle = fundoCanvas;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Cabeçalho
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 27px system-ui';
+        ctx.fillText(truncarLinha(p.nome, larguraCanvas - 56), 28, 44);
+        const resumoTexto = $('resumoGrade')?.textContent?.trim();
+        const subtitulo = ['Trajetória UnB', p.semestre, resumoTexto, 'Planejamento pessoal']
+            .filter(Boolean)
+            .join(' · ');
+        ctx.font = '15.5px system-ui';
+        ctx.fillStyle = '#cfd7e6';
+        ctx.fillText(truncarLinha(subtitulo, larguraCanvas - 56), 28, 74);
+
+        // Fundo da grade e cabeçalho dos dias
+        ctx.fillStyle = fundoQuadro;
+        ctx.fillRect(left, top, larguraQuadro, periodos.length * row);
+        ctx.fillStyle = '#1d2330';
+        ctx.fillRect(left, top - 36, larguraQuadro, 36);
+        ctx.font = 'bold 15.5px system-ui';
+        ctx.fillStyle = '#ffffff';
+        diasImagem.forEach((d, i) => ctx.fillText(nomesDias[d], left + i * col + 14, top - 12));
+
+        // Linhas horizontais e horários
         periodos.forEach((per, i) => {
-            ctx.fillStyle = '#adb2bd';
-            ctx.font = '13px system-ui';
-            ctx.fillText(hora(per.inicio), 28, top + i * row + 22);
-            ctx.strokeStyle = '#383b43';
+            const y = top + i * row;
+            ctx.fillStyle = '#f0f4fa';
+            ctx.font = 'bold 14px system-ui';
+            ctx.fillText(hora(per.inicio), 28, y + 26);
+            ctx.fillStyle = '#b4bfd2';
+            ctx.font = '600 12px system-ui';
+            ctx.fillText(per.periodo, 28, y + 45);
+            ctx.strokeStyle = i === 0 ? '#4a5366' : '#343c4c';
             ctx.beginPath();
-            ctx.moveTo(left, top + i * row);
-            ctx.lineTo(left + col * diasImagem.length, top + i * row);
+            ctx.moveTo(left, y);
+            ctx.lineTo(left + larguraQuadro, y);
             ctx.stroke();
         });
-        const ocupacoes = new Map();
-        for (const evento of todosEventos.filter((e) => diasImagem.includes(e.dia))) {
-            const x = left + diasImagem.indexOf(evento.dia) * col;
-            const y = top + periodos.indexOf(GradeCalculos.periodos[evento.primeiraLinha]) * row;
-            const n = ocupacoes.get(`${x}-${y}`) || 0;
-            ocupacoes.set(`${x}-${y}`, n + 1);
-            ctx.globalAlpha = n ? 0.75 : 1;
-            ctx.fillStyle = '#263750';
-            ctx.fillRect(x + 2, y + 2 + n * 18, col - 4, (evento.ultimaLinha - evento.primeiraLinha + 1) * row - 4);
-            ctx.globalAlpha = 1;
-            ctx.fillStyle = evento.cor;
-            ctx.fillRect(x + 2, y + 2, 3, (evento.ultimaLinha - evento.primeiraLinha + 1) * row - 4);
-            ctx.fillStyle = '#f0f1f4';
-            ctx.font = 'bold 15px system-ui';
-            ctx.fillText(`${evento.codigo} · ${evento.turma.numero}`, x + 10, y + 23 + n * 18, col - 18);
-            const profCurto = primeirosNomesProfessores(evento.turma);
-            if (profCurto && !n && (evento.ultimaLinha - evento.primeiraLinha + 1) * row >= 48) {
-                ctx.fillStyle = '#cfd6e4';
-                ctx.font = '13px system-ui';
-                ctx.fillText(profCurto, x + 10, y + 41, col - 18);
+        ctx.strokeStyle = '#4a5366';
+        ctx.beginPath();
+        ctx.moveTo(left, fimQuadro);
+        ctx.lineTo(left + larguraQuadro, fimQuadro);
+        ctx.moveTo(left, top - 36);
+        ctx.lineTo(left + larguraQuadro, top - 36);
+        ctx.stroke();
+
+        // Divisórias verticais dos dias
+        for (let i = 0; i <= diasImagem.length; i++) {
+            const x = left + i * col;
+            ctx.strokeStyle = i === 0 || i === diasImagem.length ? '#4a5366' : '#2b3240';
+            ctx.beginPath();
+            ctx.moveTo(x, top - 36);
+            ctx.lineTo(x, fimQuadro);
+            ctx.stroke();
+        }
+
+        // Eventos detalhados por dia (equivalentes à visão de dia detalhado)
+        for (const d of diasImagem) {
+            const xDia = left + diasImagem.indexOf(d) * col;
+            const posicionados = alocarFaixas(todosEventos.filter((e) => e.dia === d));
+            for (const { ev: evento, faixa, totalFaixas } of posicionados) {
+                const linhas = evento.ultimaLinha - evento.primeiraLinha + 1;
+                const y = top + periodos.indexOf(GradeCalculos.periodos[evento.primeiraLinha]) * row;
+                const larguraUtilDia = col - 8;
+                const cardX = xDia + 4 + (faixa * larguraUtilDia) / totalFaixas;
+                const cardW = larguraUtilDia / totalFaixas - (totalFaixas > 1 ? 3 : 0);
+                const cardY = y + 3;
+                const cardH = linhas * row - 6;
+                const emConflito = conflitantesPng.has(evento.codigo);
+                const corDestaque = emConflito ? '#ff8f85' : evento.cor;
+                const fundoCard = emConflito ? '#5c2224' : misturarHex(fundoBaseCard, evento.cor, 0.21);
+                const bordaCard = emConflito ? '#ff8f85' : misturarHex(fundoBaseCard, evento.cor, 0.62);
+
+                const usarRecorte =
+                    typeof ctx.save === 'function' &&
+                    typeof ctx.restore === 'function' &&
+                    typeof ctx.clip === 'function' &&
+                    typeof ctx.roundRect === 'function';
+                if (usarRecorte) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.roundRect(cardX, cardY, cardW, cardH, 6);
+                    ctx.clip();
+                }
+                ctx.fillStyle = fundoCard;
+                ctx.fillRect(cardX, cardY, cardW, cardH);
+                ctx.fillStyle = corDestaque;
+                ctx.fillRect(cardX, cardY, 6, cardH);
+                if (usarRecorte) ctx.restore();
+                desenharCaixa(cardX + 0.5, cardY + 0.5, cardW - 1, cardH - 1, 6, null, bordaCard, 1.25);
+
+                const tx = cardX + 14;
+                const maxW = Math.max(40, cardW - 22);
+                const nomeVisivel =
+                    evento.nome && normalizar(evento.nome) !== normalizar(evento.codigo)
+                        ? `${evento.codigo} — ${evento.nome}`
+                        : evento.codigo;
+                const nomeProf = professores(evento.turma) || 'Docente não informado';
+                const textoTurmaProf = `Turma ${evento.turma.numero} · ${nomeProf}`;
+                const textoLocal = evento.turma.local || 'Local a definir';
+
+                if (linhas === 1) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 12.5px system-ui';
+                    ctx.fillText(truncarLinha(nomeVisivel, maxW), tx, cardY + 18);
+                    ctx.fillStyle = '#e8eef7';
+                    ctx.font = '11.5px system-ui';
+                    ctx.fillText(truncarLinha(textoTurmaProf, maxW), tx, cardY + 34);
+                    ctx.fillStyle = '#cfd8e8';
+                    ctx.font = '11px system-ui';
+                    ctx.fillText(truncarLinha(textoLocal, maxW), tx, cardY + 49);
+                } else {
+                    const limiteInferior = cardY + cardH - 12;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 13.5px system-ui';
+                    const linhasTitulo = quebrarTexto(nomeVisivel, maxW, linhas >= 3 ? 3 : 2);
+                    linhasTitulo.forEach((linha, idx) => ctx.fillText(linha, tx, cardY + 21 + idx * 17));
+
+                    const baseProf = cardY + 21 + (linhasTitulo.length - 1) * 17 + 20;
+                    const maxLinhasProf = Math.max(
+                        1,
+                        Math.min(linhas >= 3 ? 3 : 2, Math.floor((limiteInferior - 19 - baseProf) / 16) + 1),
+                    );
+                    ctx.fillStyle = '#e8eef7';
+                    ctx.font = '12.5px system-ui';
+                    const linhasProf = quebrarTexto(textoTurmaProf, maxW, maxLinhasProf);
+                    linhasProf.forEach((linha, idx) => ctx.fillText(linha, tx, baseProf + idx * 16));
+
+                    const baseLocal = baseProf + (linhasProf.length - 1) * 16 + 20;
+                    if (baseLocal <= limiteInferior + 4) {
+                        const maxLinhasLocal = Math.max(
+                            1,
+                            Math.min(linhas >= 3 ? 3 : 2, Math.floor((limiteInferior - baseLocal) / 15) + 1),
+                        );
+                        ctx.fillStyle = '#cfd8e8';
+                        ctx.font = '12px system-ui';
+                        const linhasLocal = quebrarTexto(textoLocal, maxW, maxLinhasLocal);
+                        linhasLocal.forEach((linha, idx) => ctx.fillText(linha, tx, baseLocal + idx * 15));
+                    }
+                }
             }
         }
-        ctx.font = '14px system-ui';
+
+        // Legenda de alto contraste no rodapé com amostra grande e selo colorido por disciplina
+        ctx.strokeStyle = '#343c4c';
+        ctx.beginPath();
+        ctx.moveTo(28, fimQuadro + 20);
+        ctx.lineTo(larguraCanvas - 28, fimQuadro + 20);
+        ctx.stroke();
+
+        const larguraColunaLegenda = colunasLegenda === 2 ? (larguraCanvas - 96) / 2 : larguraCanvas - 56;
+        ctx.font = 'bold 13.5px system-ui';
+        const larguraSelo = Math.max(84, ...itens.map((s) => Math.ceil(medir(s.codigo)) + 20));
         itens.forEach((s, i) => {
-            ctx.fillStyle = corDisciplina(p, s.codigo);
-            const x = i < 10 ? 28 : 790;
-            ctx.fillText(`${s.codigo} · ${s.nome} (${s.turma.numero})`, x, fimQuadro + 35 + (i % 10) * 25, 720);
+            const colLegenda = Math.floor(i / linhasLegenda);
+            const linhaLegenda = i % linhasLegenda;
+            const x = 28 + colLegenda * (larguraColunaLegenda + 40);
+            const yCentro = fimQuadro + 48 + linhaLegenda * alturaLinhaLegenda;
+            const cor = corDisciplina(p, s.codigo);
+            const fundoSelo = misturarHex(fundoBaseCard, cor, 0.24);
+            const bordaSelo = misturarHex(fundoBaseCard, cor, 0.72);
+
+            // Quadrado de cor ampliado (16×16) + selo colorido uniforme com código
+            desenharCaixa(x, yCentro - 8, 16, 16, 4, cor, '#ffffff33', 1);
+            ctx.font = 'bold 13.5px system-ui';
+            desenharCaixa(x + 24, yCentro - 12, larguraSelo, 24, 5, fundoSelo, bordaSelo, 1.25);
+            const offsetCodigo = Math.max(8, (larguraSelo - medir(s.codigo)) / 2);
+            ctx.fillStyle = cor;
+            ctx.fillText(s.codigo, x + 24 + offsetCodigo, yCentro + 5);
+
+            const horasTexto = horasCurta(s.codigo);
+            const semHorario = !GradeCalculos.parseHorario(s.turma.horarios).valido;
+            const textoNome = [s.nome, `T.${s.turma.numero}`, horasTexto, semHorario ? 'Sem horário' : '']
+                .filter(Boolean)
+                .join(' · ');
+            const inicioTexto = x + 24 + larguraSelo + 12;
+            const larguraDisponivel = Math.max(80, x + larguraColunaLegenda - inicioTexto);
+            ctx.font = '500 14px system-ui';
+            ctx.fillStyle = '#f2f5fa';
+            ctx.fillText(truncarLinha(textoNome, larguraDisponivel), inicioTexto, yCentro + 5);
         });
-        ctx.fillStyle = '#adb2bd';
-        ctx.fillText($('conflitosGrade').textContent.slice(0, 180), 28, canvas.height - 25, 1480);
+        if (textoConflitos) {
+            ctx.fillStyle = '#ff9c94';
+            ctx.font = '600 13.5px system-ui';
+            ctx.fillText(truncarLinha(textoConflitos, larguraCanvas - 56), 28, canvas.height - 20);
+        }
         canvas.toBlob((blob) => {
             if (blob) baixar(blob, 'image/png', `grade-${p.semestre}.png`);
         }, 'image/png');

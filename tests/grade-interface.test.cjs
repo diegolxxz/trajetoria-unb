@@ -676,3 +676,149 @@ test('lista de disciplinas e busca exibem a carga horária após o nome da maté
     assert.equal(document.querySelector('.grade-disciplina-linha h3').textContent, 'CÁLCULO 2');
     assert.equal(document.querySelector('.grade-disciplina-linha .grade-horas').textContent, '– 90 h');
 });
+
+test('grade semanal exibe sigla simplificada abaixo do professor apenas em blocos expandidos', async () => {
+    const base = disciplina.turmas[0];
+    const oferta = [
+        {
+            codigo: 'CIC0004',
+            nome: 'ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES',
+            turmas: [{ ...base, numero: '01', professores: ['JACIR LUIZ BORDIM'], horarios: ['2M12'] }],
+        },
+        {
+            codigo: 'FGA0030',
+            nome: 'ESTRUTURAS DE DADOS 2',
+            turmas: [{ ...base, numero: '01', professores: ['A DEFINIR DOCENTE'], horarios: ['3M12'] }],
+        },
+        {
+            codigo: 'DAN0105',
+            nome: 'LEITURAS ETNOGRÁFICAS II',
+            turmas: [{ ...base, numero: '01', professores: ['MARIA SILVA'], horarios: ['4M12'] }],
+        },
+        {
+            codigo: 'CCA0029',
+            nome: 'TRABALHO DE CONCLUSÃO DE CURSO - ATIVIDADE',
+            turmas: [{ ...base, numero: '01', professores: ['CARLOS SOUZA'], horarios: ['5M12'] }],
+        },
+        {
+            codigo: 'MAT0002',
+            nome: 'Álgebra',
+            turmas: [{ ...base, numero: '01', professores: ['ANA PAULA'], horarios: ['6M12'] }],
+        },
+        {
+            codigo: 'CIC0247',
+            nome: 'INTRODUÇÃO AO AMBIENTE UNIVERSITÁRIO NA COMPUTAÇÃO',
+            turmas: [{ ...base, numero: '01', professores: ['MARCELO MANDELLI'], horarios: ['2T4'] }],
+        },
+        {
+            codigo: 'SEM0001',
+            nome: 'SEM0001',
+            turmas: [{ ...base, numero: '01', professores: ['JOÃO PEREIRA'], horarios: ['3T23'] }],
+        },
+    ];
+    const plano = {
+        id: 'abrevs',
+        nome: 'Siglas',
+        semestre: '2026.2',
+        inicio: '',
+        fim: '',
+        disciplinas: oferta.map((d) => ({ codigo: d.codigo, obrigatoria: true })),
+        selecionadas: oferta.map((d) => ({ codigo: d.codigo, nome: d.nome, turma: d.turmas[0] })),
+    };
+    const { document } = await interfaceGrade({ versao: 1, ativo: plano.id, planos: [plano] }, undefined, oferta);
+    const blocos = [...document.querySelectorAll('#semanaGrade .grade-evento')];
+    const porCodigo = new Map(blocos.map((b) => [b.querySelector('strong').textContent, b]));
+
+    const apc = porCodigo.get('CIC0004');
+    assert.equal(apc.querySelector('.grade-evento-abrev').textContent, 'APC');
+    assert.equal(apc.querySelector('.grade-evento-abrev').getAttribute('aria-hidden'), 'true');
+    assert.equal(apc.querySelector('.visually-hidden').textContent, 'ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES');
+    const filhosApc = [...apc.children].map((n) => n.className || n.tagName.toLowerCase());
+    assert.ok(filhosApc.indexOf('grade-evento-abrev') > filhosApc.indexOf('grade-evento-prof'));
+
+    assert.equal(porCodigo.get('FGA0030').querySelector('.grade-evento-abrev').textContent, 'ED2');
+    assert.equal(porCodigo.get('DAN0105').querySelector('.grade-evento-abrev').textContent, 'LEII');
+    assert.equal(porCodigo.get('CCA0029').querySelector('.grade-evento-abrev').textContent, 'TCCA');
+    assert.equal(porCodigo.get('MAT0002').querySelector('.grade-evento-abrev').textContent, 'ALGEBRA');
+    assert.equal(porCodigo.get('CIC0247').querySelector('.grade-evento-abrev'), null);
+    assert.equal(porCodigo.get('SEM0001').querySelector('.grade-evento-abrev'), null);
+
+    // Visão de dia detalhado já mostra o nome completo e não duplica a sigla
+    const diaSelect = document.getElementById('diaGrade');
+    diaSelect.value = '2';
+    diaSelect.onchange();
+    assert.equal(document.querySelector('#semanaGrade .grade-evento-abrev'), null);
+});
+
+test('PNG detalhado exibe nome da disciplina, turma com professor e local como na visão por dia', async () => {
+    const oferta = [
+        {
+            codigo: 'FGA0142',
+            nome: 'FUNDAMENTOS DE ARQUITETURA DE COMPUTADORES',
+            turmas: [
+                {
+                    ...disciplina.turmas[0],
+                    numero: '01',
+                    horarios: ['2M12'],
+                    professores: ['TIAGO ALVES DA FONSECA'],
+                    local: 'FCTE - S9',
+                },
+            ],
+        },
+        {
+            codigo: 'CIC0247',
+            nome: 'AMBIENTE UNIVERSITÁRIO',
+            turmas: [
+                {
+                    ...disciplina.turmas[0],
+                    numero: '02',
+                    horarios: ['4T4'],
+                    professores: ['MARCELO MANDELLI'],
+                    local: 'BSA N A1',
+                },
+            ],
+        },
+    ];
+    const plano = {
+        id: 'png-detalhado',
+        nome: 'Minha Grade',
+        semestre: '2026.2',
+        inicio: '',
+        fim: '',
+        disciplinas: oferta.map((d) => ({ codigo: d.codigo, obrigatoria: true })),
+        selecionadas: oferta.map((d) => ({ codigo: d.codigo, nome: d.nome, turma: d.turmas[0] })),
+    };
+    const { document } = await interfaceGrade({ versao: 1, ativo: plano.id, planos: [plano] }, undefined, oferta);
+    const textos = [];
+    const criar = document.createElement.bind(document);
+    document.createElement = (tag) => {
+        const node = criar(tag);
+        if (tag === 'canvas') {
+            node.getContext = () => ({
+                measureText: (t) => ({ width: String(t).length * 7 }),
+                fillText: (t) => textos.push(t),
+                fillRect() {},
+                beginPath() {},
+                moveTo() {},
+                lineTo() {},
+                stroke() {},
+                roundRect() {},
+                save() {},
+                restore() {},
+                clip() {},
+            });
+            node.toBlob = () => {};
+        }
+        return node;
+    };
+    document.getElementById('exportarGradePng').onclick();
+    const tudo = textos.join('\n');
+    assert.match(tudo, /FGA0142 — FUNDAMENTOS/);
+    assert.match(tudo, /ARQUITETURA DE COMPUTADORES/);
+    assert.match(tudo, /Turma 01 · TIAGO ALVES DA FONSECA/);
+    assert.match(tudo, /FCTE - S9/);
+    assert.match(tudo, /CIC0247 — AMBIENTE UNIVERSITÁRIO/);
+    assert.match(tudo, /Turma 02 · MARCELO MANDELLI/);
+    assert.match(tudo, /BSA N A1/);
+    assert.equal(textos.includes('M1'), true);
+});

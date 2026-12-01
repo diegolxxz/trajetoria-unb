@@ -825,6 +825,7 @@
     font-variant-numeric: tabular-nums;
 }
 .grade-evento {
+    position: relative;
     z-index: 1;
     padding: 3px 4px;
     margin: 1.5px;
@@ -844,7 +845,8 @@
 }
 .grade-quadro:not(.grade-dia) .grade-evento strong,
 .grade-evento-turma,
-.grade-evento-prof {
+.grade-evento-prof,
+.grade-evento-abrev {
     display: block;
     white-space: nowrap;
     overflow: hidden;
@@ -854,6 +856,15 @@
     font-size: 0.65rem;
     opacity: 0.85;
 }
+.grade-evento-abrev {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--grade-evento-cor, var(--pilot-accent));
+    margin-top: 1px;
+    user-select: none;
+    -webkit-user-select: none;
+}
 .grade-evento-previa {
     border-left-style: dashed;
     opacity: 0.92;
@@ -862,8 +873,15 @@
     background: #542b2b;
     border-color: #ffb5ac;
 }
+.grade-evento-conflito .grade-evento-abrev {
+    color: inherit;
+}
 [data-tema='claro'] .grade-evento {
     --grade-evento-bg: #e1eaff;
+}
+[data-tema='claro'] .grade-evento-abrev {
+    color: var(--pilot-text);
+    opacity: 0.9;
 }
 [data-tema='claro'] .grade-evento-conflito {
     background: #ffe3e2;

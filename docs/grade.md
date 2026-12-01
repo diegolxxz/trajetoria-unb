@@ -11,8 +11,11 @@ Ao adicionar uma disciplina, ela abre pronta para escolha e permanece aberta ao
 selecionar uma turma (`+`), permitindo comparar ou trocar facilmente e recolher
 quando quiser (exibindo o resumo da turma escolhida no cabeçalho). No desktop, a
 semana fica fixa ao lado direito em layout de duas colunas, oculta sábado quando
-não há aulas nesse dia, mostra nome da disciplina, turma e professor no tooltip e
-exibe disciplina, turma, professor e local na visualização específica por dia.
+não há aulas nesse dia, mostra nome da disciplina, turma e professor no tooltip,
+exibe a sigla simplificada da disciplina abaixo do nome dos professores nos blocos
+com dois ou mais horários seguidos, exibe disciplina, turma, professor e local na
+visualização específica por dia e exporta o PNG com esse mesmo detalhamento por
+bloco.
 
 Em **Gerar combinações**, cada cartão já exibe no cabeçalho o checkbox `Incluir`,
 o botão `Obrigatória`/`Extra`, o botão para abrir a lista de turmas e `×` para
