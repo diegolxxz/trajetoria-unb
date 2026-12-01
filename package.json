@@ -19,13 +19,13 @@
     "check:deploy": "bun run lint && bun run format:check:deploy && bun run check:site"
   },
   "devDependencies": {
-    "@eslint/js": "^9.0.0",
-    "eslint": "^9.0.0",
-    "globals": "^16.0.0",
-    "html-validate": "^11.16.3",
-    "linkedom": "^0.18.13",
-    "prettier": "^3.0.0",
-    "stylelint": "^16.0.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "html-validate": "^11.24.0",
+    "linkedom": "^0.18.15",
+    "prettier": "^3.10.1",
+    "stylelint": "^18.1.0"
   },
   "engines": {
     "node": "24.x"
