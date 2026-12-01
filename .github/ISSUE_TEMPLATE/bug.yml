@@ -1,0 +1,44 @@
+name: Relatar erro
+description: Reporte um problema na grade, turmas, calculadora de IRA/MP, intercâmbio ou glossário.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: >
+        **Aviso de privacidade:** não publique matrícula, notas, histórico acadêmico ou arquivos de backup com dados
+        pessoais nesta issue.
+  - type: dropdown
+    id: pagina
+    attributes:
+      label: Página afetada
+      options:
+        - Grade
+        - Turmas
+        - IRA e MP
+        - Intercâmbio
+        - Glossário
+        - Página inicial
+        - Outra
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o comportamento observado e o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Acesse ...
+        2. Selecione ...
+        3. Observe o erro ...
+  - type: input
+    id: ambiente
+    attributes:
+      label: Dispositivo e navegador
+      placeholder: 'Ex.: Windows 11 / Chrome, Android / Firefox'
