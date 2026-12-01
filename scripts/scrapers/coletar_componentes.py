@@ -74,7 +74,7 @@ def search(client, code, level):
             if form is None:
                 raise ValueError("Formulário de componentes ausente.")
             return parse_componentes(client.read(urljoin(SOURCE, form["action"]), component_payload(form, code, level)))
-        except (OSError, ValueError):
+        except OSError, ValueError:
             if attempt == 2:
                 raise
             time.sleep(attempt + 1)
