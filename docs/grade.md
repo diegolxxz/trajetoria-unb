@@ -66,11 +66,12 @@ interface informa a diferença.
 
 “Obrigatória” indica prioridade máxima ao gerar combinações daquele plano; não indica
 sua classificação no currículo do curso. Turmas sem horário válido podem ser
-escolhidas manualmente, com aviso, mas não entram no gerador. O filtro `Sem conflitos` fica disponível apenas em **Escolher turmas** (o gerador já
-evita choques automaticamente), preservando a preferência salva ao trocar de modo.
-Em **Gerar combinações**, `Ocultar extras` também remove as disciplinas extras da
-geração sem perder a marcação `Incluir` quando desativado. O filtro de vagas exclui
-turmas lotadas e vagas desconhecidas quando marcado.
+escolhidas manualmente, com aviso, mas não entram no gerador. O filtro `Sem conflitos`
+fica disponível apenas em **Escolher turmas** (o gerador já evita choques
+automaticamente), preservando a preferência salva ao trocar de modo. Em **Gerar
+combinações**, `Ocultar extras` também remove as disciplinas extras da geração sem
+perder a marcação `Incluir` quando desativado. O filtro de vagas exclui turmas lotadas
+e vagas desconhecidas quando marcado.
 
 Backups JSON são validados antes de substituir os planos. Há limite de 1 MB,
 20 planos e 20 disciplinas por plano. A importação também entra no histórico
@@ -105,7 +106,7 @@ feriados, recessos ou aulas canceladas.
 
 ## Verificação
 
-`bun test` inclui os testes puros da grade, arquivos e histórico. Os testes
+`bun run test` inclui os testes puros da grade, arquivos e histórico. Os testes
 Python verificam a rota e o scraper de componentes. `bun run build:verified`
 verifica a página e seus recursos para a publicação estática. Testes no
 navegador devem usar contexto isolado, sem tocar nos planos pessoais.
