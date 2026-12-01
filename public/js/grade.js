@@ -1080,7 +1080,7 @@
                 el('h3', '', d?.nome || salva?.nome || pedido.codigo),
                 ...(horasTexto ? [el('span', 'grade-horas', `– ${horasTexto}`)] : []),
             );
-            let textoSubtitulo = '';
+            let textoSubtitulo;
             let subtituloOk = false;
             if (modo === 'manual') {
                 if (salva) {
