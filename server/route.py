@@ -168,7 +168,7 @@ def load_data():
 def main():
     parser = argparse.ArgumentParser(description="Servidor local do Trajetória UnB, com histórico em dados.json.")
     parser.add_argument("--host", default="127.0.0.1", help="Endereço de escuta (padrão: 127.0.0.1).")
-    parser.add_argument("--port", type=int, default=8082, help="Porta HTTP (padrão: 8080).")
+    parser.add_argument("--port", type=int, default=8082, help="Porta HTTP (padrão: 8082).")
     parser.add_argument("--debug", action="store_true", help="Exibir detalhes de erros do servidor.")
     parser.add_argument("--quiet", action="store_true", help="Ocultar registros de requisições.")
     args = parser.parse_args()
