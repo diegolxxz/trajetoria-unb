@@ -10,7 +10,9 @@
         <meta name="theme-color" content="#1b1d21" />
         <script>
             try {
-                document.documentElement.dataset.tema = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                const t = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                document.documentElement.dataset.tema = t;
+                if (t === 'claro') document.querySelector('meta[name="theme-color"]').content = '#ffffff';
             } catch {}
         </script>
         <meta name="app-root" content="/" />
@@ -80,9 +82,10 @@
                 <h2>Quem mantém o site</h2>
                 <p>
                     O Trajetória UnB é um projeto independente, mantido pelo responsável pelo repositório
-                    <a href="https://github.com/diegolxxz/trajetoria-unb">diegolxxz/trajetoria-unb</a>, sem vínculo
-                    oficial com a Universidade de Brasília. Esta política descreve o site público e diferencia seu
-                    funcionamento da versão executada localmente.
+                    <a href="https://github.com/diegolxxz/trajetoria-unb" target="_blank" rel="noopener noreferrer"
+                        >diegolxxz/trajetoria-unb</a
+                    >, sem vínculo oficial com a Universidade de Brasília. Esta política descreve o site público e
+                    diferencia seu funcionamento da versão executada localmente.
                 </p>
             </section>
             <section id="dados-locais">
@@ -106,6 +109,12 @@
                 <p>
                     Arquivos de backup importados são lidos no navegador. Arquivos JSON e imagens exportados são
                     gravados onde você escolher; o site não recebe uma cópia desses downloads.
+                </p>
+                <p>
+                    A versão pública também utiliza um Service Worker e o cache local do navegador (Cache Storage) para
+                    guardar páginas, estilos, scripts e arquivos públicos do site no dispositivo, permitindo abrir as
+                    ferramentas rapidamente e continuar usando o site sem conexão. Esse cache guarda apenas recursos
+                    públicos do próprio site e é removido quando você apaga os dados do site no navegador.
                 </p>
             </section>
             <section id="fontes">
@@ -133,7 +142,9 @@
                     dados técnicos de conexão, como endereço IP, data, endereço solicitado e informações do navegador,
                     para operação e segurança. Isso é diferente de receber suas notas ou os planos salvos. As condições
                     e os prazos do provedor estão em seu
-                    <a href="https://vercel.com/legal/privacy-notice">aviso de privacidade</a>.
+                    <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer"
+                        >aviso de privacidade</a
+                    >.
                 </p>
                 <p>
                     Todos os estilos e scripts usados pelas páginas, incluindo o Bootstrap, são servidos diretamente
@@ -165,8 +176,12 @@
                 <h2>Dúvidas e pedidos sobre dados</h2>
                 <p>
                     O contato atual é o
-                    <a href="https://github.com/diegolxxz/trajetoria-unb/issues">repositório do projeto no GitHub</a>.
-                    Para tratar de dados pessoais, faça primeiro um pedido genérico de contato reservado.
+                    <a
+                        href="https://github.com/diegolxxz/trajetoria-unb/issues"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >repositório do projeto no GitHub</a
+                    >. Para tratar de dados pessoais, faça primeiro um pedido genérico de contato reservado.
                     <strong>Não publique matrícula, notas, documentos ou backups em uma issue pública.</strong>
                 </p>
                 <p>
@@ -174,7 +189,10 @@
                     remoção de registros publicados, conforme o caso e os direitos aplicáveis. Para os dados que ficam
                     apenas no seu navegador, o responsável pelo site não tem acesso remoto para recuperá-los ou
                     apagá-los. A
-                    <a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares"
+                    <a
+                        href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         >ANPD explica os direitos dos titulares</a
                     >
                     e os canais disponíveis para exercê-los.

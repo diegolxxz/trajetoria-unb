@@ -27,6 +27,14 @@ sincronização automática entre dispositivos:
 Backups JSON importados na grade são lidos localmente no navegador; arquivos JSON e imagens PNG exportados são gravados
 diretamente no aparelho do usuário, sem envio a servidor.
 
+### Cache offline (`Cache Storage` / Service Worker)
+
+Na versão pública em HTTPS, o site registra um Service Worker que armazena localmente no navegador as páginas,
+estilos, scripts e arquivos JSON públicos (turmas, editais e glossário) para carregamento rápido e funcionamento
+offline, inclusive quando instalado como aplicativo (PWA). O cache contém somente arquivos estáticos públicos do
+próprio site — nenhum dado digitado pelo estudante é enviado para fora do navegador — e pode ser removido a qualquer
+momento limpando os dados do site nas configurações do navegador.
+
 ## Servidor local (`local/dados.json`)
 
 Ao rodar `uv run python server/route.py` no próprio computador, a página `/ira/` sincroniza o histórico da calculadora
