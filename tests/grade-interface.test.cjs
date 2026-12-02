@@ -1220,3 +1220,141 @@ test('corrige filtros no gerador, troca de modo, validação de dias, prioridade
     assert.ok(blocos.every((b) => b.style.width.includes('50%')));
     assert.ok(blocos.some((b) => b.style.marginLeft.includes('50%')));
 });
+
+test('trocar de semestre enquanto unidades.json carrega mantém o filtro de unidades habilitado', async () => {
+    let resolverUnidades;
+    let resolverPrimeiraOferta;
+    let chamadasUnidades = 0;
+    const semestres = [
+        { semestre: '2026.2', arquivo: '2026-2.json' },
+        { semestre: '2026.1', arquivo: '2026-1.json' },
+    ];
+    const { document, HTMLElement } = parseHTML(fs.readFileSync(path.join(publicRoot, 'grade/index.html'), 'utf8'));
+    for (const select of document.querySelectorAll('select')) {
+        let value;
+        Object.defineProperty(select, 'value', {
+            configurable: true,
+            get: () => value ?? select.options[0]?.value ?? '',
+            set: (next) => {
+                value = next;
+            },
+        });
+    }
+    HTMLElement.prototype.focus = function () {};
+    const storage = new Map();
+    const context = vm.createContext({
+        document,
+        URL,
+        TextEncoder,
+        crypto: webcrypto,
+        setTimeout,
+        clearTimeout,
+        window: {},
+        location: { href: 'https://exemplo.test/grade/' },
+        matchMedia: () => ({ matches: false }),
+        CSS: { escape: (s) => s },
+        localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+        fetch: async (url) => {
+            if (url.pathname.endsWith('index.json')) return { ok: true, json: async () => ({ semestres }) };
+            if (url.pathname.endsWith('componentes.json')) return { ok: true, json: async () => ({ componentes: {} }) };
+            if (url.pathname.endsWith('unidades.json')) {
+                chamadasUnidades++;
+                return new Promise((resolve) => {
+                    resolverUnidades = () =>
+                        resolve({ ok: true, json: async () => ({ unidades: { 1: 'DEPARTAMENTO DE MATEMÁTICA' } }) });
+                });
+            }
+            if (url.pathname.endsWith('2026-2.json')) {
+                return new Promise((resolve) => {
+                    resolverPrimeiraOferta = () =>
+                        resolve({ ok: true, json: async () => ({ disciplinas: [disciplina] }) });
+                });
+            }
+            return { ok: true, json: async () => ({ disciplinas: [disciplina] }) };
+        },
+    });
+    for (const file of ['common.js', 'grade-calculos.js', 'grade-arquivos.js', 'grade.js']) {
+        vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
+    }
+    await new Promise((resolve) => setImmediate(resolve));
+    const semestreSelect = document.getElementById('semestreGrade');
+    semestreSelect.value = '2026.1';
+    semestreSelect.onchange();
+    await new Promise((resolve) => setImmediate(resolve));
+    resolverUnidades();
+    resolverPrimeiraOferta();
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    const unidadeSelect = document.getElementById('unidadeGrade');
+    assert.equal(chamadasUnidades, 1);
+    assert.equal(unidadeSelect.disabled, false);
+    assert.ok([...unidadeSelect.options].some((op) => op.value === '1'));
+});
+
+test('plano histórico sem oferta no catálogo recebe a carga horária quando componentes.json chega depois', async () => {
+    let resolverComponentes;
+    const planoHistorico = {
+        id: 'hist-2026-1',
+        nome: 'Grade antiga',
+        semestre: '2026.1',
+        inicio: '',
+        fim: '',
+        disciplinas: [{ codigo: disciplina.codigo, obrigatoria: true }],
+        selecionadas: [{ codigo: disciplina.codigo, nome: disciplina.nome, turma: disciplina.turmas[0] }],
+    };
+    const { document, HTMLElement } = parseHTML(fs.readFileSync(path.join(publicRoot, 'grade/index.html'), 'utf8'));
+    for (const select of document.querySelectorAll('select')) {
+        let value;
+        Object.defineProperty(select, 'value', {
+            configurable: true,
+            get: () => value ?? select.options[0]?.value ?? '',
+            set: (next) => {
+                value = next;
+            },
+        });
+    }
+    HTMLElement.prototype.focus = function () {};
+    const storage = new Map([
+        ['trajetoria-unb:grade:v1', JSON.stringify({ versao: 1, ativo: planoHistorico.id, planos: [planoHistorico] })],
+    ]);
+    const context = vm.createContext({
+        document,
+        URL,
+        TextEncoder,
+        crypto: webcrypto,
+        setTimeout,
+        clearTimeout,
+        window: {},
+        location: { href: 'https://exemplo.test/grade/' },
+        matchMedia: () => ({ matches: false }),
+        CSS: { escape: (s) => s },
+        localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+        fetch: async (url) => {
+            if (url.pathname.endsWith('index.json')) {
+                return {
+                    ok: true,
+                    json: async () => ({ semestres: [{ semestre: '2026.2', arquivo: '2026-2.json' }] }),
+                };
+            }
+            if (url.pathname.endsWith('componentes.json')) {
+                return new Promise((resolve) => {
+                    resolverComponentes = () =>
+                        resolve({
+                            ok: true,
+                            json: async () => ({ componentes: { MAT0026: { nome: 'CÁLCULO 2', cargaHoraria: 90 } } }),
+                        });
+                });
+            }
+            return { ok: true, json: async () => ({ disciplinas: [disciplina] }) };
+        },
+    });
+    for (const file of ['common.js', 'grade-calculos.js', 'grade-arquivos.js', 'grade.js']) {
+        vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
+    }
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(document.querySelector('.grade-disciplina-linha .grade-horas'), null);
+    resolverComponentes();
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(document.querySelector('.grade-disciplina-linha .grade-horas')?.textContent, '– 90 h');
+});

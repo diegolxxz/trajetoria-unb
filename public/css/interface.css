@@ -1484,6 +1484,11 @@ body.pagina-glossario main.pagina-conteudo {
     min-width: 0;
     border-top: 1px solid var(--pilot-border);
 }
+.turma-materia:nth-child(n + 14) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 3.6rem;
+    overflow-clip-margin: 6px;
+}
 .turma-materia:last-child {
     border-bottom: 1px solid var(--pilot-border);
 }
@@ -2509,6 +2514,11 @@ body.pagina-glossario main.pagina-conteudo {
     padding-block: 1rem;
     border-top: 1px solid var(--pilot-border);
     overflow-wrap: anywhere;
+}
+.glossario-termo:nth-child(n + 8) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 9.5rem;
+    overflow-clip-margin: 6px;
 }
 .glossario-termo h2 {
     font-size: 1.0625rem;

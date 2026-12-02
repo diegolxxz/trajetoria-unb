@@ -49,7 +49,9 @@
         ['instituto de artes', ['ida']],
     ];
     let disciplinas = [];
+    let indiceDisciplinas = [];
     let unidades = {};
+    let unidadesNormalizadas = new Map();
     let catalogoDepartamentos = [];
     let sugestoesAtuais = [];
     let indiceAtivo = -1;
@@ -107,6 +109,7 @@
     }
 
     function construirCatalogoDepartamentos() {
+        unidadesNormalizadas = new Map(Object.entries(unidades).map(([id, nome]) => [id, normalizar(nome)]));
         const prefixosPorUnidade = new Map();
         for (const disciplina of disciplinas) {
             const prefixo = disciplina.codigo?.match(/^[A-Za-z]+/)?.[0]?.toUpperCase();
@@ -175,7 +178,9 @@
                     distintivo: distintivos.join(' · '),
                     busca: [...palavras].join(' '),
                     palavras: [...palavras],
+                    palavrasSet: palavras,
                     siglas: [...siglas],
+                    siglasSet: siglas,
                 };
             })
             .sort((a, b) => a.rotulo.localeCompare(b.rotulo, 'pt-BR'));
@@ -185,9 +190,9 @@
         if (!tokens.length) return 1;
         let pontos = 0;
         for (const token of tokens) {
-            if (item.siglas.includes(token)) pontos += 120;
+            if (item.siglasSet.has(token)) pontos += 120;
             else if (item.siglas.some((s) => s.startsWith(token))) pontos += 90;
-            else if (item.palavras.includes(token)) pontos += 80;
+            else if (item.palavrasSet.has(token)) pontos += 80;
             else if (item.palavras.some((p) => p.startsWith(token))) pontos += 50;
             else if (item.busca.includes(token)) pontos += 25;
             else if (token.length >= 5 && item.palavras.some((p) => distanciaEdicao(token, p) <= 1)) pontos += 10;
@@ -320,6 +325,21 @@
         return cabecalho;
     }
 
+    function textoCargaHoraria(codigo) {
+        const horas = componentes[codigo]?.cargaHoraria;
+        return Number.isFinite(horas)
+            ? `${AppUnB.numero(horas)} h · ${AppUnB.numero(horas / 15)} créditos`
+            : 'Carga horária curricular não informada';
+    }
+
+    function atualizarCargasExibidas() {
+        const limite = Math.min(lista.children.length, gruposFiltrados.length);
+        for (let i = 0; i < limite; i++) {
+            const cargaEl = lista.children[i]?.querySelector('.turma-materia-carga');
+            if (cargaEl) cargaEl.textContent = textoCargaHoraria(gruposFiltrados[i].disciplina.codigo);
+        }
+    }
+
     function criarGrupo(grupo) {
         const detalhe = document.createElement('details');
         detalhe.className = 'turma-materia';
@@ -344,16 +364,7 @@
         detalhe.append(resumo);
 
         const ofertas = AppUnB.elemento('div', 'turma-ofertas-scroll');
-        const horas = componentes[grupo.disciplina.codigo]?.cargaHoraria;
-        ofertas.append(
-            AppUnB.elemento(
-                'p',
-                'turma-materia-carga',
-                Number.isFinite(horas)
-                    ? `${AppUnB.numero(horas)} h · ${AppUnB.numero(horas / 15)} créditos`
-                    : 'Carga horária curricular não informada',
-            ),
-        );
+        ofertas.append(AppUnB.elemento('p', 'turma-materia-carga', textoCargaHoraria(grupo.disciplina.codigo)));
         ofertas.append(criarCabecalhoTurmas());
         const linhas = AppUnB.elemento('div', 'turma-ofertas');
         for (const turma of grupo.turmas) linhas.append(criarLinhaTurma(turma));
@@ -378,6 +389,23 @@
         else observador?.observe(sentinela);
     }
 
+    function indexarDisciplinas() {
+        indiceDisciplinas = disciplinas.map((disciplina) => ({
+            disciplina,
+            buscaMateria: normalizar(
+                [disciplina.codigo, disciplina.nome, ...(disciplina.nomesAlternativos || [])].join(' '),
+            ),
+            turmas: (disciplina.turmas || []).map((turma) => ({
+                turma,
+                unidades: turma.unidades || [],
+                horariosNorm: (turma.horarios || []).map(normalizar),
+                situacao: disponibilidade(turma),
+                professoresNorm: (turma.professores || []).map(normalizar),
+                buscaTurma: normalizar([...(turma.professores || []), turma.local, turma.numero].join(' ')),
+            })),
+        }));
+    }
+
     function filtrar() {
         const termo = normalizar(busca.value.trim());
         const consultaDepartamento = departamento.value.trim();
@@ -392,41 +420,42 @@
         gruposFiltrados = [];
         let turmasEncontradas = 0;
 
-        for (const disciplina of disciplinas) {
-            const informacaoMateria = normalizar(
-                [disciplina.codigo, disciplina.nome, ...(disciplina.nomesAlternativos || [])].join(' '),
-            );
-            const correspondeMateria = !termo || informacaoMateria.includes(termo);
+        for (const entrada of indiceDisciplinas) {
+            const correspondeMateria = !termo || entrada.buscaMateria.includes(termo);
             const turmas = [];
             let encontrouProfessor = false;
 
-            for (const turma of disciplina.turmas || []) {
+            for (const item of entrada.turmas) {
                 if (idsDepartamento) {
-                    const listaUnidades = turma.unidades || [];
-                    const correspondePorId = listaUnidades.some((id) => idsDepartamento.has(id));
+                    const correspondePorId = item.unidades.some((id) => idsDepartamento.has(id));
                     const correspondePorNome =
                         !unidadeSelecionadaId &&
-                        listaUnidades.some((id) => normalizar(unidades[id] || id).includes(unidadeNormalizada));
+                        item.unidades.some((id) =>
+                            (unidadesNormalizadas.get(id) ?? normalizar(id)).includes(unidadeNormalizada),
+                        );
                     if (!correspondePorId && !correspondePorNome) continue;
                 }
-                if (codigoHorario && !(turma.horarios || []).some((item) => normalizar(item).includes(codigoHorario)))
-                    continue;
+                if (codigoHorario && !item.horariosNorm.some((h) => h.includes(codigoHorario))) continue;
 
-                const situacao = disponibilidade(turma);
-                if (filtroLotacao === 'vagas' && situacao !== 'vagas') continue;
-                if (filtroLotacao === 'lotadas' && situacao !== 'lotada') continue;
+                if (filtroLotacao === 'vagas' && item.situacao !== 'vagas') continue;
+                if (filtroLotacao === 'lotadas' && item.situacao !== 'lotada') continue;
 
-                const correspondeProfessor = (turma.professores || []).some((nome) => normalizar(nome).includes(termo));
-                const informacaoTurma = normalizar([...(turma.professores || []), turma.local, turma.numero].join(' '));
-                if (termo && !correspondeMateria && !informacaoTurma.includes(termo)) continue;
-                if (correspondeProfessor) encontrouProfessor = true;
-                turmas.push(turma);
+                if (termo) {
+                    if (!correspondeMateria && !item.buscaTurma.includes(termo)) continue;
+                    if (
+                        !correspondeMateria &&
+                        !encontrouProfessor &&
+                        item.professoresNorm.some((n) => n.includes(termo))
+                    )
+                        encontrouProfessor = true;
+                }
+                turmas.push(item.turma);
             }
 
             if (!turmas.length) continue;
             turmasEncontradas += turmas.length;
             gruposFiltrados.push({
-                disciplina,
+                disciplina: entrada.disciplina,
                 turmas,
                 aberto: Boolean(termo && encontrouProfessor && !correspondeMateria),
             });
@@ -473,11 +502,12 @@
         for (const controle of [semestreSelect, busca, departamento, horario, lotacao]) controle.disabled = true;
         if (limparDepartamento) limparDepartamento.disabled = true;
         try {
-            const response = await fetch(new URL(`data/turmas/${arquivo}`, AppUnB.raiz));
+            const response = await fetch(new URL(`data/turmas/${arquivo}`, AppUnB.raiz), { priority: 'high' });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data = await response.json();
             if (!Array.isArray(data.disciplinas)) throw new Error('Formato de dados inválido.');
             disciplinas = data.disciplinas;
+            indexarDisciplinas();
             construirCatalogoDepartamentos();
             for (const controle of [semestreSelect, busca, departamento, horario, lotacao]) controle.disabled = false;
             if (limparDepartamento) limparDepartamento.disabled = false;
@@ -490,35 +520,42 @@
 
     async function iniciar() {
         mostrarEstado('Carregando semestres e departamentos…');
+        const promessaComponentes = fetch(new URL('data/turmas/componentes.json', AppUnB.raiz), { priority: 'low' })
+            .then((resposta) => (resposta.ok ? resposta.json() : {}))
+            .then((carga) => {
+                componentes = carga?.componentes || {};
+                atualizarCargasExibidas();
+            })
+            .catch(() => {});
         try {
-            const [indiceResponse, unidadesResponse, carga] = await Promise.all([
-                fetch(new URL('data/turmas/index.json', AppUnB.raiz)),
+            const [indiceResponse, unidadesResponse] = await Promise.all([
+                fetch(new URL('data/turmas/index.json', AppUnB.raiz), { priority: 'high' }),
                 fetch(new URL('data/turmas/unidades.json', AppUnB.raiz)),
-                fetch(new URL('data/turmas/componentes.json', AppUnB.raiz))
-                    .then((resposta) => (resposta.ok ? resposta.json() : {}))
-                    .catch(() => ({})),
             ]);
             if (!indiceResponse.ok || !unidadesResponse.ok) throw new Error('Catálogo indisponível.');
             const [indice, cadastro] = await Promise.all([indiceResponse.json(), unidadesResponse.json()]);
             unidades = cadastro.unidades || {};
-            componentes = carga.componentes || {};
-            construirCatalogoDepartamentos();
             const semestres = (Array.isArray(indice.semestres) ? indice.semestres : []).filter(itemValido);
             semestreSelect.replaceChildren();
             semestreSelect.disabled = !semestres.length;
             semestresPorArquivo = new Map(semestres.map((item) => [item.arquivo, item]));
             if (!semestres.length) {
+                construirCatalogoDepartamentos();
                 mostrarEstado('Nenhum semestre publicado ainda.');
+                await promessaComponentes;
                 return;
             }
 
+            const opcoesSemestre = document.createDocumentFragment();
             for (const item of semestres) {
                 const option = AppUnB.elemento('option', '', `Semestre ${item.semestre}`);
                 option.value = item.arquivo;
-                semestreSelect.append(option);
+                opcoesSemestre.append(option);
             }
+            semestreSelect.append(opcoesSemestre);
 
             await carregarSemestre(semestres[0].arquivo);
+            await promessaComponentes;
         } catch {
             mostrarEstado(
                 'Não foi possível carregar o catálogo de turmas.',

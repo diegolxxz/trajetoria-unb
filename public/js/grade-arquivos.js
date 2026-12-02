@@ -125,12 +125,14 @@ const GradeArquivos = (() => {
             .replace(/\r\n|\r|\n/g, '\\n')
             .replace(/,/g, '\\,')
             .replace(/;/g, '\\;');
+    let encoder;
     function dobrar(linha) {
+        encoder ||= new TextEncoder();
         let atual = '';
         let octetos = 0;
         const partes = [];
         for (const letra of linha) {
-            const tamanho = new TextEncoder().encode(letra).length;
+            const tamanho = encoder.encode(letra).length;
             if (octetos + tamanho > 75) {
                 partes.push(atual);
                 atual = ' ';

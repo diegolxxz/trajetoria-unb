@@ -130,11 +130,12 @@
             .split(/\s+/)
             .filter(Boolean);
 
+    const indicePorPeriodo = new Map(GradeCalculos.periodos.map((per, i) => [per.periodo, i]));
     let catalogo = [];
     let disciplinas = new Map();
     let componentes = {};
     let unidades = {};
-    let unidadesCarregadas = false;
+    let promessaUnidades = null;
     let catalogoUnidades = [];
     let semestreCarregado = '';
     let carregamento = 0;
@@ -254,8 +255,8 @@
         registrar(proximo, opcoes);
     }
 
-    async function json(caminho) {
-        const resposta = await fetch(new URL(caminho, AppUnB.raiz));
+    async function json(caminho, opcoes) {
+        const resposta = await fetch(new URL(caminho, AppUnB.raiz), opcoes);
         if (!resposta.ok) throw new Error('Não foi possível carregar a oferta. Tente novamente recarregando a página.');
         return resposta.json();
     }
@@ -319,20 +320,37 @@
         const wrap = $('unidadeBuscaWrapGrade');
         if (select) {
             const anterior = select.value;
-            select.replaceChildren();
+            const fragmento = document.createDocumentFragment();
             const todas = el('option', '', 'Todas as unidades');
             todas.value = '';
-            select.append(todas);
+            fragmento.append(todas);
             for (const item of catalogoUnidades) {
                 const op = el('option', '', item.rotuloSelect);
                 op.value = item.id;
-                select.append(op);
+                fragmento.append(op);
             }
+            select.replaceChildren(fragmento);
             select.value = catalogoUnidades.some((u) => u.id === anterior) ? anterior : '';
             select.disabled = !catalogoUnidades.length;
         }
         if (wrap) wrap.hidden = !catalogoUnidades.length;
         return siglasPorId;
+    }
+
+    function carregarUnidades() {
+        if (!promessaUnidades) {
+            promessaUnidades = json('data/turmas/unidades.json')
+                .then((dadosUnidades) => {
+                    if (dadosUnidades?.unidades && typeof dadosUnidades.unidades === 'object') {
+                        unidades = dadosUnidades.unidades;
+                    }
+                })
+                .catch(() => {
+                    /* O cadastro de unidades é opcional para priorizar resultados na busca. */
+                    promessaUnidades = null;
+                });
+        }
+        return promessaUnidades;
     }
 
     async function carregarOferta(semestre) {
@@ -356,19 +374,10 @@
             return;
         }
         try {
-            const dados = await json(`data/turmas/${item.arquivo}`);
-            if (token !== carregamento) return;
-            if (!unidadesCarregadas) {
-                unidadesCarregadas = true;
-                try {
-                    const dadosUnidades = await json('data/turmas/unidades.json');
-                    if (dadosUnidades?.unidades && typeof dadosUnidades.unidades === 'object') {
-                        unidades = dadosUnidades.unidades;
-                    }
-                } catch {
-                    /* O cadastro de unidades é opcional para priorizar resultados na busca. */
-                }
-            }
+            const [dados] = await Promise.all([
+                json(`data/turmas/${item.arquivo}`, { priority: 'high' }),
+                carregarUnidades(),
+            ]);
             if (token !== carregamento) return;
             const siglasPorId = construirCatalogoUnidades(dados.disciplinas);
             disciplinas = new Map(
@@ -484,6 +493,7 @@
         if (!temConsulta && (!unidadeId || !explorarUnidade)) return;
 
         const escolhidas = new Set(atual().disciplinas.map((d) => d.codigo));
+        const fragmento = document.createDocumentFragment();
         const renderizarItem = (d) => {
             const linha = el('div', 'grade-busca-item');
             const texto = el('p');
@@ -511,7 +521,7 @@
                 $(`toggleMateriaGrade-${d.codigo}`)?.focus({ preventScroll: true });
             };
             linha.append(texto, botao);
-            resultados.append(linha);
+            fragmento.append(linha);
         };
 
         const adicionarBotaoMais = (restantes) => {
@@ -522,20 +532,22 @@
                 limiteBuscaAtual += 12;
                 buscar({ preservarLimite: true });
             };
-            resultados.append(mais);
+            fragmento.append(mais);
         };
 
         const unidadeAtiva = unidadeId ? catalogoUnidades.find((u) => u.id === unidadeId) : null;
         if (!temConsulta && unidadeId) {
-            const daUnidade = [...disciplinas.values()]
-                .filter((d) => d.unidadesIds.includes(unidadeId))
-                .sort((a, b) => a.codigo.localeCompare(b.codigo));
-            resultados.append(
+            const daUnidade = [];
+            for (const d of disciplinas.values()) {
+                if (d.unidadesIds.includes(unidadeId)) daUnidade.push(d);
+            }
+            daUnidade.sort((a, b) => a.codigo.localeCompare(b.codigo));
+            fragmento.append(
                 el('p', 'grade-busca-secao', `${unidadeAtiva?.rotulo || 'Unidade selecionada'} (${daUnidade.length})`),
             );
             for (const d of daUnidade.slice(0, limiteBuscaAtual)) renderizarItem(d);
             adicionarBotaoMais(daUnidade.length - limiteBuscaAtual);
-            resultados.append(
+            fragmento.append(
                 el(
                     'p',
                     'grade-muted grade-busca-rodape',
@@ -546,11 +558,14 @@
             );
         } else {
             const termos = bruto.split(/\s+/).filter(Boolean);
-            const encontrados = [...disciplinas.values()]
-                .filter((d) => termos.every((t) => d.busca.includes(t)))
-                .map((d) => ({ d, pontos: pontuarBusca(d, bruto, termos) }))
-                .sort((a, b) => b.pontos - a.pontos || a.d.codigo.localeCompare(b.d.codigo))
-                .map((entrada) => entrada.d);
+            const pontuados = [];
+            for (const d of disciplinas.values()) {
+                if (termos.every((t) => d.busca.includes(t))) {
+                    pontuados.push({ d, pontos: pontuarBusca(d, bruto, termos) });
+                }
+            }
+            pontuados.sort((a, b) => b.pontos - a.pontos || a.d.codigo.localeCompare(b.d.codigo));
+            const encontrados = pontuados.map((entrada) => entrada.d);
 
             if (unidadeId && encontrados.length) {
                 const naUnidade = encontrados.filter((d) => d.unidadesIds.includes(unidadeId));
@@ -561,17 +576,15 @@
                         outrasUnidades.length,
                         Math.max(Math.ceil(limiteBuscaAtual / 2), limiteBuscaAtual - qtdUnidade),
                     );
-                    resultados.append(el('p', 'grade-busca-secao', `Nesta unidade (${naUnidade.length})`));
+                    fragmento.append(el('p', 'grade-busca-secao', `Nesta unidade (${naUnidade.length})`));
                     for (const d of naUnidade.slice(0, qtdUnidade)) renderizarItem(d);
                     if (outrasUnidades.length) {
-                        resultados.append(
-                            el('p', 'grade-busca-secao', `Em outras unidades (${outrasUnidades.length})`),
-                        );
+                        fragmento.append(el('p', 'grade-busca-secao', `Em outras unidades (${outrasUnidades.length})`));
                         for (const d of outrasUnidades.slice(0, qtdOutras)) renderizarItem(d);
                     }
                     const exibidos = qtdUnidade + qtdOutras;
                     adicionarBotaoMais(encontrados.length - exibidos);
-                    resultados.append(
+                    fragmento.append(
                         el(
                             'p',
                             'grade-muted grade-busca-rodape',
@@ -581,7 +594,7 @@
                         ),
                     );
                 } else {
-                    resultados.append(
+                    fragmento.append(
                         el(
                             'p',
                             'grade-busca-secao',
@@ -590,7 +603,7 @@
                     );
                     for (const d of outrasUnidades.slice(0, limiteBuscaAtual)) renderizarItem(d);
                     adicionarBotaoMais(outrasUnidades.length - limiteBuscaAtual);
-                    resultados.append(
+                    fragmento.append(
                         el(
                             'p',
                             'grade-muted grade-busca-rodape',
@@ -603,7 +616,7 @@
             } else {
                 for (const d of encontrados.slice(0, limiteBuscaAtual)) renderizarItem(d);
                 adicionarBotaoMais(encontrados.length - limiteBuscaAtual);
-                resultados.append(
+                fragmento.append(
                     el(
                         'p',
                         'grade-muted grade-busca-rodape',
@@ -617,13 +630,14 @@
             }
         }
         if (escolhidas.size >= 20)
-            resultados.append(
+            fragmento.append(
                 el(
                     'p',
                     'grade-muted grade-busca-rodape',
                     'Este plano já tem 20 disciplinas. Remova uma para adicionar outra.',
                 ),
             );
+        resultados.append(fragmento);
     }
 
     function horasCurta(codigo) {
@@ -1411,7 +1425,7 @@
         for (const s of itens) {
             const blocos = GradeCalculos.parseHorario(s.turma.horarios).blocos;
             for (const b of blocos) {
-                const linha = GradeCalculos.periodos.findIndex((per) => per.periodo === b.periodo);
+                const linha = indicePorPeriodo.get(b.periodo) ?? -1;
                 const anterior = resultado.at(-1);
                 if (
                     anterior &&
@@ -1480,22 +1494,24 @@
 
     function desenharSemana(p, itens, conflitantes) {
         const quadro = $('semanaGrade');
-        quadro.replaceChildren();
+        const fragmento = document.createDocumentFragment();
         const todos = eventos(p, itens);
         const temSabado = todos.some((e) => e.dia === 7);
         const opcaoSabado = $('diaGrade')?.querySelector('option[value="7"]');
         if (opcaoSabado) opcaoSabado.hidden = !temSabado && $('diaGrade').value !== '7';
         const dia = Number($('diaGrade').value);
         const visiveisDias = dia ? [dia] : temSabado ? dias : dias.filter((d) => d !== 7);
+        const colunaDia = new Map(visiveisDias.map((d, i) => [d, i + 2]));
         quadro.classList.toggle('grade-dia', !!dia);
         quadro.classList.toggle('grade-sem-sabado', !dia && !temSabado);
         visiveisDias.forEach((d, indice) => {
             const titulo = el('div', 'grade-dia-titulo grade-celula', nomesDias[d]);
             titulo.style.gridColumn = indice + 2;
             titulo.style.gridRow = 1;
-            quadro.append(titulo);
+            fragmento.append(titulo);
         });
         const periodosVisiveis = periodosDaGrade(itens);
+        const linhaPeriodo = new Map(periodosVisiveis.map((per, i) => [per, i]));
         const alturaLinha = dia ? 'var(--grade-linha-dia, 58px)' : 'var(--grade-linha, 36px)';
         quadro.style.gridTemplateRows = `32px repeat(${periodosVisiveis.length}, ${alturaLinha})`;
         periodosVisiveis.forEach((per, i) => {
@@ -1503,12 +1519,12 @@
             rotulo.append(el('span', '', hora(per.inicio)), el('span', '', per.periodo));
             rotulo.style.gridRow = i + 2;
             rotulo.style.gridColumn = 1;
-            quadro.append(rotulo);
+            fragmento.append(rotulo);
             visiveisDias.forEach((_, coluna) => {
                 const celula = el('div', 'grade-celula');
                 celula.style.gridRow = i + 2;
                 celula.style.gridColumn = coluna + 2;
-                quadro.append(celula);
+                fragmento.append(celula);
             });
         });
         for (const d of visiveisDias) {
@@ -1519,8 +1535,8 @@
                     'div',
                     `grade-evento${conflitantes.has(evento.codigo) ? ' grade-evento-conflito' : ''}${emPrevia ? ' grade-evento-previa' : ''}`,
                 );
-                bloco.style.gridColumn = visiveisDias.indexOf(evento.dia) + 2;
-                bloco.style.gridRow = `${periodosVisiveis.indexOf(GradeCalculos.periodos[evento.primeiraLinha]) + 2} / ${periodosVisiveis.indexOf(GradeCalculos.periodos[evento.ultimaLinha]) + 3}`;
+                bloco.style.gridColumn = colunaDia.get(evento.dia);
+                bloco.style.gridRow = `${linhaPeriodo.get(GradeCalculos.periodos[evento.primeiraLinha]) + 2} / ${linhaPeriodo.get(GradeCalculos.periodos[evento.ultimaLinha]) + 3}`;
                 if (totalFaixas > 1) {
                     bloco.style.width = `calc(${100 / totalFaixas}% - 3px)`;
                     bloco.style.marginLeft = `calc(${(faixa * 100) / totalFaixas}% + 1.5px)`;
@@ -1560,9 +1576,10 @@
                         );
                     }
                 }
-                quadro.append(bloco);
+                fragmento.append(bloco);
             }
         }
+        quadro.replaceChildren(fragmento);
     }
 
     function renderizarSemana(p) {
@@ -2205,8 +2222,16 @@
     $('exportarGradePng').onclick = imagem;
 
     async function iniciar() {
+        json('data/turmas/componentes.json', { priority: 'low' })
+            .then((dadosComp) => {
+                componentes = dadosComp?.componentes || {};
+                if (atual()) renderizar();
+            })
+            .catch(() => {
+                /* A carga curricular é opcional; nunca é estimada pelo horário. */
+            });
         try {
-            const dados = await json('data/turmas/index.json');
+            const dados = await json('data/turmas/index.json', { priority: 'high' });
             catalogo = (Array.isArray(dados.semestres) ? dados.semestres : [])
                 .filter(itemValido)
                 .sort((a, b) => b.semestre.localeCompare(a.semestre));
@@ -2226,12 +2251,6 @@
             else $('ofertaGrade').textContent = 'Nenhuma oferta publicada ainda.';
         } catch (erro) {
             $('ofertaGrade').textContent = erro.message;
-        }
-        try {
-            componentes = (await json('data/turmas/componentes.json')).componentes || {};
-            renderizar();
-        } catch {
-            /* A carga curricular é opcional; nunca é estimada pelo horário. */
         }
     }
     iniciar();

@@ -16,6 +16,7 @@
                 const { disciplinas = [] } = await resposta.json();
                 return disciplinas.map(({ codigo, nome, nomesAlternativos = [] }) => ({
                     codigo,
+                    codigoNorm: CalculosUnB.normalizar(codigo),
                     nome,
                     busca: CalculosUnB.normalizar([codigo, nome, ...nomesAlternativos].join(' ')),
                 }));
@@ -70,12 +71,13 @@
             resultados = disciplinas
                 .filter((disciplina) => termos.every((parte) => disciplina.busca.includes(parte)))
                 .sort((a, b) => {
-                    const prioridade = (item) => (CalculosUnB.normalizar(item.codigo).startsWith(termo) ? 0 : 1);
+                    const prioridade = (item) => (item.codigoNorm.startsWith(termo) ? 0 : 1);
                     return prioridade(a) - prioridade(b) || a.nome.localeCompare(b.nome, 'pt-BR');
                 })
                 .slice(0, limite);
             lista.replaceChildren();
             if (!resultados.length) return;
+            const fragmento = document.createDocumentFragment();
             resultados.forEach((disciplina, indice) => {
                 const opcao = AppUnB.elemento('button', 'ira-sugestao');
                 opcao.type = 'button';
@@ -88,8 +90,9 @@
                     AppUnB.elemento('span', 'ira-sugestao-codigo', disciplina.codigo),
                     AppUnB.elemento('span', '', disciplina.nome),
                 );
-                lista.append(opcao);
+                fragmento.append(opcao);
             });
+            lista.append(fragmento);
             input.parentElement.append(lista);
             lista.hidden = false;
             input.setAttribute('aria-expanded', 'true');

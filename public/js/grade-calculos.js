@@ -19,6 +19,7 @@ const GradeCalculos = (() => {
     ].map(([periodo, inicio, fim]) => Object.freeze({ periodo, inicio, fim }));
     Object.freeze(periodos);
     const porPeriodo = new Map(periodos.map((p) => [p.periodo, p]));
+    const indicePorPeriodo = new Map(periodos.map((p, i) => [p.periodo, i]));
 
     function parseHorario(entrada) {
         const partes = Array.isArray(entrada) ? entrada : [entrada];
@@ -157,7 +158,7 @@ const GradeCalculos = (() => {
         for (const item of grupo) {
             const horario = parseHorario(item.turmas[0]?.horarios);
             for (const b of horario.blocos) {
-                const idx = periodos.findIndex((p) => p.periodo === b.periodo);
+                const idx = indicePorPeriodo.get(b.periodo) ?? -1;
                 if (!blocosPorDia.has(b.dia)) blocosPorDia.set(b.dia, new Set());
                 blocosPorDia.get(b.dia).add(idx);
                 somaInicio += b.inicio;
