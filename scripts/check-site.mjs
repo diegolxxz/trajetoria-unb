@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -83,6 +84,13 @@ for (const [file, document] of pages) {
     if (url.origin !== origin) continue;
     const target = fileFor(url);
     check(files.has(target), `${file}: link ou recurso ausente: ${reference}`);
+    if (
+      root !== source &&
+      ((target.startsWith('css/') && target.endsWith('.css') && !target.endsWith('.min.css')) ||
+        (target.startsWith('js/') && target.endsWith('.js')))
+    ) {
+      check(/\.([0-9a-f]{8})\.(?:css|js)$/.test(target), `${file}: recurso sem hash no nome: ${reference}`);
+    }
     if (url.hash && pages.has(target)) {
       check(
         Boolean(pages.get(target).getElementById(decodeURIComponent(url.hash.slice(1)))),
@@ -209,6 +217,37 @@ if (root !== source) {
     'config/coleta.json',
   ]) {
     check(!files.has(privateFile), `Publicação contém arquivo privado ou de desenvolvimento: ${privateFile}`);
+  }
+  for (const file of files) {
+    const ehVersionavel =
+      (file.startsWith('css/') && file.endsWith('.css') && !file.endsWith('.min.css')) ||
+      (file.startsWith('js/') && file.endsWith('.js'));
+    if (!ehVersionavel) continue;
+    const match = file.match(/\.([0-9a-f]{8})\.(?:css|js)$/);
+    check(Boolean(match), `dist: arquivo sem hash no nome: ${file}`);
+    if (match) {
+      const hashReal = createHash('sha256')
+        .update(await readFile(path.join(root, file)))
+        .digest('hex')
+        .slice(0, 8);
+      check(match[1] === hashReal, `dist: hash divergente em ${file} (esperado ${hashReal}).`);
+    }
+  }
+  const calculosDist = [...files].find((f) => /^js\/grade-calculos\.[0-9a-f]{8}\.js$/.test(f));
+  const workerDist = [...files].find((f) => /^js\/grade-worker\.[0-9a-f]{8}\.js$/.test(f));
+  const gradeDist = [...files].find((f) => /^js\/grade\.[0-9a-f]{8}\.js$/.test(f));
+  check(
+    Boolean(calculosDist && workerDist && gradeDist),
+    'dist: arquivos versionados da grade ou do Web Worker ausentes.',
+  );
+  if (calculosDist && workerDist && gradeDist) {
+    const workerSrc = await readFile(path.join(root, workerDist), 'utf8');
+    const gradeSrc = await readFile(path.join(root, gradeDist), 'utf8');
+    check(
+      workerSrc.includes(path.posix.basename(calculosDist)),
+      `${workerDist}: importScripts não aponta para ${path.posix.basename(calculosDist)}.`,
+    );
+    check(gradeSrc.includes(workerDist), `${gradeDist}: Worker não aponta para ${workerDist}.`);
   }
 }
 assert(errors.length === 0, errors.join('\n'));
