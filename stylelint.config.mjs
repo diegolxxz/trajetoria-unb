@@ -1,5 +1,5 @@
 export default {
-  ignoreFiles: ['dist/**', 'node_modules/**'],
+  ignoreFiles: ['dist/**', 'node_modules/**', 'public/css/bootstrap-*.min.css'],
   rules: {
     'block-no-empty': true,
     'color-no-invalid-hex': true,

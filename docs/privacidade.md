@@ -41,7 +41,8 @@ com `local/dados.json` pelos endpoints locais `/load` e `/save`.
 
 - **Hospedagem (Vercel):** entrega os arquivos estáticos de `dist/` e trata logs técnicos padrão de conexão HTTP, sem
   acesso aos dados salvos no `localStorage`.
-- **CSS externo (jsDelivr):** as páginas carregam o Bootstrap 5.3.3 via `cdn.jsdelivr.net`.
+- **Estilos e scripts locais:** todos os arquivos CSS e JS (incluindo o Bootstrap 5.3.3) são servidos diretamente pelo
+  próprio site, sem CDNs externos.
 - **Links externos:** links para GitHub, UnB, INT, SEI, SIGAA, Google Maps, Apple Maps e Waze levam a serviços de
   terceiros. No glossário, os links de mapas usam apenas coordenadas ou endereços cadastrados no catálogo, sem pedir a
   geolocalização do navegador.

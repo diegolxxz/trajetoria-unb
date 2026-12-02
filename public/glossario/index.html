@@ -18,10 +18,11 @@
             content="Pesquise siglas e termos usados na UnB, com definições e categorias para a vida acadêmica."
         />
         <title>Glossário | Trajetória UnB</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="/css/bootstrap-5.3.3.min.css" />
         <link rel="stylesheet" href="/css/style.css" />
         <link rel="stylesheet" href="/css/intercambio.css" />
         <link rel="stylesheet" href="/css/interface.css" />
+        <link rel="preload" href="/data/glossario/termos.json" as="fetch" crossorigin />
         <link rel="canonical" href="https://trajetoriaunb.vercel.app/glossario/" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Trajetória UnB" />
@@ -42,6 +43,9 @@
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="stylesheet" href="/css/legal.css" />
+        <script src="/js/common.js" defer></script>
+        <script src="/js/glossario-busca.js" defer></script>
+        <script src="/js/glossario.js" defer></script>
     </head>
     <body class="interface-unb pagina-glossario">
         <header class="cabecalho">
@@ -94,8 +98,5 @@
                 <a href="/privacidade/">Política de Privacidade</a><a href="/termos/">Termos de Uso</a>
             </nav>
         </footer>
-        <script src="/js/common.js"></script>
-        <script src="/js/glossario-busca.js"></script>
-        <script src="/js/glossario.js"></script>
     </body>
 </html>

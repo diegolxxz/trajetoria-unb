@@ -3,6 +3,7 @@ node_modules/
 .venv/
 .playwright-mcp/
 public/data/
+public/css/bootstrap-*.min.css
 local/
 dados.json
 bun.lock
