@@ -2,8 +2,8 @@
 
 O Trajetória UnB é open-source e reúne ferramentas para acompanhar a graduação na Universidade de Brasília: montador e
 gerador de grade, consulta de turmas, calculadora de IRA e média ponderada (MP), simuladores de editais de intercâmbio e
-glossário da UnB. Funciona em computador e celular, sem precisar criar conta — seu histórico e suas grades ficam salvos
-apenas no seu navegador.
+glossário da UnB. Funciona em computador e celular, sem precisar criar conta — pode ser instalado como PWA para uso
+offline, com histórico e grades salvos apenas no seu navegador.
 
 > O Trajetória UnB é independente e não possui vínculo oficial com a UnB ou com o SIGAA.
 
