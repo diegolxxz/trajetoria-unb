@@ -66,7 +66,11 @@ interface informa a diferença.
 
 “Obrigatória” indica prioridade máxima ao gerar combinações daquele plano; não indica
 sua classificação no currículo do curso. Turmas sem horário válido podem ser
-escolhidas manualmente, com aviso, mas não entram no gerador. O filtro `Sem conflitos`
+escolhidas manualmente, com aviso, mas não entram no gerador. Turmas com faixas de
+datas (`horariosPeriodos`) continuam visíveis na grade e elegíveis no gerador com
+detecção de conflitos por intervalo de datas; horários restritos a datas específicas
+aparecem tracejados com o intervalo no próprio bloco (e limitados às suas datas na
+exportação ICS). O filtro `Sem conflitos`
 fica disponível apenas em **Escolher turmas** (o gerador já evita choques
 automaticamente), preservando a preferência salva ao trocar de modo. Em **Gerar
 combinações**, `Ocultar extras` também remove as disciplinas extras da geração sem

@@ -5,25 +5,74 @@
 
     async function carregarCatalogo() {
         if (!catalogo) {
-            catalogo = (async () => {
+            const promessa = (async () => {
                 const indice = await fetch(new URL('data/turmas/index.json', AppUnB.raiz));
                 if (!indice.ok) throw new Error('Catálogo indisponível.');
                 const { semestres = [] } = await indice.json();
-                const recente = [...semestres].sort((a, b) => b.semestre.localeCompare(a.semestre))[0];
-                if (!recente) return [];
-                const resposta = await fetch(new URL(`data/turmas/${recente.arquivo}`, AppUnB.raiz));
-                if (!resposta.ok) throw new Error('Disciplinas indisponíveis.');
-                const { disciplinas = [] } = await resposta.json();
-                return disciplinas.map(({ codigo, nome, nomesAlternativos = [] }) => ({
+                const ordenados = [...semestres]
+                    .filter(
+                        (item) =>
+                            item &&
+                            typeof item.semestre === 'string' &&
+                            /^\d{4}\.[1-4]$/.test(item.semestre) &&
+                            typeof item.arquivo === 'string' &&
+                            /^[A-Za-z0-9_-]+\.json$/.test(item.arquivo),
+                    )
+                    .sort((a, b) => b.semestre.localeCompare(a.semestre));
+                if (!ordenados.length) return [];
+                const indiceRegular = ordenados.findIndex((item) => /\.[12]$/.test(item.semestre));
+                const selecionados = indiceRegular >= 0 ? ordenados.slice(0, indiceRegular + 1) : [ordenados[0]];
+                const respostas = await Promise.allSettled(
+                    selecionados.map(async (item) => {
+                        const resposta = await fetch(new URL(`data/turmas/${item.arquivo}`, AppUnB.raiz));
+                        if (!resposta.ok) throw new Error('Disciplinas indisponíveis.');
+                        const { disciplinas = [] } = await resposta.json();
+                        return disciplinas;
+                    }),
+                );
+                const porCodigo = new Map();
+                let carregouAlgum = false;
+                let houveFalha = false;
+                for (const resultado of respostas) {
+                    if (resultado.status !== 'fulfilled') {
+                        houveFalha = true;
+                        continue;
+                    }
+                    carregouAlgum = true;
+                    for (const { codigo, nome, nomesAlternativos = [] } of resultado.value) {
+                        if (!codigo || !nome) continue;
+                        const existente = porCodigo.get(codigo);
+                        if (!existente) {
+                            porCodigo.set(codigo, {
+                                codigo,
+                                nome,
+                                nomesAlternativos: [...nomesAlternativos],
+                            });
+                        } else {
+                            if (existente.nome !== nome && !existente.nomesAlternativos.includes(nome)) {
+                                existente.nomesAlternativos.push(nome);
+                            }
+                            for (const alt of nomesAlternativos) {
+                                if (alt !== existente.nome && !existente.nomesAlternativos.includes(alt)) {
+                                    existente.nomesAlternativos.push(alt);
+                                }
+                            }
+                        }
+                    }
+                }
+                if (!carregouAlgum) throw new Error('Disciplinas indisponíveis.');
+                if (houveFalha && catalogo === promessa) catalogo = null;
+                return [...porCodigo.values()].map(({ codigo, nome, nomesAlternativos }) => ({
                     codigo,
                     codigoNorm: CalculosUnB.normalizar(codigo),
                     nome,
                     busca: CalculosUnB.normalizar([codigo, nome, ...nomesAlternativos].join(' ')),
                 }));
             })().catch(() => {
-                catalogo = null;
+                if (catalogo === promessa) catalogo = null;
                 return [];
             });
+            catalogo = promessa;
         }
         return catalogo;
     }

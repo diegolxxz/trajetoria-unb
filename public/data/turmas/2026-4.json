@@ -1,0 +1,3236 @@
+{
+  "disciplinas": [
+    {
+      "codigo": "CEL0004",
+      "nome": "EMPREENDEDORISMO E ANÁLISE DE MERCADO EM BIOTECNOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "26M2345",
+            "26T2345"
+          ],
+          "local": "A definir",
+          "vagas": 25,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "MARIANA ROCHA MAXIMIANO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEL0009",
+      "nome": "REDAÇÃO CIENTÍFICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "IB - Laboratório de Informática",
+          "vagas": 10,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "REGINALDO CONSTANTINO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEL0060",
+      "nome": "TOPICOS EM BIOLOGIA MOLECULAR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "26M2345",
+            "26T2345"
+          ],
+          "local": "A definir",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEL0118",
+      "nome": "TÓPICOS EM MICROBIOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "35M2345",
+            "34T23"
+          ],
+          "local": "A definir",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEL0191",
+      "nome": "NOBEL LECTURES",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12"
+          ],
+          "local": "A definir",
+          "vagas": 5,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M12"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "464"
+          ],
+          "professores": [
+            "JOAO ALEXANDRE RIBEIRO GONCALVES BARBOSA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEM0060",
+      "nome": "CIÊNCIA E TECNOLOGIA PARA O DESENVOLVIMENTO SUSTENTÁVEL 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "35T2345",
+            "6T23456"
+          ],
+          "local": "A definir",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "650"
+          ],
+          "professores": [
+            "ARTHUR OSCAR GUIMARAES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEM0142",
+      "nome": "PRÁTICA DESPORTIVA – FUTMANOBOL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2T56",
+            "7T123456",
+            "2N1234",
+            "7N12"
+          ],
+          "local": "A definir",
+          "vagas": 75,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "2T56",
+                "7T123456",
+                "2N1234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-12"
+            },
+            {
+              "horarios": [
+                "2T56",
+                "7T123456",
+                "2N1234",
+                "7N12"
+              ],
+              "inicio": "2027-02-13",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "650"
+          ],
+          "professores": [
+            "CRISTIANO ANDRE HOPPE NAVARRO",
+            "JONATAS DE FRANCA BARROS",
+            "ANDRE RIBEIRO DA SILVA",
+            "JITONE LEONIDAS SOARES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEM0153",
+      "nome": "TERAPIA COMUNITÁRIA INTEGRATIVA: CIÊNCIA, FILOSOFIA E ESPIRITUALIDADE NO DESENVOLVIMENTO DA RESILIÊNCIA, AUTOESTIMA E SAÚDE PSICOEMOCIONAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "36M1234",
+            "24T2345"
+          ],
+          "local": "A definir",
+          "vagas": 60,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "36M1234",
+                "24T2345"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-08"
+            }
+          ],
+          "unidades": [
+            "650"
+          ],
+          "professores": [
+            "MARIO LIMA BRASIL",
+            "MARIA HENRIQUETA CAMAROTTI COSTA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEN0019",
+      "nome": "PRÁTICA DOCENTE EM TEATRO DO OPRIMIDO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M2345"
+          ],
+          "local": "CEN-B1-59",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "DIEGO PEREIRA BORGES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEN0166",
+      "nome": "TEATRALIDADES BRASILEIRAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "CEN-B1-16",
+          "vagas": 26,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456T2345"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-02"
+            }
+          ],
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "GABRIELA GUIMARAES LUQUE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEN0173",
+      "nome": "INTERPRETAÇÃO TEATRAL 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456N1234"
+          ],
+          "local": "CEN-BSS-59",
+          "vagas": 26,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456N1234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "PABLO DILSON DE ALMEIDA MAGALHAES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CER0001",
+      "nome": "TÓPICOS EM ESTUDOS DO CERRADO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M45",
+            "4M2345",
+            "567M12345",
+            "2T1345",
+            "3456T2345",
+            "7T234"
+          ],
+          "local": "CER - Centro UnB Cerrado",
+          "vagas": 22,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "3M45",
+                "4M2345",
+                "567M12345",
+                "2T1345",
+                "3456T2345",
+                "7T234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "677"
+          ],
+          "professores": [
+            "PRISCILA ALMEIDA ANDRADE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CET0046",
+      "nome": "SEMINÁRIOS EM TURISMO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345",
+            "23456T12"
+          ],
+          "local": "CET",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "314"
+          ],
+          "professores": [
+            "MARIA DE FÁTIMA MUSSI CARNEIRO MONTEIRO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CFS0013",
+      "nome": "VENENOS ANIMAIS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "OSMINDO RODRIGUES PIRES JUNIOR"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CFS0039",
+      "nome": "ELEMENTOS DE FISIOLOGIA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "AMANDDA EVELIN SILVA DE CARVALHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CIC0004",
+      "nome": "ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "235T23456",
+            "235N1"
+          ],
+          "local": "FCTE - S10",
+          "vagas": 80,
+          "matriculados": 0,
+          "unidades": [
+            "508"
+          ],
+          "professores": [
+            "FILIPE EMIDIO TORRES",
+            "DANIEL SUNDFELD LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CIC0090",
+      "nome": "ESTRUTURAS DE DADOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2345T2345"
+          ],
+          "local": "A definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "508"
+          ],
+          "professores": [
+            "YURI COSSICH LAVINAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CIC0099",
+      "nome": "ORGANIZAÇÃO E ARQUITETURA DE COMPUTADORES",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "508"
+          ],
+          "professores": [
+            "JOAO GABRIEL ROSSI DE BORBA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CIC0352",
+      "nome": "VISUALIZAÇÃO DE DADOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "245T2345"
+          ],
+          "local": "A definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "508"
+          ],
+          "professores": [
+            "VINICIUS RUELA PEREIRA BORGES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "DSC0055",
+      "nome": "SAÚDE MENTAL E BEM-ESTAR NO TRABALHO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234",
+            "35M12345"
+          ],
+          "local": "Aulas na FCTS - Sala UAC 14",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "420"
+          ],
+          "professores": [
+            "GABRIELLA SILVESTRE PAIVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ECL0017",
+      "nome": "METODOS EM BIOLOGIA 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 25,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "HELOISA SINATORA MIRANDA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ECL0033",
+      "nome": "ECOLOGIA 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "BSA sul",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "PATRICIA SANAE SUJII"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ECL0044",
+      "nome": "MÉTODOS EM ECOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345",
+            "23456T123456"
+          ],
+          "local": "IBGE ou FAL",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "ANDRE FARIA MENDONCA",
+            "EMERSON MONTEIRO VIEIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ECL0051",
+      "nome": "DELINEAMENTO EXPERIMENTAL E ANÁLISE DE DADOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T234"
+          ],
+          "local": "BSA sul",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "ANNA ABRAHAO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ECL0058",
+      "nome": "MANEJO DE ECOSSISTEMAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "BSA",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "ISABEL BELLONI SCHMIDT"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ENM0130",
+      "nome": "PROJETO DE GRADUACAO 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456N1234"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "449"
+          ],
+          "professores": [
+            "ANDRE VON BORRIES LOPES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAR0123",
+      "nome": "ESTAGIO EM GENETICA MOLECULAR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2345M1234",
+            "6M12"
+          ],
+          "local": "A definir",
+          "vagas": 6,
+          "matriculados": 0,
+          "unidades": [
+            "678"
+          ],
+          "professores": [
+            "PAULA MARIA QUAGLIO BELLOZI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAR0158",
+      "nome": "MEDICAMENTOS FITOTERÁPICOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "245M1234"
+          ],
+          "local": "A definir (BSAS)",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "678"
+          ],
+          "professores": [
+            "BRUNO LEITE SAMPAIO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAR0162",
+      "nome": "ATENÇÃO FARMACÊUTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2346T2345"
+          ],
+          "local": "A definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "678"
+          ],
+          "professores": [
+            "RAFAEL SANTOS SANTANA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAR0170",
+      "nome": "BIOTECNOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "A definir",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "678"
+          ],
+          "professores": [
+            "JOEL ANTONIO CORDEIRO DE ABREU"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAV0037",
+      "nome": "SISTEMAS DE PRODUÇÃO DE CULTURAS GRANÍFERAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2356M1234"
+          ],
+          "local": "a definir",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "363"
+          ],
+          "professores": [
+            "EVERALDO ANASTACIO PEREIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAV0312",
+      "nome": "GEOPROCESSAMENTO APLICADO ÀS CIÊNCIAS AGRÁRIAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "A definir",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "363"
+          ],
+          "professores": [
+            "FABIO PEDRO DA SILVA BATISTA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0002",
+      "nome": "INTRODUÇÃO AOS CUIDADOS PALIATIVOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "LADESC (18/01/27 a 27/01/27)",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "MARIANA SODARIO CRUZ"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0021",
+      "nome": "APRIMORAMENTO DA PERFORMANCE COMUNICATIVA: ATIVIDADE PRÁTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2M12345",
+            "3456M1234"
+          ],
+          "local": "UAC 1",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "YAGO BONFIM VIANA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0046",
+      "nome": "INTRODUÇÃO A SAÚDE DO TRABALHADOR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2M12345",
+            "3456M1234"
+          ],
+          "local": "UAC 12",
+          "vagas": 40,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "2M12345",
+                "3456M1234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-01-20"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "DEBORA MOURA PASSOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0049",
+      "nome": "LINGUAGEM E PENSAMENTO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "2345T2345"
+          ],
+          "local": "UAC 2",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JORCIANE DA CONCEICAO COSTA SOARES",
+            "LARISSA BRENDA DE MELO BEZERRA FONTOURA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0071",
+      "nome": "PESQUISA EM PROMOÇÃO DO USO RACIONAL DOS MEDICAMENTOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "245M1234"
+          ],
+          "local": "UAC 06",
+          "vagas": 10,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "245M1234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "BRUNA RODRIGUES GONTIJO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0090",
+      "nome": "FONOAUDIOLOGIA HOSPITALAR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2356M1234",
+            "6T23"
+          ],
+          "local": "UAC 2",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JORCIANE DA CONCEICAO COSTA SOARES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0108",
+      "nome": "PRODUÇÃO AUDIOVISUAL EM SAÚDE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2346M1234"
+          ],
+          "local": "sala 10 (11/01/2027 a 04/02/2027)",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "SERGIO RICARDO SCHIERHOLT",
+            "PEDRO DE ANDRADE CALIL JABUR"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0151",
+      "nome": "ENFERMAGEM NO CONTEXTO DO ENVELHECIMENTO HUMANO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345",
+            "3T1"
+          ],
+          "local": "Sala UAC 03",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "SILVANA SCHWERZ FUNGHETTO",
+            "MARINA MORATO STIVAL LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0160",
+      "nome": "TÓPICOS ESPECIAIS EM SIMULAÇÃO PEDIÁTRICA NA ENFERMAGEM",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "24T235",
+            "6T2345"
+          ],
+          "local": "Sala UAC 15",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "LAIANE MEDEIROS RIBEIRO",
+            "ADRIANA MARIA DUARTE",
+            "CASANDRA GENOVEVA ROSALES MARTINS PONCE DE LEON"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0161",
+      "nome": "ESTUDOS LINGUÍSTICOS 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "7M12345"
+          ],
+          "local": "UAC 2",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "LARISSA BRENDA DE MELO BEZERRA FONTOURA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0165",
+      "nome": "TÓPICOS AVANÇADOS EM VOZ 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "UAC 1",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "YAGO BONFIM VIANA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0206",
+      "nome": "EPIDEMIOLOGIA ANALÍTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7M1234",
+            "3456T456",
+            "3456N1"
+          ],
+          "local": "sala UAC 11 (22/1 /2027 a 17/2/2027)",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "FERNANDO VIANNA CABRAL PUCCI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0242",
+      "nome": "ENFERMAGEM NAS PRÁTICAS COMPLEMENTARES DE SAÚDE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345",
+            "7M1234",
+            "23456T1"
+          ],
+          "local": "Sala UAC 08",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "DIEGO VIEIRA DE MATTOS",
+            "JANAINA MEIRELLES SOUSA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0264",
+      "nome": "SISTEMAS DE MANUTENÇÃO DA VIDA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345T1234"
+          ],
+          "local": "FCE (A1 42/63 - UAC 16)",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "POLLIANA BATISTA DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0306",
+      "nome": "VIGILÂNCIA SANITÁRIA APLICADA A PROFISSIONAIS DE SAÚDE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M234"
+          ],
+          "local": "UAC 16",
+          "vagas": 25,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "IZABEL CRISTINA RODRIGUES DA SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0366",
+      "nome": "INTERPRETAÇÃO DOS SINAS E SINTOMAS NA PRÁTICA CLÍNICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234T2345"
+          ],
+          "local": "Sala UAC 14",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "PAULO HENRIQUE SOARES OLIVEIRA",
+            "PRISCILLA ROBERTA SILVA ROCHA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0373",
+      "nome": "CONTROLE DA QUALIDADE MICROBIOLÓGICO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M234",
+            "23456T234"
+          ],
+          "local": "UAC 06",
+          "vagas": 25,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "LETICIA FERNANDES SILVA RODRIGUES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0381",
+      "nome": "FARMÁCIA CLÍNICA E ATENÇÃO FARMACÊUTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345"
+          ],
+          "local": "UAC 07",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "ISABELA DINIZ GUSMAO DE OLIVEIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0392",
+      "nome": "LESÃO RENAL AGUDA NA PRÁTICA CLÍNICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M1234",
+            "5M12345"
+          ],
+          "local": "Sala UAC 15",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "TAYSE TAMARA DA PAIXAO DUARTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0402",
+      "nome": "TECNOLOGIA APLICADA À FARMÁCIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M234",
+            "23456T234"
+          ],
+          "local": "UAC 11",
+          "vagas": 25,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M234",
+                "23456T234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-01-25"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "TULIO NAKAZATO DA CUNHA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0405",
+      "nome": "ANÁLISES TOXICOLÓGICAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M234"
+          ],
+          "local": "UAC 09",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "BRUNO PEREIRA DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0441",
+      "nome": "INTRODUÇÃO À NEUROPSICOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234567M12345"
+          ],
+          "local": "Sala UAC 14",
+          "vagas": 55,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "FAYDA DA CRUZ PROTASIO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0737",
+      "nome": "DOR E SEU CONTROLE: BASES PARA A ATUAÇÃO DA EQUIPE DE SAÚDE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M12345",
+            "24T1"
+          ],
+          "local": "Sala UAC 15",
+          "vagas": 35,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "246M12345",
+                "24T1"
+              ],
+              "inicio": "2027-01-18",
+              "fim": "2027-01-29"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "LUCIANO RAMOS DE LIMA",
+            "MANI INDIANA FUNEZ"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0745",
+      "nome": "PESQUISA EM DISTÚRBIOS DA COMUNICAÇÃO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M12345",
+            "6M1234"
+          ],
+          "local": "LCHFO",
+          "vagas": 8,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "3M12345",
+                "6M1234"
+              ],
+              "inicio": "2027-01-12",
+              "fim": "2027-02-05"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "ISABELLA MONTEIRO DE CASTRO SILVA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "3M12345",
+            "6M1234"
+          ],
+          "local": "LCHFO",
+          "vagas": 8,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "3M12345",
+                "6M1234"
+              ],
+              "inicio": "2027-01-12",
+              "fim": "2027-02-05"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JULIANA MARIA SOARES CAVALCANTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0937",
+      "nome": "EPIDEMIOLOGIA DOS MEDICAMENTOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345"
+          ],
+          "local": "UAC 07",
+          "vagas": 50,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M12345"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-01-19"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "ISABELA DINIZ GUSMAO DE OLIVEIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCI0008",
+      "nome": "SEMINÁRIO EM MUSEOLOGIA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "fci",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "674"
+          ],
+          "professores": [
+            "MATHEUS SILVEIRA FURTADO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCS0004",
+      "nome": "TÉCNICAS INTRUMENTAIS DE ANÁLISE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234N1234"
+          ],
+          "local": "A definir (BSAS)",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "410"
+          ],
+          "professores": [
+            "JOSE FELICIANO BRANGO VANEGAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FED0163",
+      "nome": "DIDÁTICA FUNDAMENTAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 90,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "PAULO HENRIQUE PEREIRA SILVA DE FELIPE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FED0168",
+      "nome": "ORGANIZAÇÃO DA EDUCAÇÃO BRASILEIRA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FED0184",
+      "nome": "ESCOLARIZAÇÃO DE SURDOS E LIBRAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 0,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FEF0250",
+      "nome": "ESTÁGIO SUPERVISIONADO BACHARELADO EM EDF 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M5",
+            "7M12345",
+            "2356T16",
+            "4T6",
+            "7T1",
+            "23456N1"
+          ],
+          "local": "CO 15",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "393"
+          ],
+          "professores": [
+            "MARISETE PERALTA SAFONS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FEF0315",
+      "nome": "ESTÁGIO SUPERVISIONADO BACHARELADO EM EDF 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M5",
+            "7M12345",
+            "23456T16",
+            "23456N1"
+          ],
+          "local": "CO 15",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "393"
+          ],
+          "professores": [
+            "MARISETE PERALTA SAFONS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FEF0460",
+      "nome": "METODOLOGIA DO ATLETISMO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "FEF 43",
+          "vagas": 56,
+          "matriculados": 0,
+          "unidades": [
+            "393"
+          ],
+          "professores": [
+            "JEANN LUCCAS DE CASTRO SABINO DE CARVALHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FEF0461",
+      "nome": "METODOLOGIA DO JOGO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "FEF 43",
+          "vagas": 56,
+          "matriculados": 0,
+          "unidades": [
+            "393"
+          ],
+          "professores": [
+            "DANIEL RODRIGUES FERREIRA SAINT MARTIN"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FGA0030",
+      "nome": "ESTRUTURAS DE DADOS 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3456T234"
+          ],
+          "local": "FCTE - I10",
+          "vagas": 80,
+          "matriculados": 0,
+          "unidades": [
+            "673"
+          ],
+          "professores": [
+            "GLAUCO VITOR PEDROSA",
+            "JOHN LENON CARDOSO GARDENGHI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FGA0085",
+      "nome": "MATEMÁTICA DISCRETA 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "24M2345",
+            "5M234",
+            "2T1"
+          ],
+          "local": "FCTE / S9",
+          "vagas": 80,
+          "matriculados": 0,
+          "unidades": [
+            "673"
+          ],
+          "professores": [
+            "ANDRES FELIPE GONZALEZ BARRAGAN",
+            "MARCUS VINICIUS TEIXEIRA BORBA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FGA0089",
+      "nome": "LABORATÓRIO DE SISTEMAS DE CONVERSÃO DE ENERGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M234"
+          ],
+          "local": "FCTE - LAB ELETRÔNICA",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "673"
+          ],
+          "professores": [
+            "RUDI HENRI VAN ELS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FGA0137",
+      "nome": "SISTEMAS DE BANCO DE DADOS 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M2345",
+            "4M34",
+            "56M234"
+          ],
+          "local": "FCTE - I10",
+          "vagas": 80,
+          "matriculados": 0,
+          "unidades": [
+            "673"
+          ],
+          "professores": [
+            "GLAUCO VITOR PEDROSA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FGA0244",
+      "nome": "PROGRAMAÇÃO PARA SISTEMAS PARALELOS E DISTRIBUÍDOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M2345"
+          ],
+          "local": "FCTE - S10",
+          "vagas": 80,
+          "matriculados": 0,
+          "unidades": [
+            "673"
+          ],
+          "professores": [
+            "DANIEL SUNDFELD LIMA",
+            "BRUNO CESAR RIBAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FIT0006",
+      "nome": "MICOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345T2345"
+          ],
+          "local": "IB- H1 19/10",
+          "vagas": 25,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "HELSON MARIO MARTINS DO VALE",
+            "DANILO BATISTA PINHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FIT0009",
+      "nome": "INTRODUCAO A NEMATOLOGIA VEGETAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234M1234"
+          ],
+          "local": "IB- H1 19/10",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "JUVENIL ENRIQUE CARES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0003",
+      "nome": "TÓPICOS ESPECIAIS EM BIOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 10,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "DULCE MARIA SUCENA DA ROCHA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0260",
+      "nome": "HIDROLOGIA APLICADA A GESTÃO AMBIENTAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "234T2345",
+            "56T23456"
+          ],
+          "local": "FUP",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ANDREIA DE ALMEIDA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "GEA0043",
+      "nome": "CARTOGRAFIA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T23456",
+            "246N12"
+          ],
+          "local": "Laboratório de informática do ICH",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "555"
+          ],
+          "professores": [
+            "BRUNO LOFRANO PORTO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "GEA0066",
+      "nome": "TEORIA GEOGRAFICA E DESENVOLVIMENTO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "PAT",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "555"
+          ],
+          "professores": [
+            "PEDRO THOME QUINTAO QUEIROZ"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "GEM0005",
+      "nome": "GENÉTICA E BIOLOGIA MOLECULAR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "IB- H1 02/10",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "SILVIENE FABIANA DE OLIVEIRA",
+            "ROLANDO ANDRE RIOS VILLACIS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "GEM0024",
+      "nome": "FUNDAMENTOS DE GENETICA E EVOLUCAO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "IB- H1 02/10",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "MARIA DE NAZARE KLAUTAU GUIMARAES",
+            "ERINA VITORIO RODRIGUES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "GEM0062",
+      "nome": "BIOLOGIA ESTRUTURAL DOS TECIDOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234",
+            "246T23"
+          ],
+          "local": "IB- H1 11/10",
+          "vagas": 25,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "MONICA PEREIRA GARCIA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0007",
+      "nome": "GEOGRAFIA RURAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "MARIA SOLANGE MELO DE SOUSA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0011",
+      "nome": "INTRODUÇÃO AOS ESTUDOS REGIONAIS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "FERNANDO LUIZ ARAUJO SOBRINHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0016",
+      "nome": "ELEMENTOS BÁSICOS DE GEOGRAFIA BIOLÓGICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "RUTH ELIAS DE PAULA LARANJA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0026",
+      "nome": "GEOGRAFIA HUMANA E ECONÔMICA DO BRASIL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "FERNANDO LUIZ ARAUJO SOBRINHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0047",
+      "nome": "DIDÁTICA PARA O ENSINO DE GEOGRAFIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "MARIA CÉLIA CARDOSO LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0050",
+      "nome": "FUNDAMENTOS BÁSICOS DE GEOMORFOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "ROSELIR DE OLIVEIRA NASCIMENTO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0052",
+      "nome": "CARTOGRAFIA E EDUCAÇÃO 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "RAFAEL RODRIGUES DA FRANCA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0054",
+      "nome": "GEOMORFOLOGIA DAS ÁREAS INTERTROPICAIS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "ROSELIR DE OLIVEIRA NASCIMENTO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0055",
+      "nome": "FUNDAMENTO E DESENVOLVIMENTO DA APRENDIZAGEM",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "MARIA CÉLIA CARDOSO LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0057",
+      "nome": "GEOGRAFIA REGIONAL DO BRASIL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "MARIA SOLANGE MELO DE SOUSA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0059",
+      "nome": "FUNDAMENTOS BÁSICOS DE FITOGEOGRAFIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "RUTH ELIAS DE PAULA LARANJA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0060",
+      "nome": "BASES FÍSICAS DO ESPAÇO BRASILEIRO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "RAFAEL RODRIGUES DA FRANCA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IDA0405",
+      "nome": "INTRODUÇÃO À APRENDIZAGEM EAD",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "485"
+          ],
+          "professores": [
+            "THERESE HOFMANN GATTI RODRIGUES DA COSTA",
+            "ANDIARA RUAS SIMAO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IDA0417",
+      "nome": "PRÁTICAS DE ARTES VISUAIS - TRÂNSITOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "485"
+          ],
+          "professores": [
+            "ATILA RIBEIRO DE SOUSA REGIANI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IFD0175",
+      "nome": "FISICA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "A definir",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "524"
+          ],
+          "professores": [
+            "LEANDER EDWARD MICHELS BRITO MIRANDA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IFD0177",
+      "nome": "FISICA 2 EXPERIMENTAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "Laboratório de Física 2 Experimental",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "524"
+          ],
+          "professores": [
+            "LEANDER EDWARD MICHELS BRITO MIRANDA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IGD0201",
+      "nome": "MÉTODOS POTENCIAIS, RADIOMÉTRICOS E ELETROMAGNÉTICOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M34",
+            "2T23"
+          ],
+          "local": "LABGEO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "533"
+          ],
+          "professores": [
+            "ROBERTA MARY VIDOTTI",
+            "MONICA GIANNOCCARO VON HUELSEN"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IGD0203",
+      "nome": "GEOLOGIA SEDIMENTAR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234M34",
+            "234T23"
+          ],
+          "local": "Sala LMI",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "533"
+          ],
+          "professores": [
+            "LUIZ SATURNINO DE ANDRADE",
+            "ADRIANO DOMINGOS DOS REIS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IGD0205",
+      "nome": "ESTÁGIO EM GEOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T2345",
+            "23N123"
+          ],
+          "local": "TURMALINA",
+          "vagas": 10,
+          "matriculados": 0,
+          "unidades": [
+            "533"
+          ],
+          "professores": [
+            "TATI DE ALMEIDA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ILD0085",
+      "nome": "LABORATÓRIO DE LEITURA E CRIAÇÃO LITERÁRIA PARA O ENSINO FUNDAMENTAL E MÉDIO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 90,
+          "matriculados": 0,
+          "unidades": [
+            "567"
+          ],
+          "professores": [
+            "PAULO HENRIQUE PEREIRA SILVA DE FELIPE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IQD0103",
+      "nome": "EQUILÍBRIO E CINÉTICA QUÍMICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3456M345"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "610"
+          ],
+          "professores": [
+            "ELAINE ROSE MAIA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IQD0131",
+      "nome": "QUIMICA ORGANICA PARA CIENCIAS BIOLOGICAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "Local a definir - BSAS",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "610"
+          ],
+          "professores": [
+            "MARIA CAROLINA BEZERRA DI MEDEIROS LEAL"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IQD0165",
+      "nome": "A EXPERIMENTAÇÃO NO ENSINO DE QUÍMICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "34T234"
+          ],
+          "local": "IQD BT 17/3",
+          "vagas": 25,
+          "matriculados": 0,
+          "unidades": [
+            "610"
+          ],
+          "professores": [
+            "CAROLINA SANTOS BONFIM"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "JOR0006",
+      "nome": "JORNALISMO EM RÁDIO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345M1234"
+          ],
+          "local": "FAC",
+          "vagas": 28,
+          "matriculados": 0,
+          "unidades": [
+            "352"
+          ],
+          "professores": [
+            "ANDERSON GOMES PAES BARRETTO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "LET0479",
+      "nome": "INGLÊS: PROJETO FINAL DE CURSO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2345T6",
+            "2345N123"
+          ],
+          "local": "A definir",
+          "vagas": 1,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "2345T6",
+                "2345N123"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "574"
+          ],
+          "professores": [
+            "JULIA BRAGA NEVES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "LET0792",
+      "nome": "LÍNGUA FRANCESA 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345M1234"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 20,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "345M1234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "574"
+          ],
+          "professores": [
+            "ANNE LOUISE DIAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0499",
+      "nome": "PRÁTICA DE CONJUNTO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M34"
+          ],
+          "local": "Estúdio",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0503",
+      "nome": "PRÁTICA DE CONJUNTO 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M34"
+          ],
+          "local": "Estúdio",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0506",
+      "nome": "PRÁTICA DE CONJUNTO 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M34"
+          ],
+          "local": "Estúdio",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0509",
+      "nome": "PRÁTICA DE CONJUNTO 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M34"
+          ],
+          "local": "Estúdio",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0733",
+      "nome": "INSTRUMENTO PRINCIPAL CANTO POPULAR 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T23"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0749",
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T45"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 10,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0750",
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T45"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 7,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0773",
+      "nome": "INSTRUMENTO PRINCIPAL CANTO POPULAR 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T23"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 10,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0783",
+      "nome": "INSTRUMENTO PRINCIPAL CANTO POPULAR 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T23"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 3,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0802",
+      "nome": "INSTRUMENTO PRINCIPAL CANTO POPULAR 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T23"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 2,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0813",
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T45"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0814",
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T45"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 2,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0815",
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 5",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T45"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 2,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0816",
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 6",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T45"
+          ],
+          "local": "Samambaia (SG4) Sala AT 17/12",
+          "vagas": 2,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "NUT0005",
+      "nome": "INTEGRADORA 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345M12345"
+          ],
+          "local": "a definir",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "424"
+          ],
+          "professores": [
+            "LUCIANA NUNES MOSCA FIORELLI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "NUT0067",
+      "nome": "GASTRONOMIA E NUTRIÇÃO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "23456T23"
+          ],
+          "local": "A definir",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "424"
+          ],
+          "professores": [
+            "MARIA CAROLINA MESQUITA DOS SANTOS",
+            "RAQUEL BRAZ ASSUNCAO BOTELHO",
+            "PRISCILA FARAGE DE GOUVEIA",
+            "RENATA PUPPIN ZANDONADI MAGALHAES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "NUT0096",
+      "nome": "TÓPICOS EM ALIMENTOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M34",
+            "234567T2345"
+          ],
+          "local": "a definir",
+          "vagas": 10,
+          "matriculados": 0,
+          "unidades": [
+            "424"
+          ],
+          "professores": [
+            "MARIA CAROLINA MESQUITA DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ODT0260",
+      "nome": "ODONTOLOGIA HOSPITALAR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "427"
+          ],
+          "professores": [
+            "PAULO TADEU DE SOUZA FIGUEIREDO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PCL0002",
+      "nome": "INTERVENÇÕES PSICOSSOCIAIS COM CRIANÇAS E ADOLESCENTES",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "a definir",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "SILVIA RENATA MAGALHAES LORDELLO BORBA SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PCL0011",
+      "nome": "TÓPICOS EM PSICOLOGIA CLÍNICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "LARISSA POLEJACK BRAMBATTI"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "SILVIA RENATA MAGALHAES LORDELLO BORBA SANTOS"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "235M1234"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "SERGIO EDUARDO SILVA DE OLIVEIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PCL0015",
+      "nome": "PSICOLOGIA DA PERSONALIDADE 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234T2345"
+          ],
+          "local": "a definir",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "VALESKA MARIA ZANELLO DE LOYOLA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "2345M123"
+          ],
+          "local": "a definir",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "ELIANA RIGOTTO LAZZARINI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PCL0023",
+      "nome": "PSICOPATOLOGIA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M2345"
+          ],
+          "local": "a definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "ADERSON LUIZ COSTA JUNIOR"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PCL0039",
+      "nome": "FUNDAMENTOS E TÉCNICAS DE DINÂMICA DE GRUPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234T2345"
+          ],
+          "local": "a definir",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "MARIA INES GANDOLFO CONCEICAO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PCL0073",
+      "nome": "TOPICOS EM PSICOLOGIA DA SAUDE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "LARISSA POLEJACK BRAMBATTI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PCL0103",
+      "nome": "PSICOLOGIA PEDIÁTRICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "a definir",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "ANA CARLA LIMA RIBEIRO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PED0007",
+      "nome": "DESENVOLVIMENTO, APRENDIZAGEM E INTERAÇÕES VIRTUAIS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "a definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "LARISSA MEDEIROS MARINHO DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "POL0013",
+      "nome": "TEORIA POLÍTICA CONTEMPORÂNEA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "a designar",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "668"
+          ],
+          "professores": [
+            "PABLO HOLMES CHAVES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "POL0030",
+      "nome": "ANÁLISE POLÍTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "a designar",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "668"
+          ],
+          "professores": [
+            "FREDERICO BERTHOLINI SANTOS RODRIGUES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "SER0062",
+      "nome": "TÓPICOS ESPECIAIS EM SERVIÇO SOCIAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345N1234",
+            "6N1"
+          ],
+          "local": "A definir",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "563"
+          ],
+          "professores": [
+            "LUCAS BRITO DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "SER0068",
+      "nome": "INFÂNCIA, ADOLESCÊNCIA E CIDADANIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345M1234"
+          ],
+          "local": "A definir",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "563"
+          ],
+          "professores": [
+            "EDIANE PEREIRA SANTANA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "SER0074",
+      "nome": "POLÍTICA SOCIAL - TRABALHO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345T2345"
+          ],
+          "local": "A definir",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "563"
+          ],
+          "professores": [
+            "LUCAS TENORIO SOARES CARVALHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ZOO0002",
+      "nome": "TÓPICOS EM ZOOLOGIA 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "23456T2345"
+          ],
+          "local": "IB HT 07/08",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "CECILIA WAICHERT MONTEIRO",
+            "FERNANDA VIEIRA DA COSTA",
+            "ANTONIO JOSE CAMILLO DE AGUIAR"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "23456M1234",
+            "23456T2345"
+          ],
+          "local": "IB H1 01/07",
+          "vagas": 18,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "GUILHERME HENRIQUE SILVA DE FREITAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ZOO0008",
+      "nome": "BIOLOGIA DOS MAMÍFEROS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234567M1234",
+            "234567T2345"
+          ],
+          "local": "FAL - Fazenda Água Limpa",
+          "vagas": 10,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "LUDMILLA MOURA DE SOUZA AGUIAR"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ZOO0021",
+      "nome": "ECOLOGIA DE CAMPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "23456T2345"
+          ],
+          "local": "IB HT 07/08",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "PAULO CESAR MOTTA",
+            "MIGUEL ANGELO MARINI",
+            "ANTONIO JOSE CAMILLO DE AGUIAR"
+          ]
+        }
+      ]
+    }
+  ]
+}

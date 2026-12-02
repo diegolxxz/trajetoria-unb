@@ -37,7 +37,7 @@ const GradeArquivos = (() => {
                 falhar();
             return { nome: texto(p.nome, 300), cargaHoraria: p.cargaHoraria };
         });
-        return {
+        const resultado = {
             numero: texto(v.numero, 40),
             horarios: textos(v.horarios, 100, 200),
             professores,
@@ -46,12 +46,29 @@ const GradeArquivos = (() => {
             matriculados: v.matriculados,
             unidades: textos(v.unidades, 100, 300),
         };
+        if (v.horariosPeriodos !== undefined) {
+            const periodos = lista(v.horariosPeriodos, 50).map((bloco) => {
+                if (!objeto(bloco)) falhar();
+                const horariosBloco = textos(bloco.horarios, 100, 200);
+                if (!horariosBloco.length) falhar();
+                if ((bloco.inicio === null) !== (bloco.fim === null)) falhar();
+                if (bloco.inicio !== null) {
+                    const inicio = data(bloco.inicio);
+                    const fim = data(bloco.fim);
+                    if (fim < inicio) falhar();
+                }
+                return { horarios: horariosBloco, inicio: bloco.inicio, fim: bloco.fim };
+            });
+            if (!periodos.length) falhar();
+            resultado.horariosPeriodos = periodos;
+        }
+        return resultado;
     }
     function normalizarPlano(p) {
         if (!objeto(p)) falhar();
         const id = texto(p.id, 100);
         const nome = texto(p.nome);
-        if (typeof p.semestre !== 'string' || !/^\d{4}\.[12]$/.test(p.semestre)) falhar();
+        if (typeof p.semestre !== 'string' || !/^\d{4}\.[1-4]$/.test(p.semestre)) falhar();
         const codigos = new Set();
         const disciplinas = lista(p.disciplinas, 20).map((d) => {
             if (!objeto(d) || typeof d.obrigatoria !== 'boolean') falhar();
@@ -171,41 +188,62 @@ const GradeArquivos = (() => {
             'END:STANDARD',
             'END:VTIMEZONE',
         ];
-        const ate = stamp(new Date(fim.getTime() + 86400000 + 3 * 3600000 - 1000));
         const agora = stamp(new Date());
         for (const selecionada of p.selecionadas) {
-            const parse = calculos.parseHorario(selecionada.turma.horarios);
-            if (!parse.valido) throw new Error('Horário inválido: não é possível exportar o calendário.');
-            const intervalos = [];
-            for (const bloco of parse.blocos) {
-                const ultimo = intervalos.at(-1);
-                if (ultimo && ultimo.dia === bloco.dia && ultimo.fim === bloco.inicio) ultimo.fim = bloco.fim;
-                else intervalos.push({ ...bloco });
-            }
-            for (const bloco of intervalos) {
-                const primeiro = new Date(inicio);
-                primeiro.setUTCDate(primeiro.getUTCDate() + ((bloco.dia - 1 - primeiro.getUTCDay() + 7) % 7));
-                if (primeiro > fim) continue;
-                const uid =
-                    [p.id, selecionada.codigo, selecionada.turma.numero, bloco.dia, bloco.inicio, bloco.fim]
-                        .map((v) => encodeURIComponent(v))
-                        .join('-') + '@trajetoria.unb';
-                linhas.push(
-                    'BEGIN:VEVENT',
-                    'UID:' + uid,
-                    'DTSTAMP:' + agora,
-                    'DTSTART;TZID=America/Sao_Paulo:' + diaCompacto(primeiro) + 'T' + hora(bloco.inicio),
-                    'DTEND;TZID=America/Sao_Paulo:' + diaCompacto(primeiro) + 'T' + hora(bloco.fim),
-                    'RRULE:FREQ=WEEKLY;UNTIL=' + ate,
-                    'SUMMARY:' +
-                        escapar(selecionada.codigo + ' — ' + selecionada.nome + ' — Turma ' + selecionada.turma.numero),
-                    'LOCATION:' + escapar(selecionada.turma.local ?? ''),
-                    'DESCRIPTION:' +
-                        escapar(
-                            selecionada.turma.professores.map((p) => (typeof p === 'string' ? p : p.nome)).join(', '),
-                        ),
-                    'END:VEVENT',
-                );
+            const listaPeriodos = selecionada.turma.horariosPeriodos?.length
+                ? selecionada.turma.horariosPeriodos
+                : [{ horarios: selecionada.turma.horarios, inicio: null, fim: null }];
+            for (const faixa of listaPeriodos) {
+                const parse = calculos.parseHorario(faixa.horarios);
+                if (!parse.valido) throw new Error('Horário inválido: não é possível exportar o calendário.');
+                const evInicio =
+                    faixa.inicio !== null ? new Date(Math.max(inicio.getTime(), data(faixa.inicio).getTime())) : inicio;
+                const evFim = faixa.fim !== null ? new Date(Math.min(fim.getTime(), data(faixa.fim).getTime())) : fim;
+                if (evInicio > evFim) continue;
+                const ateFaixa = stamp(new Date(evFim.getTime() + 86400000 + 3 * 3600000 - 1000));
+                const intervalos = [];
+                for (const bloco of parse.blocos) {
+                    const ultimo = intervalos.at(-1);
+                    if (ultimo && ultimo.dia === bloco.dia && ultimo.fim === bloco.inicio) ultimo.fim = bloco.fim;
+                    else intervalos.push({ ...bloco });
+                }
+                for (const bloco of intervalos) {
+                    const primeiro = new Date(evInicio);
+                    primeiro.setUTCDate(primeiro.getUTCDate() + ((bloco.dia - 1 - primeiro.getUTCDay() + 7) % 7));
+                    if (primeiro > evFim) continue;
+                    const partesUid = [
+                        p.id,
+                        selecionada.codigo,
+                        selecionada.turma.numero,
+                        bloco.dia,
+                        bloco.inicio,
+                        bloco.fim,
+                    ];
+                    if (selecionada.turma.horariosPeriodos?.length) {
+                        partesUid.push(diaCompacto(evInicio), diaCompacto(evFim));
+                    }
+                    const uid = partesUid.map((v) => encodeURIComponent(v)).join('-') + '@trajetoria.unb';
+                    linhas.push(
+                        'BEGIN:VEVENT',
+                        'UID:' + uid,
+                        'DTSTAMP:' + agora,
+                        'DTSTART;TZID=America/Sao_Paulo:' + diaCompacto(primeiro) + 'T' + hora(bloco.inicio),
+                        'DTEND;TZID=America/Sao_Paulo:' + diaCompacto(primeiro) + 'T' + hora(bloco.fim),
+                        'RRULE:FREQ=WEEKLY;UNTIL=' + ateFaixa,
+                        'SUMMARY:' +
+                            escapar(
+                                selecionada.codigo + ' — ' + selecionada.nome + ' — Turma ' + selecionada.turma.numero,
+                            ),
+                        'LOCATION:' + escapar(selecionada.turma.local ?? ''),
+                        'DESCRIPTION:' +
+                            escapar(
+                                selecionada.turma.professores
+                                    .map((p) => (typeof p === 'string' ? p : p.nome))
+                                    .join(', '),
+                            ),
+                        'END:VEVENT',
+                    );
+                }
             }
         }
         linhas.push('END:VCALENDAR');

@@ -106,30 +106,35 @@ test('Turmas filters catalog and rejects invalid changes', async () => {
         null,
         {},
         { semestre: null, arquivo: null },
-        { semestre: '2026.3', arquivo: 'bad.json' },
+        { semestre: '2026.5', arquivo: 'bad.json' },
         { semestre: '2026.1', arquivo: '../bad.json' },
         { semestre: '2026.1', arquivo: 'bad.json?x' },
+        { semestre: '2026.4', arquivo: '2026-4.json' },
         { semestre: '2026.2', arquivo: '2026-2.json' },
         { semestre: '2027.1', arquivo: '2027-1.json' },
     ]);
     const select = document.getElementById('semestreTurmas');
     assert.deepEqual(
         [...select.options].map((o) => o.value),
-        ['2026-2.json', '2027-1.json'],
+        ['2026-4.json', '2026-2.json', '2027-1.json'],
+    );
+    assert.deepEqual(
+        [...select.options].map((o) => o.textContent),
+        ['Verão 2026.4', 'Semestre 2026.2', 'Semestre 2027.1'],
     );
     const total = requisicoes.length;
     for (const valor of ['', 'null', 'missing.json']) {
         select.value = valor;
         select.dispatchEvent(new Event('change'));
         await new Promise((resolve) => setImmediate(resolve));
-        assert.equal(select.value, '2026-2.json');
+        assert.equal(select.value, '2026-4.json');
         assert.equal(requisicoes.length, total);
     }
-    select.value = '2027-1.json';
+    select.value = '2026-2.json';
     select.dispatchEvent(new Event('change'));
     await new Promise((resolve) => setImmediate(resolve));
-    assert.equal(select.value, '2027-1.json');
-    assert.ok(requisicoes.at(-1).endsWith('/2027-1.json'));
+    assert.equal(select.value, '2026-2.json');
+    assert.ok(requisicoes.at(-1).endsWith('/2026-2.json'));
 });
 
 test('Turmas disables selection without valid entries', async () => {
@@ -379,4 +384,59 @@ test('filtro de departamentos ignora acentos, aceita siglas/abreviações e perm
     assert.equal(input.value, '');
     assert.equal(limpar.hidden, true);
     assert.equal(codigosVisiveis().length, 9);
+});
+
+test('consulta exibe datas por bloco e sinaliza horarios que variam por semana', async () => {
+    const root = path.join(__dirname, '../public');
+    const { document, Event } = parseHTML(fs.readFileSync(path.join(root, 'turmas/index.html'), 'utf8'));
+    const dados = {
+        'index.json': {
+            semestres: [{ semestre: '2026.4', arquivo: '2026-4.json', atualizadoEm: '2026-12-02T00:00:00Z' }],
+        },
+        'unidades.json': { unidades: { 650: 'CEAM' } },
+        'componentes.json': { componentes: {} },
+        '2026-4.json': {
+            disciplinas: [
+                {
+                    codigo: 'CEM0142',
+                    nome: 'FUTMANOBOL',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['PROF A'],
+                            horarios: ['2T56', '7N12'],
+                            horariosPeriodos: [
+                                { horarios: ['2T56'], inicio: '2027-01-11', fim: '2027-02-12' },
+                                { horarios: ['2T56', '7N12'], inicio: '2027-02-13', fim: '2027-02-17' },
+                            ],
+                            local: 'A definir',
+                            vagas: 75,
+                            matriculados: 0,
+                            unidades: ['650'],
+                        },
+                    ],
+                },
+            ],
+        },
+    };
+    const context = vm.createContext({
+        document,
+        URL,
+        location: { href: 'https://exemplo.test/turmas/' },
+        localStorage: { getItem: () => null },
+        IntersectionObserver: class {
+            observe() {}
+            disconnect() {}
+        },
+        fetch: async (url) => ({ ok: true, json: async () => dados[url.pathname.split('/').at(-1)] }),
+    });
+    for (const file of ['common.js', 'turmas.js'])
+        vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    const textoHorario = document.querySelector('.turma-oferta-horario')?.textContent;
+    assert.match(textoHorario, /^Varia por semana:/);
+    assert.match(textoHorario, /11\/01\/2027–12\/02\/2027/);
+    assert.match(textoHorario, /13\/02\/2027–17\/02\/2027/);
 });

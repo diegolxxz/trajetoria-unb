@@ -12,6 +12,7 @@ from scripts.scrapers.coletar_turmas import (
     parse_results,
     parse_units,
     payload,
+    published_unit_ids,
     is_postgraduate,
     update_units,
     collect_catalog,
@@ -40,10 +41,25 @@ def test_parse_classroom_preserves_source_values():
         "numero": "01",
         "professores": [{"nome": "ANA", "cargaHoraria": 30}, {"nome": "JOÃO", "cargaHoraria": 30}],
         "horarios": ["24M12"],
+        "horariosPeriodos": [{"horarios": ["24M12"], "inicio": "2026-08-10", "fim": "2026-12-14"}],
         "local": "ICC - SALA 01",
         "vagas": 0,
         "matriculados": None,
     }
+
+
+def test_parse_classroom_splits_comma_separated_date_ranges():
+    html = soup("""<table class="listagem">
+    <tr class="agrupador"><td><span class="tituloDisciplina">CEM0142 - FUTMANOBOL</span></td></tr>
+    <tr class="linhaPar"><td>01</td><td>2026.4</td><td>ANA (30h)</td>
+    <td>2T56 7T123456 2N1234 (11/01/2027 - 12/02/2027), 2T56 7T123456 2N1234 7N12 (13/02/2027 - 17/02/2027)</td>
+    <td></td><td>75</td><td>0</td><td>A definir</td></tr></table>""")
+    _, classroom = parse_results(html, "2026.4")[0]
+    assert classroom["horarios"] == ["2T56", "7T123456", "2N1234", "7N12"]
+    assert classroom["horariosPeriodos"] == [
+        {"horarios": ["2T56", "7T123456", "2N1234"], "inicio": "2027-01-11", "fim": "2027-02-12"},
+        {"horarios": ["2T56", "7T123456", "2N1234", "7N12"], "inicio": "2027-02-13", "fim": "2027-02-17"},
+    ]
 
 
 def test_missing_table_or_wrong_semester_is_not_empty_result():
@@ -120,8 +136,12 @@ def test_unit_selection_uses_complete_catalog_without_network():
     }
     result = update_units("2026.2", catalog)
     assert result["unidades"] == {"1": "DEPARTAMENTO A"}
+    assert result["unidadesColeta"] == ["1"]
     assert result["unidadesPosGraduacao"] == ["3"]
     assert result["unidadesSemTurmas"] == ["2"]
+    preserved = update_units("2026.2", catalog, preserved_unit_ids={"2"})
+    assert preserved["unidades"] == {"1": "DEPARTAMENTO A", "2": "DEPARTAMENTO B"}
+    assert preserved["unidadesColeta"] == ["1"]
     with pytest.raises(ValueError):
         update_units("2027.1", catalog)
 
@@ -158,12 +178,109 @@ def test_alternative_names_for_same_code_are_preserved():
 
 def test_semester_config_validates_value(tmp_path):
     path = tmp_path / "coleta.json"
-    path.write_text('{"semestre":"2026.2"}', encoding="utf-8")
-    assert read_semester(path) == "2026.2"
-    for value in [{}, {"semestre": "2026.3"}, {"semestre": 2026.2}, []]:
+    for valid in ["2026.1", "2026.2", "2026.3", "2026.4"]:
+        path.write_text(json.dumps({"semestre": valid}), encoding="utf-8")
+        assert read_semester(path) == valid
+    for value in [{}, {"semestre": "2026.0"}, {"semestre": "2026.5"}, {"semestre": 2026.2}, []]:
         path.write_text(json.dumps(value), encoding="utf-8")
         with pytest.raises(ValueError):
             read_semester(path)
+
+
+def test_published_unit_ids_and_active_collection_subset(tmp_path):
+    (tmp_path / "index.json").write_text(
+        json.dumps(
+            {
+                "versao": 1,
+                "semestres": [
+                    {"semestre": "2026.4", "arquivo": "2026-4.json"},
+                    {"semestre": "2026.2", "arquivo": "2026-2.json"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "2026-4.json").write_text(
+        json.dumps({"disciplinas": [{"codigo": "CIC0004", "nome": "APC", "turmas": [{"unidades": ["508"]}]}]}),
+        encoding="utf-8",
+    )
+    (tmp_path / "2026-2.json").write_text(
+        json.dumps({"disciplinas": [{"codigo": "MAT0025", "nome": "C1", "turmas": [{"unidades": ["518"]}]}]}),
+        encoding="utf-8",
+    )
+    assert published_unit_ids(tmp_path) == {"508", "518"}
+
+    (tmp_path / "unidades.json").write_text(
+        json.dumps(
+            {
+                "versao": 1,
+                "semestreVerificado": "2026.4",
+                "unidades": {"508": "COMPUTAÇÃO", "518": "MATEMÁTICA"},
+                "unidadesColeta": ["508"],
+            }
+        ),
+        encoding="utf-8",
+    )
+    captured = {}
+
+    def fake_collect(semester, units):
+        captured["semester"] = semester
+        captured["units"] = units
+        return {
+            "atualizadoEm": "2026-12-01T00:00:00+00:00",
+            "semestre": semester,
+            "disciplinas": [{"codigo": "CIC0004", "nome": "APC", "turmas": [{"numero": "01", "unidades": ["508"]}]}],
+        }
+
+    with (
+        patch("scripts.scrapers.coletar_turmas.DATA", tmp_path),
+        patch("scripts.scrapers.coletar_turmas.read_semester", return_value="2026.4"),
+        patch("scripts.scrapers.coletar_turmas.collect", side_effect=fake_collect),
+    ):
+        main(["turmas"])
+
+    assert captured == {"semester": "2026.4", "units": {"508": "COMPUTAÇÃO"}}
+    index = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))
+    assert [item["semestre"] for item in index["semestres"]] == ["2026.4", "2026.2"]
+    assert (tmp_path / "2026-4.json").exists()
+    assert json.loads((tmp_path / "2026-2.json").read_text(encoding="utf-8"))["disciplinas"][0]["codigo"] == "MAT0025"
+
+
+def test_unidades_preserves_current_semester_units_when_subsequent_scrape_fails(tmp_path):
+    (tmp_path / "index.json").write_text(
+        json.dumps({"versao": 1, "semestres": [{"semestre": "2026.4", "arquivo": "2026-4.json"}]}),
+        encoding="utf-8",
+    )
+    (tmp_path / "2026-4.json").write_text(
+        json.dumps({"disciplinas": [{"codigo": "CIC0004", "nome": "APC", "turmas": [{"unidades": ["508"]}]}]}),
+        encoding="utf-8",
+    )
+    (tmp_path / "classroom_code_units.json").write_text(
+        json.dumps(
+            {
+                "source": "sigaa",
+                "generated_at": "2026-12-02",
+                "semesters": ["2026.4"],
+                "units": {"508": "DEPTO COMPUTAÇÃO", "524": "INSTITUTO DE FÍSICA"},
+                "units_without_classes": [508],
+            }
+        ),
+        encoding="utf-8",
+    )
+    with (
+        patch("scripts.scrapers.coletar_turmas.DATA", tmp_path),
+        patch("scripts.scrapers.coletar_turmas.read_semester", return_value="2026.4"),
+    ):
+        main(["unidades"])
+        with (
+            patch("scripts.scrapers.coletar_turmas.collect", side_effect=RuntimeError("Falha de rede")),
+            pytest.raises(SystemExit),
+        ):
+            main(["turmas"])
+
+    unidades = json.loads((tmp_path / "unidades.json").read_text(encoding="utf-8"))
+    assert unidades["unidades"] == {"508": "DEPTO COMPUTAÇÃO", "524": "INSTITUTO DE FÍSICA"}
+    assert unidades["unidadesColeta"] == ["524"]
 
 
 def test_index_preserves_other_semesters_without_duplicates():

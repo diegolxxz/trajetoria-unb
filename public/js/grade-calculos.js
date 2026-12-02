@@ -59,7 +59,156 @@ const GradeCalculos = (() => {
             .replace(/\s+/g, ' ');
     }
 
-    function idTurma(codigo, turma) {
+    const DIA_MS = 86400000;
+
+    function dataUtcMs(iso) {
+        if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+        const ms = Date.parse(`${iso}T00:00:00Z`);
+        return Number.isFinite(ms) ? ms : null;
+    }
+
+    function diaOcorreNoIntervalo(dia, inicioMs, fimMs) {
+        if (inicioMs == null || fimMs == null) return true;
+        if (fimMs < inicioMs) return false;
+        const span = Math.round((fimMs - inicioMs) / DIA_MS);
+        if (span >= 6) return true;
+        const inicioDia = new Date(inicioMs).getUTCDay();
+        const alvo = dia - 1;
+        return (alvo - inicioDia + 7) % 7 <= span;
+    }
+
+    function intervalosConflitam(dia, aInicio, aFim, bInicio, bFim) {
+        if (aInicio == null || aFim == null || bInicio == null || bFim == null) return true;
+        const inicio = Math.max(aInicio, bInicio);
+        const fim = Math.min(aFim, bFim);
+        if (inicio > fim) return false;
+        return diaOcorreNoIntervalo(dia, inicio, fim);
+    }
+
+    function intervalosContiguos(lista) {
+        if (lista.length <= 1) return true;
+        const ordenados = [...lista].sort((a, b) => (a.inicioMs ?? -Infinity) - (b.inicioMs ?? -Infinity));
+        for (let i = 1; i < ordenados.length; i++) {
+            const ant = ordenados[i - 1];
+            const atu = ordenados[i];
+            if (ant.fimMs == null || atu.inicioMs == null) return false;
+            if (atu.inicioMs - ant.fimMs > DIA_MS) return false;
+        }
+        return true;
+    }
+
+    function unirIntervalos(lista) {
+        const validos = lista
+            .filter((iv) => iv.inicioMs != null && iv.fimMs != null)
+            .sort((a, b) => a.inicioMs - b.inicioMs || a.fimMs - b.fimMs);
+        const unidos = [];
+        for (const iv of validos) {
+            const ultimo = unidos.at(-1);
+            if (ultimo && iv.inicioMs <= ultimo.fimMs + DIA_MS) {
+                if (iv.fimMs > ultimo.fimMs) {
+                    ultimo.fim = iv.fim;
+                    ultimo.fimMs = iv.fimMs;
+                }
+            } else {
+                unidos.push({ inicio: iv.inicio, fim: iv.fim, inicioMs: iv.inicioMs, fimMs: iv.fimMs });
+            }
+        }
+        return unidos.map(({ inicio, fim }) => ({ inicio, fim }));
+    }
+
+    function horariosTurma(turma) {
+        const listaPeriodos = Array.isArray(turma?.horariosPeriodos) ? turma.horariosPeriodos : [];
+        if (!listaPeriodos.length) {
+            const parse = parseHorario(turma?.horarios);
+            const faixas = parse.blocos.map((b) => ({
+                ...b,
+                chave: b.dia + b.periodo,
+                inicioData: null,
+                fimData: null,
+                inicioMs: null,
+                fimMs: null,
+            }));
+            return {
+                valido: parse.valido,
+                temDatas: false,
+                variavel: false,
+                faixas,
+                blocos: parse.blocos.map((b) => ({ ...b, parcial: false, periodos: [] })),
+                invalidos: parse.invalidos,
+            };
+        }
+        const invalidos = [];
+        const faixas = [];
+        const porChave = new Map();
+        let algumValido = false;
+        for (let idx = 0; idx < listaPeriodos.length; idx++) {
+            const bloco = listaPeriodos[idx];
+            const parse = parseHorario(bloco?.horarios);
+            if (parse.invalidos.length) invalidos.push(...parse.invalidos);
+            if (!parse.valido) continue;
+            algumValido = true;
+            const inicioData = typeof bloco?.inicio === 'string' ? bloco.inicio : null;
+            const fimData = typeof bloco?.fim === 'string' ? bloco.fim : null;
+            const inicioMs = dataUtcMs(inicioData);
+            const fimMs = dataUtcMs(fimData);
+            for (const b of parse.blocos) {
+                const chave = b.dia + b.periodo;
+                faixas.push({ ...b, chave, inicioData, fimData, inicioMs, fimMs });
+                const entrada = porChave.get(chave) || { ...b, indices: new Set(), intervalos: [] };
+                entrada.indices.add(idx);
+                entrada.intervalos.push({ inicio: inicioData, fim: fimData, inicioMs, fimMs });
+                porChave.set(chave, entrada);
+            }
+        }
+        const valido = algumValido && invalidos.length === 0 && faixas.length > 0;
+        const blocos = [...porChave.values()]
+            .sort((a, b) => a.dia - b.dia || a.inicio - b.inicio)
+            .map(({ indices, intervalos, ...b }) => {
+                const cobreTodos =
+                    listaPeriodos.length === 1 ||
+                    (indices.size === listaPeriodos.length && intervalosContiguos(intervalos));
+                return { ...b, parcial: !cobreTodos, periodos: unirIntervalos(intervalos) };
+            });
+        const variavel = listaPeriodos.length > 1 && blocos.some((b) => b.parcial);
+        return {
+            valido,
+            temDatas: faixas.some((f) => f.inicioMs != null && f.fimMs != null),
+            variavel,
+            faixas,
+            blocos,
+            invalidos,
+        };
+    }
+
+    function faixasConflitam(faixasA, faixasB) {
+        const mapaA = new Map();
+        for (const f of faixasA) {
+            let lista = mapaA.get(f.chave);
+            if (!lista) {
+                lista = [];
+                mapaA.set(f.chave, lista);
+            }
+            lista.push(f);
+        }
+        for (const fb of faixasB) {
+            const listaA = mapaA.get(fb.chave);
+            if (!listaA) continue;
+            for (const fa of listaA) {
+                if (intervalosConflitam(fb.dia, fa.inicioMs, fa.fimMs, fb.inicioMs, fb.fimMs)) return true;
+            }
+        }
+        return false;
+    }
+
+    function turmasConflitam(turmaA, turmaB) {
+        return faixasConflitam(horariosTurma(turmaA).faixas, horariosTurma(turmaB).faixas);
+    }
+
+    function horarioVariavel(turma) {
+        return horariosTurma(turma).variavel;
+    }
+
+    function idTurmaBase(codigo, turma) {
         const ordenar = (valores) => (Array.isArray(valores) ? valores : [valores]).map(normalizar).sort();
         return JSON.stringify([
             normalizar(codigo),
@@ -68,6 +217,20 @@ const GradeCalculos = (() => {
             ordenar((turma.professores || []).map((professor) => professor?.nome ?? professor)),
             normalizar(turma.local),
         ]);
+    }
+
+    function idTurma(codigo, turma) {
+        const ordenar = (valores) => (Array.isArray(valores) ? valores : [valores]).map(normalizar).sort();
+        if (!Array.isArray(turma?.horariosPeriodos) || !turma.horariosPeriodos.length) {
+            return idTurmaBase(codigo, turma);
+        }
+        const base = JSON.parse(idTurmaBase(codigo, turma));
+        base.push(
+            turma.horariosPeriodos
+                .map((bloco) => [normalizar(bloco?.inicio), normalizar(bloco?.fim), ordenar(bloco?.horarios || [])])
+                .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
+        );
+        return JSON.stringify(base);
     }
 
     function gerarCombinacoes(pedidos, opcoes = {}) {
@@ -90,6 +253,10 @@ const GradeCalculos = (() => {
         const combinacoes = [];
         const escolhidas = [];
         const ocupados = new Set();
+        const faixasEscolhidas = [];
+        const usaDatas = grupos.some((p) =>
+            p.turmas.some((t) => Array.isArray(t?.horariosPeriodos) && t.horariosPeriodos.length > 0),
+        );
         let explorados = 0;
         let truncado = false;
 
@@ -110,15 +277,24 @@ const GradeCalculos = (() => {
                     visitar(indice + 1);
                 } else {
                     const turma = pedido.turmas[i];
-                    const horario = parseHorario(turma?.horarios);
+                    const horario = horariosTurma(turma);
                     if (!horario.valido) continue;
-                    const chaves = horario.blocos.map((b) => b.dia + b.periodo);
-                    if (chaves.some((chave) => ocupados.has(chave))) continue;
-                    chaves.forEach((chave) => ocupados.add(chave));
-                    escolhidas.push({ codigo: pedido.codigo, turma });
-                    visitar(indice + 1);
-                    escolhidas.pop();
-                    chaves.forEach((chave) => ocupados.delete(chave));
+                    if (usaDatas) {
+                        if (faixasEscolhidas.some((f) => faixasConflitam(horario.faixas, f))) continue;
+                        faixasEscolhidas.push(horario.faixas);
+                        escolhidas.push({ codigo: pedido.codigo, turma });
+                        visitar(indice + 1);
+                        escolhidas.pop();
+                        faixasEscolhidas.pop();
+                    } else {
+                        const chaves = horario.blocos.map((b) => b.dia + b.periodo);
+                        if (chaves.some((chave) => ocupados.has(chave))) continue;
+                        chaves.forEach((chave) => ocupados.add(chave));
+                        escolhidas.push({ codigo: pedido.codigo, turma });
+                        visitar(indice + 1);
+                        escolhidas.pop();
+                        chaves.forEach((chave) => ocupados.delete(chave));
+                    }
                 }
                 if (truncado) return;
             }
@@ -156,7 +332,7 @@ const GradeCalculos = (() => {
         let somaInicio = 0;
         let totalBlocos = 0;
         for (const item of grupo) {
-            const horario = parseHorario(item.turmas[0]?.horarios);
+            const horario = horariosTurma(item.turmas[0]);
             for (const b of horario.blocos) {
                 const idx = indicePorPeriodo.get(b.periodo) ?? -1;
                 if (!blocosPorDia.has(b.dia)) blocosPorDia.set(b.dia, new Set());
@@ -228,6 +404,7 @@ const GradeCalculos = (() => {
         const exigirObrigatorias = Boolean(opcoes.exigirObrigatorias);
         let truncado = false;
         let horarioDesconhecido = false;
+        let usaDatas = false;
         function consumir() {
             if (orcamento.explorados >= orcamento.maxNos) {
                 truncado = true;
@@ -245,16 +422,28 @@ const GradeCalculos = (() => {
             for (let i = 0; i < quantidade; i++) {
                 if (!consumir()) break;
                 const turma = pedido.turmas[i];
-                const horario = parseHorario(turma?.horarios);
+                const horario = horariosTurma(turma);
                 if (!horario.valido) {
                     horarioDesconhecido = true;
                     continue;
                 }
                 if (turnosPermitidos && horario.blocos.some((b) => !turnosPermitidos.has(b.periodo[0]))) continue;
                 if (diasBloqueados && horario.blocos.some((b) => diasBloqueados.has(b.dia))) continue;
+                if (horario.temDatas) usaDatas = true;
                 const chaves = horario.blocos.map((b) => b.dia + b.periodo);
-                const chave = chaves.join(',');
-                if (!horarios.has(chave)) horarios.set(chave, { chaves, chavesSet: new Set(chaves), turmas: [] });
+                const chave = horario.temDatas
+                    ? horario.faixas
+                          .map((f) => `${f.chave}@${f.inicioData ?? ''}-${f.fimData ?? ''}`)
+                          .sort()
+                          .join(',')
+                    : chaves.join(',');
+                if (!horarios.has(chave))
+                    horarios.set(chave, {
+                        chaves,
+                        chavesSet: new Set(chaves),
+                        faixas: horario.faixas,
+                        turmas: [],
+                    });
                 horarios.get(chave).turmas.push(turma);
             }
             return { ...pedido, ordem, horarios: [...horarios.values()] };
@@ -267,6 +456,22 @@ const GradeCalculos = (() => {
         const extraLista = preparados.filter((p) => !p.obrigatoria && p.horarios.length > 0);
         const totalObrigPedidos = preparados.filter((p) => p.obrigatoria).length;
         const totalExtraPedidos = preparados.length - totalObrigPedidos;
+
+        const faixasEscolhidas = [];
+        const conflitaAtual = (h) =>
+            usaDatas
+                ? faixasEscolhidas.some((faixas) => faixasConflitam(h.faixas, faixas))
+                : h.chaves.some((chave) => ocupados.has(chave));
+        const conflitamEntreSi = (a, b) =>
+            usaDatas ? faixasConflitam(a.faixas, b.faixas) : a.chaves.some((c) => b.chavesSet.has(c));
+        const ocupar = (h) => {
+            if (usaDatas) faixasEscolhidas.push(h.faixas);
+            else h.chaves.forEach((chave) => ocupados.add(chave));
+        };
+        const desocupar = (h) => {
+            if (usaDatas) faixasEscolhidas.pop();
+            else h.chaves.forEach((chave) => ocupados.delete(chave));
+        };
 
         const registrarGrupo = () => {
             grupos.push(
@@ -288,12 +493,12 @@ const GradeCalculos = (() => {
                 }
                 if (!consumir()) return;
                 const horario = pedido.horarios[i];
-                if (horario.chaves.some((chave) => ocupados.has(chave))) continue;
-                horario.chaves.forEach((chave) => ocupados.add(chave));
+                if (conflitaAtual(horario)) continue;
+                ocupar(horario);
                 escolhas.push({ codigo: pedido.codigo, ordem: pedido.ordem, turmas: horario.turmas });
                 visitarTodas(lista, indice + 1);
                 escolhas.pop();
-                horario.chaves.forEach((chave) => ocupados.delete(chave));
+                desocupar(horario);
                 if (orcamento.explorados >= orcamento.maxNos || grupos.length >= limiteBusca) {
                     if (i + 1 < quantidade) truncado = true;
                     if (truncado) return;
@@ -306,8 +511,8 @@ const GradeCalculos = (() => {
                 let conflitaComFuturo = false;
                 for (let k = extraIdx + 1; k < extraLista.length && !conflitaComFuturo; k++) {
                     for (const hk of extraLista[k].horarios) {
-                        if (hk.chaves.some((c) => ocupados.has(c))) continue;
-                        if (h.chaves.some((c) => hk.chavesSet.has(c))) {
+                        if (conflitaAtual(hk)) continue;
+                        if (conflitamEntreSi(h, hk)) {
                             conflitaComFuturo = true;
                             break;
                         }
@@ -337,7 +542,7 @@ const GradeCalculos = (() => {
             function visitarExtras(indice, chaveSubconjunto) {
                 if (indice === extraLista.length) {
                     for (const omitida of puladasExtras) {
-                        if (omitida.horarios.some((h) => !h.chaves.some((c) => ocupados.has(c)))) return;
+                        if (omitida.horarios.some((h) => !conflitaAtual(h))) return;
                     }
                     if (escolhas.length) {
                         registrarGrupo();
@@ -346,7 +551,7 @@ const GradeCalculos = (() => {
                     return;
                 }
                 const extra = extraLista[indice];
-                const compativeis = extra.horarios.filter((h) => !h.chaves.some((c) => ocupados.has(c)));
+                const compativeis = extra.horarios.filter((h) => !conflitaAtual(h));
                 if (!compativeis.length) {
                     puladasExtras.push(extra);
                     visitarExtras(indice + 1, chaveSubconjunto);
@@ -371,11 +576,11 @@ const GradeCalculos = (() => {
                         puladasExtras.pop();
                     } else {
                         const horario = compativeis[i];
-                        horario.chaves.forEach((chave) => ocupados.add(chave));
+                        ocupar(horario);
                         escolhas.push({ codigo: extra.codigo, ordem: extra.ordem, turmas: horario.turmas });
                         visitarExtras(indice + 1, chaveSubconjunto);
                         escolhas.pop();
-                        horario.chaves.forEach((chave) => ocupados.delete(chave));
+                        desocupar(horario);
                     }
                     if (orcamento.explorados >= orcamento.maxNos || grupos.length >= limiteBusca) {
                         if (i + 1 < totalRamos) truncado = true;
@@ -424,12 +629,12 @@ const GradeCalculos = (() => {
                         visitarLista(indice + 1, escolhidas);
                     } else {
                         const horario = pedido.horarios[i];
-                        if (horario.chaves.some((chave) => ocupados.has(chave))) continue;
-                        horario.chaves.forEach((chave) => ocupados.add(chave));
+                        if (conflitaAtual(horario)) continue;
+                        ocupar(horario);
                         escolhas.push({ codigo: pedido.codigo, ordem: pedido.ordem, turmas: horario.turmas });
                         visitarLista(indice + 1, escolhidas + 1);
                         escolhas.pop();
-                        horario.chaves.forEach((chave) => ocupados.delete(chave));
+                        desocupar(horario);
                     }
                     if (orcamento.explorados >= orcamento.maxNos || grupos.length >= limiteBusca) {
                         if (i + 1 < quantidade) truncado = true;
@@ -611,14 +816,14 @@ const GradeCalculos = (() => {
                     codigo: p.codigo,
                     blocosTurmas: p.turmas
                         .slice(0, 500)
-                        .map((t) => parseHorario(t?.horarios))
+                        .map((t) => horariosTurma(t))
                         .filter(
                             (h) =>
                                 h.valido &&
                                 (!turnosPermitidos || h.blocos.every((b) => turnosPermitidos.has(b.periodo[0]))) &&
                                 (!diasBloqueados || h.blocos.every((b) => !diasBloqueados.has(b.dia))),
                         )
-                        .map((h) => new Set(h.blocos.map((b) => b.dia + b.periodo))),
+                        .map((h) => h.faixas),
                 }));
             }
         }
@@ -630,7 +835,7 @@ const GradeCalculos = (() => {
             }
             const id = idTurma(codigo, candidata.turma);
             if (conflitoObrigatorias) {
-                const horario = parseHorario(candidata.turma.horarios);
+                const horario = horariosTurma(candidata.turma);
                 if (!horario.valido) return { codigo, id, estado: 'desconhecido' };
                 if (
                     (turnosPermitidos && horario.blocos.some((b) => !turnosPermitidos.has(b.periodo[0]))) ||
@@ -638,12 +843,11 @@ const GradeCalculos = (() => {
                 ) {
                     return { codigo, id, estado: 'incompativel' };
                 }
-                const chaves = horario.blocos.map((b) => b.dia + b.periodo);
                 const bloqueada = horariosPorObrig.some(
                     (p) =>
                         p.codigo !== codigo &&
                         p.blocosTurmas.length > 0 &&
-                        p.blocosTurmas.every((ocupado) => chaves.some((chave) => ocupado.has(chave))),
+                        p.blocosTurmas.every((faixasObrig) => faixasConflitam(horario.faixas, faixasObrig)),
                 );
                 return { codigo, id, estado: bloqueada ? 'incompativel' : 'compativel' };
             }
@@ -672,8 +876,12 @@ const GradeCalculos = (() => {
 
     return {
         parseHorario,
+        horariosTurma,
+        horarioVariavel,
         haConflito,
+        turmasConflitam,
         idTurma,
+        idTurmaBase,
         gerarCombinacoes,
         gerarGrades,
         compatibilidades,

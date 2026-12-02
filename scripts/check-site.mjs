@@ -177,7 +177,7 @@ const complete = await json('data/turmas/classroom_code_units.json');
 const completeIds = new Set(Object.keys(complete.units));
 check(completeIds.size > 0, 'Cadastro completo vazio.');
 check(
-  complete.semesters.length === 1 && /^20\d{2}\.[12]$/.test(complete.semesters[0]),
+  complete.semesters.length === 1 && /^20\d{2}\.[1-4]$/.test(complete.semesters[0]),
   'Semestre do cadastro completo inválido.',
 );
 const emptyUnits = new Set(complete.units_without_classes.map(String));
@@ -191,10 +191,19 @@ for (const ids of Object.values(complete.prefixes)) {
     'Prefixo associado a unidade inválida ou sem turmas.',
   );
 }
-const units = (await json('data/turmas/unidades.json')).unidades;
+const unitsCatalog = await json('data/turmas/unidades.json');
+const units = unitsCatalog.unidades;
 check(Object.keys(units).length > 0, 'Cadastro de unidades vazio.');
 for (const [id, name] of Object.entries(units)) {
   check(/^[1-9]\d*$/.test(id) && typeof name === 'string' && name.trim(), `Unidade inválida: ${id}`);
+}
+if (unitsCatalog.unidadesColeta !== undefined) {
+  check(
+    Array.isArray(unitsCatalog.unidadesColeta) &&
+      unitsCatalog.unidadesColeta.length > 0 &&
+      unitsCatalog.unidadesColeta.every((id) => Object.hasOwn(units, String(id))),
+    'Seleção unidadesColeta inválida ou com ID ausente em unidades.',
+  );
 }
 if (files.has('data/turmas/index.json')) {
   const catalog = await json('data/turmas/index.json');
@@ -203,7 +212,7 @@ if (files.has('data/turmas/index.json')) {
     check(!semesters.has(entry.semestre), `Semestre duplicado: ${entry.semestre}`);
     semesters.add(entry.semestre);
     const expectedFile = `${entry.semestre.replace('.', '-')}.json`;
-    assert(/^20\d{2}\.[12]$/.test(entry.semestre) && entry.arquivo === expectedFile, 'Arquivo de semestre inválido.');
+    assert(/^20\d{2}\.[1-4]$/.test(entry.semestre) && entry.arquivo === expectedFile, 'Arquivo de semestre inválido.');
     const data = await json(`data/turmas/${entry.arquivo}`);
     check(Array.isArray(data.disciplinas), `${entry.arquivo}: disciplinas ausentes.`);
     check(data.disciplinas.length === entry.disciplinas, `${entry.arquivo}: contagem de disciplinas incorreta.`);
@@ -222,6 +231,10 @@ if (files.has('data/turmas/index.json')) {
           `${subject.codigo}: unidade inválida.`,
         );
         check(
+          classroom.unidades.every((id) => Object.hasOwn(units, String(id))),
+          `${entry.arquivo} ${subject.codigo}: unidade ausente em unidades.json.`,
+        );
+        check(
           Array.isArray(classroom.professores) &&
             classroom.professores.every((name) => typeof name === 'string' && name.trim()),
           `${subject.codigo}: professores inválidos.`,
@@ -230,6 +243,31 @@ if (files.has('data/turmas/index.json')) {
           check(
             classroom[key] === null || (Number.isInteger(classroom[key]) && classroom[key] >= 0),
             `${subject.codigo}: ${key} inválido.`,
+          );
+        }
+        if (classroom.horariosPeriodos !== undefined) {
+          const dataIsoValida = (valor) => {
+            if (valor === null) return true;
+            if (typeof valor !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false;
+            const parsed = new Date(`${valor}T00:00:00Z`);
+            return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === valor;
+          };
+          check(
+            Array.isArray(classroom.horariosPeriodos) &&
+              classroom.horariosPeriodos.length > 0 &&
+              classroom.horariosPeriodos.every(
+                (bloco) =>
+                  bloco &&
+                  typeof bloco === 'object' &&
+                  Array.isArray(bloco.horarios) &&
+                  bloco.horarios.length > 0 &&
+                  bloco.horarios.every((h) => typeof h === 'string' && h.trim()) &&
+                  dataIsoValida(bloco.inicio) &&
+                  dataIsoValida(bloco.fim) &&
+                  (bloco.inicio === null) === (bloco.fim === null) &&
+                  (bloco.inicio === null || bloco.fim >= bloco.inicio),
+              ),
+            `${entry.arquivo} ${subject.codigo}: horariosPeriodos inválido.`,
           );
         }
         total++;

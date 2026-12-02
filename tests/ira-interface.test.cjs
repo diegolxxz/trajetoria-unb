@@ -147,3 +147,156 @@ test('página da calculadora de IRA é indexável e expõe metadados, dados estr
     assert.equal(document.querySelector('.ira-mencoes'), null);
     assert.equal(document.querySelector('.ira-proximos-passos'), null);
 });
+
+test('sugestoes-disciplinas mantém o semestre regular mais recente quando há período de verão mais novo', async () => {
+    const { document, HTMLElement, Event } = parseHTML(fs.readFileSync('public/ira/index.html', 'utf8'));
+    HTMLElement.prototype.scrollIntoView = function () {};
+    const periodos = document.getElementById('periodos');
+    const wrap = document.createElement('div');
+    const input = document.createElement('input');
+    input.className = 'input-nome';
+    wrap.append(input);
+    periodos.append(wrap);
+    Object.defineProperty(document, 'activeElement', { configurable: true, get: () => input });
+    Object.defineProperty(input, 'isConnected', { configurable: true, get: () => true });
+
+    const requisicoes = [];
+    const arquivos = {
+        'index.json': {
+            semestres: [
+                { semestre: '2026.4', arquivo: '2026-4.json' },
+                { semestre: '2026.2', arquivo: '2026-2.json' },
+            ],
+        },
+        '2026-4.json': {
+            disciplinas: [{ codigo: 'CIC0004', nome: 'ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES' }],
+        },
+        '2026-2.json': {
+            disciplinas: [
+                { codigo: 'CIC0004', nome: 'ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES' },
+                { codigo: 'MAT0025', nome: 'CÁLCULO 1' },
+            ],
+        },
+    };
+    const context = vm.createContext({
+        document,
+        URL,
+        Event,
+        setTimeout: (fn) => {
+            fn();
+            return 1;
+        },
+        clearTimeout() {},
+        CalculosUnB: calc,
+        AppUnB: {
+            raiz: new URL('https://exemplo.test/'),
+            elemento: (tag, classe, texto) => {
+                const el = document.createElement(tag);
+                if (classe) el.className = classe;
+                if (texto !== undefined) el.textContent = texto;
+                return el;
+            },
+        },
+        fetch: async (url) => {
+            const nome = url.pathname.split('/').at(-1);
+            requisicoes.push(nome);
+            return { ok: true, json: async () => arquivos[nome] };
+        },
+    });
+    vm.runInContext(fs.readFileSync('public/js/sugestoes-disciplinas.js', 'utf8'), context);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+
+    input.value = 'MAT0025';
+    input.dispatchEvent(new Event('focusin', { bubbles: true }));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    assert.deepEqual(requisicoes, ['index.json', '2026-4.json', '2026-2.json']);
+    const lista = document.getElementById('sugestoesDisciplinas');
+    assert.equal(lista.hidden, false);
+    assert.match(lista.textContent, /MAT0025/);
+    assert.match(lista.textContent, /CÁLCULO 1/);
+});
+
+test('sugestoes-disciplinas exibe resultado parcial e tenta novamente apos falha temporaria em um catalogo', async () => {
+    const { document, HTMLElement, Event } = parseHTML(fs.readFileSync('public/ira/index.html', 'utf8'));
+    HTMLElement.prototype.scrollIntoView = function () {};
+    const periodos = document.getElementById('periodos');
+    const wrap = document.createElement('div');
+    const input = document.createElement('input');
+    input.className = 'input-nome';
+    wrap.append(input);
+    periodos.append(wrap);
+    Object.defineProperty(document, 'activeElement', { configurable: true, get: () => input });
+    Object.defineProperty(input, 'isConnected', { configurable: true, get: () => true });
+
+    let falharRegular = true;
+    const requisicoes = [];
+    const arquivos = {
+        'index.json': {
+            semestres: [
+                { semestre: '2026.4', arquivo: '2026-4.json' },
+                { semestre: '2026.2', arquivo: '2026-2.json' },
+            ],
+        },
+        '2026-4.json': {
+            disciplinas: [{ codigo: 'CIC0004', nome: 'ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES' }],
+        },
+        '2026-2.json': {
+            disciplinas: [
+                { codigo: 'CIC0004', nome: 'ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES' },
+                { codigo: 'MAT0025', nome: 'CÁLCULO 1' },
+            ],
+        },
+    };
+    const context = vm.createContext({
+        document,
+        URL,
+        Event,
+        setTimeout: (fn) => {
+            fn();
+            return 1;
+        },
+        clearTimeout() {},
+        CalculosUnB: calc,
+        AppUnB: {
+            raiz: new URL('https://exemplo.test/'),
+            elemento: (tag, classe, texto) => {
+                const el = document.createElement(tag);
+                if (classe) el.className = classe;
+                if (texto !== undefined) el.textContent = texto;
+                return el;
+            },
+        },
+        fetch: async (url) => {
+            const nome = url.pathname.split('/').at(-1);
+            requisicoes.push(nome);
+            if (nome === '2026-2.json' && falharRegular) return { ok: false, status: 503 };
+            return { ok: true, json: async () => arquivos[nome] };
+        },
+    });
+    vm.runInContext(fs.readFileSync('public/js/sugestoes-disciplinas.js', 'utf8'), context);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+
+    // 1a busca com 2026-2.json fora do ar: mostra o parcial de 2026.4 e limpa cache
+    input.value = 'CIC0004';
+    input.dispatchEvent(new Event('focusin', { bubbles: true }));
+    await new Promise((resolve) => setImmediate(resolve));
+    const lista = document.getElementById('sugestoesDisciplinas');
+    assert.equal(lista.hidden, false);
+    assert.match(lista.textContent, /CIC0004/);
+
+    // 2a busca apos 2026-2.json voltar: refaz o carregamento e encontra MAT0025
+    falharRegular = false;
+    input.value = 'MAT0025';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(lista.hidden, false);
+    assert.match(lista.textContent, /MAT0025/);
+    const totalAposRecuperacao = requisicoes.length;
+
+    // 3a busca com ambos carregados: reaproveita o cache sem novas requisicoes
+    input.value = 'CIC0004';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(requisicoes.length, totalAposRecuperacao);
+});

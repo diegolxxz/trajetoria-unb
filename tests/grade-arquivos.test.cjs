@@ -170,7 +170,7 @@ test('backup rejeita tipos, limites, duplicatas e seleção sem pedido', () => {
         (b) => (b.planos[0].id = ''),
         (b) => (b.planos[0].nome = 3),
         (b) => (b.planos[0].nome = 'a'.repeat(201)),
-        (b) => (b.planos[0].semestre = '2026.3'),
+        (b) => (b.planos[0].semestre = '2026.5'),
         (b) => (b.planos[0].inicio = '2026-02-30'),
         (b) => (b.planos[0].disciplinas[0].obrigatoria = 'sim'),
         (b) => b.planos[0].disciplinas.push(b.planos[0].disciplinas[0]),
@@ -265,8 +265,42 @@ test('calendário rejeita datas impossíveis, inversas, longas e horários incom
 });
 
 test('backup roundtrips a four-digit future semester without a century ceiling', () => {
+    for (const semestre of ['2100.1', '2026.4', '2026.3']) {
+        const origem = backup();
+        origem.planos[0].semestre = semestre;
+        const exportado = JSON.stringify(api.validarBackup(origem));
+        assert.deepEqual(api.validarBackup(JSON.parse(exportado)), origem);
+    }
+});
+
+test('backup preserva horariosPeriodos validos, rejeita datas invalidas e limita ICS as datas de cada bloco', () => {
     const origem = backup();
-    origem.planos[0].semestre = '2100.1';
-    const exportado = JSON.stringify(api.validarBackup(origem));
-    assert.deepEqual(api.validarBackup(JSON.parse(exportado)), origem);
+    origem.planos[0].semestre = '2026.4';
+    origem.planos[0].inicio = '2027-01-11';
+    origem.planos[0].fim = '2027-02-17';
+    origem.planos[0].selecionadas[0].turma.horarios = ['2T56', '7N12'];
+    origem.planos[0].selecionadas[0].turma.horariosPeriodos = [
+        { horarios: ['2T56'], inicio: '2027-01-11', fim: '2027-02-12' },
+        { horarios: ['2T56', '7N12'], inicio: '2027-02-13', fim: '2027-02-17' },
+    ];
+    const validado = api.validarBackup(origem);
+    assert.deepEqual(validado, origem);
+
+    const ics = api.calendario(validado.planos[0]);
+    // 7N12 (19:00) so começa em 13/02/2027 e termina em 17/02/2027 (nunca nos sabados de janeiro)
+    assert.match(ics, /DTSTART;TZID=America\/Sao_Paulo:20270213T190000/);
+    assert.doesNotMatch(ics, /DTSTART;TZID=America\/Sao_Paulo:20270116T190000/);
+    assert.match(ics, /RRULE:FREQ=WEEKLY;UNTIL=20270218T025959Z/);
+
+    for (const periodosInvalidos of [
+        [],
+        [{ horarios: [], inicio: '2027-01-11', fim: '2027-02-12' }],
+        [{ horarios: ['2T56'], inicio: '2027-02-12', fim: '2027-01-11' }],
+        [{ horarios: ['2T56'], inicio: '2027-01-11', fim: null }],
+        [{ horarios: ['2T56'], inicio: '2027-02-30', fim: '2027-03-01' }],
+    ]) {
+        const invalido = backup();
+        invalido.planos[0].selecionadas[0].turma.horariosPeriodos = periodosInvalidos;
+        assert.throws(() => api.validarBackup(invalido));
+    }
 });

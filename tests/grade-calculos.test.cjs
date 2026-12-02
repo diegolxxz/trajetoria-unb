@@ -549,3 +549,73 @@ test('compatibilidade lida com conflito entre obrigatórias e respeita turnos e 
         ['compativel', 'incompativel', 'incompativel'],
     );
 });
+
+test('horariosPeriodos distingue blocos parciais e detecta conflitos considerando sobreposicao de datas', () => {
+    const fixaComData = turma('01', ['24M12'], {
+        horariosPeriodos: [{ horarios: ['24M12'], inicio: '2027-01-11', fim: '2027-02-17' }],
+    });
+    const variavel = turma('01', ['2T56', '7T123456', '2N1234', '7N12'], {
+        horariosPeriodos: [
+            { horarios: ['2T56', '7T123456', '2N1234'], inicio: '2027-01-11', fim: '2027-02-12' },
+            { horarios: ['2T56', '7T123456', '2N1234', '7N12'], inicio: '2027-02-13', fim: '2027-02-17' },
+        ],
+    });
+    assert.equal(calc.horarioVariavel(fixaComData), false);
+    assert.equal(calc.horarioVariavel(variavel), true);
+    assert.notEqual(calc.idTurma('CEM0142', variavel), calc.idTurma('CEM0142', { ...variavel, horariosPeriodos: [] }));
+
+    // 7T1..7T6 ocorrem em todo o periodo (parcial=false); 7N1..7N2 so em 13/02-17/02 (parcial=true)
+    const info = calc.horariosTurma(variavel);
+    assert.equal(info.valido, true);
+    const blocoT6 = info.blocos.find((b) => b.dia === 7 && b.periodo === 'T6');
+    const blocoN1 = info.blocos.find((b) => b.dia === 7 && b.periodo === 'N1');
+    assert.equal(blocoT6.parcial, false);
+    assert.equal(blocoN1.parcial, true);
+    assert.deepEqual(blocoN1.periodos, [{ inicio: '2027-02-13', fim: '2027-02-17' }]);
+
+    // Conflito com turma sem data no mesmo 7N12 (sabado 13/02 cai no periodo)
+    assert.equal(calc.turmasConflitam(variavel, turma('01', ['7N12'])), true);
+    // Sem conflito com turma em 7N12 que encerra em 12/02 (antes de 13/02)
+    const anterior = turma('01', ['7N12'], {
+        horariosPeriodos: [{ horarios: ['7N12'], inicio: '2027-01-11', fim: '2027-02-12' }],
+    });
+    assert.equal(calc.turmasConflitam(variavel, anterior), false);
+    // Sem conflito quando o dia da semana (quinta = 5) nao ocorre na janela 13/02 (sab) a 17/02 (qua)
+    const quintaA = turma('01', ['5N12'], {
+        horariosPeriodos: [{ horarios: ['5N12'], inicio: '2027-02-13', fim: '2027-02-17' }],
+    });
+    const quintaB = turma('01', ['5N12'], {
+        horariosPeriodos: [{ horarios: ['5N12'], inicio: '2027-02-13', fim: '2027-02-17' }],
+    });
+    assert.equal(calc.turmasConflitam(quintaA, quintaB), false);
+
+    // Gerador mantem a materia variavel e combina com turmas sem conflito de datas
+    const gerado = calc.gerarGrades([
+        { codigo: 'CEM0142', obrigatoria: true, turmas: [variavel] },
+        { codigo: 'OUTRA', obrigatoria: true, turmas: [anterior] },
+    ]);
+    assert.equal(gerado.grupos.length, 1);
+    assert.deepEqual(
+        gerado.grupos[0].map((g) => g.codigo),
+        ['CEM0142', 'OUTRA'],
+    );
+    assert.equal(gerado.parcial, false);
+
+    const combinacoes = calc.gerarCombinacoes([
+        { codigo: 'CEM0142', obrigatoria: true, turmas: [variavel] },
+        { codigo: 'OUTRA', obrigatoria: true, turmas: [anterior] },
+    ]);
+    assert.equal(combinacoes.combinacoes.length, 1);
+
+    const compat = calc.compatibilidades(
+        [{ codigo: 'CEM0142', obrigatoria: true, turmas: [variavel] }],
+        [
+            { codigo: 'ANT', turma: anterior },
+            { codigo: 'CHOQUE', turma: turma('01', ['7N12']) },
+        ],
+    );
+    assert.deepEqual(
+        compat.estados.map((e) => e.estado),
+        ['compativel', 'incompativel'],
+    );
+});

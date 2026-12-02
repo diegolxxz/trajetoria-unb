@@ -1,6 +1,6 @@
 {
   "fonte": "https://sigaa.unb.br/sigaa/public/componentes/busca_componentes.jsf",
-  "atualizadoEm": "2026-10-27T00:05:03+00:00",
+  "atualizadoEm": "2026-12-02T02:50:17+00:00",
   "componentes": {
     "ADM0002": {
       "nome": "ESTUDOS E PESQUISAS EM ADMINISTRAÇÃO",
@@ -750,6 +750,10 @@
       "nome": "METABOLISMO E REGULAÇÃO METABÓLICA",
       "cargaHoraria": 30
     },
+    "CEL0191": {
+      "nome": "NOBEL LECTURES",
+      "cargaHoraria": 15
+    },
     "CEM0005": {
       "nome": "DECRESCIMENTO: CONSUMIR MENOS PARA QUE TODOS VIVAM MELHOR",
       "cargaHoraria": 30
@@ -789,6 +793,10 @@
     "CEM0056": {
       "nome": "PROCESSOS SÓCIO-HISTÓRICO CUBANO E CONTEXTO ATUAL",
       "cargaHoraria": 30
+    },
+    "CEM0060": {
+      "nome": "CIÊNCIA E TECNOLOGIA PARA O DESENVOLVIMENTO SUSTENTÁVEL 2",
+      "cargaHoraria": 60
     },
     "CEM0067": {
       "nome": "MULTICULTURALISMO E BUDISMO NA CONTEMPORANEIDADE",
@@ -846,6 +854,10 @@
       "nome": "CIÊNCIA DA PAZ: PERSPECTIVAS E DESAFIOS",
       "cargaHoraria": 60
     },
+    "CEM0153": {
+      "nome": "TERAPIA COMUNITÁRIA INTEGRATIVA: CIÊNCIA, FILOSOFIA E ESPIRITUALIDADE NO DESENVOLVIMENTO DA RESILIÊNCIA, AUTOESTIMA E SAÚDE PSICOEMOCIONAL",
+      "cargaHoraria": 60
+    },
     "CEN0005": {
       "nome": "DIPLOMAÇÃO EM INTERPRETAÇÃO TEATRAL",
       "cargaHoraria": 150
@@ -876,6 +888,10 @@
     },
     "CEN0017": {
       "nome": "PRÁTICA DOCENTE EM MANIFESTAÇÕES CÊNICAS TRADICIONAIS",
+      "cargaHoraria": 90
+    },
+    "CEN0019": {
+      "nome": "PRÁTICA DOCENTE EM TEATRO DO OPRIMIDO",
       "cargaHoraria": 90
     },
     "CEN0029": {
@@ -1082,6 +1098,10 @@
       "nome": "ESTRUTURAS DE SUPORTE AO TURISMO",
       "cargaHoraria": 60
     },
+    "CET0046": {
+      "nome": "SEMINÁRIOS EM TURISMO 1",
+      "cargaHoraria": 30
+    },
     "CET0049": {
       "nome": "INOVAÇÃO EM SERVIÇOS TURÍSTICOS",
       "cargaHoraria": 30
@@ -1116,6 +1136,10 @@
     },
     "CFS0001": {
       "nome": "PRINCÍPIOS EM FARMACOLOGIA",
+      "cargaHoraria": 60
+    },
+    "CFS0013": {
+      "nome": "VENENOS ANIMAIS",
       "cargaHoraria": 60
     },
     "CFS0021": {
@@ -1389,6 +1413,10 @@
     "CIC0290": {
       "nome": "INTRODUÇÃO À ENGENHARIA DE COMPUTAÇÃO",
       "cargaHoraria": 30
+    },
+    "CIC0352": {
+      "nome": "VISUALIZAÇÃO DE DADOS",
+      "cargaHoraria": 60
     },
     "COM0010": {
       "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO ORGANIZACIONAL 6",
@@ -2128,6 +2156,10 @@
     },
     "ECL0043": {
       "nome": "ECOLOGIA DE POPULAÇÕES E COMUNIDADES",
+      "cargaHoraria": 60
+    },
+    "ECL0044": {
+      "nome": "MÉTODOS EM ECOLOGIA",
       "cargaHoraria": 60
     },
     "ECL0045": {
@@ -3970,6 +4002,10 @@
       "nome": "VIGILÂNCIA SANITÁRIA APLICADA À FARMÁCIA",
       "cargaHoraria": 30
     },
+    "FAR0170": {
+      "nome": "BIOTECNOLOGIA",
+      "cargaHoraria": 60
+    },
     "FAR0171": {
       "nome": "TECNOLOGIA DE ALIMENTOS",
       "cargaHoraria": 60
@@ -4558,12 +4594,20 @@
       "nome": "TÓPICOS ESPECIAIS EM GESTÃO DE AGRONEGÓCIOS 2",
       "cargaHoraria": 60
     },
+    "FCE0002": {
+      "nome": "INTRODUÇÃO AOS CUIDADOS PALIATIVOS",
+      "cargaHoraria": 30
+    },
     "FCE0006": {
       "nome": "HEMATOLOGIA CLÍNICA",
       "cargaHoraria": 60
     },
     "FCE0009": {
       "nome": "PRÁTICA DA FISIOTERAPIA BASEADA EM PROBLEMAS",
+      "cargaHoraria": 30
+    },
+    "FCE0021": {
+      "nome": "APRIMORAMENTO DA PERFORMANCE COMUNICATIVA: ATIVIDADE PRÁTICA",
       "cargaHoraria": 30
     },
     "FCE0022": {
@@ -4610,6 +4654,14 @@
       "nome": "FÍSICA ACÚSTICA",
       "cargaHoraria": 30
     },
+    "FCE0046": {
+      "nome": "INTRODUÇÃO A SAÚDE DO TRABALHADOR",
+      "cargaHoraria": 30
+    },
+    "FCE0049": {
+      "nome": "LINGUAGEM E PENSAMENTO",
+      "cargaHoraria": 30
+    },
     "FCE0060": {
       "nome": "FISIOTERAPIA NO TRATAMENTO DA DOR CRÔNICA VERTEBRAL",
       "cargaHoraria": 30
@@ -4622,6 +4674,10 @@
       "nome": "FONOAUDIOLOGIA NA ATENÇÃO PRIMARIA À SAÚDE",
       "cargaHoraria": 30
     },
+    "FCE0071": {
+      "nome": "PESQUISA EM PROMOÇÃO DO USO RACIONAL DOS MEDICAMENTOS",
+      "cargaHoraria": 60
+    },
     "FCE0072": {
       "nome": "TÓPICOS AVANÇADOS EM TERAPIA MANUAL 1",
       "cargaHoraria": 30
@@ -4633,6 +4689,10 @@
     "FCE0080": {
       "nome": "SURDEZ: CULTURA, LÍNGUA E SOCIEDADE",
       "cargaHoraria": 60
+    },
+    "FCE0090": {
+      "nome": "FONOAUDIOLOGIA HOSPITALAR",
+      "cargaHoraria": 30
     },
     "FCE0092": {
       "nome": "FONOAUDIOLOGIA EDUCACIONAL",
@@ -4653,6 +4713,10 @@
     "FCE0105": {
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO EM FONOAUDIOLOGIA 1",
       "cargaHoraria": 30
+    },
+    "FCE0108": {
+      "nome": "PRODUÇÃO AUDIOVISUAL EM SAÚDE",
+      "cargaHoraria": 60
     },
     "FCE0110": {
       "nome": "ARTETERAPIA: CRIATIVIDADE, ARTE E SAÚDE",
@@ -4754,6 +4818,10 @@
       "nome": "PRÁTICA EM BIOQUÍMICA E BIOLOGIA CELULAR",
       "cargaHoraria": 30
     },
+    "FCE0151": {
+      "nome": "ENFERMAGEM NO CONTEXTO DO ENVELHECIMENTO HUMANO",
+      "cargaHoraria": 30
+    },
     "FCE0152": {
       "nome": "PESQUISA EM TERAPIA OCUPACIONAL",
       "cargaHoraria": 30
@@ -4764,6 +4832,14 @@
     },
     "FCE0159": {
       "nome": "PESQUISA EM TERAPIA OCUPACIONAL 2",
+      "cargaHoraria": 30
+    },
+    "FCE0160": {
+      "nome": "TÓPICOS ESPECIAIS EM SIMULAÇÃO PEDIÁTRICA NA ENFERMAGEM",
+      "cargaHoraria": 30
+    },
+    "FCE0161": {
+      "nome": "ESTUDOS LINGUÍSTICOS 3",
       "cargaHoraria": 30
     },
     "FCE0165": {
@@ -5038,6 +5114,10 @@
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO EM FISIOTERAPIA 1",
       "cargaHoraria": 30
     },
+    "FCE0306": {
+      "nome": "VIGILÂNCIA SANITÁRIA APLICADA A PROFISSIONAIS DE SAÚDE",
+      "cargaHoraria": 30
+    },
     "FCE0316": {
       "nome": "PALPAÇÃO OSTEOMIOARTICULAR",
       "cargaHoraria": 30
@@ -5178,6 +5258,10 @@
       "nome": "GERENCIAMENTO DO CUIDADO EM SAÚDE",
       "cargaHoraria": 60
     },
+    "FCE0392": {
+      "nome": "LESÃO RENAL AGUDA NA PRÁTICA CLÍNICA",
+      "cargaHoraria": 30
+    },
     "FCE0397": {
       "nome": "PROCESSO DE CUIDAR EM ENFERMAGEM",
       "cargaHoraria": 30
@@ -5194,6 +5278,10 @@
       "nome": "TECNOLOGIA APLICADA À FARMÁCIA",
       "cargaHoraria": 60
     },
+    "FCE0405": {
+      "nome": "ANÁLISES TOXICOLÓGICAS",
+      "cargaHoraria": 30
+    },
     "FCE0409": {
       "nome": "ESTÁGIO SUPERVISIONADO 1",
       "cargaHoraria": 435
@@ -5204,6 +5292,10 @@
     },
     "FCE0432": {
       "nome": "TUTORIA 1",
+      "cargaHoraria": 30
+    },
+    "FCE0441": {
+      "nome": "INTRODUÇÃO À NEUROPSICOLOGIA",
       "cargaHoraria": 30
     },
     "FCE0443": {
@@ -5233,6 +5325,10 @@
     "FCE0458": {
       "nome": "TECNOLOGIAS ECOINOVADORAS, GESTÃO AMBIENTAL E SAÚDE HUMANA",
       "cargaHoraria": 60
+    },
+    "FCE0737": {
+      "nome": "DOR E SEU CONTROLE: BASES PARA A ATUAÇÃO DA EQUIPE DE SAÚDE",
+      "cargaHoraria": 30
     },
     "FCE0741": {
       "nome": "PESQUISA EM MOTRICIDADE OROFACIAL E DISFAGIA",
@@ -5520,6 +5616,10 @@
     },
     "FCI0007": {
       "nome": "SEMINÁRIO EM MUSEOLOGIA 1",
+      "cargaHoraria": 60
+    },
+    "FCI0008": {
+      "nome": "SEMINÁRIO EM MUSEOLOGIA 2",
       "cargaHoraria": 60
     },
     "FCI0010": {
@@ -6142,12 +6242,24 @@
       "nome": "EDUCAÇÃO E TRABALHO",
       "cargaHoraria": 60
     },
+    "FED0163": {
+      "nome": "DIDÁTICA FUNDAMENTAL",
+      "cargaHoraria": 60
+    },
+    "FED0168": {
+      "nome": "ORGANIZAÇÃO DA EDUCAÇÃO BRASILEIRA",
+      "cargaHoraria": 60
+    },
     "FED0173": {
       "nome": "POLÍTICAS PÚBLICAS DE EDUCAÇÃO",
       "cargaHoraria": 60
     },
     "FED0183": {
       "nome": "EDUCAÇÃO DAS RELAÇÕES ÉTNICO-RACIAIS",
+      "cargaHoraria": 60
+    },
+    "FED0184": {
+      "nome": "ESCOLARIZAÇÃO DE SURDOS E LIBRAS",
       "cargaHoraria": 60
     },
     "FED0226": {
@@ -7378,6 +7490,10 @@
       "nome": "ANATOMIA E FISIOLOGIA VEGETAL",
       "cargaHoraria": 60
     },
+    "FUP0003": {
+      "nome": "TÓPICOS ESPECIAIS EM BIOLOGIA",
+      "cargaHoraria": 60
+    },
     "FUP0007": {
       "nome": "TÓPICOS ESPECIAIS EM CIÊNCIAS NATURAIS",
       "cargaHoraria": 60
@@ -7644,6 +7760,10 @@
     },
     "FUP0259": {
       "nome": "HISTÓRIA AMBIENTAL",
+      "cargaHoraria": 60
+    },
+    "FUP0260": {
+      "nome": "HIDROLOGIA APLICADA A GESTÃO AMBIENTAL",
       "cargaHoraria": 60
     },
     "FUP0261": {
@@ -8242,6 +8362,10 @@
       "nome": "EXTENSAO EM GEOGRAFIA",
       "cargaHoraria": 90
     },
+    "GEA0066": {
+      "nome": "TEORIA GEOGRAFICA E DESENVOLVIMENTO",
+      "cargaHoraria": 60
+    },
     "GEA0067": {
       "nome": "GEOGRAFIA CULTURAL",
       "cargaHoraria": 60
@@ -8702,8 +8826,20 @@
       "nome": "FORMAÇÃO EM INTELIGÊNCIA ARTIFICIAL",
       "cargaHoraria": 30
     },
+    "ICH0007": {
+      "nome": "GEOGRAFIA RURAL",
+      "cargaHoraria": 60
+    },
+    "ICH0011": {
+      "nome": "INTRODUÇÃO AOS ESTUDOS REGIONAIS",
+      "cargaHoraria": 60
+    },
     "ICH0015": {
       "nome": "GEOGRAFIA ECONÔMICA",
+      "cargaHoraria": 60
+    },
+    "ICH0016": {
+      "nome": "ELEMENTOS BÁSICOS DE GEOGRAFIA BIOLÓGICA",
       "cargaHoraria": 60
     },
     "ICH0023": {
@@ -8714,9 +8850,45 @@
       "nome": "TRABALHO FINAL EM GEOGRAFIA 1",
       "cargaHoraria": 60
     },
+    "ICH0026": {
+      "nome": "GEOGRAFIA HUMANA E ECONÔMICA DO BRASIL",
+      "cargaHoraria": 60
+    },
     "ICH0028": {
       "nome": "GEOGRAFIA AFRICANA E AFRO-BRASILEIRA",
       "cargaHoraria": 60
+    },
+    "ICH0047": {
+      "nome": "DIDÁTICA PARA O ENSINO DE GEOGRAFIA",
+      "cargaHoraria": 60
+    },
+    "ICH0050": {
+      "nome": "FUNDAMENTOS BÁSICOS DE GEOMORFOLOGIA",
+      "cargaHoraria": 90
+    },
+    "ICH0052": {
+      "nome": "CARTOGRAFIA E EDUCAÇÃO 2",
+      "cargaHoraria": 90
+    },
+    "ICH0054": {
+      "nome": "GEOMORFOLOGIA DAS ÁREAS INTERTROPICAIS",
+      "cargaHoraria": 90
+    },
+    "ICH0055": {
+      "nome": "FUNDAMENTO E DESENVOLVIMENTO DA APRENDIZAGEM",
+      "cargaHoraria": 90
+    },
+    "ICH0057": {
+      "nome": "GEOGRAFIA REGIONAL DO BRASIL",
+      "cargaHoraria": 90
+    },
+    "ICH0059": {
+      "nome": "FUNDAMENTOS BÁSICOS DE FITOGEOGRAFIA",
+      "cargaHoraria": 90
+    },
+    "ICH0060": {
+      "nome": "BASES FÍSICAS DO ESPAÇO BRASILEIRO",
+      "cargaHoraria": 90
     },
     "ICS0014": {
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO -TCC",
@@ -8752,6 +8924,14 @@
     },
     "IDA0379": {
       "nome": "TECNOLOGIAS CONTEMPORÂNEAS NA ESCOLA 2",
+      "cargaHoraria": 90
+    },
+    "IDA0405": {
+      "nome": "INTRODUÇÃO À APRENDIZAGEM EAD",
+      "cargaHoraria": 30
+    },
+    "IDA0417": {
+      "nome": "PRÁTICAS DE ARTES VISUAIS - TRÂNSITOS",
       "cargaHoraria": 90
     },
     "IDA0433": {
@@ -9214,6 +9394,10 @@
       "nome": "PETROLOGIA SEDIMENTAR",
       "cargaHoraria": 60
     },
+    "IGD0201": {
+      "nome": "MÉTODOS POTENCIAIS, RADIOMÉTRICOS E ELETROMAGNÉTICOS",
+      "cargaHoraria": 60
+    },
     "IGD0202": {
       "nome": "MÉTODOS SÍSMICOS E ELÉTRICOS",
       "cargaHoraria": 60
@@ -9321,6 +9505,10 @@
     "ILD0033": {
       "nome": "ATIVIDADES DIVERSIFICADAS 2",
       "cargaHoraria": 30
+    },
+    "ILD0085": {
+      "nome": "LABORATÓRIO DE LEITURA E CRIAÇÃO LITERÁRIA PARA O ENSINO FUNDAMENTAL E MÉDIO",
+      "cargaHoraria": 90
     },
     "ILD0180": {
       "nome": "TEORIAS DA ESCRITA E DA LEITURA",
@@ -9544,6 +9732,10 @@
     },
     "IQD0155": {
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO 1 - LICENCIATURA EM QUÍMICA",
+      "cargaHoraria": 30
+    },
+    "IQD0165": {
+      "nome": "A EXPERIMENTAÇÃO NO ENSINO DE QUÍMICA",
       "cargaHoraria": 30
     },
     "IQD0167": {
@@ -12058,6 +12250,18 @@
       "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 3",
       "cargaHoraria": 30
     },
+    "MUS0814": {
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 4",
+      "cargaHoraria": 30
+    },
+    "MUS0815": {
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 5",
+      "cargaHoraria": 30
+    },
+    "MUS0816": {
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 6",
+      "cargaHoraria": 30
+    },
     "MUS0820": {
       "nome": "INSTRUMENTO PRINCIPAL VIOLÃO 5",
       "cargaHoraria": 30
@@ -12189,6 +12393,10 @@
     "NUT0065": {
       "nome": "SEMINÁRIO AVANÇADO EM GESTÃO DE PRODUÇÃO DE REFEIÇÕES",
       "cargaHoraria": 30
+    },
+    "NUT0067": {
+      "nome": "GASTRONOMIA E NUTRIÇÃO",
+      "cargaHoraria": 60
     },
     "NUT0068": {
       "nome": "NUTRIÇÃO E DIETÉTICA 1",
@@ -12442,6 +12650,10 @@
       "nome": "VULNERABILIDADE, SAÚDE E TERRITÓRIO - ODONTOLOGIA NA RUA",
       "cargaHoraria": 60
     },
+    "ODT0260": {
+      "nome": "ODONTOLOGIA HOSPITALAR",
+      "cargaHoraria": 60
+    },
     "PAD0022": {
       "nome": "PLANEJAMENTO EDUCACIONAL",
       "cargaHoraria": 60
@@ -12506,6 +12718,10 @@
       "nome": "PSICOPATOLOGIA 1",
       "cargaHoraria": 90
     },
+    "PCL0023": {
+      "nome": "PSICOPATOLOGIA 2",
+      "cargaHoraria": 60
+    },
     "PCL0025": {
       "nome": "FUNDAMENTOS DA PSICOTERAPIA",
       "cargaHoraria": 90
@@ -12521,6 +12737,10 @@
     "PCL0031": {
       "nome": "ACONSELHAMENTO PSICOLOGICO",
       "cargaHoraria": 90
+    },
+    "PCL0039": {
+      "nome": "FUNDAMENTOS E TÉCNICAS DE DINÂMICA DE GRUPO",
+      "cargaHoraria": 60
     },
     "PCL0053": {
       "nome": "TERAPIA CONJUGAL E FAMILIAR",
@@ -12561,6 +12781,10 @@
     "PED0002": {
       "nome": "PROCESSOS DE DESENVOLVIMENTO HUMANO",
       "cargaHoraria": 90
+    },
+    "PED0007": {
+      "nome": "DESENVOLVIMENTO, APRENDIZAGEM E INTERAÇÕES VIRTUAIS",
+      "cargaHoraria": 60
     },
     "PED0032": {
       "nome": "PSICOLOGIA DA CRIATIVIDADE",
@@ -12980,6 +13204,14 @@
     },
     "SER0062": {
       "nome": "TÓPICOS ESPECIAIS EM SERVIÇO SOCIAL",
+      "cargaHoraria": 60
+    },
+    "SER0068": {
+      "nome": "INFÂNCIA, ADOLESCÊNCIA E CIDADANIA",
+      "cargaHoraria": 60
+    },
+    "SER0074": {
+      "nome": "POLÍTICA SOCIAL - TRABALHO",
       "cargaHoraria": 60
     },
     "SER0076": {
@@ -13828,6 +14060,10 @@
     },
     "ZOO0018": {
       "nome": "ENTOMOLOGIA",
+      "cargaHoraria": 60
+    },
+    "ZOO0021": {
+      "nome": "ECOLOGIA DE CAMPO",
       "cargaHoraria": 60
     },
     "ZOO0031": {

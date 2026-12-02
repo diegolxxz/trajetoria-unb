@@ -507,17 +507,22 @@ test('Grade validates catalog and changes without losing plans', async () => {
         null,
         {},
         { semestre: null, arquivo: null },
-        { semestre: '2026.3', arquivo: 'bad.json' },
+        { semestre: '2026.5', arquivo: 'bad.json' },
         { semestre: '2026.1', arquivo: '../bad.json' },
         { semestre: '2026.1', arquivo: '/bad.json' },
         { semestre: '2026.1', arquivo: 'bad.json?x' },
         { semestre: '2026.2', arquivo: '2026-2.json' },
+        { semestre: '2026.4', arquivo: '2026-4.json' },
         { semestre: '2027.1', arquivo: '2027-1.json' },
     ]);
     const select = document.getElementById('semestreGrade');
     assert.deepEqual(
         [...select.options].map((o) => o.value),
-        ['2027.1', '2026.2'],
+        ['2027.1', '2026.4', '2026.2'],
+    );
+    assert.deepEqual(
+        [...select.options].map((o) => o.textContent),
+        ['2027.1', '2026.4 (Verão)', '2026.2'],
     );
     buscar().onclick();
     const antes = storage.get('trajetoria-unb:grade:v1');
@@ -529,12 +534,12 @@ test('Grade validates catalog and changes without losing plans', async () => {
         assert.equal(storage.get('trajetoria-unb:grade:v1'), antes);
         assert.equal(requisicoes.length, total);
     }
-    for (const valor of ['2026.2', '2027.1']) {
+    for (const valor of ['2026.4', '2026.2', '2027.1']) {
         select.value = valor;
         select.onchange();
         await new Promise((resolve) => setImmediate(resolve));
     }
-    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos.length, 2);
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos.length, 3);
     assert.equal(buscar().disabled, true);
 });
 
@@ -1357,4 +1362,219 @@ test('plano histórico sem oferta no catálogo recebe a carga horária quando co
     await new Promise((resolve) => setImmediate(resolve));
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(document.querySelector('.grade-disciplina-linha .grade-horas')?.textContent, '– 90 h');
+});
+
+test('turma com horario variavel permanece visivel na grade e destaca blocos pontuais com datas', async () => {
+    const variavel = {
+        codigo: 'CEM0142',
+        nome: 'PRÁTICA DESPORTIVA – FUTMANOBOL',
+        turmas: [
+            {
+                numero: '01',
+                horarios: ['2T56', '7T123456', '2N1234', '7N12'],
+                horariosPeriodos: [
+                    { horarios: ['2T56', '7T123456', '2N1234'], inicio: '2027-01-11', fim: '2027-02-12' },
+                    { horarios: ['2T56', '7T123456', '2N1234', '7N12'], inicio: '2027-02-13', fim: '2027-02-17' },
+                ],
+                professores: ['PROF A'],
+                local: 'A definir',
+                vagas: 75,
+                matriculados: 0,
+                unidades: ['650'],
+            },
+        ],
+    };
+    const { document, buscar, storage } = await interfaceGrade(
+        undefined,
+        undefined,
+        [variavel],
+        [{ semestre: '2026.4', arquivo: '2026-4.json' }],
+        'manual',
+    );
+    buscar('CEM0142').onclick();
+    assert.match(document.getElementById('disciplinasGrade').textContent, /Varia por semana/);
+    assert.match(document.getElementById('disciplinasGrade').textContent, /13\/02\/2027–17\/02\/2027/);
+
+    document.getElementById('turmaManual-CEM0142-0').onclick();
+    const eventos = [...document.querySelectorAll('#semanaGrade .grade-evento')];
+    const parciais = [...document.querySelectorAll('#semanaGrade .grade-evento-parcial')];
+    // 2T56+2N1234 (segunda continuo), 7T123456 (sabado regular), 7N12 (sabado pontual separado)
+    assert.equal(eventos.length, 3);
+    assert.equal(parciais.length, 1);
+    assert.equal(parciais[0].querySelector('.grade-evento-datas')?.textContent, '13/02–17/02');
+    assert.match(parciais[0].title, /Somente 13\/02\/2027–17\/02\/2027/);
+    const continuos = eventos.filter((e) => !e.classList.contains('grade-evento-parcial'));
+    assert.equal(continuos.length, 2);
+    assert.ok(continuos.every((e) => e.querySelector('.grade-evento-datas')?.textContent === '11/01–17/02'));
+
+    const aviso = document.querySelector('#conflitosGrade .grade-aviso-datas');
+    assert.ok(aviso);
+    assert.match(aviso.textContent, /13\/02\/2027–17\/02\/2027/);
+    assert.equal(document.querySelector('#conflitosGrade .grade-conflito'), null);
+
+    const salvo = JSON.parse(storage.get('trajetoria-unb:grade:v1'));
+    assert.equal(salvo.planos[0].selecionadas[0].turma.horariosPeriodos.length, 2);
+
+    document.getElementById('modoGeradorGrade').onclick();
+    document.getElementById('toggleMateriaGrade-CEM0142').onclick();
+    const check = document.getElementById('candidataGrade-CEM0142-0');
+    assert.equal(check.disabled, false);
+    assert.equal(check.checked, true);
+    assert.match(document.querySelector('.grade-materia-subtitulo').textContent, /1\/1 turma/);
+});
+
+test('IDs legados sem datas continuam casando com turma unica que ganhou horariosPeriodos sem casar variantes ambiguas', async () => {
+    const calc = require('../public/js/grade-calculos.js');
+    const turmaAntiga = {
+        numero: '01',
+        horarios: ['35T45'],
+        professores: ['PROF MAT'],
+        local: 'ICC',
+        vagas: 36,
+        matriculados: 29,
+        unidades: ['518'],
+    };
+    const idLegadoMat = calc.idTurma('MAT0010', turmaAntiga);
+    const idLegadoAmb = calc.idTurma('AMB0001', turmaAntiga);
+    const ofertaAtual = [
+        {
+            codigo: 'MAT0010',
+            nome: 'GEOMETRIA ANALÍTICA',
+            turmas: [
+                {
+                    ...turmaAntiga,
+                    horariosPeriodos: [{ horarios: ['35T45'], inicio: '2026-08-10', fim: '2026-12-14' }],
+                },
+                { ...turmaAntiga, numero: '02', horarios: ['24M12'] },
+            ],
+        },
+        {
+            codigo: 'AMB0001',
+            nome: 'VARIANTES COM MESMO BASE ID',
+            turmas: [
+                {
+                    ...turmaAntiga,
+                    horariosPeriodos: [{ horarios: ['35T45'], inicio: '2027-01-11', fim: '2027-01-20' }],
+                },
+                {
+                    ...turmaAntiga,
+                    horariosPeriodos: [{ horarios: ['35T45'], inicio: '2027-01-21', fim: '2027-02-17' }],
+                },
+            ],
+        },
+    ];
+    const backupLegado = {
+        versao: 1,
+        ativo: 'p1',
+        planos: [
+            {
+                id: 'p1',
+                nome: 'Plano salvo',
+                semestre: '2026.2',
+                inicio: '',
+                fim: '',
+                disciplinas: [
+                    { codigo: 'MAT0010', obrigatoria: true, permitidas: [idLegadoMat] },
+                    { codigo: 'AMB0001', obrigatoria: true, permitidas: [idLegadoAmb] },
+                ],
+                selecionadas: [{ codigo: 'MAT0010', nome: 'GEOMETRIA ANALÍTICA', turma: turmaAntiga }],
+            },
+        ],
+    };
+
+    const { document, storage } = await interfaceGrade(backupLegado, undefined, ofertaAtual);
+    const subtitulos = [...document.querySelectorAll('.grade-materia-subtitulo')].map((el) => el.textContent);
+    assert.deepEqual(subtitulos, ['1/2 turmas', '0/2 turmas']);
+
+    document.getElementById('toggleMateriaGrade-MAT0010').onclick();
+    assert.equal(document.getElementById('candidataGrade-MAT0010-0').checked, true);
+    assert.equal(document.getElementById('candidataGrade-MAT0010-1').checked, false);
+    assert.ok(document.getElementById('fixarEscolhidaGrade-MAT0010'));
+
+    // Ao permitir tambem a turma 02, todas ficam marcadas e permitidas vira null (sem reter ID legado)
+    const check2 = document.getElementById('candidataGrade-MAT0010-1');
+    check2.checked = true;
+    check2.onchange();
+    const atualizado = JSON.parse(storage.get('trajetoria-unb:grade:v1'));
+    assert.equal(atualizado.planos[0].disciplinas[0].permitidas, null);
+
+    // No modo manual, a turma salva sem datas casa com a turma 01 da oferta sem duplicar linha
+    document.getElementById('modoManualGrade').onclick();
+    document.getElementById('toggleMateriaGrade-MAT0010').onclick();
+    const linhas = document.querySelectorAll('#corpoMateriaGrade-MAT0010 tbody tr');
+    assert.equal(linhas.length, 2);
+    assert.equal(linhas[0].classList.contains('grade-turma-escolhida'), true);
+});
+
+test('turma curta de faixa unica exibe datas na grade semanal, visao por dia e PNG sem estilo tracejado', async () => {
+    const curta = {
+        codigo: 'FCE0046',
+        nome: 'INTRODUÇÃO A SAÚDE DO TRABALHADOR',
+        turmas: [
+            {
+                numero: '01',
+                horarios: ['2M12345', '3456M1234'],
+                horariosPeriodos: [{ horarios: ['2M12345', '3456M1234'], inicio: '2027-01-11', fim: '2027-01-20' }],
+                professores: ['DEBORA MOURA PASSOS'],
+                local: 'UAC 12',
+                vagas: 40,
+                matriculados: 0,
+                unidades: ['672'],
+            },
+        ],
+    };
+    const plano = {
+        id: 'verao-curta',
+        nome: 'Verão',
+        semestre: '2026.4',
+        inicio: '',
+        fim: '',
+        disciplinas: [{ codigo: 'FCE0046', obrigatoria: true }],
+        selecionadas: [{ codigo: 'FCE0046', nome: curta.nome, turma: curta.turmas[0] }],
+    };
+    const { document } = await interfaceGrade(
+        { versao: 1, ativo: plano.id, planos: [plano] },
+        undefined,
+        [curta],
+        [{ semestre: '2026.4', arquivo: '2026-4.json' }],
+        'manual',
+    );
+    const blocos = [...document.querySelectorAll('#semanaGrade .grade-evento')];
+    assert.equal(blocos.length, 5);
+    assert.equal(document.querySelectorAll('#semanaGrade .grade-evento-parcial').length, 0);
+    assert.ok(blocos.every((b) => b.querySelector('.grade-evento-datas')?.textContent === '11/01–20/01'));
+
+    // Visao por dia exibe data completa
+    const diaSelect = document.getElementById('diaGrade');
+    diaSelect.value = '2';
+    diaSelect.onchange();
+    assert.equal(document.querySelector('#semanaGrade .grade-evento-datas')?.textContent, '11/01/2027–20/01/2027');
+
+    // PNG inclui a data no card e na legenda
+    const textos = [];
+    const criar = document.createElement.bind(document);
+    document.createElement = (tag) => {
+        const node = criar(tag);
+        if (tag === 'canvas') {
+            node.getContext = () => ({
+                measureText: (t) => ({ width: String(t).length * 7 }),
+                fillText: (t) => textos.push(t),
+                fillRect() {},
+                beginPath() {},
+                moveTo() {},
+                lineTo() {},
+                stroke() {},
+                roundRect() {},
+                save() {},
+                restore() {},
+                clip() {},
+            });
+            node.toBlob = () => {};
+        }
+        return node;
+    };
+    document.getElementById('exportarGradePng').onclick();
+    const tudo = textos.join('\n');
+    assert.match(tudo, /11\/01–20\/01 · UAC 12/);
+    assert.match(tudo, /INTRODUÇÃO A SAÚDE DO TRABALHADOR · T\.01 · 11\/01–20\/01/);
 });

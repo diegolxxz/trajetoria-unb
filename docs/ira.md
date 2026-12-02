@@ -33,7 +33,8 @@ período.
 - Os números exibidos usam formato pt-BR com até quatro casas decimais (`AppUnB.numero`), preservando a precisão
   original nos cálculos e no reaproveitamento para os simuladores de intercâmbio.
 - O campo de nome da disciplina é opcional. A partir de 3 caracteres, `public/js/sugestoes-disciplinas.js` sugere
-  disciplinas a partir do semestre mais recente publicado em `public/data/turmas/`.
+  disciplinas a partir do semestre regular mais recente publicado em `public/data/turmas/` (combinado com períodos
+  especiais mais novos, como verão, quando publicados).
 - A calculadora oferece alternância entre **IRA e MP** e **Somente IRA** (`calculadora-unb:modo-ira`, preservando as
   marcações de módulo livre ao alternar) e entre visualização **Resumido** (padrão) e **Expandido**
   (`calculadora-unb:visualizacao-ira`).

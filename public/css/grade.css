@@ -849,6 +849,9 @@
 .grade-conflito {
     color: #ffb5ac;
 }
+.grade-aviso-datas {
+    color: var(--pilot-muted);
+}
 .grade-rolagem {
     overflow-x: auto;
     max-width: 100%;
@@ -953,17 +956,40 @@
     border-left-style: dashed;
     opacity: 0.92;
 }
+.grade-evento-parcial {
+    border: 1px dashed var(--grade-evento-cor, #81b4ff);
+    border-left: 3px dashed var(--grade-evento-cor, #81b4ff);
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--grade-evento-bg, #263750),
+        var(--grade-evento-bg, #263750) 6px,
+        var(--grade-evento-bg-alt, #1f2d42) 6px,
+        var(--grade-evento-bg-alt, #1f2d42) 12px
+    );
+}
+.grade-evento-datas {
+    display: block;
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: var(--grade-evento-cor, var(--pilot-accent));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 .grade-evento-conflito {
     background: #542b2b;
     border-color: #ffb5ac;
 }
-.grade-evento-conflito .grade-evento-abrev {
+.grade-evento-conflito .grade-evento-abrev,
+.grade-evento-conflito .grade-evento-datas {
     color: inherit;
 }
 [data-tema='claro'] .grade-evento {
     --grade-evento-bg: #e1eaff;
+    --grade-evento-bg-alt: #d2e0fc;
 }
-[data-tema='claro'] .grade-evento-abrev {
+[data-tema='claro'] .grade-evento-abrev,
+[data-tema='claro'] .grade-evento-datas {
     color: var(--pilot-text);
     opacity: 0.9;
 }

@@ -88,13 +88,56 @@
             .slice(0, 10);
     };
     const hora = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    const dataBr = (iso) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso ?? ''));
+        return m ? `${m[3]}/${m[2]}/${m[1]}` : '';
+    };
+    const dataCurta = (iso) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso ?? ''));
+        return m ? `${m[3]}/${m[2]}` : '';
+    };
+    const formatarIntervalos = (periodos, curto = false) =>
+        (periodos || [])
+            .map((iv) => {
+                const fn = curto ? dataCurta : dataBr;
+                const ini = fn(iv.inicio);
+                const fim = fn(iv.fim);
+                return ini && fim ? `${ini}–${fim}` : '';
+            })
+            .filter(Boolean)
+            .join(', ');
+    const formatarHorariosTurma = (t, { sinalizarVariavel = true, vazio = 'Horário não informado' } = {}) => {
+        const periodos = Array.isArray(t?.horariosPeriodos) ? t.horariosPeriodos : [];
+        if (periodos.length) {
+            const partes = periodos
+                .map((bloco) => {
+                    const codigos = (bloco.horarios || []).join(' · ');
+                    const inicio = dataBr(bloco.inicio);
+                    const fim = dataBr(bloco.fim);
+                    const intervalo = inicio && fim ? ` (${inicio}–${fim})` : '';
+                    return codigos ? `${codigos}${intervalo}` : '';
+                })
+                .filter(Boolean);
+            if (partes.length) {
+                const texto = partes.join('; ');
+                return sinalizarVariavel && GradeCalculos.horarioVariavel(t) ? `Varia por semana: ${texto}` : texto;
+            }
+        }
+        return (t?.horarios || []).join(' · ') || vazio;
+    };
+    const turmasConflitam = (a, b) => GradeCalculos.turmasConflitam(a, b);
     const copiar = (v) => JSON.parse(JSON.stringify(v));
     const itemValido = (item) =>
         item &&
         typeof item.semestre === 'string' &&
-        /^\d{4}\.[12]$/.test(item.semestre) &&
+        /^\d{4}\.[1-4]$/.test(item.semestre) &&
         typeof item.arquivo === 'string' &&
         /^[A-Za-z0-9_-]+\.json$/.test(item.arquivo);
+    const rotuloSemestre = (semestre) => {
+        if (semestre.endsWith('.4')) return `${semestre} (Verão)`;
+        if (semestre.endsWith('.3')) return `${semestre} (Férias)`;
+        return semestre;
+    };
 
     const limparNomeUnidade = (nome) =>
         String(nome ?? '')
@@ -645,17 +688,46 @@
         return Number.isFinite(horas) ? `${AppUnB.numero(horas)} h` : '';
     }
 
+    function mapaLegadoUnico(codigo) {
+        const todas = disciplinas.get(codigo)?.turmas || [];
+        const contagem = new Map();
+        const candidatos = new Map();
+        for (const t of todas) {
+            const base = GradeCalculos.idTurmaBase(codigo, t);
+            const atualId = GradeCalculos.idTurma(codigo, t);
+            contagem.set(base, (contagem.get(base) || 0) + 1);
+            if (base !== atualId) candidatos.set(base, atualId);
+        }
+        const mapa = new Map();
+        for (const [base, atualId] of candidatos) {
+            if (contagem.get(base) === 1) mapa.set(base, atualId);
+        }
+        return mapa;
+    }
+
+    function resolverPermitidas(codigo, permitidas) {
+        if (permitidas == null) return null;
+        const mapa = mapaLegadoUnico(codigo);
+        if (!mapa.size) return permitidas;
+        return [...new Set(permitidas.map((id) => mapa.get(id) ?? id))];
+    }
+
+    function idTurmaAtual(codigo, turma) {
+        const id = GradeCalculos.idTurma(codigo, turma);
+        if (Array.isArray(turma?.horariosPeriodos) && turma.horariosPeriodos.length) return id;
+        return mapaLegadoUnico(codigo).get(id) ?? id;
+    }
+
     function elegiveis(codigo, restrita = true) {
         const pedido = atual()?.disciplinas.find((d) => d.codigo === codigo);
+        const permitidas = restrita ? resolverPermitidas(codigo, pedido?.permitidas) : null;
         return (disciplinas.get(codigo)?.turmas || []).filter((t) => {
             if (
                 $('somenteVagasGrade').checked &&
                 !(t.vagas != null && t.matriculados != null && t.matriculados < t.vagas)
             )
                 return false;
-            return (
-                !restrita || pedido?.permitidas == null || pedido.permitidas.includes(GradeCalculos.idTurma(codigo, t))
-            );
+            return permitidas == null || permitidas.includes(GradeCalculos.idTurma(codigo, t));
         });
     }
 
@@ -668,10 +740,10 @@
 
     function estadoManual(codigo, turma) {
         const outras = atual().selecionadas.filter((s) => s.codigo !== codigo);
-        if (outras.some((s) => GradeCalculos.haConflito(turma.horarios, s.turma.horarios))) return 'incompativel';
+        if (outras.some((s) => turmasConflitam(turma, s.turma))) return 'incompativel';
         if (
-            !GradeCalculos.parseHorario(turma.horarios).valido ||
-            outras.some((s) => !GradeCalculos.parseHorario(s.turma.horarios).valido)
+            !GradeCalculos.horariosTurma(turma).valido ||
+            outras.some((s) => !GradeCalculos.horariosTurma(s.turma).valido)
         )
             return 'desconhecido';
         return 'compativel';
@@ -764,9 +836,7 @@
 
     function salvarTurma(codigo, turma) {
         const conflitantes = turma
-            ? atual().selecionadas.filter(
-                  (s) => s.codigo !== codigo && GradeCalculos.haConflito(turma.horarios, s.turma.horarios),
-              )
+            ? atual().selecionadas.filter((s) => s.codigo !== codigo && turmasConflitam(turma, s.turma))
             : [];
         function aplicar() {
             abertas.add(codigo);
@@ -799,7 +869,7 @@
         } else if (pedido.permitidas == null) {
             conjunto = new Set(todosIds);
         } else {
-            conjunto = new Set(pedido.permitidas);
+            conjunto = new Set(resolverPermitidas(pedido.codigo, pedido.permitidas));
         }
         if (marcada) {
             conjunto.add(idAlvo);
@@ -831,7 +901,7 @@
     }
 
     function celulasTurma(t, mostrarVagas) {
-        const horario = (t.horarios || []).join(' · ') || 'Horário não informado';
+        const horario = formatarHorariosTurma(t);
         const local = t.local || 'Local a definir';
         const ocupacao = `${t.matriculados ?? '—'}/${t.vagas ?? '—'}`;
         const docente = el('td', 'grade-turma-docente');
@@ -854,12 +924,11 @@
     function corpoTurmas(pedido, salva, corpo) {
         const todas = disciplinas.get(pedido.codigo)?.turmas || [];
         const turmasBase = visiveis(pedido.codigo);
+        const idSalvaAtual = salva ? idTurmaAtual(pedido.codigo, salva.turma) : '';
         if (
             modo === 'manual' &&
             salva &&
-            !turmasBase.some(
-                (t) => GradeCalculos.idTurma(pedido.codigo, t) === GradeCalculos.idTurma(pedido.codigo, salva.turma),
-            )
+            !turmasBase.some((t) => GradeCalculos.idTurma(pedido.codigo, t) === idSalvaAtual)
         ) {
             turmasBase.unshift(salva.turma);
         }
@@ -889,7 +958,8 @@
         head.append(trHead);
         const tbody = el('tbody');
         const vazioMsg = el('p', 'grade-muted grade-aviso-card', 'Nenhuma turma com estes filtros.');
-        const idsPermitidos = pedido.permitidas == null ? null : new Set(pedido.permitidas);
+        const idsPermitidos =
+            pedido.permitidas == null ? null : new Set(resolverPermitidas(pedido.codigo, pedido.permitidas));
 
         function preencherLinhas() {
             const termo = normalizar((filtrosCard.get(pedido.codigo) || '').trim());
@@ -903,7 +973,7 @@
             tbody.replaceChildren();
             for (const t of filtradas) {
                 const id = GradeCalculos.idTurma(pedido.codigo, t);
-                const escolhida = !!salva && GradeCalculos.idTurma(pedido.codigo, salva.turma) === id;
+                const escolhida = !!salva && idSalvaAtual === id;
                 const linha = el('tr', modo === 'manual' && escolhida ? 'grade-turma-escolhida' : 'grade-candidata');
                 const acao = el('td', 'grade-turma-acao');
                 if (modo === 'manual') {
@@ -960,20 +1030,13 @@
             }
             if (modo === 'gerador') {
                 const links = el('div', 'grade-turmas-links');
-                if (
-                    salva &&
-                    todas.some(
-                        (t) =>
-                            GradeCalculos.idTurma(pedido.codigo, t) ===
-                            GradeCalculos.idTurma(pedido.codigo, salva.turma),
-                    )
-                ) {
+                if (salva && todas.some((t) => GradeCalculos.idTurma(pedido.codigo, t) === idSalvaAtual)) {
                     const btnFixar = el('button', 'grade-link-acao', `Só a escolhida (T.${salva.turma.numero})`);
                     btnFixar.type = 'button';
                     btnFixar.id = `fixarEscolhidaGrade-${pedido.codigo}`;
                     btnFixar.onclick = () => {
                         selecaoLimpa.delete(pedido.codigo);
-                        const idSalva = GradeCalculos.idTurma(pedido.codigo, salva.turma);
+                        const idSalva = idSalvaAtual;
                         alterar((p) => {
                             const alvo = p.disciplinas.find((d) => d.codigo === pedido.codigo);
                             alvo.permitidas = [idSalva];
@@ -1098,7 +1161,7 @@
             let subtituloOk = false;
             if (modo === 'manual') {
                 if (salva) {
-                    textoSubtitulo = `✓ Turma ${salva.turma.numero} · ${(salva.turma.horarios || []).join(' · ') || 'Sem horário'} · ${professores(salva.turma) || 'Docente não informado'}`;
+                    textoSubtitulo = `✓ Turma ${salva.turma.numero} · ${formatarHorariosTurma(salva.turma, { vazio: 'Sem horário' })} · ${professores(salva.turma) || 'Docente não informado'}`;
                     subtituloOk = true;
                 } else {
                     textoSubtitulo = `${disponiveis.length} ${disponiveis.length === 1 ? 'turma disponível' : 'turmas disponíveis'}`;
@@ -1247,7 +1310,7 @@
         return comb.every((s) => {
             const salva = p.selecionadas.find((x) => x.codigo === s.codigo);
             const escolhida = mapa.get(s.codigo) || s.turmas[0];
-            return salva && GradeCalculos.idTurma(s.codigo, salva.turma) === GradeCalculos.idTurma(s.codigo, escolhida);
+            return salva && idTurmaAtual(s.codigo, salva.turma) === GradeCalculos.idTurma(s.codigo, escolhida);
         });
     }
 
@@ -1365,7 +1428,7 @@
                     el(
                         'span',
                         'grade-muted',
-                        `Turma ${escolhida.numero} · ${professores(escolhida) || 'Docente não informado'} · ${(escolhida.horarios || []).join(' · ')}`,
+                        `Turma ${escolhida.numero} · ${professores(escolhida) || 'Docente não informado'} · ${formatarHorariosTurma(escolhida, { vazio: '' })}`,
                     ),
                 );
             } else {
@@ -1374,7 +1437,11 @@
                 select.id = `alternativaGrade-${indice}`;
                 rotulo.htmlFor = select.id;
                 s.turmas.forEach((t, n) => {
-                    const op = el('option', '', `Turma ${t.numero} · ${professores(t)} · ${t.horarios.join(' · ')}`);
+                    const op = el(
+                        'option',
+                        '',
+                        `Turma ${t.numero} · ${professores(t)} · ${formatarHorariosTurma(t, { vazio: '' })}`,
+                    );
                     op.value = String(n);
                     select.append(op);
                 });
@@ -1404,34 +1471,57 @@
         const conflitantes = new Set();
         const avisos = [];
         itens.forEach((a, i) => {
-            if (!GradeCalculos.parseHorario(a.turma.horarios).valido)
-                avisos.push(
-                    `${a.nome || a.codigo}: horário não informado ou incompleto. Não é possível garantir a compatibilidade.`,
-                );
+            const info = GradeCalculos.horariosTurma(a.turma);
+            if (!info.valido) {
+                avisos.push({
+                    classe: 'grade-conflito',
+                    texto: `${a.nome || a.codigo}: horário não informado ou incompleto. Não é possível garantir a compatibilidade.`,
+                });
+            } else if (info.variavel) {
+                const datasParciais = [
+                    ...new Set(
+                        info.blocos
+                            .filter((b) => b.parcial)
+                            .map((b) => formatarIntervalos(b.periodos))
+                            .filter(Boolean),
+                    ),
+                ].join('; ');
+                avisos.push({
+                    classe: 'grade-aviso-datas',
+                    texto: `${a.nome || a.codigo} (T.${a.turma.numero}): alguns horários ocorrem só em datas específicas${datasParciais ? ` (${datasParciais})` : ''} e aparecem tracejados na grade.`,
+                });
+            }
             for (const b of itens.slice(i + 1)) {
-                if (GradeCalculos.haConflito(a.turma.horarios, b.turma.horarios)) {
+                if (turmasConflitam(a.turma, b.turma)) {
                     conflitantes.add(a.codigo);
                     conflitantes.add(b.codigo);
-                    avisos.push(`Conflito: ${a.nome || a.codigo} e ${b.nome || b.codigo} ocupam o mesmo horário.`);
+                    avisos.push({
+                        classe: 'grade-conflito',
+                        texto: `Conflito: ${a.nome || a.codigo} e ${b.nome || b.codigo} ocupam o mesmo horário.`,
+                    });
                 }
             }
         });
-        $('conflitosGrade').replaceChildren(...avisos.map((s) => el('p', 'grade-conflito', s)));
+        $('conflitosGrade').replaceChildren(...avisos.map((aviso) => el('p', aviso.classe, aviso.texto)));
         return conflitantes;
     }
 
     function eventos(p, itens) {
         const resultado = [];
         for (const s of itens) {
-            const blocos = GradeCalculos.parseHorario(s.turma.horarios).blocos;
+            const blocos = GradeCalculos.horariosTurma(s.turma).blocos;
             for (const b of blocos) {
                 const linha = indicePorPeriodo.get(b.periodo) ?? -1;
+                const rotuloDatas = formatarIntervalos(b.periodos, true);
+                const rotuloDatasCompletas = formatarIntervalos(b.periodos, false);
+                const chaveDatas = `${b.parcial ? '1' : '0'}:${rotuloDatasCompletas}`;
                 const anterior = resultado.at(-1);
                 if (
                     anterior &&
                     anterior.codigo === s.codigo &&
                     anterior.dia === b.dia &&
-                    anterior.ultimaLinha + 1 === linha
+                    anterior.ultimaLinha + 1 === linha &&
+                    anterior.chaveDatas === chaveDatas
                 ) {
                     anterior.ultimaLinha = linha;
                     anterior.fim = b.fim;
@@ -1443,6 +1533,10 @@
                         ultimaLinha: linha,
                         inicio: b.inicio,
                         fim: b.fim,
+                        parcial: b.parcial,
+                        rotuloDatas,
+                        rotuloDatasCompletas,
+                        chaveDatas,
                         cor: corDisciplina(p, s.codigo),
                     });
             }
@@ -1451,9 +1545,7 @@
     }
 
     function periodosDaGrade(itens) {
-        const usados = new Set(
-            itens.flatMap((s) => GradeCalculos.parseHorario(s.turma.horarios).blocos.map((b) => b.periodo)),
-        );
+        const usados = new Set(itens.flatMap((s) => GradeCalculos.horariosTurma(s.turma).blocos.map((b) => b.periodo)));
         return GradeCalculos.periodos.filter(
             (per) => (!per.periodo.startsWith('N') && per.periodo !== 'T6') || usados.has(per.periodo),
         );
@@ -1533,7 +1625,7 @@
                 const nomeProfessor = professores(evento.turma) || 'Docente não informado';
                 const bloco = el(
                     'div',
-                    `grade-evento${conflitantes.has(evento.codigo) ? ' grade-evento-conflito' : ''}${emPrevia ? ' grade-evento-previa' : ''}`,
+                    `grade-evento${evento.parcial ? ' grade-evento-parcial' : ''}${conflitantes.has(evento.codigo) ? ' grade-evento-conflito' : ''}${emPrevia ? ' grade-evento-previa' : ''}`,
                 );
                 bloco.style.gridColumn = colunaDia.get(evento.dia);
                 bloco.style.gridRow = `${linhaPeriodo.get(GradeCalculos.periodos[evento.primeiraLinha]) + 2} / ${linhaPeriodo.get(GradeCalculos.periodos[evento.ultimaLinha]) + 3}`;
@@ -1543,13 +1635,25 @@
                     bloco.style.justifySelf = 'start';
                 }
                 bloco.style.setProperty('--grade-evento-cor', evento.cor);
-                bloco.title = `${evento.nome} · Turma ${evento.turma.numero}\n${nomeProfessor}`;
+                const intervaloTooltip = evento.rotuloDatasCompletas
+                    ? `\n${evento.parcial ? 'Somente ' : ''}${evento.rotuloDatasCompletas}`
+                    : '';
+                bloco.title = `${evento.nome} · Turma ${evento.turma.numero}\n${nomeProfessor}${intervaloTooltip}`;
                 if (dia) {
                     bloco.append(
                         el('strong', '', `${evento.codigo} — ${evento.nome}`),
                         el('span', 'grade-evento-detalhe', `Turma ${evento.turma.numero} · ${nomeProfessor}`),
                         el('span', 'grade-evento-detalhe', evento.turma.local || 'Local a definir'),
                     );
+                    if (evento.rotuloDatasCompletas) {
+                        bloco.append(
+                            el(
+                                'span',
+                                'grade-evento-datas',
+                                evento.parcial ? `Somente ${evento.rotuloDatasCompletas}` : evento.rotuloDatasCompletas,
+                            ),
+                        );
+                    }
                 } else {
                     const profCurto = primeirosNomesProfessores(evento.turma);
                     const linhas = evento.ultimaLinha - evento.primeiraLinha + 1;
@@ -1559,7 +1663,11 @@
                             el('strong', '', evento.codigo),
                             el('span', 'grade-evento-turma', `T.${evento.turma.numero}`),
                         );
-                        if (profCurto) bloco.append(el('span', 'grade-evento-prof', profCurto));
+                        if (evento.rotuloDatas) {
+                            bloco.append(el('span', 'grade-evento-datas', evento.rotuloDatas));
+                        } else if (profCurto) {
+                            bloco.append(el('span', 'grade-evento-prof', profCurto));
+                        }
                         if (abrev) {
                             const sigla = el('span', 'grade-evento-abrev', abrev);
                             sigla.setAttribute('aria-hidden', 'true');
@@ -1570,8 +1678,12 @@
                             el('strong', '', evento.codigo),
                             el(
                                 'span',
-                                'grade-evento-turma',
-                                profCurto ? `T.${evento.turma.numero} · ${profCurto}` : `T.${evento.turma.numero}`,
+                                evento.rotuloDatas ? 'grade-evento-datas' : 'grade-evento-turma',
+                                evento.rotuloDatas
+                                    ? evento.rotuloDatas
+                                    : profCurto
+                                      ? `T.${evento.turma.numero} · ${profCurto}`
+                                      : `T.${evento.turma.numero}`,
                             ),
                         );
                     }
@@ -1739,7 +1851,7 @@
         const conflitantesPng = new Set();
         itens.forEach((a, i) => {
             for (const b of itens.slice(i + 1)) {
-                if (GradeCalculos.haConflito(a.turma.horarios, b.turma.horarios)) {
+                if (turmasConflitam(a.turma, b.turma)) {
                     conflitantesPng.add(a.codigo);
                     conflitantesPng.add(b.codigo);
                 }
@@ -1933,7 +2045,18 @@
                 ctx.fillStyle = corDestaque;
                 ctx.fillRect(cardX, cardY, 6, cardH);
                 if (usarRecorte) ctx.restore();
-                desenharCaixa(cardX + 0.5, cardY + 0.5, cardW - 1, cardH - 1, 6, null, bordaCard, 1.25);
+                if (evento.parcial && typeof ctx.setLineDash === 'function') ctx.setLineDash([6, 4]);
+                desenharCaixa(
+                    cardX + 0.5,
+                    cardY + 0.5,
+                    cardW - 1,
+                    cardH - 1,
+                    6,
+                    null,
+                    evento.parcial ? corDestaque : bordaCard,
+                    evento.parcial ? 1.75 : 1.25,
+                );
+                if (evento.parcial && typeof ctx.setLineDash === 'function') ctx.setLineDash([]);
 
                 const tx = cardX + 14;
                 const maxW = Math.max(40, cardW - 22);
@@ -1943,7 +2066,10 @@
                         : evento.codigo;
                 const nomeProf = professores(evento.turma) || 'Docente não informado';
                 const textoTurmaProf = `Turma ${evento.turma.numero} · ${nomeProf}`;
-                const textoLocal = evento.turma.local || 'Local a definir';
+                const textoLocalBase = evento.turma.local || 'Local a definir';
+                const textoLocal = evento.rotuloDatas
+                    ? `${evento.parcial ? 'Somente ' : ''}${evento.rotuloDatas} · ${textoLocalBase}`
+                    : textoLocalBase;
 
                 if (linhas === 1) {
                     ctx.fillStyle = '#ffffff';
@@ -2015,8 +2141,17 @@
             ctx.fillText(s.codigo, x + 24 + offsetCodigo, yCentro + 5);
 
             const horasTexto = horasCurta(s.codigo);
-            const semHorario = !GradeCalculos.parseHorario(s.turma.horarios).valido;
-            const textoNome = [s.nome, `T.${s.turma.numero}`, horasTexto, semHorario ? 'Sem horário' : '']
+            const infoHorario = GradeCalculos.horariosTurma(s.turma);
+            const datasUnicas =
+                infoHorario.temDatas && !infoHorario.variavel
+                    ? formatarIntervalos(infoHorario.blocos[0]?.periodos, true)
+                    : '';
+            const textoNome = [
+                s.nome,
+                `T.${s.turma.numero}`,
+                horasTexto,
+                !infoHorario.valido ? 'Sem horário' : infoHorario.variavel ? 'Datas específicas' : datasUnicas,
+            ]
                 .filter(Boolean)
                 .join(' · ');
             const inicioTexto = x + 24 + larguraSelo + 12;
@@ -2026,7 +2161,7 @@
             ctx.fillText(truncarLinha(textoNome, larguraDisponivel), inicioTexto, yCentro + 5);
         });
         if (textoConflitos) {
-            ctx.fillStyle = '#ff9c94';
+            ctx.fillStyle = $('conflitosGrade')?.querySelector('.grade-conflito') ? '#ff9c94' : '#b4bfd2';
             ctx.font = '600 13.5px system-ui';
             ctx.fillText(truncarLinha(textoConflitos, larguraCanvas - 56), 28, canvas.height - 20);
         }
@@ -2237,7 +2372,7 @@
                 .sort((a, b) => b.semestre.localeCompare(a.semestre));
             $('semestreGrade').replaceChildren(
                 ...catalogo.map((s) => {
-                    const opcao = el('option', '', s.semestre);
+                    const opcao = el('option', '', rotuloSemestre(s.semestre));
                     opcao.value = s.semestre;
                     return opcao;
                 }),

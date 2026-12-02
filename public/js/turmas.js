@@ -62,9 +62,14 @@
     const itemValido = (item) =>
         item &&
         typeof item.semestre === 'string' &&
-        /^\d{4}\.[12]$/.test(item.semestre) &&
+        /^\d{4}\.[1-4]$/.test(item.semestre) &&
         typeof item.arquivo === 'string' &&
         /^[A-Za-z0-9_-]+\.json$/.test(item.arquivo);
+    const rotuloSemestre = (semestre) => {
+        if (semestre.endsWith('.4')) return `Verão ${semestre}`;
+        if (semestre.endsWith('.3')) return `Férias ${semestre}`;
+        return `Semestre ${semestre}`;
+    };
 
     let gruposFiltrados = [];
     let gruposExibidos = 0;
@@ -301,6 +306,31 @@
         return campo;
     }
 
+    function dataBr(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso ?? ''));
+        return m ? `${m[3]}/${m[2]}/${m[1]}` : '';
+    }
+
+    function formatarHorarios(turma) {
+        const periodos = Array.isArray(turma.horariosPeriodos) ? turma.horariosPeriodos : [];
+        if (periodos.length) {
+            const partes = periodos
+                .map((bloco) => {
+                    const codigos = (bloco.horarios || []).join(' · ');
+                    const inicio = dataBr(bloco.inicio);
+                    const fim = dataBr(bloco.fim);
+                    const intervalo = inicio && fim ? ` (${inicio}–${fim})` : '';
+                    return codigos ? `${codigos}${intervalo}` : '';
+                })
+                .filter(Boolean);
+            if (partes.length) {
+                const texto = partes.join('; ');
+                return periodos.length > 1 ? `Varia por semana: ${texto}` : texto;
+            }
+        }
+        return (turma.horarios || []).join(' · ') || 'Não informado';
+    }
+
     function criarLinhaTurma(turma) {
         const linha = AppUnB.elemento('article', 'turma-oferta');
         const numero = criarCampoTurma(turma.numero, 'turma-oferta-numero');
@@ -309,7 +339,7 @@
         linha.append(
             criarCampoTurma((turma.professores || []).join(' · ') || 'Não informado', 'turma-oferta-professores'),
         );
-        linha.append(criarCampoTurma((turma.horarios || []).join(' · ') || 'Não informado', 'turma-oferta-horario'));
+        linha.append(criarCampoTurma(formatarHorarios(turma), 'turma-oferta-horario'));
         linha.append(criarCampoTurma(turma.local || 'Não informado', 'turma-oferta-local'));
 
         const vagas = criarCampoTurma(`${turma.matriculados ?? '—'} / ${turma.vagas ?? '—'}`, 'turma-oferta-vagas');
@@ -548,7 +578,7 @@
 
             const opcoesSemestre = document.createDocumentFragment();
             for (const item of semestres) {
-                const option = AppUnB.elemento('option', '', `Semestre ${item.semestre}`);
+                const option = AppUnB.elemento('option', '', rotuloSemestre(item.semestre));
                 option.value = item.arquivo;
                 opcoesSemestre.append(option);
             }

@@ -30,7 +30,7 @@ Para incluir um edital:
 
 ### Semestre atual
 
-`config/coleta.json` guarda um único campo: `semestre`, por exemplo `2026.2`.
+`config/coleta.json` guarda um único campo: `semestre`, por exemplo `2026.2` ou `2026.4` (períodos `1` a `4` do SIGAA, incluindo `4` para o período de verão).
 Os três comandos leem esse valor; não recebem `--semestre`. Para consultar outro
 semestre, edite a configuração e atualize o cadastro completo e a seleção antes
 de coletar suas turmas. Configuração ausente ou inválida interrompe a execução.
@@ -57,8 +57,12 @@ Mantém os nomes dos campos do JSON original, que foi movido de `references/`.
 
 `coletar_unidades.py` lê o cadastro completo, exclui nomes contendo
 “pós-graduação” (ignorando acentos e variações de hífen/espaço) e unidades sem
-oferta. Grava `unidades.json`, com a seleção, fonte, data, semestre verificado,
-IDs excluídos e data do cadastro de origem.
+oferta. Grava `unidades.json`, com `unidadesColeta` (IDs ativos do semestre
+configurado usados nas consultas frequentes), `unidades` (nomes das unidades
+ativas preservando também os IDs referenciados por todos os semestres presentes
+no `index.json`, inclusive o período em atualização, para que uma falha posterior
+na coleta de turmas não deixe o arquivo publicado sem nomes de unidades), fonte,
+data, semestre verificado, IDs excluídos e data do cadastro de origem.
 
 Esse passo não consulta o SIGAA. Refaça-o depois de atualizar o cadastro completo.
 O semestre do cadastro deve coincidir com o configurado, evitando aplicar a
@@ -66,7 +70,8 @@ seleção de um semestre antigo ao novo.
 
 ### Coleta frequente das turmas
 
-`coletar_turmas.py turmas` consulta somente os IDs de `unidades.json`.
+`coletar_turmas.py turmas` consulta somente os IDs de `unidadesColeta` em
+`unidades.json` (ou todas as chaves de `unidades` em cadastros sem esse campo).
 O campo de nível de ensino no SIGAA fica vazio. A seleção é por unidade;
 uma unidade selecionada pode publicar componentes de diferentes níveis.
 A seleção deve corresponder ao semestre configurado.
@@ -92,6 +97,10 @@ anteriores permanecem disponíveis, ordenados do mais recente para o mais antigo
 O arquivo do semestre contém apenas `disciplinas`: código, nome e lista de
 `turmas`. Cada turma guarda `numero` como texto, `professores` como lista de
 nomes, `horarios`, `local`, `vagas`, `matriculados` e IDs das `unidades` de origem.
+Quando o SIGAA publica faixas de datas nos horários, a turma também guarda o campo
+opcional `horariosPeriodos` (lista de blocos com `horarios`, `inicio` e `fim` em
+`YYYY-MM-DD`); a interface exibe as datas por bloco, diferencia visualmente os
+horários restritos a datas específicas e considera as datas ao checar conflitos.
 Os nomes das unidades ficam no cadastro completo; fonte, data e contagens ficam
 no índice. Cargas horárias dos professores e hashes internos não são exportados.
 `null` representa informação ausente; zero representa um valor publicado.

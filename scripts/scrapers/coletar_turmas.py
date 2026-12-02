@@ -24,10 +24,54 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = "https://sigaa.unb.br/sigaa/public/turmas/listar.jsf"
 DATA = ROOT / "public" / "data" / "turmas"
+SCHEDULE_PERIOD_RE = re.compile(r"([^(),;]+?)\s*\(\s*(\d{2}/\d{2}/\d{4})\s*[-–]\s*(\d{2}/\d{2}/\d{4})\s*\)")
 
 
 def text(node):
     return " ".join(node.get_text(" ", strip=True).split())
+
+
+def parse_br_date(value):
+    return datetime.strptime(value, "%d/%m/%Y").strftime("%Y-%m-%d")
+
+
+def parse_schedule(cell):
+    schedule = BeautifulSoup(str(cell), "html.parser")
+    for popup in schedule.select(".popUp"):
+        popup.decompose()
+    raw = text(schedule)
+    if not raw:
+        return [], []
+    matches = list(SCHEDULE_PERIOD_RE.finditer(raw))
+    if not matches:
+        cleaned = re.sub(r"\s*\([^)]*\)\s*", " ", raw).strip()
+        horarios = list(dict.fromkeys(token for token in re.split(r"[\s,;]+", cleaned) if token))
+        return horarios, []
+    periodos = []
+    consumed = []
+    last_end = 0
+    for match in matches:
+        prefix = raw[last_end : match.start()].strip(" ,;")
+        if prefix:
+            consumed.append(prefix)
+        codes = list(dict.fromkeys(token for token in re.split(r"[\s,;]+", match.group(1).strip()) if token))
+        inicio = parse_br_date(match.group(2))
+        fim = parse_br_date(match.group(3))
+        if fim < inicio:
+            raise ValueError(f"Intervalo de datas inválido no horário: {match.group(2)} - {match.group(3)}.")
+        if codes:
+            periodos.append({"horarios": codes, "inicio": inicio, "fim": fim})
+        last_end = match.end()
+    suffix = raw[last_end:].strip(" ,;")
+    if suffix:
+        consumed.append(suffix)
+    for extra in consumed:
+        cleaned = re.sub(r"\s*\([^)]*\)\s*", " ", extra).strip()
+        extra_codes = list(dict.fromkeys(token for token in re.split(r"[\s,;]+", cleaned) if token))
+        if extra_codes:
+            periodos.append({"horarios": extra_codes, "inicio": None, "fim": None})
+    horarios = list(dict.fromkeys(code for block in periodos for code in block["horarios"]))
+    return horarios, periodos
 
 
 def timestamp():
@@ -124,26 +168,21 @@ def parse_results(soup, semester):
                 match = re.fullmatch(r"(.+?)(?:\s*\((\d+)\s*h\))?", " ".join(line.split()))
                 if match:
                     teachers.append({"nome": match[1], "cargaHoraria": int(match[2]) if match[2] else None})
-            schedule = BeautifulSoup(str(cells[3]), "html.parser")
-            for popup in schedule.select(".popUp"):
-                popup.decompose()
-            schedule = re.sub(r"\s*\([^)]*\)\s*", " ", text(schedule)).strip()
+            horarios, horarios_periodos = parse_schedule(cells[3])
             number = text(cells[0])
             if not number:
                 raise ValueError("Turma sem número.")
-            result.append(
-                (
-                    subject,
-                    {
-                        "numero": number,
-                        "professores": teachers,
-                        "horarios": schedule.split(),
-                        "local": text(cells[7]) or None,
-                        "vagas": int(text(cells[5])) if text(cells[5]).isdigit() else None,
-                        "matriculados": int(text(cells[6])) if text(cells[6]).isdigit() else None,
-                    },
-                )
-            )
+            classroom = {
+                "numero": number,
+                "professores": teachers,
+                "horarios": horarios,
+                "local": text(cells[7]) or None,
+                "vagas": int(text(cells[5])) if text(cells[5]).isdigit() else None,
+                "matriculados": int(text(cells[6])) if text(cells[6]).isdigit() else None,
+            }
+            if horarios_periodos:
+                classroom["horariosPeriodos"] = horarios_periodos
+            result.append((subject, classroom))
     return result
 
 
@@ -277,7 +316,28 @@ def collect_catalog(semester, client):
     }
 
 
-def update_units(semester, catalog):
+def published_unit_ids(data_dir=None):
+    data_dir = data_dir or DATA
+    index_path = data_dir / "index.json"
+    if not index_path.exists():
+        return set()
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    ids = set()
+    for entry in index.get("semestres", []):
+        arquivo = entry.get("arquivo")
+        if not isinstance(arquivo, str):
+            continue
+        semester_path = data_dir / arquivo
+        if not semester_path.exists():
+            continue
+        payload_data = json.loads(semester_path.read_text(encoding="utf-8"))
+        for subject in payload_data.get("disciplinas", []):
+            for classroom in subject.get("turmas", []):
+                ids.update(str(unit) for unit in classroom.get("unidades", []))
+    return ids
+
+
+def update_units(semester, catalog, preserved_unit_ids=None, previous_units=None):
     if catalog.get("semesters") != [semester]:
         raise ValueError("Atualize classroom_code_units.json para o semestre configurado antes de filtrar unidades.")
     units = catalog["units"]
@@ -286,13 +346,24 @@ def update_units(semester, catalog):
     selected = {unit: name for unit, name in units.items() if unit not in empty and unit not in postgraduate}
     if not selected:
         raise ValueError("Nenhuma unidade com oferta; cadastro anterior preservado.")
+    published_units = dict(selected)
+    previous_units = previous_units or {}
+    for unit_id in preserved_unit_ids or ():
+        key = str(unit_id)
+        if key in published_units:
+            continue
+        name = units.get(key) or previous_units.get(key)
+        if name:
+            published_units[key] = name
+    published_units = dict(sorted(published_units.items(), key=lambda pair: int(pair[0])))
     return {
         "versao": 1,
         "fonte": catalog["source"],
         "atualizadoEm": timestamp(),
         "cadastroAtualizadoEm": catalog["generated_at"],
         "semestreVerificado": semester,
-        "unidades": selected,
+        "unidades": published_units,
+        "unidadesColeta": sorted(selected, key=int),
         "unidadesPosGraduacao": sorted(postgraduate, key=int),
         "unidadesSemTurmas": sorted(empty - postgraduate, key=int),
     }
@@ -314,8 +385,8 @@ def read_semester(path=None):
     path = path or ROOT / "config" / "coleta.json"
     config = json.loads(path.read_text(encoding="utf-8"))
     semester = config.get("semestre") if isinstance(config, dict) else None
-    if not isinstance(semester, str) or not re.fullmatch(r"20\d{2}\.[12]", semester):
-        raise ValueError('config/coleta.json deve conter "semestre" no formato "2026.2" (período 1 ou 2).')
+    if not isinstance(semester, str) or not re.fullmatch(r"20\d{2}\.[1-4]", semester):
+        raise ValueError('config/coleta.json deve conter "semestre" no formato "2026.2" ou "2026.4" (período 1 a 4).')
     return semester
 
 
@@ -356,14 +427,31 @@ def main(argv=None):
             return
         if args.acao == "unidades":
             source = json.loads((DATA / "classroom_code_units.json").read_text(encoding="utf-8"))
-            catalog = update_units(semester, source)
+            previous_path = DATA / "unidades.json"
+            previous_units = (
+                json.loads(previous_path.read_text(encoding="utf-8")).get("unidades", {})
+                if previous_path.exists()
+                else {}
+            )
+            preserved = published_unit_ids(DATA)
+            catalog = update_units(semester, source, preserved_unit_ids=preserved, previous_units=previous_units)
             atomic_json(DATA / "unidades.json", catalog)
-            print(f"Seleção atualizada: {len(catalog['unidades'])} unidades em public/data/turmas/unidades.json")
+            print(
+                f"Seleção atualizada: {len(catalog['unidadesColeta'])} unidades para coleta "
+                f"({len(catalog['unidades'])} no catálogo publicado) em public/data/turmas/unidades.json"
+            )
             return
         catalog = json.loads((DATA / "unidades.json").read_text(encoding="utf-8"))
         if catalog.get("semestreVerificado") != semester:
             raise ValueError("Seleção de unidades pertence a outro semestre. Atualize o cadastro completo e a seleção.")
-        units = catalog["unidades"]
+        all_units = catalog["unidades"]
+        active_ids = catalog.get("unidadesColeta")
+        if active_ids is not None:
+            if not isinstance(active_ids, list):
+                raise ValueError("Campo unidadesColeta inválido em unidades.json.")
+            units = {str(unit_id): all_units[str(unit_id)] for unit_id in active_ids}
+        else:
+            units = all_units
         if not units:
             raise ValueError("Cadastro de unidades vazio.")
         index_path = DATA / "index.json"
