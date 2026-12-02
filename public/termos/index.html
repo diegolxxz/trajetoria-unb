@@ -10,7 +10,9 @@
         <meta name="theme-color" content="#1b1d21" />
         <script>
             try {
-                document.documentElement.dataset.tema = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                const t = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                document.documentElement.dataset.tema = t;
+                if (t === 'claro') document.querySelector('meta[name="theme-color"]').content = '#ffffff';
             } catch {}
         </script>
         <meta name="app-root" content="/" />
@@ -78,9 +80,10 @@
                 <h2>Projeto independente</h2>
                 <p>
                     O site é mantido pelo responsável pelo repositório
-                    <a href="https://github.com/diegolxxz/trajetoria-unb">diegolxxz/trajetoria-unb</a>, sem vínculo,
-                    representação ou chancela oficial da Universidade de Brasília. O acesso às ferramentas não exige
-                    conta nem pagamento.
+                    <a href="https://github.com/diegolxxz/trajetoria-unb" target="_blank" rel="noopener noreferrer"
+                        >diegolxxz/trajetoria-unb</a
+                    >, sem vínculo, representação ou chancela oficial da Universidade de Brasília. O acesso às
+                    ferramentas não exige conta nem pagamento.
                 </p>
                 <p>
                     O site não realiza matrícula, inscrição em intercâmbio ou reserva de vagas. Esses procedimentos
@@ -159,9 +162,13 @@
                 <h2>Contato e mudanças nos termos</h2>
                 <p>
                     Dúvidas, sugestões e erros podem ser comunicados no
-                    <a href="https://github.com/diegolxxz/trajetoria-unb/issues">GitHub do projeto</a>. Não anexe
-                    informações pessoais a mensagens públicas; solicite contato reservado antes de tratar de um caso que
-                    envolva esses dados.
+                    <a
+                        href="https://github.com/diegolxxz/trajetoria-unb/issues"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >GitHub do projeto</a
+                    >. Não anexe informações pessoais a mensagens públicas; solicite contato reservado antes de tratar
+                    de um caso que envolva esses dados.
                 </p>
                 <p>
                     Os termos podem ser atualizados para acompanhar o funcionamento do site. A data no início identifica

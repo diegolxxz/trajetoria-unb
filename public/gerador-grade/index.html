@@ -10,7 +10,9 @@
         <meta name="theme-color" content="#1b1d21" />
         <script>
             try {
-                document.documentElement.dataset.tema = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                const t = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                document.documentElement.dataset.tema = t;
+                if (t === 'claro') document.querySelector('meta[name="theme-color"]').content = '#ffffff';
             } catch {}
         </script>
         <meta name="app-root" content="/" />
