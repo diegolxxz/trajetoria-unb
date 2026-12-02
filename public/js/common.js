@@ -174,7 +174,33 @@ const AppUnB = (() => {
     document.addEventListener('DOMContentLoaded', () => {
         tema();
         document.getElementById('btnTema')?.addEventListener('click', alternarTema);
+        if (typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports?.('speculationrules')) {
+            const regra = document.createElement('script');
+            regra.type = 'speculationrules';
+            regra.textContent = JSON.stringify({
+                prefetch: [
+                    {
+                        where: {
+                            and: [
+                                { href_matches: '/*' },
+                                { not: { href_matches: '/load' } },
+                                { not: { href_matches: '/load/*' } },
+                                { not: { href_matches: '/save' } },
+                                { not: { href_matches: '/save/*' } },
+                            ],
+                        },
+                        eagerness: 'moderate',
+                    },
+                ],
+            });
+            document.head?.append(regra);
+        }
     });
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register(new URL('sw.js', raiz).pathname).catch(() => {});
+        });
+    }
     return {
         raiz,
         ler,

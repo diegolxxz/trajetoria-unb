@@ -36,5 +36,9 @@ export default [
     },
   },
   { files: ['public/js/cursos.js'], rules: { 'no-unused-vars': ['error', { varsIgnorePattern: '^CURSOS$' }] } },
+  {
+    files: ['public/sw.js'],
+    languageOptions: { sourceType: 'script', globals: globals.serviceworker },
+  },
   { files: ['**/*.mjs', 'tests/**/*.cjs'], languageOptions: { globals: globals.node } },
 ];

@@ -82,6 +82,7 @@ def pagina(edital=None):
 @route("/site.webmanifest")
 @route("/robots.txt")
 @route("/sitemap.xml")
+@route("/sw.js")
 def serve_favicon():
     filename = request.path.lstrip("/")
     types = {
@@ -90,6 +91,7 @@ def serve_favicon():
         "sitemap.xml": "application/xml",
         "robots.txt": "text/plain",
         "site.webmanifest": "application/manifest+json",
+        "sw.js": "application/javascript",
     }
     return static_file(filename, root=str(ROOT), mimetype=types.get(filename, True))
 
