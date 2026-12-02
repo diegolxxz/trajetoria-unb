@@ -47,6 +47,7 @@ function criarAmbienteSw({ manifest = null, cachesIniciais = {}, fetchImpl, save
     vm.runInNewContext(codigo, {
         self,
         URL,
+        Headers,
         caches: {
             keys: async () => [...abertos.keys()],
             delete: async (nome) => {
@@ -62,7 +63,7 @@ function criarAmbienteSw({ manifest = null, cachesIniciais = {}, fetchImpl, save
         listeners[tipo]({ waitUntil: (p) => pendencias.push(p) });
         await Promise.all(pendencias);
     };
-    const dispararFetch = async (pathname, { mode = 'cors' } = {}) => {
+    const iniciarFetch = (pathname, { mode = 'cors' } = {}) => {
         let resposta;
         const tarefas = [];
         listeners.fetch({
@@ -72,11 +73,22 @@ function criarAmbienteSw({ manifest = null, cachesIniciais = {}, fetchImpl, save
             },
             waitUntil: (p) => tarefas.push(p),
         });
+        return { resposta, tarefas };
+    };
+    const dispararFetch = async (...args) => {
+        const { resposta, tarefas } = iniciarFetch(...args);
         const r = await resposta;
         await Promise.all(tarefas);
         return r;
     };
-    return { abertos, removidos, dispararCiclo, dispararFetch, skipWaitingChamado: () => skipWaitingChamado };
+    return {
+        abertos,
+        removidos,
+        dispararCiclo,
+        iniciarFetch,
+        dispararFetch,
+        skipWaitingChamado: () => skipWaitingChamado,
+    };
 }
 
 function respostaOk(url, extras = {}) {
@@ -85,6 +97,7 @@ function respostaOk(url, extras = {}) {
         status: 200,
         type: 'basic',
         redirected: false,
+        headers: new Headers(),
         url,
         clone() {
             return this;
@@ -123,7 +136,7 @@ test('base dos links permanece na raiz mesmo em um endereço quebrado repetido',
     }
 });
 
-test('service worker limpa só caches próprios e só usa cacheFirst para assets com hash no nome', async () => {
+test('service worker limpa só caches próprios e usa cacheFirst para scripts com hash', async () => {
     let chamadasRede = 0;
     const { removidos, dispararCiclo, dispararFetch } = criarAmbienteSw({
         cachesIniciais: {
@@ -325,6 +338,7 @@ test('service worker trata fallback offline, barra final, erro 503 e não cachei
             const url = typeof req === 'string' ? req : req.url;
             if (modoRede === 'offline') throw new Error('sem rede');
             if (modoRede === '503') return respostaOk(url, { ok: false, status: 503 });
+            if (modoRede === '404') return respostaOk(url, { ok: false, status: 404 });
             if (modoRede === 'redirect') return respostaOk(url, { redirected: true });
             return respostaOk(url);
         },
@@ -338,15 +352,30 @@ test('service worker trata fallback offline, barra final, erro 503 e não cachei
     assert.equal(naoCacheada.url, 'https://exemplo.test/offline/');
 
     modoRede = '503';
-    const fallback503 = await dispararFetch('/grade/', { mode: 'navigate' });
-    assert.equal(fallback503.url, 'https://exemplo.test/grade/');
+    const fallback503 = await dispararFetch('/rota-indisponivel/', { mode: 'navigate' });
+    assert.equal(fallback503.url, 'https://exemplo.test/offline/');
+
+    modoRede = '404';
+    const resposta404 = await dispararFetch('/rota-desconhecida/', { mode: 'navigate' });
+    assert.equal(resposta404.status, 404);
+    assert.equal(abertos.get('trajetoria-runtime-nav1').itens.has(resposta404.url), false);
 
     modoRede = 'redirect';
     await dispararFetch('/turmas', { mode: 'navigate' });
     assert.equal(abertos.get('trajetoria-runtime-nav1')?.itens.has('https://exemplo.test/turmas') ?? false, false);
+
+    modoRede = 'online';
+    await dispararFetch('/turmas/', { mode: 'navigate' });
+    modoRede = '503';
+    const paginaSalvaAposVisita = await dispararFetch('/turmas/', { mode: 'navigate' });
+    assert.equal(paginaSalvaAposVisita.url, 'https://exemplo.test/turmas/');
+    assert.equal(paginaSalvaAposVisita.status, 200);
+
+    abertos.get('trajetoria-precache-v3').itens.delete('https://exemplo.test/offline/?__sw_rev=o1');
+    assert.equal((await dispararFetch('/rota-indisponivel/', { mode: 'navigate' })).status, 503);
 });
 
-test('fallback offline de página já no precache não é sobrescrito por HTML mais novo recebido online', async () => {
+test('navegação usa o HTML da versão instalada mesmo com uma versão mais nova na rede', async () => {
     let online = true;
     const homeA = respostaOk('https://exemplo.test/', { versao: 'A' });
     const homeB = respostaOk('https://exemplo.test/', { versao: 'B' });
@@ -371,15 +400,72 @@ test('fallback offline de página já no precache não é sobrescrito por HTML m
         },
     });
 
-    // Online: entrega o HTML B da rede, mas não sobrescreve o fallback da versão A instalada
     const respostaOnline = await dispararFetch('/', { mode: 'navigate' });
-    assert.equal(respostaOnline.versao, 'B');
+    assert.equal(respostaOnline.versao, 'A');
     assert.equal(abertos.get('trajetoria-runtime-A')?.itens.has('https://exemplo.test/') ?? false, false);
 
-    // Offline: serve a home A consistente com os scripts da versão instalada
     online = false;
     const respostaOffline = await dispararFetch('/', { mode: 'navigate' });
     assert.equal(respostaOffline.versao, 'A');
+});
+
+test('turmas abrem do cache e o ETag evita baixar novamente o mesmo JSON', async () => {
+    const pathname = '/data/turmas/index.json';
+    const url = 'https://exemplo.test' + pathname;
+    const antiga = respostaOk(url, { versao: 'A', headers: new Headers({ ETag: '"A"' }) });
+    const nova = respostaOk(url, { versao: 'B', headers: new Headers({ ETag: '"B"' }) });
+    const redePendente = Promise.withResolvers();
+    const validadores = [];
+    let rede = redePendente.promise;
+    const { iniciarFetch, dispararFetch } = criarAmbienteSw({
+        manifest: { versao: 'A', essenciais: [], opcionais: [{ url: pathname, rev: 'd1' }] },
+        cachesIniciais: { 'trajetoria-precache-v3': { [url + '?__sw_rev=d1']: antiga } },
+        fetchImpl: (_request, opcoes) => {
+            if (opcoes) assert.equal(opcoes.cache, 'no-store');
+            validadores.push(opcoes?.headers.get('If-None-Match'));
+            return rede;
+        },
+    });
+
+    const { resposta, tarefas } = iniciarFetch(pathname);
+    assert.equal(await Promise.race([resposta, new Promise((resolve) => setImmediate(resolve))]), antiga);
+    redePendente.resolve(nova);
+    await Promise.all(tarefas);
+
+    rede = Promise.resolve(respostaOk(url, { ok: false, status: 304 }));
+    assert.equal(await dispararFetch(pathname), nova);
+    rede = Promise.resolve(respostaOk(url, { ok: false, status: 503 }));
+    assert.equal(await dispararFetch(pathname), nova);
+    rede = Promise.resolve().then(() => {
+        throw new Error('sem rede');
+    });
+    assert.equal(await dispararFetch(pathname), nova);
+    rede = Promise.resolve(nova);
+    assert.equal(await dispararFetch(pathname, { mode: 'no-cors' }), nova);
+    assert.deepEqual(validadores, ['"A"', '"B"', '"B"', '"B"', undefined]);
+});
+
+test('edital com ETag igual fica no precache e só uma versão nova é gravada no runtime', async () => {
+    const pathname = '/data/editais/index.json';
+    const url = 'https://exemplo.test' + pathname;
+    const antiga = respostaOk(url, { headers: new Headers({ ETag: '"A"' }) });
+    let daRede = respostaOk(url, { headers: new Headers({ ETag: '"A"' }) });
+    const { abertos, dispararFetch } = criarAmbienteSw({
+        manifest: { versao: 'A', essenciais: [], opcionais: [{ url: pathname, rev: 'd1' }] },
+        cachesIniciais: { 'trajetoria-precache-v3': { [url + '?__sw_rev=d1']: antiga } },
+        fetchImpl: async (_request, opcoes) => {
+            assert.equal(opcoes, undefined);
+            return daRede;
+        },
+    });
+
+    assert.equal(await dispararFetch(pathname), antiga);
+    const runtime = abertos.get('trajetoria-runtime-A').itens;
+    assert.equal(runtime.has(url), false);
+    daRede = respostaOk(url, { headers: new Headers({ ETag: '"B"' }) });
+    assert.equal(await dispararFetch(pathname), antiga);
+    assert.equal(await dispararFetch(pathname), daRede);
+    assert.equal(runtime.get(url), daRede);
 });
 
 test('service worker ainda entrega resposta da rede quando Cache Storage falha', async () => {
@@ -396,6 +482,7 @@ test('service worker ainda entrega resposta da rede quando Cache Storage falha',
         vm.runInNewContext(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), {
             self,
             URL,
+            Headers,
             caches: {
                 open: async () => {
                     if (modoFalha === 'open') throw new Error('storage indisponível');
@@ -411,11 +498,15 @@ test('service worker ainda entrega resposta da rede quando Cache Storage falha',
             },
             fetch: async (req) => respostaOk(typeof req === 'string' ? req : req.url),
         });
-        for (const pathname of ['/js/grade.16a5bc52.js', '/site.webmanifest', '/data/turmas/index.json']) {
+        for (const pathname of ['/js/grade.16a5bc52.js', '/site.webmanifest', '/data/turmas/index.json', '/grade/']) {
             let resposta;
             const tarefas = [];
             listeners.fetch({
-                request: { method: 'GET', mode: 'cors', url: `https://exemplo.test${pathname}` },
+                request: {
+                    method: 'GET',
+                    mode: pathname === '/grade/' ? 'navigate' : 'cors',
+                    url: `https://exemplo.test${pathname}`,
+                },
                 respondWith: (p) => {
                     resposta = p;
                 },

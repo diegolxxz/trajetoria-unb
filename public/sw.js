@@ -75,7 +75,7 @@ async function lerPaginaDoCache(request) {
         const doRuntime = await lerDe(CACHE_RUNTIME, urlAbsoluta(rota));
         if (doRuntime) return doRuntime;
     }
-    return lerDoCache(PAGINA_OFFLINE);
+    return null;
 }
 
 async function salvarNoRuntime(pathname, resposta) {
@@ -83,13 +83,6 @@ async function salvarNoRuntime(pathname, resposta) {
     const cache = await caches.open(CACHE_RUNTIME);
     await cache.put(urlAbsoluta(pathname), resposta);
     await limitarRuntime();
-}
-
-async function salvarPaginaNoRuntime(pathname, resposta) {
-    if (!respostaValida(resposta)) return;
-    const chave = CHAVE_PRECACHE_POR_CAMINHO.get(pathname);
-    if (chave && (await lerDe(CACHE_PRECACHE, chave))) return;
-    await salvarNoRuntime(pathname, resposta);
 }
 
 async function salvarAssetImutavel(pathname, resposta) {
@@ -146,22 +139,21 @@ async function podarPrecache() {
     );
 }
 
-async function networkFirstNavegacao(request, event) {
+async function cacheFirstNavegacao(request, event) {
+    // A atualização do service worker troca o HTML e os assets versionados juntos.
+    const emCache = await lerPaginaDoCache(request);
+    if (emCache) return emCache;
+
     const { pathname } = new URL(request.url);
-    try {
-        const resposta = await fetch(request);
-        if (resposta.status >= 500) {
-            const emCache = await lerPaginaDoCache(request);
-            if (emCache) return emCache;
-            return resposta;
-        }
-        guardarEmSegundoPlano(event, pathname, resposta, salvarPaginaNoRuntime);
+    const resposta = await fetch(request).catch(() => null);
+    if (resposta && resposta.status < 500) {
+        guardarEmSegundoPlano(event, pathname, resposta);
         return resposta;
-    } catch {
-        const emCache = await lerPaginaDoCache(request);
-        if (emCache) return emCache;
-        throw new Error('Recurso indisponível offline.');
     }
+
+    const offline = await lerDoCache(PAGINA_OFFLINE);
+    if (offline || resposta) return offline || resposta;
+    throw new Error('Recurso indisponível offline.');
 }
 
 async function networkFirst(request, event) {
@@ -194,19 +186,25 @@ async function cacheFirst(request, event) {
 async function staleWhileRevalidate(request, event) {
     const { pathname } = new URL(request.url);
     const emCache = await lerDoCache(pathname);
-    const atualizacao = fetch(request)
-        .then((resposta) => {
-            guardarEmSegundoPlano(event, pathname, resposta);
-            return resposta;
-        })
-        .catch(() => null);
     if (emCache) {
-        event.waitUntil(atualizacao);
+        const etag = emCache.headers.get('ETag');
+        const revalidarTurmas = pathname.startsWith('/data/turmas/') && request.mode !== 'no-cors';
+        const opcoes =
+            etag && revalidarTurmas ? { cache: 'no-store', headers: new Headers(request.headers) } : undefined;
+        opcoes?.headers.set('If-None-Match', etag);
+        event.waitUntil(
+            fetch(request, opcoes)
+                .then((resposta) => {
+                    if (etag && resposta.headers.get('ETag') === etag) return;
+                    return salvarNoRuntime(pathname, resposta);
+                })
+                .catch(() => {}),
+        );
         return emCache;
     }
-    const daRede = await atualizacao;
-    if (daRede) return daRede;
-    throw new Error('Recurso indisponível offline.');
+    const resposta = await fetch(request);
+    guardarEmSegundoPlano(event, pathname, resposta);
+    return resposta;
 }
 
 self.addEventListener('install', (event) => {
@@ -239,12 +237,12 @@ self.addEventListener('fetch', (event) => {
     if (url.pathname === '/load' || url.pathname === '/save' || url.pathname === '/sw.js') return;
 
     if (request.mode === 'navigate') {
-        event.respondWith(networkFirstNavegacao(request, event));
+        event.respondWith(cacheFirstNavegacao(request, event));
         return;
     }
 
     if (url.pathname.startsWith('/data/') || url.pathname === '/site.webmanifest') {
-        event.respondWith(networkFirst(request, event));
+        event.respondWith(staleWhileRevalidate(request, event));
         return;
     }
 
