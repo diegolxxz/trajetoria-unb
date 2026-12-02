@@ -46,7 +46,7 @@
     min-height: 78svh;
     display: flex;
     align-items: center;
-    padding: 4rem max(4vw, 20px);
+    padding: 4rem max(4vw, 20px, env(safe-area-inset-right)) 4rem max(4vw, 20px, env(safe-area-inset-left));
     scroll-margin-top: 1rem;
 }
 .jornada-hero {
@@ -91,6 +91,8 @@
     padding: 0.65rem 0.9rem;
     border: 1px solid var(--pilot-border);
     border-radius: 8px;
+    color: inherit;
+    cursor: pointer;
     text-decoration: none;
     font-size: 0.9375rem;
     font-weight: 600;
@@ -100,11 +102,27 @@
         background 140ms ease-out,
         transform 140ms ease-out;
 }
+.jornada-botao[hidden] {
+    display: none;
+}
 .jornada-botao:active {
     transform: scale(0.98);
 }
 .jornada-botao svg {
     flex-shrink: 0;
+}
+.jornada-acoes-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+.jornada-instalar {
+    background: transparent;
+}
+.jornada-instalar[aria-disabled='true'] {
+    opacity: 0.65;
+    cursor: progress;
 }
 .jornada-atalhos {
     display: flex;
@@ -122,8 +140,8 @@
 .jornada-base {
     position: absolute;
     bottom: 1.5rem;
-    left: max(4vw, 20px);
-    right: max(4vw, 20px);
+    left: max(4vw, 20px, env(safe-area-inset-left));
+    right: max(4vw, 20px, env(safe-area-inset-right));
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -166,7 +184,8 @@
 }
 .jornada-duvidas,
 .jornada-final {
-    margin-inline: max(4vw, 20px);
+    margin-left: max(4vw, 20px, env(safe-area-inset-left));
+    margin-right: max(4vw, 20px, env(safe-area-inset-right));
     padding-block: clamp(2rem, 5vw, 4rem);
     border-top: 1px solid var(--pilot-border);
 }

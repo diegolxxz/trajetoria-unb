@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+        />
+        <meta name="theme-color" content="#1b1d21" />
+        <script>
+            try {
+                const t = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                document.documentElement.dataset.tema = t;
+                if (t === 'claro') document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+            } catch {}
+        </script>
+        <meta name="app-root" content="/" />
+        <meta name="description" content="Você está sem conexão. Acesse as ferramentas salvas no dispositivo." />
+        <title>Sem conexão | Trajetória UnB</title>
+        <link rel="stylesheet" href="/css/bootstrap-5.3.3.min.css" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/interface.css" />
+        <link rel="stylesheet" href="/css/legal.css" />
+        <link rel="canonical" href="https://trajetoriaunb.vercel.app/offline/" />
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+        <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <script src="/js/common.js" defer></script>
+    </head>
+    <body class="interface-unb pagina-documento">
+        <header class="cabecalho">
+            <div class="container topo-site">
+                <a class="marca-site" href="/">Trajetória<span class="badge-unb">UnB</span></a>
+                <nav aria-label="Navegação principal">
+                    <a href="/ira/"
+                        ><span class="nav-ira-completo">Calculadora IRA e MP</span
+                        ><span class="nav-ira-curto">IRA</span></a
+                    >
+                    <a href="/intercambio/">Intercâmbio</a>
+                    <a href="/turmas/">Turmas</a>
+                    <a href="/grade/">Grade</a>
+                    <a href="/glossario/">Glossário</a>
+                </nav>
+            </div>
+        </header>
+        <main class="container pagina-conteudo texto-legal">
+            <header>
+                <h1>Você está sem conexão</h1>
+                <p>
+                    Esta página ainda não foi salva neste dispositivo. Assim que a conexão voltar, tente novamente ou
+                    continue pelas ferramentas já disponíveis offline.
+                </p>
+            </header>
+            <p class="d-flex flex-wrap gap-2 mt-3">
+                <button type="button" id="btnRecarregarOffline" class="btn btn-primary">Tentar novamente</button>
+                <a class="btn btn-outline-secondary" href="/">Ir para o início</a>
+            </p>
+            <nav class="documento-navegacao mt-4" aria-label="Ferramentas principais">
+                <a href="/grade/">Montar Grade</a>
+                <a href="/ira/">Calculadora IRA e MP</a>
+                <a href="/turmas/">Turmas</a>
+                <a href="/intercambio/">Intercâmbio</a>
+                <a href="/glossario/">Glossário</a>
+            </nav>
+        </main>
+        <footer class="text-center py-4">
+            <div class="container">Projeto independente, sem vínculo oficial com a UnB.</div>
+            <nav class="rodape-legal" aria-label="Informações legais">
+                <a href="/privacidade/">Política de Privacidade</a><a href="/termos/">Termos de Uso</a>
+            </nav>
+        </footer>
+    </body>
+</html>

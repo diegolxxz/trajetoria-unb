@@ -14,6 +14,7 @@ const files = new Set();
 const pages = new Map();
 const nonIndexablePages = new Set([
   '404.html',
+  'offline/index.html',
   'gerador-grade/index.html',
   'privacidade/index.html',
   'termos/index.html',
@@ -37,6 +38,7 @@ for (const directory of [
   'grade',
   'gerador-grade',
   'glossario',
+  'offline',
   'privacidade',
   'termos',
   'css',
@@ -96,6 +98,36 @@ for (const [file, document] of pages) {
         Boolean(pages.get(target).getElementById(decodeURIComponent(url.hash.slice(1)))),
         `${file}: âncora ausente: ${reference}`,
       );
+    }
+  }
+}
+const manifest = await json('site.webmanifest');
+check(manifest.id === '/', 'site.webmanifest: id deve ser "/".');
+check(manifest.start_url === '/', 'site.webmanifest: start_url deve ser "/".');
+check(manifest.scope === '/', 'site.webmanifest: scope deve ser "/".');
+check(manifest.display === 'standalone', 'site.webmanifest: display deve ser "standalone".');
+check(Array.isArray(manifest.icons) && manifest.icons.length >= 4, 'site.webmanifest: ícones insuficientes.');
+if (Array.isArray(manifest.icons)) {
+  for (const icon of manifest.icons) {
+    const target = fileFor(new URL(icon.src, origin));
+    check(files.has(target), `site.webmanifest: ícone ausente: ${icon.src}`);
+  }
+  for (const purpose of ['any', 'maskable']) {
+    for (const size of ['192x192', '512x512']) {
+      check(
+        manifest.icons.some((icon) => icon.sizes === size && icon.purpose === purpose),
+        `site.webmanifest: falta ícone ${size} com purpose "${purpose}".`,
+      );
+    }
+  }
+}
+if (Array.isArray(manifest.shortcuts)) {
+  for (const shortcut of manifest.shortcuts) {
+    const target = fileFor(new URL(shortcut.url, origin));
+    check(pages.has(target), `site.webmanifest: atalho aponta para página ausente: ${shortcut.url}`);
+    for (const icon of shortcut.icons ?? []) {
+      const iconTarget = fileFor(new URL(icon.src, origin));
+      check(files.has(iconTarget), `site.webmanifest: ícone de atalho ausente: ${icon.src}`);
     }
   }
 }
@@ -248,6 +280,38 @@ if (root !== source) {
       `${workerDist}: importScripts não aponta para ${path.posix.basename(calculosDist)}.`,
     );
     check(gradeSrc.includes(workerDist), `${gradeDist}: Worker não aponta para ${workerDist}.`);
+  }
+  const swDist = await readFile(path.join(root, 'sw.js'), 'utf8');
+  check(!swDist.includes('__SW_MANIFEST_INICIO__'), 'dist/sw.js: manifesto de precache não foi injetado.');
+  check(!swDist.includes('skipWaiting'), 'dist/sw.js: não deve forçar skipWaiting() na atualização.');
+  check(!swDist.includes('classroom_code_units.json'), 'dist/sw.js: não deve incluir classroom_code_units.json.');
+  check(!swDist.includes('.csv'), 'dist/sw.js: não deve incluir arquivos CSV.');
+  const blocoEssenciais = swDist.match(/essenciais:\[(.*?)\],opcionais:\[/s)?.[1] ?? '';
+  for (const obrigatorio of ['/', '/offline/', '/site.webmanifest']) {
+    check(blocoEssenciais.includes(`"${obrigatorio}"`), `dist/sw.js: item ausente em essenciais: ${obrigatorio}`);
+  }
+  for (const htmlEssencial of ['index.html', 'offline/index.html']) {
+    const html = await readFile(path.join(root, htmlEssencial), 'utf8');
+    for (const match of html.matchAll(/\b(?:href|src)=["'](\/(?:css|js)\/[^"'?#]+)["']/g)) {
+      check(
+        blocoEssenciais.includes(`"${match[1]}"`),
+        `dist/sw.js: asset de ${htmlEssencial} ausente em essenciais: ${match[1]}`,
+      );
+    }
+  }
+  for (const pageFile of pages.keys()) {
+    if (pageFile === '404.html') continue;
+    const rota = pageFile === 'index.html' ? '/' : `/${pageFile.replace(/index\.html$/, '')}`;
+    check(swDist.includes(`"${rota}"`), `dist/sw.js: página ausente no precache: ${rota}`);
+  }
+  for (const file of files) {
+    if (
+      (file.startsWith('css/') && file.endsWith('.css')) ||
+      (file.startsWith('js/') && file.endsWith('.js')) ||
+      (file.startsWith('data/') && file.endsWith('.json') && file !== 'data/turmas/classroom_code_units.json')
+    ) {
+      check(swDist.includes(`"/${file}"`), `dist/sw.js: recurso ausente no manifesto offline: /${file}`);
+    }
   }
 }
 assert(errors.length === 0, errors.join('\n'));

@@ -84,14 +84,17 @@ const AppUnB = (() => {
         });
         atualizar();
     }
+    function aplicarMetaTema(valor) {
+        const metaTema = document.querySelector('meta[name="theme-color"]');
+        if (metaTema) metaTema.content = valor === 'escuro' ? '#1b1d21' : '#ffffff';
+    }
     function tema() {
         let valor = 'escuro';
         try {
             valor = localStorage.getItem('calculadora-ira-tema') || valor;
         } catch {}
         document.documentElement.dataset.tema = valor;
-        const metaTema = document.querySelector('meta[name="theme-color"]');
-        if (metaTema) metaTema.content = valor === 'escuro' ? '#1b1d21' : '#ffffff';
+        aplicarMetaTema(valor);
         iconeTema();
     }
     function iconeTema() {
@@ -105,6 +108,7 @@ const AppUnB = (() => {
     function alternarTema() {
         const novo = document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro';
         document.documentElement.dataset.tema = novo;
+        aplicarMetaTema(novo);
         try {
             localStorage.setItem('calculadora-ira-tema', novo);
         } catch {}
@@ -174,6 +178,7 @@ const AppUnB = (() => {
     document.addEventListener('DOMContentLoaded', () => {
         tema();
         document.getElementById('btnTema')?.addEventListener('click', alternarTema);
+        document.getElementById('btnRecarregarOffline')?.addEventListener('click', () => location.reload());
         if (typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports?.('speculationrules')) {
             const regra = document.createElement('script');
             regra.type = 'speculationrules';
@@ -198,7 +203,9 @@ const AppUnB = (() => {
     });
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && location.protocol === 'https:') {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register(new URL('sw.js', raiz).pathname).catch(() => {});
+            navigator.serviceWorker
+                .register(new URL('sw.js', raiz).pathname, { scope: '/', updateViaCache: 'none' })
+                .catch(() => {});
         });
     }
     return {

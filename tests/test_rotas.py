@@ -54,6 +54,7 @@ class RotasTest(unittest.TestCase):
             "/glossario",
             "/grade",
             "/gerador-grade",
+            "/offline",
             "/intercambio",
             "/intercambio/medias",
             "/intercambio/comparacao",
@@ -98,11 +99,18 @@ class RotasTest(unittest.TestCase):
                 self.assertIn(b'href="/"', resposta["body"])
 
     def test_favicons(self):
-        for caminho, tipo in [("/favicon.ico", "image/x-icon"), ("/favicon.svg", "image/svg+xml")]:
+        for caminho, tipo in [
+            ("/favicon.ico", "image/x-icon"),
+            ("/favicon.svg", "image/svg+xml"),
+            ("/site.webmanifest", "application/manifest+json"),
+            ("/sw.js", "application/javascript"),
+            ("/icon-maskable-192.png", "image/png"),
+            ("/icon-maskable-512.png", "image/png"),
+        ]:
             with self.subTest(caminho=caminho):
                 resposta = get(caminho)
                 self.assertTrue(resposta["status"].startswith("200"))
-                self.assertEqual(resposta["headers"]["Content-Type"], tipo)
+                self.assertEqual(resposta["headers"]["Content-Type"].split(";")[0], tipo)
                 self.assertEqual(resposta["body"], (route.ROOT / caminho.lstrip("/")).read_bytes())
 
     def test_favicon_ico_independe_do_mime_do_sistema(self):

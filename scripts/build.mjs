@@ -77,9 +77,9 @@ for (const arquivo of arquivos) {
   const relativo = path.relative(destination, arquivo).split(path.sep).join('/');
   const ehJson = (relativo.startsWith('data/') && relativo.endsWith('.json')) || relativo === 'site.webmanifest';
   const ehCss = relativo.startsWith('css/') && relativo.endsWith('.css') && !relativo.endsWith('.min.css');
-  const ehJs = (relativo.startsWith('js/') && relativo.endsWith('.js')) || relativo === 'sw.js';
+  const ehJs = relativo.startsWith('js/') && relativo.endsWith('.js');
 
-  if (ehCss || (relativo.startsWith('js/') && relativo.endsWith('.js'))) {
+  if (ehCss || ehJs) {
     arquivosVersionaveis.add(relativo);
   }
 
@@ -147,7 +147,83 @@ for (const arquivo of arquivos) {
   if (atualizado !== html) await writeFile(arquivo, atualizado, 'utf8');
 }
 
+// Injeta no Service Worker o manifesto completo do build (essenciais obrigatórios + opcionais) com revisão por recurso.
+const arquivosFinais = (await listarArquivos(destination))
+  .map((arquivo) => path.relative(destination, arquivo).split(path.sep).join('/'))
+  .sort();
+const recursosPorUrl = new Map();
+
+for (const relativo of arquivosFinais) {
+  const completo = path.join(destination, relativo);
+  if (relativo.endsWith('.html') && relativo !== '404.html') {
+    const rota = relativo === 'index.html' ? '/' : `/${relativo.replace(/index\.html$/, '')}`;
+    recursosPorUrl.set(rota, { url: rota, rev: await hashArquivo(completo) });
+  } else if (
+    (relativo.startsWith('css/') && relativo.endsWith('.css')) ||
+    (relativo.startsWith('js/') && relativo.endsWith('.js'))
+  ) {
+    const url = `/${relativo}`;
+    recursosPorUrl.set(url, { url });
+  } else if (relativo === 'site.webmanifest' || /^[^/]+\.(?:ico|svg|png)$/.test(relativo)) {
+    const url = `/${relativo}`;
+    recursosPorUrl.set(url, { url, rev: await hashArquivo(completo) });
+  } else if (
+    relativo.startsWith('data/') &&
+    relativo.endsWith('.json') &&
+    relativo !== 'data/turmas/classroom_code_units.json'
+  ) {
+    const url = `/${relativo}`;
+    recursosPorUrl.set(url, { url, rev: await hashArquivo(completo) });
+  }
+}
+
+const essenciaisUrls = new Set(['/', '/offline/', '/site.webmanifest']);
+for (const htmlRelativo of ['index.html', 'offline/index.html']) {
+  const htmlConteudo = await readFile(path.join(destination, htmlRelativo), 'utf8');
+  for (const match of htmlConteudo.matchAll(/\b(?:href|src)=["'](\/(?:css|js)\/[^"'?#]+)["']/g)) {
+    if (recursosPorUrl.has(match[1])) essenciaisUrls.add(match[1]);
+  }
+}
+for (const icone of ['/favicon.svg', '/icon-192.png', '/icon-maskable-192.png']) {
+  if (recursosPorUrl.has(icone)) essenciaisUrls.add(icone);
+}
+
+const essenciais = [];
+const opcionais = [];
+for (const url of [...recursosPorUrl.keys()].sort()) {
+  const entrada = recursosPorUrl.get(url);
+  if (essenciaisUrls.has(url)) essenciais.push(entrada);
+  else opcionais.push(entrada);
+}
+
+const versaoSw = hashConteudo(JSON.stringify({ essenciais, opcionais }));
+const manifestSw = {
+  versao: versaoSw,
+  essenciais,
+  opcionais,
+};
+
+const swPath = path.join(destination, 'sw.js');
+const swBruto = await readFile(swPath, 'utf8');
+const marcadorSw = /\/\* __SW_MANIFEST_INICIO__ \*\/[\s\S]*?\/\* __SW_MANIFEST_FIM__ \*\//;
+if (!marcadorSw.test(swBruto)) {
+  throw new Error('Marcador SW_MANIFEST ausente em public/sw.js.');
+}
+const swInjetado = swBruto.replace(marcadorSw, `const SW_MANIFEST = ${JSON.stringify(manifestSw)};`);
+await writeFile(swPath, swInjetado, 'utf8');
+if (temBun) {
+  const swMinificado = await minificarComBun(swPath, [
+    '--no-bundle',
+    '--minify-whitespace',
+    '--minify-syntax',
+    '--target=browser',
+  ]);
+  bytesAntes += Buffer.byteLength(swInjetado);
+  bytesDepois += Buffer.byteLength(swMinificado);
+  await writeFile(swPath, swMinificado, 'utf8');
+}
+
 const economiaKb = ((bytesAntes - bytesDepois) / 1024).toFixed(1);
 console.log(
-  `Site estático gerado em dist/ (${(await readdir(destination)).length} entradas; ${economiaKb} KB reduzidos em JSON/CSS/JS; ${mapaVersionados.size} assets com hash no nome).`,
+  `Site estático gerado em dist/ (${(await readdir(destination)).length} entradas; ${economiaKb} KB reduzidos em JSON/CSS/JS; ${mapaVersionados.size} assets com hash; SW ${versaoSw} com ${essenciais.length} recursos essenciais e ${opcionais.length} opcionais).`,
 );

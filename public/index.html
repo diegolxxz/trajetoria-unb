@@ -10,7 +10,9 @@
         <meta name="theme-color" content="#1b1d21" />
         <script>
             try {
-                document.documentElement.dataset.tema = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                const t = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                document.documentElement.dataset.tema = t;
+                if (t === 'claro') document.querySelector('meta[name="theme-color"]').content = '#ffffff';
             } catch {}
         </script>
         <meta name="app-root" content="/" />
@@ -89,19 +91,43 @@
                                 Calcule seu IRA e sua média ponderada (MP), consulte turmas da UnB e monte uma grade sem
                                 conflitos. Compare editais de intercâmbio usando seu IRA e IPF.
                             </p>
-                            <a class="jornada-botao" href="/grade/"
-                                >Montar minha grade
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    width="20"
-                                    height="20"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.5"
-                                    aria-hidden="true"
+                            <div class="jornada-acoes-hero">
+                                <a class="jornada-botao" href="/grade/"
+                                    >Montar minha grade
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="20"
+                                        height="20"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
+                                ><button
+                                    type="button"
+                                    id="btnInstalarApp"
+                                    class="jornada-botao jornada-instalar"
+                                    hidden
                                 >
-                                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                            ></a>
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="18"
+                                        height="18"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                                        /></svg
+                                    >Instalar app
+                                </button>
+                            </div>
+                            <span id="statusInstalacao" class="visually-hidden" role="status"></span>
                             <div class="jornada-atalhos" role="group" aria-label="Acesso rápido às ferramentas">
                                 <a href="/ira/" class="jornada-botao"
                                     >IRA e MP
