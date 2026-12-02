@@ -4,7 +4,9 @@
     const el = AppUnB.elemento;
     const cursoChave = IntercambioCalculos.cursoChave;
     const mostrarReferencias = Boolean($('referenciasGerais'));
+    const mostrarAlocados = Boolean($('alocadosGerais'));
     let editais = [];
+    let alocadosPorEdital = new Map();
     const formato = (valor) => (Number.isFinite(valor) ? AppUnB.numero(valor) : 'Indisponível');
     function link(edital) {
         const a = el('a', '', edital.titulo);
@@ -51,40 +53,49 @@
             $('erroPerfilGeral').hidden = ![$('geralIra'), $('geralIpf')].some(
                 (input) => input?.getAttribute('aria-invalid') === 'true',
             );
-        const comparacao = IntercambioCalculos.comparar(editais, { curso: $('geralCurso')?.value || '', ira, ipf });
         const editalFiltro = $('editalGeral')?.value || '';
-        const selecionados = comparacao.filter((e) => !editalFiltro || e.slug === editalFiltro);
-        if (mostrarReferencias) renderizarReferencias(selecionados);
-        const buscaAlocacao = CalculosUnB.normalizar($('buscaAlocacao')?.value.trim() || '');
-        const alocados = $('alocadosGerais')?.querySelector('tbody');
-        alocados?.replaceChildren();
-        selecionados.forEach((edital) => {
-            if (alocados)
-                edital.alocados
-                    .filter((r) => !$('cursoAlocados').value || cursoChave(r.curso) === $('cursoAlocados').value)
-                    .filter((r) => !buscaAlocacao || CalculosUnB.normalizar(r.alocacao || '').includes(buscaAlocacao))
-                    .forEach((r) => {
-                        const tr = el('tr');
-                        celula(tr, link(edital));
-                        for (const valor of [r.curso, formato(r.ira), formato(r.ipf), formato(r.notaFinal), r.alocacao])
-                            celula(tr, valor);
-                        tr.children[4].classList.add('nota-intercambio');
-                        const titulos = $('alocadosGerais').querySelectorAll('th');
-                        [...tr.children].forEach((td, i) => {
-                            td.dataset.label = titulos[i].textContent.trim();
-                        });
-                        alocados.append(tr);
-                    });
-        });
-        if (alocados) {
-            const editalUnico = Boolean($('editalGeral').value);
-            $('alocadosGerais').classList.toggle('edital-unico', editalUnico);
-            $('alocadosGerais').querySelector('thead th').hidden = editalUnico;
-            [...alocados.children].forEach((tr) => {
-                tr.children[0].hidden = editalUnico;
+        if (mostrarReferencias) {
+            const comparacao = IntercambioCalculos.comparar(editais, {
+                curso: $('geralCurso')?.value || '',
+                ira,
+                ipf,
+                incluirAlocados: false,
             });
-            $('vazioAlocados').hidden = alocados.children.length > 0;
-            $('contagemAlocados').textContent = `${alocados.children.length} alocados nos editais carregados`;
+            const selecionados = comparacao.filter((e) => !editalFiltro || e.slug === editalFiltro);
+            renderizarReferencias(selecionados);
+        }
+        const tabelaAlocados = $('alocadosGerais');
+        const alocados = tabelaAlocados?.querySelector('tbody');
+        if (alocados) {
+            const buscaAlocacao = CalculosUnB.normalizar($('buscaAlocacao')?.value.trim() || '');
+            const cursoFiltro = $('cursoAlocados').value;
+            const editalUnico = Boolean(editalFiltro);
+            const titulos = [...tabelaAlocados.querySelectorAll('th')].map((th) => th.textContent.trim());
+            const fragmento = document.createDocumentFragment();
+            let totalAlocados = 0;
+            editais.forEach((edital) => {
+                if (editalFiltro && edital.slug !== editalFiltro) return;
+                const lista = alocadosPorEdital.get(edital.slug) || [];
+                for (const item of lista) {
+                    if (cursoFiltro && item.cursoChave !== cursoFiltro) continue;
+                    if (buscaAlocacao && !item.alocacaoNorm.includes(buscaAlocacao)) continue;
+                    const r = item.registro;
+                    const tr = el('tr');
+                    const primeiraCelula = celula(tr, link(edital));
+                    primeiraCelula.hidden = editalUnico;
+                    for (const valor of [r.curso, formato(r.ira), formato(r.ipf), formato(r.notaFinal), r.alocacao])
+                        celula(tr, valor);
+                    tr.children[4].classList.add('nota-intercambio');
+                    for (let i = 0; i < tr.children.length; i++) tr.children[i].dataset.label = titulos[i];
+                    fragmento.append(tr);
+                    totalAlocados++;
+                }
+            });
+            alocados.replaceChildren(fragmento);
+            tabelaAlocados.classList.toggle('edital-unico', editalUnico);
+            tabelaAlocados.querySelector('thead th').hidden = editalUnico;
+            $('vazioAlocados').hidden = totalAlocados > 0;
+            $('contagemAlocados').textContent = `${totalAlocados} alocados nos editais carregados`;
             ocultarColunasAusentes('alocadosGerais', [2, 3, 4]);
         }
     }
@@ -107,6 +118,7 @@
             : 'Selecione um curso para consultar os dados dos editais.';
         const variasReferencias = visiveis.some((e) => e.referencias.length > 1);
         $('referenciasGerais').querySelector('thead tr').children[1].hidden = !variasReferencias;
+        const fragmento = document.createDocumentFragment();
         visiveis.forEach((edital) => {
             const multiplas = edital.referencias.length > 1;
             edital.referencias.forEach((r) => {
@@ -123,19 +135,21 @@
                 tr.children[1].hidden = !variasReferencias;
                 celula(tr, Number.isFinite(r.media) ? formato(r.media) : '—');
                 celula(tr, r.nota ? formato(r.nota.final) : '—').classList.add('nota-intercambio');
-                historico.append(tr);
+                fragmento.append(tr);
             });
         });
+        historico.append(fragmento);
         ocultarColunasAusentes('referenciasGerais', [2, 3]);
     }
     function ocultarColunasAusentes(id, indices) {
         const tabela = $(id);
+        const cabecalho = tabela.querySelector('thead tr').children;
         const linhas = [...tabela.querySelector('tbody').children];
         // Reavalia após cada filtro, preservando valores numéricos iguais a zero.
         indices.forEach((indice) => {
             const ocultar =
                 linhas.length > 0 && linhas.every((tr) => tr.children[indice].textContent === 'Indisponível');
-            tabela.querySelector('thead tr').children[indice].hidden = ocultar;
+            cabecalho[indice].hidden = ocultar;
             linhas.forEach((tr) => {
                 tr.children[indice].hidden = ocultar;
             });
@@ -152,6 +166,18 @@
             const respostas = await Promise.allSettled(indice.map((e) => json(`data/editais/${e.slug}.json`)));
             editais = respostas.filter((r) => r.status === 'fulfilled').map((r) => r.value);
             if (!editais.length) throw new Error('Nenhum edital carregado');
+            if (mostrarAlocados) {
+                alocadosPorEdital = new Map(
+                    editais.map((edital) => [
+                        edital.slug,
+                        IntercambioCalculos.alocados(edital).map((registro) => ({
+                            registro,
+                            cursoChave: cursoChave(registro.curso),
+                            alocacaoNorm: CalculosUnB.normalizar(registro.alocacao || ''),
+                        })),
+                    ]),
+                );
+            }
             const falhas = indice.filter((_, i) => respostas[i].status === 'rejected');
             if (falhas.length) {
                 $('erroCarregamento').hidden = false;
@@ -168,18 +194,26 @@
             ]
                 .filter(Boolean)
                 .sort((a, b) => a.localeCompare(b, 'pt-BR'));
-            for (const id of ['geralCurso', 'cursoAlocados'])
+            for (const id of ['geralCurso', 'cursoAlocados']) {
+                const select = $(id);
+                if (!select) continue;
+                const fragmento = document.createDocumentFragment();
                 cursos.forEach((c) => {
                     const o = el('option', '', c);
                     o.value = c;
-                    $(id)?.append(o);
+                    fragmento.append(o);
                 });
-            if ($('editalGeral'))
+                select.append(fragmento);
+            }
+            if ($('editalGeral')) {
+                const fragmento = document.createDocumentFragment();
                 editais.forEach((e) => {
                     const o = el('option', '', e.titulo);
                     o.value = e.slug;
-                    $('editalGeral').append(o);
+                    fragmento.append(o);
                 });
+                $('editalGeral').append(fragmento);
+            }
             restaurarPerfil();
             if ($('geralCurso')) AppUnB.iniciarCurso($('geralCurso'));
             if ($('cursoAlocados')) AppUnB.iniciarCurso($('cursoAlocados'), false);

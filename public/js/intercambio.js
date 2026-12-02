@@ -4,7 +4,11 @@
     const formato = AppUnB.numero;
     const slug = document.body.dataset.edital;
     const chaveFiltros = `calculadora-unb:filtros:${slug}`;
+    const camposTabela = ['matricula', 'curso', 'ira', 'ipf', 'notaFinal', 'alocacao'];
+    const rotulosTabela = ['Matrícula', 'Curso', 'IRA', 'IPF', 'Nota final', 'Alocação definitiva'];
     let dados;
+    let cursosPorNome = new Map();
+    let indiceResultados = new WeakMap();
 
     function explicarReferencias(curso) {
         if (curso.variantes.length < 2) return null;
@@ -34,11 +38,47 @@
     }
 
     function opcoesCurso(select) {
+        const fragmento = document.createDocumentFragment();
         dados.cursos.forEach((c) => {
             const opcao = el('option', '', c.nome);
             opcao.value = c.nome;
-            select.append(opcao);
+            fragmento.append(opcao);
         });
+        select.append(fragmento);
+    }
+
+    function indexarDados() {
+        cursosPorNome = new Map(dados.cursos.map((c) => [c.nome, c]));
+        indiceResultados = new WeakMap();
+        for (const r of dados.resultados) {
+            const cursoBase = CalculosUnB.cursoBase(r.curso);
+            const curso = cursosPorNome.get(cursoBase);
+            let referencia = '';
+            if (curso && curso.variantes.length >= 2) {
+                const indice = curso.variantes.findIndex(
+                    (v) => v.cursoFonte === r.curso && v.media === r.media && v.desvio === r.desvio,
+                );
+                if (indice >= 0) referencia = `Referência ${indice + 1}`;
+            }
+            indiceResultados.set(r, {
+                cursoBase,
+                alocado: CalculosUnB.alocado(r.alocacao),
+                busca: CalculosUnB.normalizar(
+                    [
+                        r.matricula,
+                        r.curso,
+                        ...r.opcoes,
+                        r.idiomas,
+                        r.alocacao,
+                        r.situacaoInscricao,
+                        r.classificacao,
+                        r.observacao,
+                    ].join(' '),
+                ),
+                idiomas: AppUnB.idiomas(r.idiomas || ''),
+                referencia,
+            });
+        }
     }
 
     function restaurarPerfil() {
@@ -55,7 +95,7 @@
     }
 
     function simular() {
-        const curso = dados.cursos.find((c) => c.nome === $('meuCurso').value);
+        const curso = cursosPorNome.get($('meuCurso').value);
         const iraTexto = AppUnB.valorNumero($('meuIra'));
         const ipfTexto = AppUnB.valorNumero($('meuIpf'));
         const ira = Number(iraTexto);
@@ -83,10 +123,10 @@
             card.append(el('h3', '', 'Sua nota final'));
             card.append(el('strong', 'nota-final', formato(nota.final, 5)));
             $('notasSimuladas').append(card);
-            mostrarReferenciasCurso($('filtroCurso').value);
             return;
         }
         if (!curso || incompleto || invalido) return;
+        const fragmento = document.createDocumentFragment();
         curso.variantes.forEach((v, i) => {
             const nota = CalculosUnB.nota(ira, ipf, v.media, v.desvio, dados.formula);
             const card = el('article', 'card-nota');
@@ -94,7 +134,7 @@
             card.append(el('h3', '', v.turno ? `${titulo} · ${v.turno}` : titulo));
             if (v.motivo) {
                 card.append(el('p', 'texto-apoio detalhes-calculo', v.motivo));
-                $('notasSimuladas').append(card);
+                fragmento.append(card);
                 return;
             }
             card.append(
@@ -109,11 +149,11 @@
             if (nota) detalhes.append(el('span', '', `IRA padronizado ${formato(nota.padronizado)}`));
             if (v.estimada) detalhes.append(el('span', '', 'Valores estimados pelo IRA padronizado publicado.'));
             card.append(detalhes);
-            $('notasSimuladas').append(card);
+            fragmento.append(card);
         });
         const ajuda = explicarReferencias(curso);
-        if (ajuda) $('notasSimuladas').append(ajuda);
-        mostrarReferenciasCurso($('filtroCurso').value);
+        if (ajuda) fragmento.append(ajuda);
+        $('notasSimuladas').append(fragmento);
     }
 
     function filtros() {
@@ -126,18 +166,9 @@
         };
     }
 
-    function referenciaDoRegistro(registro) {
-        const curso = dados.cursos.find((c) => c.nome === CalculosUnB.cursoBase(registro.curso));
-        if (!curso || curso.variantes.length < 2) return '';
-        const indice = curso.variantes.findIndex(
-            (v) => v.cursoFonte === registro.curso && v.media === registro.media && v.desvio === registro.desvio,
-        );
-        return indice >= 0 ? `Referência ${indice + 1}` : '';
-    }
-
     function mostrarReferenciasCurso(nome) {
         const container = $('referenciasCurso');
-        const curso = dados.cursos.find((c) => c.nome === nome);
+        const curso = cursosPorNome.get(nome);
         container.replaceChildren();
         if (dados.formula.tipo === 'ira-direto' || nome === $('meuCurso').value) {
             container.hidden = true;
@@ -145,7 +176,8 @@
         }
         container.hidden = !curso;
         if (!curso) return;
-        container.append(el('h3', 'referencias-titulo', `IRA médio e desvio — ${curso.nome}`));
+        const fragmento = document.createDocumentFragment();
+        fragmento.append(el('h3', 'referencias-titulo', `IRA médio e desvio — ${curso.nome}`));
         const lista = el('div', 'referencias-lista');
         curso.variantes.forEach((v, i) => {
             const card = el('div', 'referencia-curso');
@@ -167,9 +199,10 @@
                 card.append(el('small', 'texto-apoio', 'Valores estimados pelo IRA padronizado publicado.'));
             lista.append(card);
         });
-        container.append(lista);
+        fragmento.append(lista);
         const ajuda = explicarReferencias(curso);
-        if (ajuda) container.append(ajuda);
+        if (ajuda) fragmento.append(ajuda);
+        container.append(fragmento);
     }
 
     function renderizarTabela() {
@@ -178,33 +211,18 @@
         const busca = CalculosUnB.normalizar(filtro.busca.trim());
         const linhas = dados.resultados
             .filter((r) => {
-                if (filtro.curso && CalculosUnB.cursoBase(r.curso) !== filtro.curso) return false;
-                const alocado = CalculosUnB.alocado(r.alocacao);
-                if (filtro.alocacao === 'alocados' && !alocado) return false;
-                if (filtro.alocacao === 'nao-alocados' && alocado) return false;
-                return (
-                    !busca ||
-                    CalculosUnB.normalizar(
-                        [
-                            r.matricula,
-                            r.curso,
-                            ...r.opcoes,
-                            r.idiomas,
-                            r.alocacao,
-                            r.situacaoInscricao,
-                            r.classificacao,
-                            r.observacao,
-                        ].join(' '),
-                    ).includes(busca)
-                );
+                const meta = indiceResultados.get(r);
+                if (filtro.curso && meta.cursoBase !== filtro.curso) return false;
+                if (filtro.alocacao === 'alocados' && !meta.alocado) return false;
+                if (filtro.alocacao === 'nao-alocados' && meta.alocado) return false;
+                return !busca || meta.busca.includes(busca);
             })
             .sort((a, b) => b[filtro.ordem] - a[filtro.ordem] || a.matricula.localeCompare(b.matricula));
         const completo = filtro.visualizacao === 'completo';
         const extras = [0, 1, 2, 3, 4].map((i) => ({ titulo: `${i + 1}ª opção`, valor: (r) => r.opcoes[i] }));
-        extras.push({ titulo: 'Idiomas homologados', valor: (r) => AppUnB.idiomas(r.idiomas || '') });
+        extras.push({ titulo: 'Idiomas homologados', valor: (r) => indiceResultados.get(r).idiomas });
         const visiveis = extras.filter((c) => linhas.some((r) => temConteudo(c.valor(r))));
-        const campos = ['matricula', 'curso', 'ira', 'ipf', 'notaFinal', 'alocacao'];
-        const baseVisivel = campos.map((c) =>
+        const baseVisivel = camposTabela.map((c) =>
             (linhas.length ? linhas : dados.resultados).some((r) => temConteudo(r[c])),
         );
         baseVisivel[0] = completo && baseVisivel[0];
@@ -229,9 +247,11 @@
         });
         tabela.tHead.replaceChildren(cabecalho);
         const fragmento = document.createDocumentFragment();
+        let alocados = 0;
         linhas.forEach((r) => {
+            const meta = indiceResultados.get(r);
+            if (meta.alocado) alocados++;
             const tr = el('tr');
-            const referencia = referenciaDoRegistro(r);
             const valores = [
                 r.matricula,
                 r.curso,
@@ -240,18 +260,18 @@
                 r.notaFinal == null ? '—' : formato(r.notaFinal),
                 r.alocacao || 'n/a',
             ];
-            const rotulos = ['Matrícula', 'Curso', 'IRA', 'IPF', 'Nota final', 'Alocação definitiva'];
             valores.forEach((valor, i) => {
                 if (!baseVisivel[i]) return;
                 const td = el('td', `campo-${i}`, valor);
-                td.dataset.label = rotulos[i];
-                if (i === 1 && referencia) td.append(el('small', 'referencia-linha', referencia));
-                if (i === 5 && CalculosUnB.alocado(r.alocacao)) td.classList.add('celula-alocada');
+                td.dataset.label = rotulosTabela[i];
+                if (i === 1 && meta.referencia) td.append(el('small', 'referencia-linha', meta.referencia));
+                if (i === 5 && meta.alocado) td.classList.add('celula-alocada');
                 tr.append(td);
             });
             if (completo) {
                 visiveis.forEach((c) => {
-                    const td = el('td', 'campo-extra', temConteudo(c.valor(r)) ? c.valor(r) : '');
+                    const valor = c.valor(r);
+                    const td = el('td', 'campo-extra', temConteudo(valor) ? valor : '');
                     td.dataset.label = c.titulo;
                     tr.append(td);
                 });
@@ -285,7 +305,7 @@
             r.opcoes.forEach((v, i) => {
                 if (temConteudo(v)) adicionar(`${i + 1}ª opção`, v);
             });
-            if (temConteudo(r.idiomas)) adicionar('Idiomas homologados', AppUnB.idiomas(r.idiomas));
+            if (temConteudo(r.idiomas)) adicionar('Idiomas homologados', meta.idiomas);
             if (lista.children.length) {
                 lista.style.setProperty('--colunas', lista.children.length / 2);
                 celulaDetalhes.append(lista);
@@ -314,7 +334,6 @@
             fragmento.append(tr);
         }
         $('linhasResultados').replaceChildren(fragmento);
-        const alocados = linhas.filter((r) => CalculosUnB.alocado(r.alocacao)).length;
         $('contagemResultados').textContent =
             `${linhas.length} ${linhas.length === 1 ? 'resultado' : 'resultados'} · ${alocados} ${alocados === 1 ? 'alocado' : 'alocados'}`;
     }
@@ -427,6 +446,7 @@
                         Number(b.titulo.match(/\/(\d{4})/)[1]) - Number(a.titulo.match(/\/(\d{4})/)[1]) ||
                         Number(b.titulo.match(/nº (\d+)/)[1]) - Number(a.titulo.match(/nº (\d+)/)[1]),
                 );
+                const fragmento = document.createDocumentFragment();
                 editais.forEach((edital) => {
                     const card = el('a', 'card-edital');
                     card.href = new URL(`intercambio/${edital.slug}/`, AppUnB.raiz);
@@ -436,11 +456,13 @@
                         el('p', 'texto-apoio', `Mobilidade: ${edital.mobilidade}`),
                     );
                     card.append(identificacao, el('span', 'abrir-edital', 'Consultar edital'));
-                    $('listaEditais').append(card);
+                    fragmento.append(card);
                 });
+                $('listaEditais').append(fragmento);
                 return;
             }
             dados = await carregarJson(`data/editais/${slug}.json`);
+            indexarDados();
             opcoesCurso($('meuCurso'));
             opcoesCurso($('filtroCurso'));
             restaurarPerfil();
@@ -498,7 +520,7 @@
             const descricao = '';
             if ($('resumoDados'))
                 $('resumoDados').textContent =
-                    `${dados.resultados.length} registros · ${dados.cursos.length} cursos · ${dados.resultados.filter((r) => CalculosUnB.alocado(r.alocacao)).length} alocados.${descricao ? ` ${descricao}` : ''}`;
+                    `${dados.resultados.length} registros · ${dados.cursos.length} cursos · ${dados.resultados.filter((r) => indiceResultados.get(r).alocado).length} alocados.${descricao ? ` ${descricao}` : ''}`;
             simular();
             renderizarTabela();
             configurarRolagemTabela();

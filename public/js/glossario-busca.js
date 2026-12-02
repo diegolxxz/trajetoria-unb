@@ -1,4 +1,5 @@
 const GlossarioUnB = (() => {
+    const palavrasTexto = new WeakMap();
     function normalizar(valor) {
         return String(valor ?? '')
             .normalize('NFD')
@@ -64,14 +65,17 @@ const GlossarioUnB = (() => {
             }
             ids.add(item.id);
             const nomes = [item.termo, item.sigla, ...(item.aliases || [])].filter(Boolean).map(normalizar);
-            return {
+            const texto = normalizar(
+                [item.descricao, item.categoria, local?.nome, local?.endereco].filter(Boolean).join(' '),
+            );
+            const preparado = {
                 ...item,
                 nomes,
                 palavras: nomes.join(' ').split(' '),
-                texto: normalizar(
-                    [item.descricao, item.categoria, local?.nome, local?.endereco].filter(Boolean).join(' '),
-                ),
+                texto,
             };
+            palavrasTexto.set(preparado, texto ? texto.split(' ') : []);
+            return preparado;
         });
     }
     function mapas(item) {
@@ -104,12 +108,17 @@ const GlossarioUnB = (() => {
         const tokens = q.split(' ').filter(Boolean).slice(0, 16);
         return termos
             .map((item) => {
+                let textoLista = palavrasTexto.get(item);
+                if (!textoLista) {
+                    textoLista = item.texto ? item.texto.split(' ') : [];
+                    palavrasTexto.set(item, textoLista);
+                }
                 let pontos = 0;
                 let aproximado = false;
                 for (const token of tokens) {
                     if (item.palavras.includes(token)) pontos += 100;
                     else if (item.palavras.some((p) => p.startsWith(token))) pontos += 70;
-                    else if (item.texto.split(' ').some((p) => p.startsWith(token))) pontos += 30;
+                    else if (textoLista.some((p) => p.startsWith(token))) pontos += 30;
                     else {
                         const limite = token.length >= 8 ? 2 : token.length >= 4 ? 1 : 0;
                         if (

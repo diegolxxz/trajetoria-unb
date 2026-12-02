@@ -17,12 +17,21 @@
     let ultimoQuadro = 0;
     let atual = 0;
     let alvo = 0;
+    let ultimoAtual = -1;
     let fixo = false;
     let inicio = 0;
     let passo = 1;
     let ativo = -2;
+    let experienciaVisivel = true;
+    let canvasLargura = 0;
+    let canvasAltura = 0;
     let renderer = null;
     const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+    function atualizarTamanhoCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        canvasLargura = rect.width;
+        canvasAltura = rect.height;
+    }
     // A malha é gerada localmente. Nenhum modelo, imagem ou dado do visitante é carregado.
     function criarRenderer() {
         const gl = canvas.getContext('webgl', {
@@ -128,11 +137,12 @@
         document.body.classList.add('webgl-pronto');
         return (pointer, portal, opacidade) => {
             if (opacidade <= 0) return;
-            const rect = canvas.getBoundingClientRect();
-            const mobile = rect.width < 601;
+            if (!canvasLargura || !canvasAltura) atualizarTamanhoCanvas();
+            if (!canvasLargura || !canvasAltura) return;
+            const mobile = canvasLargura < 601;
             const ratio = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
-            const w = Math.round(rect.width * ratio),
-                h = Math.round(rect.height * ratio);
+            const w = Math.round(canvasLargura * ratio),
+                h = Math.round(canvasAltura * ratio);
             if (canvas.width !== w || canvas.height !== h) {
                 canvas.width = w;
                 canvas.height = h;
@@ -143,7 +153,7 @@
             gl.clear(gl.COLOR_BUFFER_BIT);
             gl.uniform1f(uniforms.uPortal, portal);
             gl.uniform2f(uniforms.uPointer, pointer.x, pointer.y);
-            gl.uniform1f(uniforms.uAspect, rect.width / Math.max(1, rect.height));
+            gl.uniform1f(uniforms.uAspect, canvasLargura / Math.max(1, canvasAltura));
             gl.uniform1f(uniforms.uRatio, ratio);
             gl.uniform1f(uniforms.uMobile, mobile ? 1 : 0);
             gl.uniform3f(uniforms.uColor, claro ? 0.1 : 0.5, claro ? 0.35 : 0.71, claro ? 0.72 : 1);
@@ -185,6 +195,7 @@
     function restaurarFluxo() {
         controles.hidden = true;
         ativo = -2;
+        ultimoAtual = -1;
         cenas.forEach((cena) => {
             cena.inert = false;
             cena.removeAttribute('aria-hidden');
@@ -208,18 +219,18 @@
         mouse.x = reduzido ? 0 : mouse.x + (mouse.alvoX - mouse.x) * seguirMouse;
         mouse.y = reduzido ? 0 : mouse.y + (mouse.alvoY - mouse.y) * seguirMouse;
         const estado = LandingTimeline.estado(atual);
-        const area = experiencia.getBoundingClientRect();
-        if (fixo) {
+        if (fixo && atual !== ultimoAtual) {
+            ultimoAtual = atual;
             mostrarPaineis(estado);
             orbita.style.transform = `translate(-50%,-50%) scale(${Math.exp(Math.log(8) * (estado.portal * estado.portal * (3 - 2 * estado.portal)))})`;
             visual.style.opacity = String(estado.opacidade);
         }
-        if (area.bottom > 0 && area.top < innerHeight) renderer?.(mouse, estado.portal, fixo ? estado.opacidade : 1);
+        if (experienciaVisivel) renderer?.(mouse, estado.portal, fixo ? estado.opacidade : 1);
         const movendo =
             Math.abs(alvo - atual) > 0.001 ||
             Math.abs(mouse.alvoX - mouse.x) > 0.001 ||
             Math.abs(mouse.alvoY - mouse.y) > 0.001;
-        if (!reduzido && area.bottom > 0 && movendo) frame = requestAnimationFrame(renderizar);
+        if (!reduzido && experienciaVisivel && movendo) frame = requestAnimationFrame(renderizar);
     }
     function agendar() {
         if (!frame && !document.hidden) {
@@ -259,9 +270,15 @@
             passo = Math.max(340, altura * 0.85);
             experiencia.style.setProperty('--distancia-narrativa', `${altura + passo * LandingTimeline.duracao}px`);
             inicio = experiencia.getBoundingClientRect().top + scrollY - alturaCabecalho;
+            ultimoAtual = -1;
         } else {
             restaurarFluxo();
             if (eraFixo && anterior >= 0) cenas[anterior].scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+        atualizarTamanhoCanvas();
+        if (typeof IntersectionObserver === 'function') {
+            const area = experiencia.getBoundingClientRect();
+            experienciaVisivel = area.bottom > -150 && area.top < innerHeight + 150;
         }
         rolar();
     }
@@ -307,10 +324,22 @@
         event.preventDefault();
         navegar(LandingTimeline.destinos[1]);
     });
+    if (typeof IntersectionObserver === 'function') {
+        new IntersectionObserver(
+            (entries) => {
+                experienciaVisivel = entries.some((entry) => entry.isIntersecting);
+                if (experienciaVisivel) agendar();
+            },
+            { rootMargin: '150px 0px' },
+        ).observe(experiencia);
+    }
+    if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(atualizarTamanhoCanvas).observe(canvas);
+    }
     addEventListener(
         'pointermove',
         (event) => {
-            if (reduzido || !mousePermitido.matches || experiencia.getBoundingClientRect().bottom <= 0) return;
+            if (reduzido || !mousePermitido.matches || !experienciaVisivel) return;
             mouse.alvoX = clamp((event.clientX / innerWidth) * 2 - 1, -1, 1);
             mouse.alvoY = clamp(1 - (event.clientY / innerHeight) * 2, -1, 1);
             agendar();
