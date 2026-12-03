@@ -198,7 +198,8 @@
     let buscaRealizada = false;
     let ultimoTruncado = false;
     let limiteBuscaAtual = 12;
-    let explorarUnidade = false;
+    let buscaAberta = false;
+    let interacaoNaBusca = false;
     const telaLarga = matchMedia('(min-width: 1060px)');
 
     try {
@@ -223,9 +224,17 @@
         $('mensagemGrade').textContent = texto;
     }
 
-    function fecharMenuPlano() {
+    function menuPlanoAberto() {
         const ferramentas = $('ferramentasPlanoGrade');
-        if (ferramentas?.hidePopover && ferramentas.matches?.(':popover-open')) ferramentas.hidePopover();
+        try {
+            return Boolean(ferramentas?.hidePopover && ferramentas.matches?.(':popover-open'));
+        } catch {
+            return false;
+        }
+    }
+
+    function fecharMenuPlano() {
+        if (menuPlanoAberto()) $('ferramentasPlanoGrade').hidePopover();
     }
 
     function novoPlano(semestre) {
@@ -267,7 +276,10 @@
         $('estadoGeradorGrade').textContent = '';
     }
 
-    function registrar(proximo, { preservarGeracoes = false, preservarLimpa = false } = {}) {
+    function registrar(
+        proximo,
+        { preservarGeracoes = false, preservarLimpa = false, preservarLimiteBusca = false } = {},
+    ) {
         const validado = GradeArquivos.validarBackup(proximo);
         mensagem('');
         const anterior = atual();
@@ -277,7 +289,7 @@
             abertas.clear();
             selecaoLimpa.clear();
             filtrosCard.clear();
-            explorarUnidade = false;
+            if ($('buscaGrade').value.trim().length < 2) buscaAberta = false;
         } else {
             const codigosValidos = new Set((plano?.disciplinas || []).map((d) => d.codigo));
             for (const c of [...abertas]) if (!codigosValidos.has(c)) abertas.delete(c);
@@ -289,7 +301,7 @@
             limparGeracoes();
         }
         renderizar();
-        buscar();
+        buscar({ preservarLimite: preservarLimiteBusca });
     }
 
     function alterar(fn, opcoes = {}) {
@@ -403,7 +415,7 @@
         semestreCarregado = '';
         disciplinas = new Map();
         catalogoUnidades = [];
-        explorarUnidade = false;
+        buscaAberta = false;
         $('buscaGrade').disabled = true;
         if ($('unidadeGrade')) $('unidadeGrade').disabled = true;
         $('ofertaGrade').hidden = false;
@@ -525,15 +537,21 @@
         return pontos - d.nomeNorm.length * 0.1;
     }
 
+    function fecharBusca() {
+        buscaAberta = false;
+        $('resultadosBuscaGrade').replaceChildren();
+    }
+
     function buscar({ preservarLimite = false } = {}) {
         if (!preservarLimite) limiteBuscaAtual = 12;
         const bruto = normalizar($('buscaGrade').value.trim());
         const unidadeId = $('unidadeGrade')?.value || '';
         const resultados = $('resultadosBuscaGrade');
+        const topoAnterior = preservarLimite ? resultados.scrollTop : 0;
         resultados.replaceChildren();
         if (!atual()) return;
         const temConsulta = bruto.length >= 2;
-        if (!temConsulta && (!unidadeId || !explorarUnidade)) return;
+        if (!buscaAberta || (!temConsulta && !unidadeId)) return;
 
         const escolhidas = new Set(atual().disciplinas.map((d) => d.codigo));
         const fragmento = document.createDocumentFragment();
@@ -554,14 +572,24 @@
             const botao = el('button', 'grade-botao', jaNoPlano ? 'No plano' : 'Adicionar');
             botao.type = 'button';
             botao.disabled = jaNoPlano || escolhidas.size >= 20;
-            botao.setAttribute('aria-label', `Adicionar ${d.nome}`);
+            botao.setAttribute('aria-label', jaNoPlano ? `No plano: ${d.nome}` : `Adicionar ${d.nome}`);
             botao.onclick = () => {
-                explorarUnidade = false;
+                const botoesAntes = [...resultados.querySelectorAll('.grade-busca-item button')];
+                const indiceBotao = botoesAntes.indexOf(botao);
+                buscaAberta = true;
                 if (modo === 'manual') abertas.add(d.codigo);
-                alterar((p) => p.disciplinas.push({ codigo: d.codigo, obrigatoria: true }));
-                $('buscaGrade').value = '';
-                resultados.replaceChildren();
-                $(`toggleMateriaGrade-${d.codigo}`)?.focus({ preventScroll: true });
+                alterar((p) => p.disciplinas.push({ codigo: d.codigo, obrigatoria: true }), {
+                    preservarLimiteBusca: true,
+                });
+                const botoesDepois = [...resultados.querySelectorAll('.grade-busca-item button, .grade-busca-mais')];
+                const proximoAlvo =
+                    botoesDepois.slice(indiceBotao + 1).find((b) => !b.disabled) ||
+                    botoesDepois
+                        .slice(0, Math.max(0, indiceBotao))
+                        .reverse()
+                        .find((b) => !b.disabled) ||
+                    $('buscaGrade');
+                proximoAlvo?.focus({ preventScroll: true });
             };
             linha.append(texto, botao);
             fragmento.append(linha);
@@ -572,8 +600,15 @@
             const mais = el('button', 'grade-link-acao grade-busca-mais', `Mostrar mais (${restantes} restante(s))`);
             mais.type = 'button';
             mais.onclick = () => {
+                const qtdAntes = resultados.querySelectorAll('.grade-busca-item').length;
                 limiteBuscaAtual += 12;
                 buscar({ preservarLimite: true });
+                const botoesDepois = [...resultados.querySelectorAll('.grade-busca-item button, .grade-busca-mais')];
+                const proximoAlvo =
+                    botoesDepois.slice(qtdAntes).find((b) => !b.disabled) ||
+                    resultados.querySelector('.grade-busca-mais') ||
+                    $('buscaGrade');
+                proximoAlvo?.focus({ preventScroll: true });
             };
             fragmento.append(mais);
         };
@@ -681,6 +716,7 @@
                 ),
             );
         resultados.append(fragmento);
+        if (preservarLimite && topoAnterior) resultados.scrollTop = topoAnterior;
     }
 
     function horasCurta(codigo) {
@@ -2193,13 +2229,51 @@
         renderizar();
     }
 
+    const dentroDaBusca = (alvo) => Boolean(alvo?.closest?.('.grade-busca-barra, #resultadosBuscaGrade'));
+    $('buscaGrade').addEventListener('click', () => {
+        if (buscaAberta) return;
+        buscaAberta = true;
+        buscar();
+    });
+    $('buscaGrade').addEventListener('keydown', (event) => {
+        if (
+            event.key === 'ArrowDown' &&
+            !buscaAberta &&
+            ($('unidadeGrade')?.value || $('buscaGrade').value.trim().length >= 2)
+        ) {
+            event.preventDefault();
+            buscaAberta = true;
+            buscar();
+        }
+    });
     $('buscaGrade').addEventListener('input', () => {
-        if ($('buscaGrade').value.trim()) explorarUnidade = false;
+        if ($('buscaGrade').value.trim().length >= 2) buscaAberta = true;
         buscar();
     });
     $('unidadeGrade')?.addEventListener('change', () => {
-        explorarUnidade = Boolean($('unidadeGrade').value && $('buscaGrade').value.trim().length < 2);
+        buscaAberta = buscaAberta && $('buscaGrade').value.trim().length >= 2;
         buscar();
+    });
+    document.addEventListener(
+        'pointerdown',
+        (event) => {
+            interacaoNaBusca = dentroDaBusca(event.target);
+        },
+        true,
+    );
+    document.addEventListener(
+        'click',
+        (event) => {
+            if (dentroDaBusca(event.target)) interacaoNaBusca = true;
+        },
+        true,
+    );
+    document.addEventListener('click', () => {
+        const manterAberta = interacaoNaBusca;
+        interacaoNaBusca = false;
+        if (!manterAberta && (buscaAberta || $('resultadosBuscaGrade').childElementCount)) {
+            fecharBusca();
+        }
     });
     $('modoManualGrade').onclick = () => mudarModo('manual');
     $('modoGeradorGrade').onclick = () => mudarModo('gerador');
@@ -2319,6 +2393,20 @@
     $('refazerGrade').onclick = () => moverHistorico('refazer');
 
     document.addEventListener('keydown', (event) => {
+        if (
+            event.key === 'Escape' &&
+            !event.defaultPrevented &&
+            !event.isComposing &&
+            $('resultadosBuscaGrade').childElementCount > 0 &&
+            !document.querySelector('dialog[open]') &&
+            !menuPlanoAberto()
+        ) {
+            const dentroResultados = Boolean(event.target?.closest?.('#resultadosBuscaGrade'));
+            fecharBusca();
+            if (dentroResultados) $('buscaGrade')?.focus();
+            event.preventDefault();
+            return;
+        }
         if (event.defaultPrevented || event.isComposing || event.altKey || !(event.ctrlKey || event.metaKey)) return;
         if (event.target?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))
             return;

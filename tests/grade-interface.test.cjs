@@ -1081,12 +1081,16 @@ test('busca ranqueia correspondência exata primeiro, suporta Mostrar mais e pri
     document.querySelector('.grade-busca-mais').onclick();
     assert.equal(document.querySelectorAll('.grade-busca-item').length, 15);
 
-    // Filtro de prioridade por unidade: Gama (673) coloca FGA primeiro e mantém CIC abaixo
+    // Filtro de prioridade por unidade: selecionar unidade não abre a lista até clicar na caixa de busca
     const selectUnidade = document.getElementById('unidadeGrade');
+    const campoBusca = document.getElementById('buscaGrade');
     assert.equal(document.getElementById('unidadeBuscaWrapGrade').hidden, false);
-    document.getElementById('buscaGrade').value = '';
+    campoBusca.value = '';
     selectUnidade.value = '673';
     selectUnidade.dispatchEvent(new document.defaultView.Event('change'));
+    assert.deepEqual([...document.querySelectorAll('.grade-busca-item strong')], []);
+
+    campoBusca.dispatchEvent(new document.defaultView.Event('click', { bubbles: true }));
     assert.deepEqual(
         [...document.querySelectorAll('.grade-busca-item strong')].map((n) => n.textContent),
         ['FGA0124'],
@@ -1113,6 +1117,120 @@ test('busca ranqueia correspondência exata primeiro, suporta Mostrar mais e pri
         [...document.querySelectorAll('.grade-busca-item strong')].map((n) => n.textContent),
         ['FGA0124'],
     );
+});
+
+test('selecionar unidade só abre ao clicar na busca e a lista permanece aberta após adicionar matérias', async () => {
+    const extrasFcte = Array.from({ length: 14 }, (_, i) => ({
+        codigo: `FGA02${String(i).padStart(2, '0')}`,
+        nome: `ENGENHARIA APLICADA ${i + 1}`,
+        turmas: [{ ...disciplina.turmas[0], unidades: ['673'] }],
+    }));
+    const oferta = [
+        ...extrasFcte,
+        {
+            codigo: 'CIC0004',
+            nome: 'ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES',
+            turmas: [{ ...disciplina.turmas[0], unidades: ['508'] }],
+        },
+        {
+            codigo: 'CIC0090',
+            nome: 'ESTRUTURAS DE DADOS',
+            turmas: [{ ...disciplina.turmas[0], unidades: ['508'] }],
+        },
+    ];
+    const unidades = {
+        508: 'DEPTO CIÊNCIAS DA COMPUTAÇÃO - BRASÍLIA',
+        673: 'CAMPUS UNB GAMA: FACULDADE DE CIÊNCIAS E TECNOLOGIAS EM ENGENHARIA - BRASÍLIA',
+    };
+    const { document, buscar, storage } = await interfaceGrade(
+        undefined,
+        undefined,
+        oferta,
+        undefined,
+        'manual',
+        {},
+        unidades,
+    );
+    const Event = document.defaultView.Event;
+    const campoBusca = document.getElementById('buscaGrade');
+    const selectUnidade = document.getElementById('unidadeGrade');
+    const clicar = (alvo) => {
+        alvo.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+        alvo.dispatchEvent(new Event('click', { bubbles: true }));
+    };
+
+    // Selecionar unidade não abre as matérias automaticamente
+    selectUnidade.value = '673';
+    selectUnidade.dispatchEvent(new Event('change'));
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 0);
+
+    // Clicar na caixa de busca abre as matérias da unidade selecionada
+    clicar(campoBusca);
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 12);
+
+    // Expandir com Mostrar mais e adicionar uma matéria mantém a lista aberta e preserva o limite expandido
+    clicar(document.querySelector('.grade-busca-mais'));
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 14);
+
+    clicar(document.querySelector('.grade-busca-item button'));
+
+    const itensAposUnidade = [...document.querySelectorAll('.grade-busca-item button')];
+    assert.equal(itensAposUnidade.length, 14);
+    assert.equal(itensAposUnidade[0].disabled, true);
+    assert.equal(itensAposUnidade[0].textContent, 'No plano');
+    assert.equal(itensAposUnidade[1].disabled, false);
+    assert.equal(itensAposUnidade[1].textContent, 'Adicionar');
+
+    // Adicionar uma segunda matéria da mesma lista aberta funciona em seguida
+    clicar(itensAposUnidade[1]);
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas.length, 2);
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 14);
+
+    // Trocar de unidade com a busca vazia fecha a lista até clicar novamente na caixa de busca
+    selectUnidade.value = '508';
+    selectUnidade.dispatchEvent(new Event('change'));
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 0);
+
+    // Seta para baixo na caixa de busca também abre para uso por teclado
+    const setaBaixo = new Event('keydown', { bubbles: true, cancelable: true });
+    setaBaixo.key = 'ArrowDown';
+    campoBusca.dispatchEvent(setaBaixo);
+    assert.deepEqual(
+        [...document.querySelectorAll('.grade-busca-item strong')].map((n) => n.textContent),
+        ['CIC0004', 'CIC0090'],
+    );
+
+    // Pressionar Escape fecha a lista aberta (e não intercepta quando já está fechada)
+    const escAberto = new Event('keydown', { bubbles: true, cancelable: true });
+    escAberto.key = 'Escape';
+    campoBusca.dispatchEvent(escAberto);
+    assert.equal(escAberto.defaultPrevented, true);
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 0);
+
+    const escFechado = new Event('keydown', { bubbles: true, cancelable: true });
+    escFechado.key = 'Escape';
+    campoBusca.dispatchEvent(escFechado);
+    assert.equal(escFechado.defaultPrevented, false);
+
+    // Busca por texto (mesmo com "Todas as unidades") também permanece aberta após adicionar
+    selectUnidade.value = '';
+    selectUnidade.dispatchEvent(new Event('change'));
+    const btnTexto = buscar('CIC00');
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 2);
+    clicar(btnTexto);
+    assert.equal(campoBusca.value, 'CIC00');
+    const botoesTexto = [...document.querySelectorAll('.grade-busca-item button')];
+    assert.equal(botoesTexto.length, 2);
+    assert.equal(botoesTexto[0].textContent, 'No plano');
+    assert.equal(botoesTexto[0].disabled, true);
+    assert.equal(botoesTexto[1].textContent, 'Adicionar');
+    assert.equal(botoesTexto[1].disabled, false);
+
+    // Clicar fora fecha os resultados e clicar novamente na busca reabre com o termo preservado
+    clicar(document.getElementById('disciplinasGrade'));
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 0);
+    clicar(campoBusca);
+    assert.equal(document.querySelectorAll('.grade-busca-item').length, 2);
 });
 
 test('corrige filtros no gerador, troca de modo, validação de dias, prioridade e conflitos lado a lado', async () => {

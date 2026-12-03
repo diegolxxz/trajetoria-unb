@@ -4,9 +4,12 @@ A lista de disciplinas é comum às duas formas de montagem (`Escolher turmas` e
 `Gerar combinações`), que alternam instantaneamente sem recarregar a página.
 A busca funciona a partir de 2 caracteres (com múltiplas palavras, sem acento e
 ranqueamento por relevância), aceita sigla/nome da unidade e adiciona a disciplina em
-1 clique. O seletor de unidade funciona como prioridade: mostra primeiro as disciplinas
-da unidade escolhida e lista as demais logo abaixo (`Em outras unidades`, ou resultados
-gerais quando não houver correspondência naquela unidade).
+1 clique, mantendo a lista de resultados aberta após adicionar (fechando ao clicar
+fora ou pressionar `Esc`). O seletor de unidade funciona como prioridade: escolher uma
+unidade não abre automaticamente a lista — as disciplinas daquela unidade aparecem ao
+clicar na caixa de busca — e, ao digitar, mostra primeiro as disciplinas da unidade
+escolhida e lista as demais logo abaixo (`Em outras unidades`, ou resultados gerais
+quando não houver correspondência naquela unidade).
 
 Em **Escolher turmas**, cada disciplina fica em um cartão recolhível com rolagem
 interna limitada (e filtro rápido de professor/horário quando há mais de 8 turmas).
