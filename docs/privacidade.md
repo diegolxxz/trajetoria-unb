@@ -22,6 +22,7 @@ sincronização automática entre dispositivos:
 | `calculadora-unb:perfil-intercambio:v1` | IRA, IPF e curso reutilizados nas simulações de intercâmbio, sincronizados entre abas do mesmo navegador. |
 | `calculadora-unb:filtros:<slug>` | Filtros salvos individualmente em cada página de edital de intercâmbio. |
 | `trajetoria-unb:grade:v1` | Planos de grade por semestre, disciplinas, turmas escolhidas, filtros e snapshots. |
+| `trajetoria-unb:turmas:semestre` | Último semestre escolhido na consulta de turmas. |
 | `calculadora-ira-tema` | Preferência de tema (`escuro` ou `claro`). |
 
 Backups JSON importados na grade são lidos localmente no navegador; arquivos JSON e imagens PNG exportados são gravados

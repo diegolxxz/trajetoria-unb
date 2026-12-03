@@ -12,6 +12,7 @@
     const atualizacao = document.getElementById('atualizacaoTurmas');
     const sentinela = document.getElementById('sentinelaTurmas');
     const passo = 24;
+    const chaveSemestre = 'trajetoria-unb:turmas:semestre';
     const conectores = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'em', 'para', 'a', 'o', 'ao']);
     const expansoes = {
         depto: ['departamento'],
@@ -505,13 +506,14 @@
         adicionarProximoLote();
     }
 
-    async function carregarSemestre(arquivo) {
+    async function carregarSemestre(arquivo, { salvar = false } = {}) {
         if (!semestresPorArquivo.has(arquivo)) {
             semestreSelect.value = arquivoSelecionado;
             return;
         }
         arquivoSelecionado = arquivo;
         semestreSelect.value = arquivo;
+        if (salvar) AppUnB.salvar(chaveSemestre, semestresPorArquivo.get(arquivo).semestre);
         mostrarEstado('Carregando turmas…');
         const dataAtualizacao = semestresPorArquivo.get(arquivo)?.atualizadoEm;
         if (dataAtualizacao) {
@@ -584,7 +586,11 @@
             }
             semestreSelect.append(opcoesSemestre);
 
-            await carregarSemestre(semestres[0].arquivo);
+            const semestreSalvo = AppUnB.ler(chaveSemestre, '');
+            const inicial =
+                (typeof semestreSalvo === 'string' && semestres.find((item) => item.semestre === semestreSalvo)) ||
+                semestres[0];
+            await carregarSemestre(inicial.arquivo);
             await promessaComponentes;
         } catch {
             mostrarEstado(
@@ -609,7 +615,7 @@
             botaoFiltros.textContent = aberto ? 'Mais filtros' : 'Menos filtros';
             painelFiltros.hidden = aberto;
         });
-        semestreSelect.addEventListener('change', () => carregarSemestre(semestreSelect.value));
+        semestreSelect.addEventListener('change', () => carregarSemestre(semestreSelect.value, { salvar: true }));
         for (const controle of [busca, horario, lotacao]) {
             controle.addEventListener(controle.tagName === 'SELECT' ? 'change' : 'input', filtrar);
         }

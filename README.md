@@ -37,7 +37,7 @@ O site não exige cadastro nem envia seus dados acadêmicos para um servidor ext
 | Histórico do IRA e MP | Apenas no seu navegador (`localStorage`); ao rodar o servidor local, uma cópia também é guardada em `local/dados.json`. |
 | Planos de grade | Apenas no seu navegador, com exportação e importação manual em JSON e imagem PNG. |
 | Perfil e filtros de intercâmbio | Apenas no seu navegador (IRA, IPF, curso e filtros salvos por edital). |
-| Preferências de interface | Apenas no seu navegador (tema, visualização e modo da calculadora). |
+| Preferências de interface | Apenas no seu navegador (tema, semestre da consulta de turmas, visualização e modo da calculadora). |
 | Turmas, carga curricular e editais | Arquivos estáticos públicos gerados a partir do SIGAA e de documentos oficiais da UnB. |
 
 ## Estrutura do projeto

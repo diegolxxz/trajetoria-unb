@@ -59,7 +59,7 @@ test('consulta mostra carga curricular por disciplina sem usar horas do professo
     assert.equal(document.querySelector('.turma-materia').open, true);
 });
 
-async function seletorTurmas(semestres) {
+async function seletorTurmas(semestres, storage = new Map()) {
     const root = path.join(__dirname, '../public');
     const { document, Event } = parseHTML(fs.readFileSync(path.join(root, 'turmas/index.html'), 'utf8'));
     // Linkedom exposes select.value without a setter; emulate browser selection.
@@ -78,7 +78,10 @@ async function seletorTurmas(semestres) {
         document,
         URL,
         location: { href: 'https://exemplo.test/turmas/' },
-        localStorage: { getItem: () => null },
+        localStorage: {
+            getItem: (key) => storage.get(key) ?? null,
+            setItem: (key, value) => storage.set(key, value),
+        },
         IntersectionObserver: class {
             observe() {}
             disconnect() {}
@@ -98,7 +101,7 @@ async function seletorTurmas(semestres) {
         vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
     document.dispatchEvent(new Event('DOMContentLoaded'));
     await new Promise((resolve) => setImmediate(resolve));
-    return { document, Event, requisicoes };
+    return { document, Event, requisicoes, storage };
 }
 
 test('Turmas filters catalog and rejects invalid changes', async () => {
@@ -142,6 +145,46 @@ test('Turmas disables selection without valid entries', async () => {
     assert.equal(document.getElementById('semestreTurmas').disabled, true);
     assert.equal(document.getElementById('semestreTurmas').options.length, 0);
     assert.equal(requisicoes.length, 3);
+});
+
+test('Turmas mantém o semestre escolhido após recarregar e cai para o primeiro quando indisponível', async () => {
+    const semestres = [
+        { semestre: '2026.4', arquivo: '2026-4.json' },
+        { semestre: '2026.2', arquivo: '2026-2.json' },
+    ];
+    const storage = new Map();
+
+    // Primeiro acesso sem preferência salva abre o primeiro semestre sem gravar no localStorage
+    const primeira = await seletorTurmas(semestres, storage);
+    const selectInicial = primeira.document.getElementById('semestreTurmas');
+    assert.equal(selectInicial.value, '2026-4.json');
+    assert.equal(storage.has('trajetoria-unb:turmas:semestre'), false);
+
+    // Trocar para 2026.2 salva a preferência e recarregar mantém 2026.2 sem buscar 2026-4.json
+    selectInicial.value = '2026-2.json';
+    selectInicial.dispatchEvent(new primeira.Event('change'));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:turmas:semestre')), '2026.2');
+
+    // Mudança inválida não sobrescreve a preferência salva
+    selectInicial.value = 'invalido.json';
+    selectInicial.dispatchEvent(new primeira.Event('change'));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:turmas:semestre')), '2026.2');
+
+    const recarregada = await seletorTurmas(semestres, storage);
+    assert.equal(recarregada.document.getElementById('semestreTurmas').value, '2026-2.json');
+    assert.ok(recarregada.requisicoes.some((p) => p.endsWith('/2026-2.json')));
+    assert.ok(!recarregada.requisicoes.some((p) => p.endsWith('/2026-4.json')));
+
+    // Preferência de semestre ausente no catálogo ou inválida cai para o primeiro disponível
+    storage.set('trajetoria-unb:turmas:semestre', JSON.stringify('2025.1'));
+    const ausente = await seletorTurmas(semestres, storage);
+    assert.equal(ausente.document.getElementById('semestreTurmas').value, '2026-4.json');
+
+    storage.set('trajetoria-unb:turmas:semestre', '{invalido');
+    const corrompida = await seletorTurmas(semestres, storage);
+    assert.equal(corrompida.document.getElementById('semestreTurmas').value, '2026-4.json');
 });
 
 test('filtro de departamentos ignora acentos, aceita siglas/abreviações e permite selecionar sugestão', async () => {
