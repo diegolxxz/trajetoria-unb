@@ -58,8 +58,8 @@
         <link rel="stylesheet" href="/css/legal.css" />
         <script src="/js/calculos.js" defer></script>
         <script src="/js/common.js" defer></script>
-        <script src="/js/landing-timeline.js?v=2" defer></script>
-        <script src="/js/landing.js?v=2" defer></script>
+        <script src="/js/landing-timeline.js?v=4" defer></script>
+        <script src="/js/landing.js?v=4" defer></script>
     </head>
     <body class="interface-unb pagina-inicial">
         <header class="cabecalho">
@@ -78,435 +78,398 @@
             </div>
         </header>
         <main id="conteudoInicio" class="jornada">
-            <div class="jornada-experiencia">
-                <div class="jornada-palco">
-                    <div class="jornada-visual" aria-hidden="true">
-                        <canvas id="canvasTrajetoria"></canvas>
-                        <div class="jornada-orbita"></div>
+            <section class="jornada-cena jornada-hero" data-cena="0" aria-labelledby="tituloInicio">
+                <div class="jornada-visual" aria-hidden="true">
+                    <canvas id="canvasTrajetoria"></canvas>
+                    <div class="jornada-orbita"></div>
+                </div>
+                <div class="jornada-texto">
+                    <h1 id="tituloInicio">Sua graduação.<br />Suas escolhas.<br /><em>Sua trajetória.</em></h1>
+                    <p>
+                        Calcule seu IRA e sua média ponderada (MP), consulte turmas da UnB e monte uma grade sem
+                        conflitos. Compare editais de intercâmbio usando seu IRA e IPF.
+                    </p>
+                    <div class="jornada-acoes-hero">
+                        <a class="jornada-botao" href="/grade/"
+                            >Montar minha grade
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
+                        ><button type="button" id="btnInstalarApp" class="jornada-botao jornada-instalar" hidden>
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg
+                            >Instalar app
+                        </button>
                     </div>
-                    <section class="jornada-cena jornada-hero" data-cena="0" aria-labelledby="tituloInicio">
-                        <div class="jornada-texto">
-                            <h1 id="tituloInicio">Sua graduação.<br />Suas escolhas.<br /><em>Sua trajetória.</em></h1>
-                            <p>
-                                Calcule seu IRA e sua média ponderada (MP), consulte turmas da UnB e monte uma grade sem
-                                conflitos. Compare editais de intercâmbio usando seu IRA e IPF.
-                            </p>
-                            <div class="jornada-acoes-hero">
-                                <a class="jornada-botao" href="/grade/"
-                                    >Montar minha grade
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        width="20"
-                                        height="20"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.5"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
-                                ><button
-                                    type="button"
-                                    id="btnInstalarApp"
-                                    class="jornada-botao jornada-instalar"
-                                    hidden
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        width="18"
-                                        height="18"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.7"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
-                                        /></svg
-                                    >Instalar app
-                                </button>
-                            </div>
-                            <span id="statusInstalacao" class="visually-hidden" role="status"></span>
-                            <div class="jornada-atalhos" role="group" aria-label="Acesso rápido às ferramentas">
-                                <a href="/ira/" class="jornada-botao"
-                                    >IRA e MP
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        width="20"
-                                        height="20"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.5"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
-                                ><a href="/turmas/" class="jornada-botao"
-                                    >Turmas
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        width="20"
-                                        height="20"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.5"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
-                                ><a href="/intercambio/" class="jornada-botao"
-                                    >Intercâmbio
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        width="20"
-                                        height="20"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.5"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
-                                ><a href="/glossario/" class="jornada-botao"
-                                    >Glossário
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        width="20"
-                                        height="20"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.5"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                                ></a>
-                            </div>
-                        </div>
-                        <div class="jornada-base">
-                            <a href="#planejar">Explore sua trajetória <span aria-hidden="true">↓</span></a>
-                        </div>
-                    </section>
-                    <section id="planejar" class="jornada-cena" data-cena="1" aria-labelledby="tituloGradeInicio">
-                        <div class="jornada-texto">
-                            <h2 id="tituloGradeInicio">Turmas da UnB.<br /><em>Sua semana.</em></h2>
-                            <p>
-                                Consulte a oferta de turmas, escolha suas disciplinas e encontre horários que combinam
-                                com sua rotina.
-                            </p>
-                            <ul class="jornada-beneficios">
-                                <li>Compare professores, horários e vagas.</li>
-                                <li>Veja os conflitos antes de fechar a grade.</li>
-                                <li>Salve seus planos e leve as aulas para o calendário.</li>
-                            </ul>
-                            <div class="jornada-acoes">
-                                <a class="jornada-botao" href="/grade/"
-                                    >Montar grade
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        width="20"
-                                        height="20"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.5"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
-                                ><a class="jornada-botao" href="/turmas/"
-                                    >Consultar turmas
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        width="20"
-                                        height="20"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.5"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                                ></a>
-                            </div>
-                        </div>
-
-                        <figure
-                            class="jornada-previa previa-grade"
-                            aria-label="Exemplo ilustrativo de uma grade semanal da UnB organizada sem conflitos"
-                        >
-                            <div class="previa-grade-caixa" aria-hidden="true">
-                                <div class="previa-grade-topo">
-                                    <span class="previa-grade-resumo"
-                                        ><strong>2026.2</strong> · 4 matérias · 240 h</span
-                                    >
-                                    <span class="previa-grade-selo">✓ Sem conflitos</span>
-                                </div>
-                                <div class="previa-semana">
-                                    <span class="previa-canto"></span>
-                                    <span class="previa-dia">Seg</span>
-                                    <span class="previa-dia">Ter</span>
-                                    <span class="previa-dia">Qua</span>
-                                    <span class="previa-dia">Qui</span>
-                                    <span class="previa-dia">Sex</span>
-                                    <span class="previa-hora hora-1"><strong>08:00</strong><span>M1-2</span></span>
-                                    <span class="previa-hora hora-2"><strong>10:00</strong><span>M3-4</span></span>
-                                    <span class="previa-hora hora-3"><strong>14:00</strong><span>T2-3</span></span>
-                                    <div class="previa-aula aula-mat1">
-                                        <strong>MAT0025</strong>
-                                        <span class="previa-aula-nome">Cálculo 1</span>
-                                        <span class="previa-aula-prof">T.01 · Bruno</span>
-                                    </div>
-                                    <div class="previa-aula aula-mat2">
-                                        <strong>MAT0025</strong>
-                                        <span class="previa-aula-nome">Cálculo 1</span>
-                                        <span class="previa-aula-prof">T.01 · Bruno</span>
-                                    </div>
-                                    <div class="previa-aula aula-mat3">
-                                        <strong>MAT0025</strong>
-                                        <span class="previa-aula-nome">Cálculo 1</span>
-                                        <span class="previa-aula-prof">T.01 · Bruno</span>
-                                    </div>
-                                    <div class="previa-aula aula-cic1">
-                                        <strong>CIC0004</strong>
-                                        <span class="previa-aula-nome">APC</span>
-                                        <span class="previa-aula-prof">T.02 · Ana</span>
-                                    </div>
-                                    <div class="previa-aula aula-cic2">
-                                        <strong>CIC0004</strong>
-                                        <span class="previa-aula-nome">APC</span>
-                                        <span class="previa-aula-prof">T.02 · Ana</span>
-                                    </div>
-                                    <div class="previa-aula aula-ifd1">
-                                        <strong>IFD0171</strong>
-                                        <span class="previa-aula-nome">Física 1</span>
-                                        <span class="previa-aula-prof">T.01 · Lucas</span>
-                                    </div>
-                                    <div class="previa-aula aula-ifd2">
-                                        <strong>IFD0171</strong>
-                                        <span class="previa-aula-nome">Física 1</span>
-                                        <span class="previa-aula-prof">T.01 · Lucas</span>
-                                    </div>
-                                    <div class="previa-aula aula-est1">
-                                        <strong>EST0023</strong>
-                                        <span class="previa-aula-nome">Probabilidade</span>
-                                        <span class="previa-aula-prof">T.03 · Carla</span>
-                                    </div>
-                                    <div class="previa-aula aula-est2">
-                                        <strong>EST0023</strong>
-                                        <span class="previa-aula-nome">Probabilidade</span>
-                                        <span class="previa-aula-prof">T.03 · Carla</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <figcaption>
-                                Semana organizada com turmas, professores e horários sem conflito. Exemplo ilustrativo.
-                            </figcaption>
-                        </figure>
-                        <div class="jornada-legenda" aria-hidden="true">Encontre espaço para o que vem.</div>
-                    </section>
-                    <section class="jornada-cena" data-cena="2" aria-labelledby="tituloIraInicio">
-                        <div class="jornada-texto">
-                            <h2 id="tituloIraInicio">IRA e MP.<br /><em>Suas médias.</em></h2>
-                            <p>
-                                Acompanhe seu IRA e sua média ponderada. Simule novas menções e entenda como cada
-                                disciplina participa do resultado.
-                            </p>
-                            <ul class="jornada-beneficios">
-                                <li>Organize créditos, horas e menções por semestre.</li>
-                                <li>Consulte as médias acumuladas a cada período.</li>
-                                <li>Mantenha seu histórico salvo neste navegador.</li>
-                            </ul>
-                            <a class="jornada-botao" href="/ira/"
-                                >Calcular IRA e MP
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    width="20"
-                                    height="20"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.5"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                            ></a>
-                        </div>
-
-                        <figure
-                            class="jornada-previa previa-medias"
-                            aria-label="Exemplo de simulação em um período: trocar MM por MS aumenta IRA e MP de 4,2 para 4,4"
-                        >
-                            <div class="previa-periodo" aria-hidden="true">
-                                <div class="previa-linha previa-cabecalho">
-                                    <span>Um período</span><span>Horas</span><span>Menção</span>
-                                </div>
-                                <div class="previa-linha">
-                                    <span>Disciplina A</span><span>60 h</span><strong>SS</strong>
-                                </div>
-                                <div class="previa-linha">
-                                    <span>Disciplina B</span><span>60 h</span><strong>MS</strong>
-                                </div>
-                                <div class="previa-linha previa-alterada">
-                                    <span>Disciplina C</span><span>30 h</span
-                                    ><span class="previa-troca"
-                                        ><strong class="previa-antes">MM</strong
-                                        ><strong class="previa-depois">MS</strong></span
-                                    >
-                                </div>
-                                <div class="previa-resultado">
-                                    <span>IRA e MP</span
-                                    ><span class="previa-troca"
-                                        ><strong class="previa-antes" data-media-antes>4,2</strong
-                                        ><strong class="previa-depois" data-media-depois>4,4</strong></span
-                                    >
-                                </div>
-                            </div>
-                            <figcaption>Exemplo: troque uma menção e acompanhe a média.</figcaption>
-                        </figure>
-                        <div class="jornada-legenda" aria-hidden="true">Entenda o caminho que você já percorreu.</div>
-                    </section>
-                    <section class="jornada-cena" data-cena="3" aria-labelledby="tituloInterInicio">
-                        <div class="jornada-texto">
-                            <h2 id="tituloInterInicio">Intercâmbio UnB.<br /><em>Novos destinos.</em></h2>
-                            <p>
-                                Explore os editais de intercâmbio da UnB. Use seu IRA e IPF para simular sua nota com as
-                                referências de cada seleção.
-                            </p>
-                            <ul class="jornada-beneficios">
-                                <li>Filtre os resultados do seu curso.</li>
-                                <li>Consulte destinos e idiomas publicados.</li>
-                                <li>Compare as seleções com suas próprias regras.</li>
-                            </ul>
-                            <a class="jornada-botao" href="/intercambio/"
-                                >Explorar intercâmbio
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    width="20"
-                                    height="20"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.5"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                            ></a>
-                        </div>
-
-                        <figure
-                            class="jornada-previa previa-intercambio"
-                            aria-label="Exemplo ilustrativo: IRA 4,2, IPF 65%, média do curso 4,0 e desvio 0,8 resultam em nota 1,55 na fórmula padronizada"
-                        >
-                            <div class="previa-simulacao" aria-hidden="true">
-                                <div class="previa-perfil">
-                                    <div><span>Seu IRA</span><strong>4,2</strong></div>
-                                    <div><span>Seu IPF</span><strong>65%</strong></div>
-                                </div>
-                                <div class="previa-referencia">
-                                    <span>Referência do curso</span><span>Média <strong>4,0</strong></span
-                                    ><span>Desvio <strong>0,8</strong></span>
-                                </div>
-                                <div class="previa-nota">
-                                    <span>Nota simulada</span><strong data-nota-exemplo>1,55</strong>
-                                </div>
-                                <div class="previa-edital">
-                                    <span>IRA e IPF salvos</span><span>Referências de cada edital</span>
-                                </div>
-                            </div>
-                            <figcaption>Valores ilustrativos. Cada edital tem suas regras.</figcaption>
-                        </figure>
-                        <div class="jornada-legenda" aria-hidden="true">Novas possibilidades, escolhas informadas.</div>
-                    </section>
-                    <section
-                        id="glossarioInicio"
-                        class="jornada-cena jornada-glossario"
-                        data-cena="4"
-                        aria-labelledby="tituloGlossarioInicio"
-                    >
-                        <div class="jornada-texto">
-                            <h2 id="tituloGlossarioInicio">Menos siglas.<br /><em>Mais clareza.</em></h2>
-                            <p>
-                                Entenda siglas e termos da UnB, de espaços do campus a sistemas acadêmicos. As
-                                definições indicam quando uma informação ainda precisa de confirmação.
-                            </p>
-                            <ul class="jornada-beneficios">
-                                <li>Pesquise mais de 200 siglas, prédios e órgãos da UnB.</li>
-                                <li>Abra localizações verificadas diretamente no mapa.</li>
-                                <li>Encontre termos mesmo sem acentos ou com pequenas trocas de letras.</li>
-                            </ul>
-                            <a class="jornada-botao" href="/glossario/"
-                                >Conhecer o glossário
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    width="20"
-                                    height="20"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.5"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                            ></a>
-                        </div>
-
-                        <figure
-                            class="jornada-previa previa-glossario"
-                            aria-label="Exemplo ilustrativo de consulta de siglas da UnB no glossário: ICC, FCTS e SIGAA"
-                        >
-                            <div class="previa-glossario-caixa" aria-hidden="true">
-                                <div class="previa-glossario-busca">
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        width="16"
-                                        height="16"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.75"
-                                        aria-hidden="true"
-                                    >
-                                        <circle cx="11" cy="11" r="7" />
-                                        <path d="m20 20-3.5-3.5" />
-                                    </svg>
-                                    <span>Buscar sigla, prédio ou termo…</span>
-                                    <span class="previa-glossario-contagem">215 termos</span>
-                                </div>
-                                <div class="previa-glossario-lista">
-                                    <div class="previa-verbete verbete-1">
-                                        <div class="previa-verbete-topo">
-                                            <strong>ICC</strong>
-                                            <span>Prédio · Darcy Ribeiro</span>
-                                        </div>
-                                        <p>Instituto Central de Ciências — edifício principal do campus (Minhocão).</p>
-                                    </div>
-                                    <div class="previa-verbete verbete-2">
-                                        <div class="previa-verbete-topo">
-                                            <strong>FCTS</strong>
-                                            <span>Unidade · Ceilândia</span>
-                                        </div>
-                                        <p>Faculdade de Ciências e Tecnologias em Saúde — antiga FCE.</p>
-                                    </div>
-                                    <div class="previa-verbete verbete-3">
-                                        <div class="previa-verbete-topo">
-                                            <strong>SIGAA</strong>
-                                            <span>Sistema · Acadêmico</span>
-                                        </div>
-                                        <p>Sistema de matrícula, oferta de turmas e histórico escolar.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <figcaption>Siglas, espaços e sistemas explicados em linguagem direta.</figcaption>
-                        </figure>
-                        <div class="jornada-legenda" aria-hidden="true">
-                            Fale a língua do campus desde o primeiro semestre.
-                        </div>
-                    </section>
-                    <div class="jornada-controles" hidden>
-                        <nav class="jornada-capitulos" aria-label="Capítulos da apresentação">
-                            <button type="button" data-destino="0">Início</button>
-                            <button type="button" data-destino="2.95">Grade</button>
-                            <button type="button" data-destino="4.85">IRA e MP</button>
-                            <button type="button" data-destino="6.75">Intercâmbio</button>
-                            <button type="button" data-destino="8.7">Glossário</button>
-                        </nav>
-                        <a class="jornada-pular" href="#duvidasInicio">Pular apresentação</a>
-                        <div class="jornada-progresso" aria-hidden="true"><span></span></div>
-                        <span class="visually-hidden" id="capituloAtual" role="status" aria-live="polite"></span>
+                    <span id="statusInstalacao" class="visually-hidden" role="status"></span>
+                    <div class="jornada-atalhos" role="group" aria-label="Acesso rápido às ferramentas">
+                        <a href="/ira/" class="jornada-botao"
+                            >IRA e MP
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
+                        ><a href="/turmas/" class="jornada-botao"
+                            >Turmas
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
+                        ><a href="/intercambio/" class="jornada-botao"
+                            >Intercâmbio
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
+                        ><a href="/glossario/" class="jornada-botao"
+                            >Glossário
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                        ></a>
                     </div>
                 </div>
-            </div>
+            </section>
+            <section id="planejar" class="jornada-cena" data-cena="1" aria-labelledby="tituloGradeInicio">
+                <div class="jornada-texto">
+                    <h2 id="tituloGradeInicio">Turmas da UnB.<br /><em>Sua semana.</em></h2>
+                    <p>
+                        Consulte a oferta de turmas, escolha suas disciplinas e encontre horários que combinam com sua
+                        rotina.
+                    </p>
+                    <ul class="jornada-beneficios">
+                        <li>Compare professores, horários e vagas.</li>
+                        <li>Veja os conflitos antes de fechar a grade.</li>
+                        <li>Salve seus planos e leve as aulas para o calendário.</li>
+                    </ul>
+                    <div class="jornada-acoes">
+                        <a class="jornada-botao" href="/grade/"
+                            >Montar grade
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
+                        ><a class="jornada-botao" href="/turmas/"
+                            >Consultar turmas
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                        ></a>
+                    </div>
+                </div>
+
+                <figure
+                    class="jornada-previa previa-grade"
+                    aria-label="Exemplo ilustrativo de uma grade semanal da UnB organizada sem conflitos"
+                >
+                    <div class="previa-grade-caixa" aria-hidden="true">
+                        <div class="previa-grade-topo">
+                            <span class="previa-grade-resumo"><strong>2026.2</strong> · 4 matérias · 240 h</span>
+                            <span class="previa-grade-selo">✓ Sem conflitos</span>
+                        </div>
+                        <div class="previa-semana">
+                            <span class="previa-canto"></span>
+                            <span class="previa-dia">Seg</span>
+                            <span class="previa-dia">Ter</span>
+                            <span class="previa-dia">Qua</span>
+                            <span class="previa-dia">Qui</span>
+                            <span class="previa-dia">Sex</span>
+                            <span class="previa-hora hora-1"><strong>08:00</strong><span>M1-2</span></span>
+                            <span class="previa-hora hora-2"><strong>10:00</strong><span>M3-4</span></span>
+                            <span class="previa-hora hora-3"><strong>14:00</strong><span>T2-3</span></span>
+                            <div class="previa-aula aula-mat1">
+                                <strong>MAT0025</strong>
+                                <span class="previa-aula-nome">Cálculo 1</span>
+                                <span class="previa-aula-prof">T.01 · Bruno</span>
+                            </div>
+                            <div class="previa-aula aula-mat2">
+                                <strong>MAT0025</strong>
+                                <span class="previa-aula-nome">Cálculo 1</span>
+                                <span class="previa-aula-prof">T.01 · Bruno</span>
+                            </div>
+                            <div class="previa-aula aula-mat3">
+                                <strong>MAT0025</strong>
+                                <span class="previa-aula-nome">Cálculo 1</span>
+                                <span class="previa-aula-prof">T.01 · Bruno</span>
+                            </div>
+                            <div class="previa-aula aula-cic1">
+                                <strong>CIC0004</strong>
+                                <span class="previa-aula-nome">APC</span>
+                                <span class="previa-aula-prof">T.02 · Ana</span>
+                            </div>
+                            <div class="previa-aula aula-cic2">
+                                <strong>CIC0004</strong>
+                                <span class="previa-aula-nome">APC</span>
+                                <span class="previa-aula-prof">T.02 · Ana</span>
+                            </div>
+                            <div class="previa-aula aula-ifd1">
+                                <strong>IFD0171</strong>
+                                <span class="previa-aula-nome">Física 1</span>
+                                <span class="previa-aula-prof">T.01 · Lucas</span>
+                            </div>
+                            <div class="previa-aula aula-ifd2">
+                                <strong>IFD0171</strong>
+                                <span class="previa-aula-nome">Física 1</span>
+                                <span class="previa-aula-prof">T.01 · Lucas</span>
+                            </div>
+                            <div class="previa-aula aula-est1">
+                                <strong>EST0023</strong>
+                                <span class="previa-aula-nome">Probabilidade</span>
+                                <span class="previa-aula-prof">T.03 · Carla</span>
+                            </div>
+                            <div class="previa-aula aula-est2">
+                                <strong>EST0023</strong>
+                                <span class="previa-aula-nome">Probabilidade</span>
+                                <span class="previa-aula-prof">T.03 · Carla</span>
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption>
+                        Semana organizada com turmas, professores e horários sem conflito. Exemplo ilustrativo.
+                    </figcaption>
+                </figure>
+                <div class="jornada-legenda" aria-hidden="true">Encontre espaço para o que vem.</div>
+            </section>
+            <section id="mediasInicio" class="jornada-cena" data-cena="2" aria-labelledby="tituloIraInicio">
+                <div class="jornada-texto">
+                    <h2 id="tituloIraInicio">IRA e MP.<br /><em>Suas médias.</em></h2>
+                    <p>
+                        Acompanhe seu IRA e sua média ponderada. Simule novas menções e entenda como cada disciplina
+                        participa do resultado.
+                    </p>
+                    <ul class="jornada-beneficios">
+                        <li>Organize créditos, horas e menções por semestre.</li>
+                        <li>Consulte as médias acumuladas a cada período.</li>
+                        <li>Mantenha seu histórico salvo neste navegador.</li>
+                    </ul>
+                    <a class="jornada-botao" href="/ira/"
+                        >Calcular IRA e MP
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                    ></a>
+                </div>
+
+                <figure
+                    class="jornada-previa previa-medias"
+                    aria-label="Exemplo de simulação em um período: trocar MM por MS aumenta IRA e MP de 4,2 para 4,4"
+                >
+                    <div class="previa-periodo" aria-hidden="true">
+                        <div class="previa-linha previa-cabecalho">
+                            <span>Um período</span><span>Horas</span><span>Menção</span>
+                        </div>
+                        <div class="previa-linha"><span>Disciplina A</span><span>60 h</span><strong>SS</strong></div>
+                        <div class="previa-linha"><span>Disciplina B</span><span>60 h</span><strong>MS</strong></div>
+                        <div class="previa-linha previa-alterada">
+                            <span>Disciplina C</span><span>30 h</span
+                            ><span class="previa-troca"
+                                ><strong class="previa-antes">MM</strong><strong class="previa-depois">MS</strong></span
+                            >
+                        </div>
+                        <div class="previa-resultado">
+                            <span>IRA e MP</span
+                            ><span class="previa-troca"
+                                ><strong class="previa-antes" data-media-antes>4,2</strong
+                                ><strong class="previa-depois" data-media-depois>4,4</strong></span
+                            >
+                        </div>
+                    </div>
+                    <figcaption>Exemplo: troque uma menção e acompanhe a média.</figcaption>
+                </figure>
+                <div class="jornada-legenda" aria-hidden="true">Entenda o caminho que você já percorreu.</div>
+            </section>
+            <section id="intercambioInicio" class="jornada-cena" data-cena="3" aria-labelledby="tituloInterInicio">
+                <div class="jornada-texto">
+                    <h2 id="tituloInterInicio">Intercâmbio UnB.<br /><em>Novos destinos.</em></h2>
+                    <p>
+                        Explore os editais de intercâmbio da UnB. Use seu IRA e IPF para simular sua nota com as
+                        referências de cada seleção.
+                    </p>
+                    <ul class="jornada-beneficios">
+                        <li>Filtre os resultados do seu curso.</li>
+                        <li>Consulte destinos e idiomas publicados.</li>
+                        <li>Compare as seleções com suas próprias regras.</li>
+                    </ul>
+                    <a class="jornada-botao" href="/intercambio/"
+                        >Explorar intercâmbio
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                    ></a>
+                </div>
+
+                <figure
+                    class="jornada-previa previa-intercambio"
+                    aria-label="Exemplo ilustrativo: IRA 4,2, IPF 65%, média do curso 4,0 e desvio 0,8 resultam em nota 1,55 na fórmula padronizada"
+                >
+                    <div class="previa-simulacao" aria-hidden="true">
+                        <div class="previa-perfil">
+                            <div><span>Seu IRA</span><strong>4,2</strong></div>
+                            <div><span>Seu IPF</span><strong>65%</strong></div>
+                        </div>
+                        <div class="previa-referencia">
+                            <span>Referência do curso</span><span>Média <strong>4,0</strong></span
+                            ><span>Desvio <strong>0,8</strong></span>
+                        </div>
+                        <div class="previa-nota"><span>Nota simulada</span><strong data-nota-exemplo>1,55</strong></div>
+                        <div class="previa-edital">
+                            <span>IRA e IPF salvos</span><span>Referências de cada edital</span>
+                        </div>
+                    </div>
+                    <figcaption>Valores ilustrativos. Cada edital tem suas regras.</figcaption>
+                </figure>
+                <div class="jornada-legenda" aria-hidden="true">Novas possibilidades, escolhas informadas.</div>
+            </section>
+            <section
+                id="glossarioInicio"
+                class="jornada-cena jornada-glossario"
+                data-cena="4"
+                aria-labelledby="tituloGlossarioInicio"
+            >
+                <div class="jornada-texto">
+                    <h2 id="tituloGlossarioInicio">Menos siglas.<br /><em>Mais clareza.</em></h2>
+                    <p>
+                        Entenda siglas e termos da UnB, de espaços do campus a sistemas acadêmicos. As definições
+                        indicam quando uma informação ainda precisa de confirmação.
+                    </p>
+                    <ul class="jornada-beneficios">
+                        <li>Pesquise mais de 200 siglas, prédios e órgãos da UnB.</li>
+                        <li>Abra localizações verificadas diretamente no mapa.</li>
+                        <li>Encontre termos mesmo sem acentos ou com pequenas trocas de letras.</li>
+                    </ul>
+                    <a class="jornada-botao" href="/glossario/"
+                        >Conhecer o glossário
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                    ></a>
+                </div>
+
+                <figure
+                    class="jornada-previa previa-glossario"
+                    aria-label="Exemplo ilustrativo de consulta de siglas da UnB no glossário: ICC, FCTS e SIGAA"
+                >
+                    <div class="previa-glossario-caixa" aria-hidden="true">
+                        <div class="previa-glossario-busca">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="16"
+                                height="16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                aria-hidden="true"
+                            >
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20 20-3.5-3.5" />
+                            </svg>
+                            <span>Buscar sigla, prédio ou termo…</span>
+                            <span class="previa-glossario-contagem">215 termos</span>
+                        </div>
+                        <div class="previa-glossario-lista">
+                            <div class="previa-verbete verbete-1">
+                                <div class="previa-verbete-topo">
+                                    <strong>ICC</strong>
+                                    <span>Prédio · Darcy Ribeiro</span>
+                                </div>
+                                <p>Instituto Central de Ciências — edifício principal do campus (Minhocão).</p>
+                            </div>
+                            <div class="previa-verbete verbete-2">
+                                <div class="previa-verbete-topo">
+                                    <strong>FCTS</strong>
+                                    <span>Unidade · Ceilândia</span>
+                                </div>
+                                <p>Faculdade de Ciências e Tecnologias em Saúde — antiga FCE.</p>
+                            </div>
+                            <div class="previa-verbete verbete-3">
+                                <div class="previa-verbete-topo">
+                                    <strong>SIGAA</strong>
+                                    <span>Sistema · Acadêmico</span>
+                                </div>
+                                <p>Sistema de matrícula, oferta de turmas e histórico escolar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption>Siglas, espaços e sistemas explicados em linguagem direta.</figcaption>
+                </figure>
+                <div class="jornada-legenda" aria-hidden="true">Fale a língua do campus desde o primeiro semestre.</div>
+            </section>
             <section id="duvidasInicio" class="jornada-duvidas" aria-label="Perguntas frequentes">
                 <h2>Antes de começar.</h2>
                 <div class="inicio-perguntas">

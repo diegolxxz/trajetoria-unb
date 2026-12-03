@@ -1,24 +1,26 @@
 # Apresentação da página inicial
 
 A abertura mantém o nó de partículas e os acessos diretos às ferramentas.
-A rolagem nativa conduz um palco fixo: primeiro a passagem pelo portal,
-depois demonstrações do funcionamento do site. Os textos trocam no mesmo
-palco, sem simular o deslocamento vertical de uma página inteira.
+As seções seguem a rolagem vertical da página. Na abertura, o nó vira um
+portal no fundo enquanto o conteúdo se desloca. Os textos e as prévias começam
+a se animar quando chegam perto do centro da tela. A altura de cada seção
+acompanha o conteúdo.
 
 ## Sequência
 
 | Trecho | O que o scroll mostra |
 | --- | --- |
 | Abertura e portal | A assinatura original se aproxima e abre a passagem. |
-| Turmas e grade | Blocos dispersos se organizam em uma semana ilustrativa. |
+| Turmas e grade | Um recorte circular revela a prévia, e os blocos dispersos se organizam em uma semana ilustrativa. |
 | IRA e MP | A troca de MM por MS em uma disciplina altera a média do exemplo de 4,2 para 4,4. |
 | Intercâmbio | IRA e IPF encontram a referência do curso e revelam a nota simulada. |
-| Saída | O último acesso permanece disponível e a rolagem retoma o fluxo do glossário. |
+| Glossário | Os verbetes entram na prévia, seguidos pelas dúvidas e pelos acessos finais. |
 
 As composições variam: grade à direita, exemplo de médias à esquerda e
-simulação de intercâmbio centralizada em uma faixa mais ampla. Entrada do
-texto, leitura, demonstração e saída têm intervalos próprios. Durante a leitura,
-o scroll avança a demonstração; não há animação contínua em repouso.
+simulação de intercâmbio centralizada em uma faixa mais ampla. No celular, texto,
+benefícios e demonstração ficam empilhados. Cada prévia leva cerca de um segundo
+para mostrar o resultado, mesmo quando a rolagem para. O efeito pode se repetir
+quando a prévia sai da tela e volta ao centro.
 
 Os exemplos são ilustrativos e estão identificados no HTML. Não representam
 oferta de disciplinas, histórico do visitante ou candidatos publicados.
@@ -29,32 +31,19 @@ Os editais reais continuam com suas próprias regras.
 
 ## Implementação
 
-- `landing-timeline.js`: estados puros para entrada, leitura, demonstração e
-  saída. O mesmo progresso produz o mesmo resultado ao avançar ou voltar.
-- `landing.js`: sincroniza as propriedades visuais, o foco, os atalhos e o
-  canvas, limitado ao nó e ao portal da abertura.
-- `landing.css`: palco sticky, composição responsiva e demonstrações em HTML.
-  A primeira cena após o portal entra por revelação circular; as demais usam
-  transformações e opacidade. Menções e médias deslizam em janelas recortadas.
-  Os efeitos acompanham o scroll, sem alterar o layout por quadro.
+- `landing-timeline.js`: calcula o estado do fundo pela posição na tela e o
+  estado das cenas pelo tempo decorrido desde o início da animação.
+- `landing.js`: verifica quando cada elemento chega ao centro, atualiza as
+  cenas em animação e desenha as partículas enquanto o fundo está visível.
+  A resolução do canvas e o número de partículas são limitados.
+- `landing.css`: mantém as composições responsivas e aplica efeitos de
+  opacidade, transformação e recorte.
 
-O percurso ocupa 7,2 unidades de 85% da altura do palco, com mínimo de 340 px
-por unidade. O seguimento usa tempo entre quadros, com constante de 140 ms.
-A roda do mouse e os gestos não são interceptados. Não há GSAP, Three.js,
-áudio ou dependências adicionais. No palco fixo, o WebGL deixa de desenhar
-na unidade 2,05, depois do portal.
-
-Somente o capítulo ativo recebe foco. Os demais ficam inertes enquanto
-sobrepostos. Botões permitem saltar aos estados concluídos e um link pula a
-apresentação. Com movimento reduzido, JavaScript desativado ou viewport sem
-altura suficiente, as seções voltam ao fluxo normal e os exemplos aparecem
-concluídos. Sem WebGL, uma órbita CSS acompanha a abertura.
-
-No celular, texto e demonstração ficam empilhados; os benefícios detalhados
-continuam no fluxo sem pinning, e a apresentação fixa prioriza resumo, exemplo
-e acesso. A composição completa é medida antes de ativar o palco. A resolução
-do canvas e o número de partículas são limitados; quadros param em repouso e
-em abas ocultas. Testes de emulação não substituem um celular físico.
+As seções seguem a ordem do documento para rolagem e navegação por teclado e
+podem ser abertas diretamente pelas âncoras. Com movimento reduzido, a abertura
+fica estática e os exemplos aparecem concluídos. As âncoras e os exemplos
+concluídos também funcionam sem JavaScript. Sem WebGL, uma órbita CSS
+acompanha a abertura.
 
 ## Referência observada
 

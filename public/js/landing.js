@@ -56,29 +56,25 @@
 
 (() => {
     const canvas = document.getElementById('canvasTrajetoria');
-    const cenas = [...document.querySelectorAll('[data-cena]')];
-    const experiencia = document.querySelector('.jornada-experiencia');
-    const visual = document.querySelector('.jornada-visual');
-    const palco = document.querySelector('.jornada-palco');
-    const controles = document.querySelector('.jornada-controles');
-    const capitulos = [...document.querySelectorAll('[data-destino]')];
-    const status = document.getElementById('capituloAtual');
-    const orbita = document.querySelector('.jornada-orbita');
-    const mousePermitido = matchMedia('(hover: hover) and (pointer: fine)');
-    if (!canvas || !cenas.length) return;
+    if (!canvas) return;
+    const visual = canvas.parentElement;
+    const cenas = [
+        ...document.querySelectorAll('.jornada-cena:not(.jornada-hero) > :is(.jornada-texto, .jornada-previa)'),
+    ].map((elemento) => ({
+        elemento,
+        temDemonstracao: elemento.classList.contains('jornada-previa'),
+        inicio: null,
+        progresso: 1,
+    }));
+    const DURACAO_CENA = 1100;
     const preferencia = matchMedia('(prefers-reduced-motion: reduce)');
-    let reduzido = preferencia.matches;
+    const mousePermitido = matchMedia('(hover: hover) and (pointer: fine)');
     const mouse = { x: 0, y: 0, alvoX: 0, alvoY: 0 };
     let frame = 0;
     let ultimoQuadro = 0;
-    let atual = 0;
-    let alvo = 0;
-    let ultimoAtual = -1;
-    let fixo = false;
-    let inicio = 0;
-    let passo = 1;
-    let ativo = -2;
-    let experienciaVisivel = true;
+    let cenasPendentes = true;
+    let fundoVisivel = false;
+    let saidaAnterior = -1;
     let canvasLargura = 0;
     let canvasAltura = 0;
     let renderer = null;
@@ -191,8 +187,7 @@
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         document.body.classList.add('webgl-pronto');
-        return (pointer, portal, opacidade) => {
-            if (opacidade <= 0) return;
+        return (pointer, portal) => {
             if (!canvasLargura || !canvasAltura) atualizarTamanhoCanvas();
             if (!canvasLargura || !canvasAltura) return;
             const mobile = canvasLargura < 601;
@@ -213,80 +208,65 @@
             gl.uniform1f(uniforms.uRatio, ratio);
             gl.uniform1f(uniforms.uMobile, mobile ? 1 : 0);
             gl.uniform3f(uniforms.uColor, claro ? 0.1 : 0.5, claro ? 0.35 : 0.71, claro ? 0.72 : 1);
-            gl.uniform1f(uniforms.uOpacity, (mobile ? 0.25 : 0.9) * opacidade);
+            gl.uniform1f(uniforms.uOpacity, mobile ? 0.25 : 0.9);
             gl.drawArrays(gl.POINTS, 0, pontos.length / 2);
         };
     }
-    function mostrarPaineis(estado) {
-        cenas.forEach((cena, i) => {
-            const painel = estado.paineis[i];
-            cena.style.setProperty('--painel-opacidade', String(painel.opacidade));
-            cena.style.setProperty('--texto-opacidade', String(painel.texto));
-            cena.style.setProperty('--entrada', String(painel.entrada));
-            cena.style.setProperty('--saida', String(painel.saida));
-            cena.style.setProperty('--demonstracao', String(painel.demonstracao));
-            cena.style.setProperty('--conclusao', String(clamp((painel.demonstracao - 0.4) / 0.6)));
-            cena.toggleAttribute('data-painel-visivel', painel.opacidade > 0.005);
-            cena.toggleAttribute('data-painel-ativo', estado.ativo === i);
-            if (estado.ativo !== i && cena.contains(document.activeElement))
-                capitulos[i].focus({ preventScroll: true });
-            cena.inert = estado.ativo !== i;
-            cena.setAttribute('aria-hidden', String(estado.ativo !== i));
-        });
-        controles.style.setProperty('--progresso-narrativa', String(estado.progresso));
-        if (ativo !== estado.ativo) {
-            ativo = estado.ativo;
-            capitulos.forEach((botao, i) => {
-                if (i === ativo) botao.setAttribute('aria-current', 'step');
-                else botao.removeAttribute('aria-current');
-            });
-            status.textContent =
-                ativo < 0
-                    ? estado.portal > 0
-                        ? 'Passagem pelo portal'
-                        : 'Transição entre capítulos'
-                    : `Capítulo: ${capitulos[ativo].textContent}`;
+    function mostrarCenas(tempo) {
+        const reduzido = preferencia.matches;
+        if (cenasPendentes && !reduzido) {
+            for (const cena of cenas) {
+                const { elemento } = cena;
+                const topo = elemento.parentElement.getBoundingClientRect().top + elemento.offsetTop;
+                cena.inicio = LandingTimeline.inicioCena(cena.inicio, tempo, topo, elemento.offsetHeight, innerHeight);
+            }
         }
+        cenasPendentes = false;
+        let animando = false;
+        for (const cena of cenas) {
+            const decorrido = tempo - (cena.inicio ?? tempo);
+            const progresso = reduzido ? 1 : clamp(decorrido / DURACAO_CENA);
+            if (cena.inicio !== null && progresso < 1) animando = true;
+            if (progresso === cena.progresso) continue;
+            cena.progresso = progresso;
+            const { entrada, demonstracao, conclusao } = LandingTimeline.previa(progresso);
+            cena.elemento.style.setProperty('--entrada', String(entrada));
+            if (cena.temDemonstracao) {
+                cena.elemento.style.setProperty('--demonstracao', String(demonstracao));
+                cena.elemento.style.setProperty('--conclusao', String(conclusao));
+            }
+        }
+        return animando;
     }
-    function restaurarFluxo() {
-        controles.hidden = true;
-        ativo = -2;
-        ultimoAtual = -1;
-        cenas.forEach((cena) => {
-            cena.inert = false;
-            cena.removeAttribute('aria-hidden');
-            cena.removeAttribute('data-painel-ativo');
-            cena.removeAttribute('data-painel-visivel');
-            cena.style.removeProperty('--painel-opacidade');
-            for (const nome of ['--texto-opacidade', '--entrada', '--saida', '--demonstracao', '--conclusao'])
-                cena.style.removeProperty(nome);
-        });
-        visual.style.opacity = '';
-        orbita.style.transform = '';
+    function renderizarFundo(rect, tempo) {
+        const reduzido = preferencia.matches;
+        const saida = reduzido ? 0 : clamp(-rect.top / rect.height);
+        const { portal, opacidade } = LandingTimeline.fundo(saida);
+        if (saida !== saidaAnterior) {
+            saidaAnterior = saida;
+            const escala = Math.exp(Math.log(8) * portal * portal * (3 - 2 * portal));
+            visual.style.setProperty('--fundo-opacidade', String(opacidade));
+            visual.style.setProperty('--fundo-deslocamento', `${saida * 26}%`);
+            visual.style.setProperty('--orbita-escala', String(escala));
+        }
+        if (opacidade <= 0) return false;
+        const delta = ultimoQuadro ? Math.min(64, tempo - ultimoQuadro) : 1000 / 60;
+        ultimoQuadro = tempo;
+        const seguirMouse = 1 - Math.exp(-delta / 100);
+        mouse.x = reduzido ? 0 : mouse.x + (mouse.alvoX - mouse.x) * seguirMouse;
+        mouse.y = reduzido ? 0 : mouse.y + (mouse.alvoY - mouse.y) * seguirMouse;
+        renderer?.(mouse, portal);
+        const movendo = Math.abs(mouse.alvoX - mouse.x) > 0.001 || Math.abs(mouse.alvoY - mouse.y) > 0.001;
+        return !reduzido && renderer !== null && movendo;
     }
     function renderizar(tempo) {
         frame = 0;
         if (document.hidden) return;
-        const delta = ultimoQuadro ? Math.min(64, Math.max(0, tempo - ultimoQuadro)) : 1000 / 60;
-        ultimoQuadro = tempo;
-        const seguir = 1 - Math.exp(-delta / 140);
-        const seguirMouse = 1 - Math.exp(-delta / 100);
-        atual = reduzido || !fixo ? 0 : atual + (alvo - atual) * seguir;
-        mouse.x = reduzido ? 0 : mouse.x + (mouse.alvoX - mouse.x) * seguirMouse;
-        mouse.y = reduzido ? 0 : mouse.y + (mouse.alvoY - mouse.y) * seguirMouse;
-        const estado = LandingTimeline.estado(atual);
-        if (fixo && atual !== ultimoAtual) {
-            ultimoAtual = atual;
-            mostrarPaineis(estado);
-            orbita.style.transform = `translate(-50%,-50%) scale(${Math.exp(Math.log(8) * (estado.portal * estado.portal * (3 - 2 * estado.portal)))})`;
-            visual.style.opacity = String(estado.opacidade);
-        }
-        if (experienciaVisivel) renderer?.(mouse, estado.portal, fixo ? estado.opacidade : 1);
-        const movendo =
-            Math.abs(alvo - atual) > 0.001 ||
-            Math.abs(mouse.alvoX - mouse.x) > 0.001 ||
-            Math.abs(mouse.alvoY - mouse.y) > 0.001;
-        if (!reduzido && experienciaVisivel && movendo) frame = requestAnimationFrame(renderizar);
+        const rect = visual.getBoundingClientRect();
+        fundoVisivel = rect.bottom > 0 && rect.top < innerHeight;
+        const animandoCenas = mostrarCenas(tempo);
+        const animandoFundo = fundoVisivel && renderizarFundo(rect, tempo);
+        if (animandoCenas || animandoFundo) frame = requestAnimationFrame(renderizar);
     }
     function agendar() {
         if (!frame && !document.hidden) {
@@ -294,53 +274,13 @@
             frame = requestAnimationFrame(renderizar);
         }
     }
-    function rolar() {
-        alvo = fixo ? clamp((scrollY - inicio) / passo, 0, LandingTimeline.duracao) : 0;
+    function atualizarAoRolar() {
+        cenasPendentes = true;
         agendar();
     }
     function medir() {
-        const eraFixo = fixo;
-        const anterior = ativo;
-        const alturaCabecalho = document.querySelector('.cabecalho').getBoundingClientRect().height;
-        experiencia.style.setProperty('--altura-cabecalho', `${alturaCabecalho}px`);
-        document.body.classList.toggle('jornada-fixa', !reduzido);
-        let altura = palco.getBoundingClientRect().height;
-        fixo =
-            !reduzido &&
-            cenas.every((cena) => {
-                const css = getComputedStyle(cena);
-                return (
-                    cena.querySelector('.jornada-texto').scrollHeight +
-                        ((innerWidth <= 760 || cena.dataset.cena === '3') && cena.querySelector('.jornada-previa')
-                            ? cena.querySelector('.jornada-previa').scrollHeight + 16
-                            : 0) +
-                        parseFloat(css.paddingTop) +
-                        parseFloat(css.paddingBottom) <=
-                    altura
-                );
-            });
-        document.body.classList.toggle('jornada-fixa', fixo);
-        controles.hidden = !fixo;
-        if (fixo) {
-            altura = palco.getBoundingClientRect().height;
-            passo = Math.max(340, altura * 0.85);
-            experiencia.style.setProperty('--distancia-narrativa', `${altura + passo * LandingTimeline.duracao}px`);
-            inicio = experiencia.getBoundingClientRect().top + scrollY - alturaCabecalho;
-            ultimoAtual = -1;
-        } else {
-            restaurarFluxo();
-            if (eraFixo && anterior >= 0) cenas[anterior].scrollIntoView({ block: 'start', behavior: 'instant' });
-        }
         atualizarTamanhoCanvas();
-        if (typeof IntersectionObserver === 'function') {
-            const area = experiencia.getBoundingClientRect();
-            experienciaVisivel = area.bottom > -150 && area.top < innerHeight + 150;
-        }
-        rolar();
-    }
-    function navegar(destino, suave = true) {
-        if (!fixo) return;
-        window.scrollTo({ top: inicio + destino * passo, behavior: suave ? 'smooth' : 'instant' });
+        atualizarAoRolar();
     }
     const exemplo = { 1: { a: ['', 4, 1], b: ['', 4, 2], c: ['', 2, 3] } };
     const mediaAntes = CalculosUnB.historico(exemplo).ira;
@@ -368,34 +308,19 @@
             renderer = null;
         }
     });
-    preferencia.addEventListener('change', (event) => {
-        reduzido = event.matches;
+    preferencia.addEventListener('change', () => {
         mouse.alvoX = 0;
         mouse.alvoY = 0;
-        medir();
+        for (const cena of cenas) cena.inicio = null;
+        atualizarAoRolar();
     });
-    capitulos.forEach((botao) => botao.addEventListener('click', () => navegar(Number(botao.dataset.destino))));
-    document.querySelector('.jornada-base a').addEventListener('click', (event) => {
-        if (!fixo) return;
-        event.preventDefault();
-        navegar(LandingTimeline.destinos[1]);
-    });
-    if (typeof IntersectionObserver === 'function') {
-        new IntersectionObserver(
-            (entries) => {
-                experienciaVisivel = entries.some((entry) => entry.isIntersecting);
-                if (experienciaVisivel) agendar();
-            },
-            { rootMargin: '150px 0px' },
-        ).observe(experiencia);
-    }
     if (typeof ResizeObserver === 'function') {
-        new ResizeObserver(atualizarTamanhoCanvas).observe(canvas);
+        new ResizeObserver(medir).observe(canvas);
     }
     addEventListener(
         'pointermove',
         (event) => {
-            if (reduzido || !mousePermitido.matches || !experienciaVisivel) return;
+            if (preferencia.matches || !mousePermitido.matches || !fundoVisivel || !renderer) return;
             mouse.alvoX = clamp((event.clientX / innerWidth) * 2 - 1, -1, 1);
             mouse.alvoY = clamp(1 - (event.clientY / innerHeight) * 2, -1, 1);
             agendar();
@@ -405,9 +330,9 @@
     document.documentElement.addEventListener('pointerleave', () => {
         mouse.alvoX = 0;
         mouse.alvoY = 0;
-        agendar();
+        if (fundoVisivel) agendar();
     });
-    addEventListener('scroll', rolar, { passive: true });
+    addEventListener('scroll', atualizarAoRolar, { passive: true });
     addEventListener('resize', medir, { passive: true });
     addEventListener('pageshow', medir);
     document.addEventListener('visibilitychange', () => {
@@ -416,15 +341,6 @@
             frame = 0;
         } else medir();
     });
-    const resolverAncora = () => {
-        if (!fixo) return;
-        if (location.hash === '#planejar') navegar(LandingTimeline.destinos[1], false);
-        else if (location.hash === '#glossarioInicio') navegar(LandingTimeline.destinos[4], false);
-    };
-    addEventListener('hashchange', resolverAncora);
-    document.fonts?.ready.then(() => {
-        medir();
-        resolverAncora();
-    });
+    document.fonts?.ready.then(medir);
     medir();
 })();

@@ -1,59 +1,43 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { estado, duracao, destinos } = require('../public/js/landing-timeline.js');
+const { fundo, inicioCena, previa } = require('../public/js/landing-timeline.js');
 
-test('atalhos chegam a capítulos legíveis com a demonstração concluída', () => {
-    destinos.forEach((tempo, i) => {
-        const e = estado(tempo);
-        assert.equal(e.ativo, i);
-        assert.equal(e.paineis[i].texto, 1);
-        if (i > 0) assert.equal(e.paineis[i].demonstracao, 1);
-    });
+test('o fundo conserva o nó na abertura, passa pelo portal e desaparece antes de sair da tela', () => {
+    assert.deepEqual(fundo(-1), fundo(0));
+    assert.equal(fundo(0).portal, 0);
+    assert.equal(fundo(0).opacidade, 1);
+    assert.ok(fundo(0.45).portal > 0 && fundo(0.45).portal < 1);
+    assert.ok(fundo(0.7).opacidade < 1 && fundo(0.7).opacidade > 0);
+    assert.equal(fundo(0.9).portal, 1);
+    assert.equal(fundo(0.9).opacidade, 0);
+    assert.deepEqual(fundo(2), fundo(1));
 });
-test('portal preserva a passagem visual sem sobrepor títulos', () => {
-    const e = estado(1.3);
-    assert.equal(e.ativo, -1);
-    assert.ok(e.portal > 0 && e.portal < 1);
-    assert.ok(e.opacidade > 0);
-    assert.ok(e.paineis.every((p) => p.texto === 0));
+
+test('a cena espera o centro da tela e só pode recomeçar depois de sair do campo de visão', () => {
+    assert.equal(inicioCena(null, 100, 580, 240, 900), null);
+    assert.equal(inicioCena(null, 200, 528, 240, 900), 200);
+    assert.equal(inicioCena(200, 300, 120, 240, 900), 200);
+    assert.equal(inicioCena(200, 400, -240, 240, 900), null);
+    assert.equal(inicioCena(null, 500, -160, 240, 900), null);
+    assert.equal(inicioCena(null, 600, 160, 240, 900), 600);
 });
-test('a saída mantém a ação final e não reintroduz os desenhos rejeitados', () => {
-    const e = estado(duracao);
-    assert.equal(e.ativo, 4);
-    assert.equal(e.opacidade, 0);
-    assert.equal(e.paineis[4].texto, 1);
-    assert.equal(e.etapa, 0);
-    assert.equal(e.progresso, 1);
+
+test('depois do início da animação a prévia entra primeiro e a demonstração avança até o resultado', () => {
+    assert.deepEqual(previa(0), { entrada: 0, demonstracao: 0, conclusao: 0 });
+    assert.deepEqual(previa(-1), previa(0));
+    assert.ok(previa(0.12).entrada > 0 && previa(0.12).entrada < 1);
+    assert.equal(previa(0.12).demonstracao, 0);
+    assert.ok(previa(0.24).demonstracao > 0);
+    assert.equal(previa(0.4).conclusao, 0);
+    assert.ok(previa(0.75).conclusao > 0 && previa(0.75).conclusao < 1);
+    assert.equal(previa(0.45).entrada, 1);
+    assert.deepEqual(previa(1), { entrada: 1, demonstracao: 1, conclusao: 1 });
+    assert.deepEqual(previa(2), previa(1));
 });
-test('rolar dentro do capítulo avança a demonstração sem deslocar a leitura para outro capítulo', () => {
-    for (const [inicio, fim, capitulo] of [
-        [2.3, 2.95, 1],
-        [4.2, 4.85, 2],
-        [6.1, 6.75, 3],
-        [8.0, 8.7, 4],
-    ]) {
-        const a = estado(inicio),
-            b = estado(fim);
-        assert.equal(a.ativo, capitulo);
-        assert.equal(b.ativo, capitulo);
-        assert.equal(a.paineis[capitulo].texto, 1);
-        assert.equal(b.paineis[capitulo].texto, 1);
-        assert.ok(b.paineis[capitulo].demonstracao > a.paineis[capitulo].demonstracao);
+
+test('as curvas dos efeitos produzem estados estáveis para o mesmo progresso', () => {
+    const ida = Array.from({ length: 101 }, (_, passo) => [fundo(passo / 100), previa(passo / 100)]);
+    for (let passo = 100; passo >= 0; passo--) {
+        assert.deepEqual([fundo(passo / 100), previa(passo / 100)], ida[passo]);
     }
-});
-test('depois do portal não há intervalo sem capítulo visual durante a passagem', () => {
-    for (let t = 1.85; t <= duracao; t += 0.01) {
-        assert.ok(Math.max(...estado(t).paineis.map((p) => p.opacidade)) > 0.1);
-    }
-});
-test('linha do tempo é reversível e respeita limites em todos os canais', () => {
-    assert.deepEqual(estado(-10), estado(0));
-    assert.deepEqual(estado(100), estado(duracao));
-    const tempos = Array.from({ length: Math.round(duracao * 100) + 1 }, (_, i) => i * 0.01);
-    const ida = tempos.map(estado);
-    tempos.reverse().forEach((t) => {
-        const e = estado(t);
-        for (const p of e.paineis) for (const v of Object.values(p)) assert.ok(v >= 0 && v <= 1);
-        assert.deepEqual(e, ida[Math.round(t * 100)]);
-    });
 });
