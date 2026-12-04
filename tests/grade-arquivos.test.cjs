@@ -43,7 +43,6 @@ test('backup e JSON preservam escolhas, filtros e snapshots independentes', () =
     copia.planos[0].filtros.vagas = false;
     assert.equal(b.planos[0].disciplinas[0].permitidas.length, 2);
     assert.equal(b.planos[0].filtros.vagas, true);
-    assert.match(api.calendario(b.planos[0]), /Turma 01/);
 });
 
 test('backup aceita permitidas null e preserva vagas zero e matriculados null', () => {
@@ -132,9 +131,10 @@ test('historico restaura escolhas de geracao e filtros apos round-trip de backup
     assert.deepEqual(h.atual.planos[0].disciplinas[0].permitidas, ['turma indisponivel']);
 });
 
-test('expõe validação, histórico e calendário', () => {
-    for (const nome of ['validarBackup', 'criarHistorico', 'registrar', 'desfazer', 'refazer', 'calendario'])
+test('expõe validação e histórico', () => {
+    for (const nome of ['validarBackup', 'criarHistorico', 'registrar', 'desfazer', 'refazer'])
         assert.equal(typeof api[nome], 'function');
+    assert.equal(api.calendario, undefined);
 });
 test('backup preserva snapshots e devolve cópia segura apenas com os campos conhecidos', () => {
     const origem = backup();
@@ -158,8 +158,6 @@ test('backup preserva professores com carga horária e campos desconhecidos na f
         local: null,
     });
     assert.deepEqual(api.validarBackup(b), b);
-    assert.match(api.calendario(b.planos[0]), /DESCRIPTION:ANA/);
-    assert.doesNotMatch(api.calendario(b.planos[0]), /LOCATION:null/);
 });
 test('backup rejeita tipos, limites, duplicatas e seleção sem pedido', () => {
     const mutacoes = [
@@ -214,54 +212,16 @@ test('histórico copia dados, ignora no-op, permite desfazer/refazer e corta ram
     assert.equal(h.futuro.length, 50);
     assert.equal(h.passado.length, 0);
 });
-test('ICS usa primeira ocorrência, limite inclusivo, fuso e agrupa apenas minutos contíguos', () => {
-    const p = plano();
-    p.inicio = '2026-10-27';
-    const ics = api.calendario(p);
-    assert.match(ics, /DTSTART;TZID=America\/Sao_Paulo:20261102T080000/);
-    assert.match(ics, /DTSTART;TZID=America\/Sao_Paulo:20261028T080000/);
-    assert.match(ics, /DTEND;TZID=America\/Sao_Paulo:20261102T095000/);
-    assert.match(ics, /DTSTART;TZID=America\/Sao_Paulo:20261102T100000/);
-    assert.match(ics, /RRULE:FREQ=WEEKLY;UNTIL=20261109T025959Z/);
-    assert.match(ics, /BEGIN:VTIMEZONE/);
-    assert.match(ics, /TZOFFSETTO:-0300/);
-    assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 4);
-    const ids = (s) => [...s.matchAll(/UID:(.+)/g)].map((m) => m[1]);
-    assert.deepEqual(ids(api.calendario(p)), ids(ics));
-    p.inicio = p.fim = '2026-10-27';
-    assert.doesNotMatch(api.calendario(p), /BEGIN:VEVENT/);
-});
-test('ICS escapa texto, impede injeção e dobra linhas em até 75 octetos UTF-8', () => {
-    const p = plano();
-    p.selecionadas[0].nome = 'á'.repeat(90) + ',;\\\nBEGIN:VEVENT';
-    p.selecionadas[0].turma.local = 'ICC\r\nEND:VCALENDAR';
-    const ics = api.calendario(p);
-    assert.equal((ics.match(/\r\nBEGIN:VEVENT\r\n/g) || []).length, 4);
-    assert.equal((ics.match(/\r\nEND:VCALENDAR\r\n/g) || []).length, 1);
-    assert.match(ics.replace(/\r\n /g, ''), /\\,\\;\\\\\\nBEGIN:VEVENT/);
-    for (const linha of ics.split('\r\n')) assert.ok(Buffer.byteLength(linha) <= 75);
-    assert.doesNotMatch(ics.replace(/\r\n/g, ''), /[\r\n]/);
-});
-test('calendário rejeita datas impossíveis, inversas, longas e horários incompletos', () => {
-    for (const [inicio, fim] of [
-        ['2026-02-30', '2026-03-02'],
-        ['2026-11-01', '2026-10-01'],
-        ['2026-01-01', '2027-01-03'],
-        ['', '2026-10-01'],
-        ['2019-01-01', '2019-02-01'],
-    ]) {
-        const p = plano();
-        p.inicio = inicio;
-        p.fim = fim;
-        assert.throws(() => api.calendario(p));
-    }
-    const p = plano();
-    p.selecionadas[0].turma.horarios = ['2M1', 'inválido'];
-    assert.throws(() => api.calendario(p));
-    const b = plano();
-    b.inicio = '2028-02-29';
-    b.fim = '2028-03-01';
-    assert.doesNotThrow(() => api.calendario(b));
+
+test('backup aceita datas válidas (incluindo bissexto) e vazias de planos antigos', () => {
+    const bissexto = backup();
+    bissexto.planos[0].inicio = '2028-02-29';
+    bissexto.planos[0].fim = '2028-03-01';
+    assert.deepEqual(api.validarBackup(bissexto), bissexto);
+    const semDatas = backup();
+    semDatas.planos[0].inicio = '';
+    semDatas.planos[0].fim = '';
+    assert.deepEqual(api.validarBackup(semDatas), semDatas);
 });
 
 test('backup roundtrips a four-digit future semester without a century ceiling', () => {
@@ -273,7 +233,7 @@ test('backup roundtrips a four-digit future semester without a century ceiling',
     }
 });
 
-test('backup preserva horariosPeriodos validos, rejeita datas invalidas e limita ICS as datas de cada bloco', () => {
+test('backup preserva horariosPeriodos validos e rejeita datas invalidas', () => {
     const origem = backup();
     origem.planos[0].semestre = '2026.4';
     origem.planos[0].inicio = '2027-01-11';
@@ -286,12 +246,6 @@ test('backup preserva horariosPeriodos validos, rejeita datas invalidas e limita
     const validado = api.validarBackup(origem);
     assert.deepEqual(validado, origem);
 
-    const ics = api.calendario(validado.planos[0]);
-    // 7N12 (19:00) so começa em 13/02/2027 e termina em 17/02/2027 (nunca nos sabados de janeiro)
-    assert.match(ics, /DTSTART;TZID=America\/Sao_Paulo:20270213T190000/);
-    assert.doesNotMatch(ics, /DTSTART;TZID=America\/Sao_Paulo:20270116T190000/);
-    assert.match(ics, /RRULE:FREQ=WEEKLY;UNTIL=20270218T025959Z/);
-
     for (const periodosInvalidos of [
         [],
         [{ horarios: [], inicio: '2027-01-11', fim: '2027-02-12' }],
@@ -302,5 +256,22 @@ test('backup preserva horariosPeriodos validos, rejeita datas invalidas e limita
         const invalido = backup();
         invalido.planos[0].selecionadas[0].turma.horariosPeriodos = periodosInvalidos;
         assert.throws(() => api.validarBackup(invalido));
+    }
+});
+
+test('backup aceita limiteHoras opcional valido e rejeita valores fora do intervalo', () => {
+    const semLimite = api.validarBackup(backup());
+    assert.equal(Object.hasOwn(semLimite.planos[0], 'limiteHoras'), false);
+
+    for (const limite of [null, 330, 345, 360, 420, 960]) {
+        const origem = backup();
+        origem.planos[0].limiteHoras = limite;
+        assert.deepEqual(api.validarBackup(origem), origem);
+    }
+
+    for (const invalido of [0, 1, 15, 100, 315, 331, 360.5, 975, 1000, -60, '420', NaN, Infinity, true, {}]) {
+        const origem = backup();
+        origem.planos[0].limiteHoras = invalido;
+        assert.throws(() => api.validarBackup(origem), Error, String(invalido));
     }
 });

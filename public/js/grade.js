@@ -177,11 +177,14 @@
     let catalogo = [];
     let disciplinas = new Map();
     let componentes = {};
+    let componentesEstado = 'ocioso';
+    let promessaComponentes = null;
     let unidades = {};
     let promessaUnidades = null;
     let catalogoUnidades = [];
     let semestreCarregado = '';
     let carregamento = 0;
+    let geracaoExecucao = 0;
     let worker = null;
     let historico;
     let modo =
@@ -201,6 +204,10 @@
     let buscaAberta = false;
     let interacaoNaBusca = false;
     const telaLarga = matchMedia('(min-width: 1060px)');
+
+    const LIMITE_HORAS_MIN = 330;
+    const LIMITE_HORAS_MAX = 960;
+    const LIMITE_HORAS_PASSO = 15;
 
     try {
         historico = GradeArquivos.criarHistorico(
@@ -259,6 +266,7 @@
     }
 
     function cancelar() {
+        geracaoExecucao++;
         if (worker) worker.terminate();
         worker = null;
         $('cancelarGrade').hidden = true;
@@ -392,6 +400,27 @@
         return siglasPorId;
     }
 
+    function carregarComponentes() {
+        if (componentesEstado === 'ok') return Promise.resolve(true);
+        if (!promessaComponentes) {
+            componentesEstado = 'carregando';
+            promessaComponentes = json('data/turmas/componentes.json', { priority: 'low' })
+                .then((dadosComp) => {
+                    componentes = dadosComp?.componentes || {};
+                    componentesEstado = 'ok';
+                    if (atual()) renderizar();
+                    return true;
+                })
+                .catch(() => {
+                    componentesEstado = 'erro';
+                    promessaComponentes = null;
+                    if (atual()) renderizar();
+                    return false;
+                });
+        }
+        return promessaComponentes;
+    }
+
     function carregarUnidades() {
         if (!promessaUnidades) {
             promessaUnidades = json('data/turmas/unidades.json')
@@ -478,6 +507,37 @@
         }
     }
 
+    function lerLimiteTexto(valorBruto, { badInput = false, validoNativo = true } = {}) {
+        if (badInput || !validoNativo) return { ok: false, valor: null };
+        const texto = String(valorBruto ?? '').trim();
+        if (!texto) return { ok: true, valor: null };
+        if (!/^\d+$/.test(texto)) return { ok: false, valor: null };
+        const numero = Number(texto);
+        if (
+            !Number.isSafeInteger(numero) ||
+            numero < LIMITE_HORAS_MIN ||
+            numero > LIMITE_HORAS_MAX ||
+            numero % LIMITE_HORAS_PASSO !== 0
+        )
+            return { ok: false, valor: null };
+        return { ok: true, valor: numero };
+    }
+
+    function lerLimiteCampo(campo) {
+        const validoNativo = typeof campo.checkValidity === 'function' ? campo.checkValidity() : true;
+        return lerLimiteTexto(campo.value, {
+            badInput: Boolean(campo.validity?.badInput),
+            validoNativo,
+        });
+    }
+
+    function atualizarRotuloLimite(campo) {
+        const wrap = $('limiteHorasWrapGrade');
+        if (!campo) return;
+        const { ok, valor } = lerLimiteCampo(campo);
+        if (wrap) wrap.classList.toggle('grade-pill-limite-ativo', ok && valor !== null);
+    }
+
     function opcoesPlanos() {
         $('planoGrade').replaceChildren(
             ...historico.atual.planos.map((p) => {
@@ -504,6 +564,12 @@
         $('somenteVagasGrade').checked = p.filtros?.vagas || false;
         $('encaixeGrade').checked = p.filtros?.encaixe || false;
         $('ocultarExtrasGrade').checked = p.filtros?.extras || false;
+        const campoLimite = $('limiteHorasGrade');
+        if (campoLimite) {
+            const textoLimite = p.limiteHoras != null ? String(p.limiteHoras) : '';
+            if (document.activeElement !== campoLimite) campoLimite.value = textoLimite;
+            atualizarRotuloLimite(campoLimite);
+        }
     }
 
     function pontuarBusca(d, consulta, termos) {
@@ -771,7 +837,14 @@
         const ignorarExtras = $('ocultarExtrasGrade')?.checked;
         return (atual()?.disciplinas || [])
             .filter((d) => d.ativa !== false && (!ignorarExtras || d.obrigatoria))
-            .map((d) => ({ ...d, turmas: elegiveis(d.codigo) }));
+            .map((d) => {
+                const carga = componentes[d.codigo]?.cargaHoraria;
+                return {
+                    ...d,
+                    cargaHoraria: Number.isFinite(carga) ? carga : null,
+                    turmas: elegiveis(d.codigo),
+                };
+            });
     }
 
     function estadoManual(codigo, turma) {
@@ -1446,7 +1519,12 @@
             card.append(avisoParcial);
         }
 
-        const resumoMetricas = `${comb.length} matéria(s) · ${metricas.dias} ${metricas.dias === 1 ? 'dia' : 'dias'} · ${metricas.janelas} ${metricas.janelas === 1 ? 'janela' : 'janelas'}`;
+        const cargasComb = comb.map((s) => componentes[s.codigo]?.cargaHoraria);
+        const textoHorasComb =
+            cargasComb.length && cargasComb.every(Number.isFinite)
+                ? ` · ${AppUnB.numero(cargasComb.reduce((a, b) => a + b, 0))} h`
+                : '';
+        const resumoMetricas = `${comb.length} matéria(s)${textoHorasComb} · ${metricas.dias} ${metricas.dias === 1 ? 'dia' : 'dias'} · ${metricas.janelas} ${metricas.janelas === 1 ? 'janela' : 'janelas'}`;
         card.append(el('p', 'grade-explorador-metricas', resumoMetricas));
 
         const listaItens = el('div', 'grade-explorador-lista');
@@ -1503,9 +1581,33 @@
         container.append(card);
     }
 
-    function conflitos(itens) {
+    function conflitos(itens, limiteHoras = null) {
         const conflitantes = new Set();
         const avisos = [];
+        if (limiteHoras != null && itens.length) {
+            if (componentesEstado === 'erro') {
+                avisos.push({
+                    classe: 'grade-aviso-limite',
+                    texto: `Não foi possível carregar as cargas horárias para verificar o limite de ${AppUnB.numero(limiteHoras)} h.`,
+                });
+            } else {
+                const cargas = itens.map((s) => componentes[s.codigo]?.cargaHoraria);
+                const conhecidas = cargas.filter(Number.isFinite);
+                const totalConhecido = conhecidas.reduce((a, b) => a + b, 0);
+                const faltantes = itens.length - conhecidas.length;
+                if (totalConhecido > limiteHoras + 1e-9) {
+                    avisos.push({
+                        classe: 'grade-aviso-limite',
+                        texto: `Limite excedido: ${AppUnB.numero(totalConhecido)} h de ${AppUnB.numero(limiteHoras)} h (+${AppUnB.numero(totalConhecido - limiteHoras)} h).`,
+                    });
+                } else if (faltantes > 0 && componentesEstado === 'ok') {
+                    avisos.push({
+                        classe: 'grade-aviso-datas',
+                        texto: `Limite de ${AppUnB.numero(limiteHoras)} h: ${faltantes} ${faltantes === 1 ? 'disciplina está' : 'disciplinas estão'} sem carga horária informada.`,
+                    });
+                }
+            }
+        }
         itens.forEach((a, i) => {
             const info = GradeCalculos.horariosTurma(a.turma);
             if (!info.valido) {
@@ -1738,10 +1840,14 @@
             $('previaTextoGrade').textContent = `Prévia: Opção ${geracaoAtiva + 1} de ${geracoes.length}`;
         }
         $('resumoGrade').textContent = `${itens.length} disciplina(s)`;
+        const limiteHoras = p.limiteHoras ?? null;
         const horas = itens.map((s) => componentes[s.codigo]?.cargaHoraria);
         if (horas.length && horas.every(Number.isFinite)) {
             const total = horas.reduce((a, b) => a + b, 0);
-            $('resumoGrade').textContent += ` · ${AppUnB.numero(total)} h · ${AppUnB.numero(total / 15)} créditos`;
+            $('resumoGrade').textContent +=
+                limiteHoras != null
+                    ? ` · ${AppUnB.numero(total)} / ${AppUnB.numero(limiteHoras)} h`
+                    : ` · ${AppUnB.numero(total)} h`;
         }
         const temItens = itens.length > 0;
         const secao = $('semanaMontadaGrade');
@@ -1751,7 +1857,7 @@
         $('exportarGradePng').disabled = !temItens;
         if ($('atalhosMoveisGrade')) $('atalhosMoveisGrade').hidden = !temItens;
         if ($('totalSemanaGrade')) $('totalSemanaGrade').textContent = String(itens.length);
-        if (temItens) desenharSemana(p, itens, conflitos(itens));
+        if (temItens) desenharSemana(p, itens, conflitos(itens, limiteHoras));
         else {
             $('conflitosGrade').replaceChildren();
             $('semanaGrade').replaceChildren();
@@ -1814,10 +1920,11 @@
         };
     }
 
-    function gerar() {
-        cancelar();
+    function executarGeracao(tokenGeracao) {
+        if (tokenGeracao !== geracaoExecucao) return;
         const pedidos = pedidosGerador();
         const prefs = preferenciasGerador();
+        const maxHoras = atual()?.limiteHoras ?? null;
         const limparResultadosAtuais = () => {
             geracoes = [];
             escolhasGeracao = [];
@@ -1845,7 +1952,8 @@
             return;
         }
         mensagem('');
-        worker = new Worker(new URL('js/grade-worker.js?v=3', AppUnB.raiz));
+        const semCargaCount = maxHoras != null ? pedidos.filter((p) => p.cargaHoraria == null).length : 0;
+        worker = new Worker(new URL('js/grade-worker.js', AppUnB.raiz));
         const ativo = worker;
         $('cancelarGrade').hidden = false;
         $('gerarGrade').disabled = true;
@@ -1864,8 +1972,11 @@
             emPrevia = geracoes.length > 0 && !combinacaoIgualSalva(atual(), geracaoAtiva);
             buscaRealizada = true;
             ultimoTruncado = !!data.resultado.truncado;
+            const avisoSemCarga = semCargaCount
+                ? `(${semCargaCount} ${semCargaCount === 1 ? 'disciplina sem carga informada não entrou' : 'disciplinas sem carga informada não entraram'} na soma do limite.)`
+                : '';
             $('estadoGeradorGrade').textContent =
-                `${geracoes.length} grade(s) encontrada(s).${ultimoTruncado ? ' Mostrando até 20 opções.' : ''} ${data.resultado.diagnostico || ''}`.trim();
+                `${geracoes.length} grade(s) encontrada(s).${ultimoTruncado ? ' Mostrando até 20 opções.' : ''} ${data.resultado.diagnostico || ''} ${avisoSemCarga}`.trim();
             renderizarExplorador();
             renderizarSemana(atual());
         };
@@ -1875,7 +1986,33 @@
             mensagem('Não foi possível gerar combinações. Tente novamente.');
             $('estadoGeradorGrade').textContent = '';
         };
-        worker.postMessage({ tipo: 'gerar', pedidos, ...prefs });
+        worker.postMessage({ pedidos, ...prefs, ...(maxHoras != null ? { maxHoras } : {}) });
+    }
+
+    function gerar() {
+        cancelar();
+        const tokenGeracao = ++geracaoExecucao;
+        const maxHoras = atual()?.limiteHoras ?? null;
+        if (maxHoras != null && componentesEstado !== 'ok') {
+            mensagem('');
+            $('cancelarGrade').hidden = false;
+            $('gerarGrade').disabled = true;
+            $('estadoGeradorGrade').textContent = 'Carregando cargas horárias…';
+            carregarComponentes().then((ok) => {
+                if (tokenGeracao !== geracaoExecucao || !atual() || semestreCarregado !== atual().semestre) return;
+                if (!ok) {
+                    cancelar();
+                    $('estadoGeradorGrade').textContent = '';
+                    mensagem(
+                        'Não foi possível carregar as cargas horárias para aplicar o limite de horas. Clique em Encontrar grades possíveis para tentar novamente ou limpe o limite.',
+                    );
+                    return;
+                }
+                executarGeracao(tokenGeracao);
+            });
+            return;
+        }
+        executarGeracao(tokenGeracao);
     }
 
     function imagem() {
@@ -2322,6 +2459,54 @@
             });
         };
 
+    function aplicarLimiteHoras() {
+        const campo = $('limiteHorasGrade');
+        const p = atual();
+        if (!campo || !p) return;
+        const { ok, valor } = lerLimiteCampo(campo);
+        if (!ok) {
+            campo.value = p.limiteHoras != null ? String(p.limiteHoras) : '';
+            atualizarRotuloLimite(campo);
+            campo.setAttribute('aria-describedby', 'ajudaLimiteHorasGrade mensagemGrade');
+            mensagem('Informe um limite de 330 a 960 horas, de 15 em 15 horas, ou deixe em branco para sem limite.');
+            return;
+        }
+        campo.setAttribute('aria-describedby', 'ajudaLimiteHorasGrade');
+        const anterior = p.limiteHoras ?? null;
+        atualizarRotuloLimite(campo);
+        if (valor === anterior) {
+            mensagem('');
+            return;
+        }
+        const tinhaBusca = buscaRealizada;
+        alterar((plano) => {
+            if (valor === null) delete plano.limiteHoras;
+            else plano.limiteHoras = valor;
+        });
+        if (
+            modo === 'gerador' &&
+            tinhaBusca &&
+            !worker &&
+            pedidosGerador().length &&
+            semestreCarregado === atual()?.semestre
+        ) {
+            gerar();
+        }
+    }
+
+    $('limiteHorasGrade')?.addEventListener('input', () => {
+        const campo = $('limiteHorasGrade');
+        atualizarRotuloLimite(campo);
+        if (lerLimiteCampo(campo).ok) campo.setAttribute('aria-describedby', 'ajudaLimiteHorasGrade');
+    });
+    $('limiteHorasGrade')?.addEventListener('change', aplicarLimiteHoras);
+    $('limiteHorasGrade')?.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.isComposing) {
+            event.preventDefault();
+            aplicarLimiteHoras();
+        }
+    });
+
     function criarPlano() {
         if (historico.atual.planos.length >= 20) {
             mensagem('Você pode guardar até 20 planos. Exporte um backup e exclua um plano para criar outro.');
@@ -2445,14 +2630,7 @@
     $('exportarGradePng').onclick = imagem;
 
     async function iniciar() {
-        json('data/turmas/componentes.json', { priority: 'low' })
-            .then((dadosComp) => {
-                componentes = dadosComp?.componentes || {};
-                if (atual()) renderizar();
-            })
-            .catch(() => {
-                /* A carga curricular é opcional; nunca é estimada pelo horário. */
-            });
+        carregarComponentes();
         try {
             const dados = await json('data/turmas/index.json', { priority: 'high' });
             catalogo = (Array.isArray(dados.semestres) ? dados.semestres : [])

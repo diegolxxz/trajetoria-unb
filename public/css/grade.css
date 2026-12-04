@@ -351,6 +351,52 @@
     outline: 2px solid var(--pilot-accent);
     outline-offset: 2px;
 }
+.grade-pill-limite {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 36px;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--pilot-border);
+    border-radius: 999px;
+    background: var(--pilot-surface);
+    color: var(--pilot-muted);
+    font-size: 0.8125rem;
+}
+.grade-pill-limite-ativo {
+    border-color: var(--pilot-accent);
+    background: color-mix(in srgb, var(--pilot-accent) 14%, var(--pilot-surface));
+}
+.grade-pill-limite:has(input:focus-visible) {
+    outline: 2px solid var(--pilot-accent);
+    outline-offset: 2px;
+}
+.grade-pill-limite-rotulo {
+    margin: 0;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.grade-pill-limite-input {
+    width: 3rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--pilot-text);
+    font: inherit;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.grade-pill-limite-input::placeholder {
+    color: var(--pilot-muted);
+    font-weight: 400;
+}
+.grade-conteudo .grade-pill-limite-input:focus-visible {
+    outline: none;
+}
+.grade-pill-limite-unidade {
+    white-space: nowrap;
+}
 
 #estadoGeradorGrade:empty {
     display: none;
@@ -849,6 +895,15 @@
 .grade-conflito {
     color: #ffb5ac;
 }
+.grade-aviso-limite {
+    padding: 0.45rem 0.65rem;
+    border: 1px solid color-mix(in oklab, #f0b44c 42%, var(--pilot-border));
+    border-left: 3px solid #f0b44c;
+    border-radius: 6px;
+    background: color-mix(in oklab, #f0b44c 12%, var(--pilot-bg));
+    color: #f6c970;
+    font-weight: 600;
+}
 .grade-aviso-datas {
     color: var(--pilot-muted);
 }
@@ -1000,6 +1055,17 @@
 [data-tema='claro'] .grade-conflito {
     color: #9b2725;
 }
+[data-tema='claro'] .grade-aviso-limite {
+    border-color: #d9a441;
+    border-left-color: #9a5b00;
+    background: #fef6e4;
+    color: #7c4700;
+}
+@media (forced-colors: active) {
+    .grade-aviso-limite {
+        border-color: CanvasText;
+    }
+}
 .grade-semana-rodape {
     margin-top: 0.6rem;
     display: flex;
@@ -1067,7 +1133,7 @@
     .pagina-grade:has(.grade-atalhos-moveis:not([hidden])) {
         padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
     }
-    .pagina-grade:has(#buscaGrade:focus) .grade-atalhos-moveis {
+    .pagina-grade:has(#buscaGrade:focus, #limiteHorasGrade:focus) .grade-atalhos-moveis {
         display: none;
     }
     #disciplinasGrade,
@@ -1114,6 +1180,14 @@
         min-height: 40px;
         padding-inline: 0.4rem;
         font-size: 0.8125rem;
+    }
+    .grade-pill-limite {
+        grid-column: 1 / -1;
+        justify-self: start;
+        min-height: 40px;
+    }
+    .grade-pill-limite-input {
+        width: 3.2rem;
     }
     .grade-turmas-tabela .grade-turma-coluna,
     .grade-turmas-tabela th:nth-child(n + 3):not(:last-child) {

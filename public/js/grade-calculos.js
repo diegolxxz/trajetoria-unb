@@ -48,11 +48,6 @@ const GradeCalculos = (() => {
         return { valido: blocos.length > 0 && invalidos.length === 0, blocos, invalidos };
     }
 
-    function haConflito(aHorarios, bHorarios) {
-        const ocupados = new Set(parseHorario(aHorarios).blocos.map((b) => b.dia + b.periodo));
-        return parseHorario(bHorarios).blocos.some((b) => ocupados.has(b.dia + b.periodo));
-    }
-
     function normalizar(valor) {
         return String(valor ?? '')
             .trim()
@@ -233,77 +228,6 @@ const GradeCalculos = (() => {
         return JSON.stringify(base);
     }
 
-    function gerarCombinacoes(pedidos, opcoes = {}) {
-        if (!Array.isArray(pedidos) || pedidos.length > 20) {
-            throw new Error('Informe até 20 pedidos de disciplinas.');
-        }
-        const codigos = new Set();
-        const grupos = pedidos.map((pedido) => {
-            const codigo = normalizar(pedido?.codigo);
-            if (!codigo || codigos.has(codigo)) throw new Error('Cada pedido precisa de um código único.');
-            if (!Array.isArray(pedido.turmas)) throw new Error('Informe as turmas de cada pedido.');
-            codigos.add(codigo);
-            return { ...pedido, codigo };
-        });
-        const maxResultados = opcoes.maxResultados ?? 20;
-        const maxNos = opcoes.maxNos ?? 25000;
-        if (![maxResultados, maxNos].every((n) => Number.isSafeInteger(n) && n > 0)) {
-            throw new Error('Os limites devem ser números inteiros positivos.');
-        }
-        const combinacoes = [];
-        const escolhidas = [];
-        const ocupados = new Set();
-        const faixasEscolhidas = [];
-        const usaDatas = grupos.some((p) =>
-            p.turmas.some((t) => Array.isArray(t?.horariosPeriodos) && t.horariosPeriodos.length > 0),
-        );
-        let explorados = 0;
-        let truncado = false;
-
-        function visitar(indice) {
-            if (indice === grupos.length) {
-                if (escolhidas.length) combinacoes.push([...escolhidas]);
-                return;
-            }
-            const pedido = grupos[indice];
-            const quantidade = pedido.turmas.length + (pedido.obrigatoria ? 0 : 1);
-            for (let i = 0; i < quantidade; i++) {
-                if (explorados >= maxNos || combinacoes.length >= maxResultados) {
-                    truncado = true;
-                    return;
-                }
-                explorados++;
-                if (i === pedido.turmas.length) {
-                    visitar(indice + 1);
-                } else {
-                    const turma = pedido.turmas[i];
-                    const horario = horariosTurma(turma);
-                    if (!horario.valido) continue;
-                    if (usaDatas) {
-                        if (faixasEscolhidas.some((f) => faixasConflitam(horario.faixas, f))) continue;
-                        faixasEscolhidas.push(horario.faixas);
-                        escolhidas.push({ codigo: pedido.codigo, turma });
-                        visitar(indice + 1);
-                        escolhidas.pop();
-                        faixasEscolhidas.pop();
-                    } else {
-                        const chaves = horario.blocos.map((b) => b.dia + b.periodo);
-                        if (chaves.some((chave) => ocupados.has(chave))) continue;
-                        chaves.forEach((chave) => ocupados.add(chave));
-                        escolhidas.push({ codigo: pedido.codigo, turma });
-                        visitar(indice + 1);
-                        escolhidas.pop();
-                        chaves.forEach((chave) => ocupados.delete(chave));
-                    }
-                }
-                if (truncado) return;
-            }
-        }
-
-        visitar(0);
-        return { combinacoes, truncado, explorados };
-    }
-
     function validarPedidos(pedidos) {
         if (!Array.isArray(pedidos) || pedidos.length > 20) {
             throw new Error('Informe até 20 pedidos de disciplinas.');
@@ -313,8 +237,15 @@ const GradeCalculos = (() => {
             const codigo = normalizar(pedido?.codigo);
             if (!codigo || codigos.has(codigo)) throw new Error('Cada pedido precisa de um código único.');
             if (!Array.isArray(pedido.turmas)) throw new Error('Informe as turmas de cada pedido.');
+            let cargaHoraria = null;
+            if (pedido.cargaHoraria != null) {
+                if (!Number.isFinite(pedido.cargaHoraria) || pedido.cargaHoraria < 0) {
+                    throw new Error('A carga horária de cada pedido deve ser um número não negativo.');
+                }
+                cargaHoraria = pedido.cargaHoraria;
+            }
             codigos.add(codigo);
-            return { ...pedido, codigo, obrigatoria: pedido.obrigatoria !== false };
+            return { ...pedido, codigo, obrigatoria: pedido.obrigatoria !== false, cargaHoraria };
         });
     }
 
@@ -324,7 +255,14 @@ const GradeCalculos = (() => {
         if (![maxNos, maxResultados].every((n) => Number.isSafeInteger(n) && n > 0)) {
             throw new Error('Os limites devem ser números inteiros positivos.');
         }
-        return { maxNos: Math.min(maxNos, 25000), maxResultados: Math.min(maxResultados, 20) };
+        let maxHoras = null;
+        if (opcoes.maxHoras != null) {
+            if (!Number.isFinite(opcoes.maxHoras) || opcoes.maxHoras <= 0) {
+                throw new Error('O limite de horas deve ser um número positivo.');
+            }
+            maxHoras = opcoes.maxHoras;
+        }
+        return { maxNos: Math.min(maxNos, 25000), maxResultados: Math.min(maxResultados, 20), maxHoras };
     }
 
     function avaliarGrade(grupo) {
@@ -398,13 +336,15 @@ const GradeCalculos = (() => {
         const ocupados = new Set();
         const turnosPermitidos = Array.isArray(opcoes.turnos) ? new Set(opcoes.turnos) : null;
         const diasBloqueados = Array.isArray(opcoes.diasBloqueados) ? new Set(opcoes.diasBloqueados) : null;
+        const maxHoras = opcoes.maxHoras ?? null;
+        const eps = 1e-9;
         const ordenar = typeof opcoes.ordenar === 'string' ? opcoes.ordenar : '';
         const usarPool = Boolean(ordenar || opcoes.diversificar);
         const limiteBusca = usarPool ? Math.max(opcoes.maxResultados, 120) : opcoes.maxResultados;
-        const exigirObrigatorias = Boolean(opcoes.exigirObrigatorias);
         let truncado = false;
         let horarioDesconhecido = false;
         let usaDatas = false;
+        let horasAtuais = 0;
         function consumir() {
             if (orcamento.explorados >= orcamento.maxNos) {
                 truncado = true;
@@ -446,14 +386,86 @@ const GradeCalculos = (() => {
                     });
                 horarios.get(chave).turmas.push(turma);
             }
-            return { ...pedido, ordem, horarios: [...horarios.values()] };
+            const listaHorarios = [...horarios.values()];
+            const slotsTodos = new Set();
+            for (const h of listaHorarios) for (const c of h.chaves) slotsTodos.add(c);
+            return {
+                ...pedido,
+                ordem,
+                horarios: listaHorarios,
+                slotsTodos,
+                conflitosTotais: 0,
+                conflitosParciais: 0,
+            };
         });
 
+        const peso = (p) => (Number.isFinite(p.cargaHoraria) ? p.cargaHoraria : 0);
+        const pesoPorCodigo = new Map(preparados.map((p) => [p.codigo, peso(p)]));
+        const cabeHoras = (p) => maxHoras === null || horasAtuais + peso(p) <= maxHoras + eps;
+        const estouraIndividual = (p) => maxHoras !== null && peso(p) > maxHoras + eps;
+        const horariosConflitam = (a, b) =>
+            usaDatas ? faixasConflitam(a.faixas, b.faixas) : a.chaves.some((c) => b.chavesSet.has(c));
+        const ativos = preparados.filter((p) => p.horarios.length > 0 && !estouraIndividual(p));
+        for (let i = 0; i < ativos.length; i++) {
+            const a = ativos[i];
+            for (let j = i + 1; j < ativos.length; j++) {
+                const b = ativos[j];
+                let parcial = false;
+                if (usaDatas) {
+                    parcial =
+                        a.horarios.length * b.horarios.length > 2500 ||
+                        a.horarios.some((ha) => b.horarios.some((hb) => faixasConflitam(ha.faixas, hb.faixas)));
+                } else {
+                    for (const c of a.slotsTodos) {
+                        if (b.slotsTodos.has(c)) {
+                            parcial = true;
+                            break;
+                        }
+                    }
+                }
+                if (!parcial) continue;
+                a.conflitosParciais++;
+                b.conflitosParciais++;
+                if (
+                    a.horarios.length * b.horarios.length <= 2500 &&
+                    a.horarios.every((ha) => b.horarios.every((hb) => horariosConflitam(ha, hb)))
+                ) {
+                    a.conflitosTotais++;
+                    b.conflitosTotais++;
+                }
+            }
+        }
+        const ordenarBusca = (a, b) =>
+            b.conflitosTotais - a.conflitosTotais ||
+            (b.conflitosParciais > 0 ? 1 : 0) - (a.conflitosParciais > 0 ? 1 : 0) ||
+            a.horarios.length - b.horarios.length ||
+            b.conflitosParciais - a.conflitosParciais ||
+            a.ordem - b.ordem;
+        const minHorasLista = (arr, qtd) => {
+            if (maxHoras === null || qtd <= 0) return 0;
+            if (arr.length < qtd) return Infinity;
+            const pesos = arr.map(peso).sort((a, b) => a - b);
+            let soma = 0;
+            for (let k = 0; k < qtd; k++) soma += pesos[k];
+            return soma;
+        };
+        const maxCabemComSaldo = (arr, saldo) => {
+            if (maxHoras === null) return arr.length;
+            if (saldo < -eps) return 0;
+            const pesos = arr.map(peso).sort((a, b) => a - b);
+            let soma = 0;
+            let total = 0;
+            for (const p of pesos) {
+                if (soma + p > saldo + eps) break;
+                soma += p;
+                total++;
+            }
+            return total;
+        };
+
         const ehObrigatoria = new Map(preparados.map((p) => [p.codigo, p.obrigatoria]));
-        const obrigLista = preparados
-            .filter((p) => p.obrigatoria && p.horarios.length > 0)
-            .sort((a, b) => a.horarios.length - b.horarios.length || a.ordem - b.ordem);
-        const extraLista = preparados.filter((p) => !p.obrigatoria && p.horarios.length > 0);
+        const obrigLista = ativos.filter((p) => p.obrigatoria).sort(ordenarBusca);
+        const extraLista = ativos.filter((p) => !p.obrigatoria).sort(ordenarBusca);
         const totalObrigPedidos = preparados.filter((p) => p.obrigatoria).length;
         const totalExtraPedidos = preparados.length - totalObrigPedidos;
 
@@ -462,248 +474,300 @@ const GradeCalculos = (() => {
             usaDatas
                 ? faixasEscolhidas.some((faixas) => faixasConflitam(h.faixas, faixas))
                 : h.chaves.some((chave) => ocupados.has(chave));
-        const conflitamEntreSi = (a, b) =>
-            usaDatas ? faixasConflitam(a.faixas, b.faixas) : a.chaves.some((c) => b.chavesSet.has(c));
-        const ocupar = (h) => {
+        const ocupar = (h, carga = 0) => {
             if (usaDatas) faixasEscolhidas.push(h.faixas);
             else h.chaves.forEach((chave) => ocupados.add(chave));
+            horasAtuais += carga;
         };
-        const desocupar = (h) => {
+        const desocupar = (h, carga = 0) => {
             if (usaDatas) faixasEscolhidas.pop();
             else h.chaves.forEach((chave) => ocupados.delete(chave));
+            horasAtuais -= carga;
         };
 
-        const registrarGrupo = () => {
-            grupos.push(
-                [...escolhas].sort((a, b) => a.ordem - b.ordem).map(({ codigo, turmas }) => ({ codigo, turmas })),
-            );
-        };
-
-        function visitarTodas(lista, indice) {
-            if (indice === lista.length) {
-                if (escolhas.length) registrarGrupo();
-                return;
+        const resumoViaveis = (arr, inicio, faltam, saldo) => {
+            if (faltam <= 0) return 0;
+            if (arr.length - inicio < faltam) return null;
+            let qtd = 0;
+            const pesos = maxHoras !== null ? [] : null;
+            for (let k = inicio; k < arr.length; k++) {
+                const item = arr[k];
+                if ((maxHoras === null || peso(item) <= saldo + eps) && item.horarios.some((h) => !conflitaAtual(h))) {
+                    qtd++;
+                    if (pesos) pesos.push(peso(item));
+                }
             }
-            const pedido = lista[indice];
-            const quantidade = pedido.horarios.length;
-            for (let i = 0; i < quantidade; i++) {
+            if (qtd < faltam) return null;
+            if (!pesos) return 0;
+            pesos.sort((a, b) => a - b);
+            let soma = 0;
+            for (let k = 0; k < faltam; k++) soma += pesos[k];
+            return soma <= saldo + eps ? soma : null;
+        };
+
+        let subconjuntoCortado = false;
+        const reservaViavel = orcamento.maxNos >= 100 ? Math.min(40, ativos.length) : 0;
+        const tetoSemSolucao = orcamento.maxNos - reservaViavel;
+
+        function buscarNivel(alvoObrig, alvoExtra, limiteNosNivel = orcamento.maxNos) {
+            if (alvoObrig === 0 && alvoExtra === 0) return;
+            if (alvoObrig > obrigLista.length || alvoExtra > extraLista.length) return;
+            if (
+                maxHoras !== null &&
+                minHorasLista(obrigLista, alvoObrig) + minHorasLista(extraLista, alvoExtra) > maxHoras + eps
+            )
+                return;
+
+            const consumirNivel = () => {
+                const limiteAtual = grupos.length ? orcamento.maxNos : limiteNosNivel;
+                if (orcamento.explorados >= limiteAtual) {
+                    truncado = true;
+                    return false;
+                }
+                orcamento.explorados++;
+                return true;
+            };
+            const limiteAtingido = () => orcamento.explorados >= (grupos.length ? orcamento.maxNos : limiteNosNivel);
+
+            const limitarSubconjuntoObrig = alvoObrig > 0 && alvoObrig < obrigLista.length;
+            const limitarSubconjuntoExtra = alvoObrig === 0 && alvoExtra < extraLista.length;
+            const limiteSubconjunto = opcoes.maxResultados;
+            const contagemSubconjunto = new Map();
+
+            const subconjuntoEsgotado = (chave) => (contagemSubconjunto.get(chave) || 0) >= limiteSubconjunto;
+            const chaveFixa = (arr, inicio, escolhidas, alvo, offset) => {
+                const selecionadas = escolhas.slice(offset, offset + escolhidas).map((e) => e.codigo);
+                if (escolhidas < alvo) {
+                    for (let k = inicio; k < arr.length; k++) selecionadas.push(arr[k].codigo);
+                }
+                return selecionadas.join('|');
+            };
+            const registrar = (chaveSubconjunto) => {
+                if (!escolhas.length) return;
+                grupos.push(
+                    [...escolhas].sort((a, b) => a.ordem - b.ordem).map(({ codigo, turmas }) => ({ codigo, turmas })),
+                );
+                if (chaveSubconjunto !== null) {
+                    contagemSubconjunto.set(chaveSubconjunto, (contagemSubconjunto.get(chaveSubconjunto) || 0) + 1);
+                }
+            };
+
+            function escolher(lista, indice, escolhidas, alvo, opts) {
                 if (grupos.length >= limiteBusca) {
                     truncado = true;
                     return;
                 }
-                if (!consumir()) return;
-                const horario = pedido.horarios[i];
-                if (conflitaAtual(horario)) continue;
-                ocupar(horario);
-                escolhas.push({ codigo: pedido.codigo, ordem: pedido.ordem, turmas: horario.turmas });
-                visitarTodas(lista, indice + 1);
-                escolhas.pop();
-                desocupar(horario);
-                if (orcamento.explorados >= orcamento.maxNos || grupos.length >= limiteBusca) {
-                    if (i + 1 < quantidade) truncado = true;
-                    if (truncado) return;
-                }
-            }
-        }
-
-        function podePularExtra(extraIdx, compativeis) {
-            for (const h of compativeis) {
-                let conflitaComFuturo = false;
-                for (let k = extraIdx + 1; k < extraLista.length && !conflitaComFuturo; k++) {
-                    for (const hk of extraLista[k].horarios) {
-                        if (conflitaAtual(hk)) continue;
-                        if (conflitamEntreSi(h, hk)) {
-                            conflitaComFuturo = true;
-                            break;
-                        }
-                    }
-                }
-                if (!conflitaComFuturo) return false;
-            }
-            return true;
-        }
-
-        function buscarComAlvo(lista, alvo, incluirExtras) {
-            const contagemSubconjunto = new Map();
-            const limiteSubconjunto = alvo < lista.length ? opcoes.maxResultados : limiteBusca;
-            const puladasExtras = [];
-            let subconjuntoCortado = false;
-
-            const chaveSubconjuntoFixo = (indice, escolhidas) => {
-                const selecionadas = escolhas.slice(0, escolhidas).map((e) => e.codigo);
-                if (escolhidas < alvo) {
-                    for (let k = indice; k < lista.length; k++) selecionadas.push(lista[k].codigo);
-                }
-                return selecionadas.join('|');
-            };
-
-            const subconjuntoEsgotado = (chave) => (contagemSubconjunto.get(chave) || 0) >= limiteSubconjunto;
-
-            function visitarExtras(indice, chaveSubconjunto) {
-                if (indice === extraLista.length) {
-                    for (const omitida of puladasExtras) {
-                        if (omitida.horarios.some((h) => !conflitaAtual(h))) return;
-                    }
-                    if (escolhas.length) {
-                        registrarGrupo();
-                        contagemSubconjunto.set(chaveSubconjunto, (contagemSubconjunto.get(chaveSubconjunto) || 0) + 1);
-                    }
+                if (opts.chaveExterna !== null && subconjuntoEsgotado(opts.chaveExterna)) {
+                    subconjuntoCortado = true;
                     return;
                 }
-                const extra = extraLista[indice];
-                const compativeis = extra.horarios.filter((h) => !conflitaAtual(h));
-                if (!compativeis.length) {
-                    puladasExtras.push(extra);
-                    visitarExtras(indice + 1, chaveSubconjunto);
-                    puladasExtras.pop();
-                    return;
-                }
-                const permitePular = podePularExtra(indice, compativeis);
-                const totalRamos = compativeis.length + (permitePular ? 1 : 0);
-                for (let i = 0; i < totalRamos; i++) {
-                    if (grupos.length >= limiteBusca) {
-                        truncado = true;
-                        return;
-                    }
-                    if (subconjuntoEsgotado(chaveSubconjunto)) {
-                        subconjuntoCortado = true;
-                        return;
-                    }
-                    if (!consumir()) return;
-                    if (i === compativeis.length) {
-                        puladasExtras.push(extra);
-                        visitarExtras(indice + 1, chaveSubconjunto);
-                        puladasExtras.pop();
-                    } else {
-                        const horario = compativeis[i];
-                        ocupar(horario);
-                        escolhas.push({ codigo: extra.codigo, ordem: extra.ordem, turmas: horario.turmas });
-                        visitarExtras(indice + 1, chaveSubconjunto);
-                        escolhas.pop();
-                        desocupar(horario);
-                    }
-                    if (orcamento.explorados >= orcamento.maxNos || grupos.length >= limiteBusca) {
-                        if (i + 1 < totalRamos) truncado = true;
-                        if (truncado) return;
-                    }
-                    if (subconjuntoEsgotado(chaveSubconjunto)) {
-                        if (i + 1 < totalRamos) subconjuntoCortado = true;
-                        return;
-                    }
-                }
-            }
-
-            function visitarLista(indice, escolhidas) {
+                const faltam = alvo - escolhidas;
                 const restantes = lista.length - indice;
-                if (escolhidas + restantes < alvo) return;
-                if (escolhidas === alvo || escolhidas + restantes === alvo) {
-                    const chave = chaveSubconjuntoFixo(indice, escolhidas);
+                if (restantes < faltam) return;
+                if (opts.limitarProprio && (faltam === 0 || restantes === faltam)) {
+                    const chave = chaveFixa(lista, indice, escolhidas, alvo, opts.offset);
                     if (subconjuntoEsgotado(chave)) {
                         subconjuntoCortado = true;
                         return;
                     }
                 }
-                if (escolhidas === alvo) {
-                    const chave = escolhas
-                        .slice(0, escolhidas)
-                        .map((e) => e.codigo)
-                        .join('|');
-                    if (incluirExtras && extraLista.length) {
-                        visitarExtras(0, chave);
-                    } else if (escolhas.length) {
-                        registrarGrupo();
-                        contagemSubconjunto.set(chave, (contagemSubconjunto.get(chave) || 0) + 1);
-                    }
+                if (faltam === 0) {
+                    opts.aoCompletar(indice);
                     return;
                 }
-                const pedido = lista[indice];
-                const podePular = escolhidas + (restantes - 1) >= alvo;
-                const quantidade = pedido.horarios.length + (podePular ? 1 : 0);
-                for (let i = 0; i < quantidade; i++) {
+                const saldo = maxHoras === null ? Infinity : maxHoras - horasAtuais;
+                const minAtual = resumoViaveis(lista, indice, faltam, saldo);
+                if (minAtual === null) return;
+                if (opts.extraAlvo > 0 && resumoViaveis(extraLista, 0, opts.extraAlvo, saldo - minAtual) === null)
+                    return;
+
+                const item = lista[indice];
+                const podePular = restantes - 1 >= faltam;
+                const carga = peso(item);
+                const compativeis = cabeHoras(item) ? item.horarios.filter((h) => !conflitaAtual(h)) : [];
+                const pular = () => {
+                    if (opts.puladas) opts.puladas.push(item);
+                    escolher(lista, indice + 1, escolhidas, alvo, opts);
+                    if (opts.puladas) opts.puladas.pop();
+                };
+                if (!compativeis.length) {
+                    if (podePular) pular();
+                    return;
+                }
+                const totalRamos = compativeis.length + (podePular ? 1 : 0);
+                for (let i = 0; i < totalRamos; i++) {
                     if (grupos.length >= limiteBusca) {
                         truncado = true;
                         return;
                     }
-                    if (!consumir()) return;
-                    if (i === pedido.horarios.length) {
-                        visitarLista(indice + 1, escolhidas);
-                    } else {
-                        const horario = pedido.horarios[i];
-                        if (conflitaAtual(horario)) continue;
-                        ocupar(horario);
-                        escolhas.push({ codigo: pedido.codigo, ordem: pedido.ordem, turmas: horario.turmas });
-                        visitarLista(indice + 1, escolhidas + 1);
-                        escolhas.pop();
-                        desocupar(horario);
+                    if (opts.chaveExterna !== null && subconjuntoEsgotado(opts.chaveExterna)) {
+                        subconjuntoCortado = true;
+                        return;
                     }
-                    if (orcamento.explorados >= orcamento.maxNos || grupos.length >= limiteBusca) {
-                        if (i + 1 < quantidade) truncado = true;
+                    if (!consumirNivel()) return;
+                    if (i === compativeis.length) {
+                        pular();
+                    } else {
+                        const horario = compativeis[i];
+                        ocupar(horario, carga);
+                        escolhas.push({ codigo: item.codigo, ordem: item.ordem, turmas: horario.turmas });
+                        escolher(lista, indice + 1, escolhidas + 1, alvo, opts);
+                        escolhas.pop();
+                        desocupar(horario, carga);
+                    }
+                    if (limiteAtingido() || grupos.length >= limiteBusca) {
+                        if (i + 1 < totalRamos) truncado = true;
                         if (truncado) return;
                     }
-                    if (escolhidas + restantes === alvo) {
-                        const chave = chaveSubconjuntoFixo(indice, escolhidas);
+                    if (opts.chaveExterna !== null && subconjuntoEsgotado(opts.chaveExterna)) {
+                        if (i + 1 < totalRamos) subconjuntoCortado = true;
+                        return;
+                    }
+                    if (opts.limitarProprio && restantes === faltam) {
+                        const chave = chaveFixa(lista, indice, escolhidas, alvo, opts.offset);
                         if (subconjuntoEsgotado(chave)) {
-                            if (i + 1 < quantidade) subconjuntoCortado = true;
+                            if (i + 1 < totalRamos) subconjuntoCortado = true;
                             return;
                         }
                     }
                 }
             }
 
-            visitarLista(0, 0);
-            if (subconjuntoCortado && grupos.length >= opcoes.maxResultados) truncado = true;
-        }
-
-        const todasViaveis =
-            preparados.length > 0 && obrigLista.length === totalObrigPedidos && extraLista.length === totalExtraPedidos;
-
-        if (exigirObrigatorias) {
-            if (obrigLista.length === totalObrigPedidos && preparados.length > 0) {
-                if (todasViaveis) visitarTodas([...obrigLista, ...extraLista], 0);
-                if (!grupos.length && totalExtraPedidos > 0) {
-                    if (orcamento.explorados >= orcamento.maxNos) truncado = true;
-                    else if (obrigLista.length > 0) buscarComAlvo(obrigLista, obrigLista.length, true);
-                }
-            }
-        } else {
-            if (todasViaveis && !opcoes.parcial) {
-                visitarTodas([...obrigLista, ...extraLista], 0);
-            }
-            if (!grupos.length && (obrigLista.length > 0 || extraLista.length > 0)) {
-                if (orcamento.explorados >= orcamento.maxNos) {
-                    truncado = true;
-                } else {
-                    const pularMaximoObrig = todasViaveis && !opcoes.parcial && totalExtraPedidos === 0;
-                    const inicioObrig = pularMaximoObrig ? obrigLista.length - 1 : obrigLista.length;
-                    for (let alvoObrig = inicioObrig; alvoObrig >= 1 && !grupos.length; alvoObrig--) {
-                        if (orcamento.explorados >= orcamento.maxNos) {
-                            truncado = true;
-                            break;
-                        }
-                        buscarComAlvo(obrigLista, alvoObrig, true);
+            escolher(obrigLista, 0, 0, alvoObrig, {
+                chaveExterna: null,
+                limitarProprio: limitarSubconjuntoObrig,
+                offset: 0,
+                extraAlvo: alvoExtra,
+                puladas: null,
+                aoCompletar: () => {
+                    const chaveObrig = limitarSubconjuntoObrig
+                        ? escolhas
+                              .slice(0, alvoObrig)
+                              .map((e) => e.codigo)
+                              .join('|')
+                        : null;
+                    if (!extraLista.length) {
+                        registrar(chaveObrig);
+                        return;
                     }
-                    if (!grupos.length && extraLista.length > 0) {
-                        const pularMaximoExtra = todasViaveis && !opcoes.parcial && totalObrigPedidos === 0;
-                        const inicioExtra = pularMaximoExtra ? extraLista.length - 1 : extraLista.length;
-                        for (let alvoExtra = inicioExtra; alvoExtra >= 1 && !grupos.length; alvoExtra--) {
-                            if (orcamento.explorados >= orcamento.maxNos) {
-                                truncado = true;
-                                break;
+                    const viaveis = extraLista.filter((e) => cabeHoras(e) && e.horarios.some((h) => !conflitaAtual(h)));
+                    if (viaveis.length < alvoExtra) return;
+                    if (alvoExtra === 0) {
+                        if (!viaveis.length) registrar(chaveObrig);
+                        return;
+                    }
+                    const puladas = [];
+                    escolher(viaveis, 0, 0, alvoExtra, {
+                        chaveExterna: chaveObrig,
+                        limitarProprio: limitarSubconjuntoExtra,
+                        offset: alvoObrig,
+                        extraAlvo: 0,
+                        puladas,
+                        aoCompletar: (indice) => {
+                            for (let k = indice; k < viaveis.length; k++) {
+                                if (cabeHoras(viaveis[k]) && viaveis[k].horarios.some((h) => !conflitaAtual(h))) return;
                             }
-                            buscarComAlvo(extraLista, alvoExtra, false);
-                        }
-                    }
+                            for (const omitida of puladas) {
+                                if (cabeHoras(omitida) && omitida.horarios.some((h) => !conflitaAtual(h))) return;
+                            }
+                            const chave = limitarSubconjuntoExtra
+                                ? escolhas
+                                      .slice(alvoObrig)
+                                      .map((e) => e.codigo)
+                                      .join('|')
+                                : chaveObrig;
+                            registrar(chave);
+                        },
+                    });
+                },
+            });
+        }
+
+        function buscarParaAlvoObrig(alvoObrig, temNivelInferior) {
+            const saldoMaximo = maxHoras === null ? Infinity : maxHoras - minHorasLista(obrigLista, alvoObrig);
+            if (saldoMaximo < -eps) return;
+            const maxExtras = maxCabemComSaldo(extraLista, saldoMaximo);
+            const minExtras = alvoObrig > 0 ? 0 : 1;
+            for (let alvoExtra = maxExtras; alvoExtra >= minExtras; alvoExtra--) {
+                const teto = grupos.length ? orcamento.maxNos : tetoSemSolucao;
+                if (orcamento.explorados >= teto) {
+                    truncado = true;
+                    break;
                 }
+                if (grupos.length >= limiteBusca) break;
+                const temProximo = alvoExtra > minExtras || temNivelInferior;
+                const restante = teto - orcamento.explorados;
+                const limiteNivel =
+                    !grupos.length && temProximo && restante > 200
+                        ? orcamento.explorados + Math.max(200, Math.floor(restante / 2))
+                        : teto;
+                buscarNivel(alvoObrig, alvoExtra, limiteNivel);
+                const ehCompleta =
+                    alvoObrig === totalObrigPedidos && alvoExtra === totalExtraPedidos && preparados.length > 0;
+                if (ehCompleta && grupos.length > 0) break;
             }
         }
+
+        function buscarGulosa() {
+            const usadas = [];
+            for (const pedido of [...obrigLista, ...extraLista]) {
+                if (!cabeHoras(pedido)) continue;
+                const horario = pedido.horarios.find((h) => !conflitaAtual(h));
+                if (!horario) continue;
+                if (!consumir()) break;
+                const carga = peso(pedido);
+                ocupar(horario, carga);
+                usadas.push({ horario, carga });
+                escolhas.push({ codigo: pedido.codigo, ordem: pedido.ordem, turmas: horario.turmas });
+            }
+            if (escolhas.length) {
+                grupos.push(
+                    [...escolhas].sort((a, b) => a.ordem - b.ordem).map(({ codigo, turmas }) => ({ codigo, turmas })),
+                );
+            }
+            escolhas.length = 0;
+            for (let i = usadas.length - 1; i >= 0; i--) desocupar(usadas[i].horario, usadas[i].carga);
+        }
+
+        if (obrigLista.length > 0 || extraLista.length > 0) {
+            for (let alvoObrig = obrigLista.length; alvoObrig >= 1 && !grupos.length; alvoObrig--) {
+                if (orcamento.explorados >= tetoSemSolucao) {
+                    truncado = true;
+                    break;
+                }
+                buscarParaAlvoObrig(alvoObrig, alvoObrig > 1 || extraLista.length > 0);
+            }
+            if (!grupos.length && extraLista.length > 0) {
+                if (orcamento.explorados >= tetoSemSolucao) truncado = true;
+                else buscarParaAlvoObrig(0, false);
+            }
+            if (!grupos.length && reservaViavel > 0 && orcamento.explorados < orcamento.maxNos) {
+                buscarGulosa();
+            }
+        }
+        if (subconjuntoCortado && grupos.length >= opcoes.maxResultados) truncado = true;
 
         const contarObrigatorias = (grupo) => grupo.filter((item) => ehObrigatoria.get(item.codigo)).length;
+        const somarHoras = (grupo) => grupo.reduce((acc, item) => acc + (pesoPorCodigo.get(item.codigo) || 0), 0);
+        const desempateHoras = (a, b) => (maxHoras !== null ? b.horas - a.horas : 0);
+        const ordemPorCodigo = new Map(preparados.map((p) => [p.codigo, p.ordem]));
+        const ordensExtras = (grupo) =>
+            grupo.filter((item) => !ehObrigatoria.get(item.codigo)).map((item) => ordemPorCodigo.get(item.codigo) ?? 0);
+        const compararListas = (a, b) => {
+            const len = Math.min(a.length, b.length);
+            for (let i = 0; i < len; i++) {
+                if (a[i] !== b[i]) return a[i] - b[i];
+            }
+            return a.length - b.length;
+        };
         let finais = grupos;
         if (usarPool && finais.length > 1) {
             const avaliados = finais.map((g, idx) => ({
                 g,
                 idx,
                 obrig: contarObrigatorias(g),
+                horas: maxHoras !== null ? somarHoras(g) : 0,
+                extrasOrdem: ordensExtras(g),
                 ...avaliarGrade(g),
             }));
             if (ordenar === 'menos-dias') {
@@ -713,6 +777,8 @@ const GradeCalculos = (() => {
                         b.g.length - a.g.length ||
                         a.dias - b.dias ||
                         a.janelas - b.janelas ||
+                        desempateHoras(a, b) ||
+                        compararListas(a.extrasOrdem, b.extrasOrdem) ||
                         a.idx - b.idx,
                 );
                 finais = avaliados.slice(0, opcoes.maxResultados).map((e) => e.g);
@@ -723,32 +789,59 @@ const GradeCalculos = (() => {
                         b.g.length - a.g.length ||
                         a.janelas - b.janelas ||
                         a.dias - b.dias ||
+                        desempateHoras(a, b) ||
+                        compararListas(a.extrasOrdem, b.extrasOrdem) ||
                         a.idx - b.idx,
                 );
                 finais = avaliados.slice(0, opcoes.maxResultados).map((e) => e.g);
             } else if (ordenar === 'mais-cedo') {
                 avaliados.sort(
                     (a, b) =>
-                        b.obrig - a.obrig || b.g.length - a.g.length || a.mediaInicio - b.mediaInicio || a.idx - b.idx,
+                        b.obrig - a.obrig ||
+                        b.g.length - a.g.length ||
+                        a.mediaInicio - b.mediaInicio ||
+                        desempateHoras(a, b) ||
+                        compararListas(a.extrasOrdem, b.extrasOrdem) ||
+                        a.idx - b.idx,
                 );
                 finais = avaliados.slice(0, opcoes.maxResultados).map((e) => e.g);
             } else {
-                avaliados.sort((a, b) => b.obrig - a.obrig || b.g.length - a.g.length || a.idx - b.idx);
-                finais = diversificarGrupos(
-                    avaliados.map((e) => e.g),
-                    opcoes.maxResultados,
+                avaliados.sort(
+                    (a, b) =>
+                        b.obrig - a.obrig ||
+                        b.g.length - a.g.length ||
+                        desempateHoras(a, b) ||
+                        compararListas(a.extrasOrdem, b.extrasOrdem) ||
+                        a.idx - b.idx,
                 );
+                finais = [];
+                for (let i = 0; i < avaliados.length && finais.length < opcoes.maxResultados;) {
+                    const { obrig, g } = avaliados[i];
+                    const faixa = [];
+                    while (i < avaliados.length && avaliados[i].obrig === obrig && avaliados[i].g.length === g.length) {
+                        faixa.push(avaliados[i].g);
+                        i++;
+                    }
+                    finais.push(...diversificarGrupos(faixa, opcoes.maxResultados - finais.length));
+                }
             }
             if (grupos.length > opcoes.maxResultados) truncado = true;
         } else {
-            finais.sort((a, b) => contarObrigatorias(b) - contarObrigatorias(a) || b.length - a.length);
+            finais.sort(
+                (a, b) =>
+                    contarObrigatorias(b) - contarObrigatorias(a) ||
+                    b.length - a.length ||
+                    (maxHoras !== null ? somarHoras(b) - somarHoras(a) : 0) ||
+                    compararListas(ordensExtras(a), ordensExtras(b)),
+            );
         }
-        const alvoDiagnostico = exigirObrigatorias ? preparados.filter((p) => p.obrigatoria) : preparados;
-        const semTurmas = alvoDiagnostico.filter((p) => !p.horarios.length);
+        const semTurmas = preparados.filter((p) => !p.horarios.length);
+        const comHorarios = preparados.filter((p) => p.horarios.length > 0);
+        const excedemLimite = comHorarios.filter(estouraIndividual);
         let diagnostico = '';
         if (!finais.length) {
-            const vazias = alvoDiagnostico.filter((p) => !p.turmas.length);
-            if (semTurmas.length && vazias.length === alvoDiagnostico.length && vazias.length > 0) {
+            const vazias = preparados.filter((p) => !p.turmas.length);
+            if (semTurmas.length && vazias.length === preparados.length && vazias.length > 0) {
                 diagnostico = 'Sem turmas elegíveis para: ' + vazias.map((p) => p.codigo).join(', ') + '.';
             } else if (truncado) {
                 diagnostico = 'Busca inconclusiva: o limite foi atingido antes de verificar todas as alternativas.';
@@ -759,11 +852,9 @@ const GradeCalculos = (() => {
                     'Sem turmas compatíveis com os turnos/dias selecionados para: ' +
                     semTurmas.map((p) => p.codigo).join(', ') +
                     '.';
-            } else if (exigirObrigatorias && alvoDiagnostico.length) {
-                diagnostico =
-                    'O conjunto de disciplinas obrigatórias não cabe em uma mesma grade: ' +
-                    alvoDiagnostico.map((p) => p.codigo).join(', ') +
-                    '.';
+            } else if (maxHoras !== null && comHorarios.length > 0 && excedemLimite.length === comHorarios.length) {
+                const limiteTexto = maxHoras.toLocaleString('pt-BR', { maximumFractionDigits: 4 });
+                diagnostico = `Nenhuma disciplina cabe no limite de ${limiteTexto} h.`;
             } else {
                 diagnostico = 'Nenhuma grade não vazia foi encontrada.';
             }
@@ -772,7 +863,6 @@ const GradeCalculos = (() => {
             grupos: finais,
             truncado,
             diagnostico,
-            horarioDesconhecido,
             parcial: finais.length > 0 && finais.some((g) => g.length < preparados.length),
         };
     }
@@ -789,102 +879,14 @@ const GradeCalculos = (() => {
         return { grupos, truncado, explorados: orcamento.explorados, diagnostico, parcial };
     }
 
-    function compatibilidades(pedidos, candidatos, opcoes = {}) {
-        const obrigatorias = validarPedidos(pedidos).filter((p) => p.obrigatoria);
-        const limites = limitesBusca(opcoes);
-        if (!Array.isArray(candidatos) || candidatos.length > 500) {
-            throw new Error('Informe até 500 candidatas por verificação.');
-        }
-        const filtros = { turnos: opcoes.turnos, diasBloqueados: opcoes.diasBloqueados };
-        const turnosPermitidos = Array.isArray(opcoes.turnos) ? new Set(opcoes.turnos) : null;
-        const diasBloqueados = Array.isArray(opcoes.diasBloqueados) ? new Set(opcoes.diasBloqueados) : null;
-        const orcamento = { maxNos: limites.maxNos, explorados: 0 };
-        let truncado = false;
-        let conflitoObrigatorias = false;
-        let horariosPorObrig = null;
-
-        if (obrigatorias.length >= 2) {
-            const base = buscarGrades(
-                obrigatorias,
-                { maxResultados: 1, exigirObrigatorias: true, ...filtros },
-                orcamento,
-            );
-            if (base.truncado && !base.grupos.length) truncado = true;
-            if (!base.grupos.length && !base.truncado && !base.horarioDesconhecido) {
-                conflitoObrigatorias = true;
-                horariosPorObrig = obrigatorias.map((p) => ({
-                    codigo: p.codigo,
-                    blocosTurmas: p.turmas
-                        .slice(0, 500)
-                        .map((t) => horariosTurma(t))
-                        .filter(
-                            (h) =>
-                                h.valido &&
-                                (!turnosPermitidos || h.blocos.every((b) => turnosPermitidos.has(b.periodo[0]))) &&
-                                (!diasBloqueados || h.blocos.every((b) => !diasBloqueados.has(b.dia))),
-                        )
-                        .map((h) => h.faixas),
-                }));
-            }
-        }
-
-        const estados = candidatos.map((candidata) => {
-            const codigo = normalizar(candidata?.codigo);
-            if (!codigo || !candidata?.turma || typeof candidata.turma !== 'object') {
-                throw new Error('Cada candidata precisa de código e turma.');
-            }
-            const id = idTurma(codigo, candidata.turma);
-            if (conflitoObrigatorias) {
-                const horario = horariosTurma(candidata.turma);
-                if (!horario.valido) return { codigo, id, estado: 'desconhecido' };
-                if (
-                    (turnosPermitidos && horario.blocos.some((b) => !turnosPermitidos.has(b.periodo[0]))) ||
-                    (diasBloqueados && horario.blocos.some((b) => diasBloqueados.has(b.dia)))
-                ) {
-                    return { codigo, id, estado: 'incompativel' };
-                }
-                const bloqueada = horariosPorObrig.some(
-                    (p) =>
-                        p.codigo !== codigo &&
-                        p.blocosTurmas.length > 0 &&
-                        p.blocosTurmas.every((faixasObrig) => faixasConflitam(horario.faixas, faixasObrig)),
-                );
-                return { codigo, id, estado: bloqueada ? 'incompativel' : 'compativel' };
-            }
-            if (orcamento.explorados >= orcamento.maxNos) {
-                truncado = true;
-                return { codigo, id, estado: 'desconhecido' };
-            }
-            const forcar = obrigatorias.filter((p) => p.codigo !== codigo);
-            forcar.push({ codigo, obrigatoria: true, turmas: [candidata.turma] });
-            const resultado = buscarGrades(
-                forcar,
-                { maxResultados: 1, exigirObrigatorias: true, ...filtros },
-                orcamento,
-            );
-            let estado = 'desconhecido';
-            if (resultado.grupos.length) {
-                estado = 'compativel';
-            } else if (!resultado.truncado && !resultado.horarioDesconhecido) {
-                estado = 'incompativel';
-            }
-            if (resultado.truncado && !resultado.grupos.length) truncado = true;
-            return { codigo, id, estado };
-        });
-        return { estados, truncado, explorados: orcamento.explorados, conflitoObrigatorias };
-    }
-
     return {
         parseHorario,
         horariosTurma,
         horarioVariavel,
-        haConflito,
         turmasConflitam,
         idTurma,
         idTurmaBase,
-        gerarCombinacoes,
         gerarGrades,
-        compatibilidades,
         avaliarGrade,
         periodos,
     };

@@ -1,6 +1,5 @@
-/* global GradeCalculos, module, require */
+/* global module */
 const GradeArquivos = (() => {
-    const calculos = typeof module !== 'undefined' && module.exports ? require('./grade-calculos.js') : GradeCalculos;
     const copiar = (valor) => JSON.parse(JSON.stringify(valor));
     const falhar = () => {
         throw new Error('Backup ou plano inválido: confira os campos, limites e datas.');
@@ -108,6 +107,19 @@ const GradeArquivos = (() => {
                 plano.filtros[campo] = p.filtros[campo];
             }
         }
+        if (p.limiteHoras !== undefined) {
+            if (p.limiteHoras === null) plano.limiteHoras = null;
+            else {
+                if (
+                    !Number.isSafeInteger(p.limiteHoras) ||
+                    p.limiteHoras < 330 ||
+                    p.limiteHoras > 960 ||
+                    p.limiteHoras % 15 !== 0
+                )
+                    falhar();
+                plano.limiteHoras = p.limiteHoras;
+            }
+        }
         return plano;
     }
     function validarBackup(b) {
@@ -136,119 +148,6 @@ const GradeArquivos = (() => {
         if (!h.futuro.length) return copiar(h);
         return copiar({ passado: [...h.passado, h.atual].slice(-50), atual: h.futuro[0], futuro: h.futuro.slice(1) });
     }
-    const escapar = (v) =>
-        String(v)
-            .replace(/\\/g, '\\\\')
-            .replace(/\r\n|\r|\n/g, '\\n')
-            .replace(/,/g, '\\,')
-            .replace(/;/g, '\\;');
-    let encoder;
-    function dobrar(linha) {
-        encoder ||= new TextEncoder();
-        let atual = '';
-        let octetos = 0;
-        const partes = [];
-        for (const letra of linha) {
-            const tamanho = encoder.encode(letra).length;
-            if (octetos + tamanho > 75) {
-                partes.push(atual);
-                atual = ' ';
-                octetos = 1;
-            }
-            atual += letra;
-            octetos += tamanho;
-        }
-        partes.push(atual);
-        return partes.join('\r\n');
-    }
-    const stamp = (d) =>
-        d
-            .toISOString()
-            .replace(/[-:]/g, '')
-            .replace(/\.\d{3}Z$/, 'Z');
-    const diaCompacto = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
-    const hora = (m) => String(Math.floor(m / 60)).padStart(2, '0') + String(m % 60).padStart(2, '0') + '00';
-    function calendario(plano) {
-        const p = normalizarPlano(plano);
-        const inicio = data(p.inicio);
-        const fim = data(p.fim);
-        if (inicio.getUTCFullYear() < 2020 || fim < inicio || (fim - inicio) / 86400000 > 366) falhar();
-        const linhas = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Trajetoria UnB//Grade//PT-BR',
-            'CALSCALE:GREGORIAN',
-            'BEGIN:VTIMEZONE',
-            'TZID:America/Sao_Paulo',
-            'BEGIN:STANDARD',
-            'DTSTART:20200101T000000',
-            'TZOFFSETFROM:-0300',
-            'TZOFFSETTO:-0300',
-            'TZNAME:-03',
-            'END:STANDARD',
-            'END:VTIMEZONE',
-        ];
-        const agora = stamp(new Date());
-        for (const selecionada of p.selecionadas) {
-            const listaPeriodos = selecionada.turma.horariosPeriodos?.length
-                ? selecionada.turma.horariosPeriodos
-                : [{ horarios: selecionada.turma.horarios, inicio: null, fim: null }];
-            for (const faixa of listaPeriodos) {
-                const parse = calculos.parseHorario(faixa.horarios);
-                if (!parse.valido) throw new Error('Horário inválido: não é possível exportar o calendário.');
-                const evInicio =
-                    faixa.inicio !== null ? new Date(Math.max(inicio.getTime(), data(faixa.inicio).getTime())) : inicio;
-                const evFim = faixa.fim !== null ? new Date(Math.min(fim.getTime(), data(faixa.fim).getTime())) : fim;
-                if (evInicio > evFim) continue;
-                const ateFaixa = stamp(new Date(evFim.getTime() + 86400000 + 3 * 3600000 - 1000));
-                const intervalos = [];
-                for (const bloco of parse.blocos) {
-                    const ultimo = intervalos.at(-1);
-                    if (ultimo && ultimo.dia === bloco.dia && ultimo.fim === bloco.inicio) ultimo.fim = bloco.fim;
-                    else intervalos.push({ ...bloco });
-                }
-                for (const bloco of intervalos) {
-                    const primeiro = new Date(evInicio);
-                    primeiro.setUTCDate(primeiro.getUTCDate() + ((bloco.dia - 1 - primeiro.getUTCDay() + 7) % 7));
-                    if (primeiro > evFim) continue;
-                    const partesUid = [
-                        p.id,
-                        selecionada.codigo,
-                        selecionada.turma.numero,
-                        bloco.dia,
-                        bloco.inicio,
-                        bloco.fim,
-                    ];
-                    if (selecionada.turma.horariosPeriodos?.length) {
-                        partesUid.push(diaCompacto(evInicio), diaCompacto(evFim));
-                    }
-                    const uid = partesUid.map((v) => encodeURIComponent(v)).join('-') + '@trajetoria.unb';
-                    linhas.push(
-                        'BEGIN:VEVENT',
-                        'UID:' + uid,
-                        'DTSTAMP:' + agora,
-                        'DTSTART;TZID=America/Sao_Paulo:' + diaCompacto(primeiro) + 'T' + hora(bloco.inicio),
-                        'DTEND;TZID=America/Sao_Paulo:' + diaCompacto(primeiro) + 'T' + hora(bloco.fim),
-                        'RRULE:FREQ=WEEKLY;UNTIL=' + ateFaixa,
-                        'SUMMARY:' +
-                            escapar(
-                                selecionada.codigo + ' — ' + selecionada.nome + ' — Turma ' + selecionada.turma.numero,
-                            ),
-                        'LOCATION:' + escapar(selecionada.turma.local ?? ''),
-                        'DESCRIPTION:' +
-                            escapar(
-                                selecionada.turma.professores
-                                    .map((p) => (typeof p === 'string' ? p : p.nome))
-                                    .join(', '),
-                            ),
-                        'END:VEVENT',
-                    );
-                }
-            }
-        }
-        linhas.push('END:VCALENDAR');
-        return linhas.map(dobrar).join('\r\n') + '\r\n';
-    }
-    return { validarBackup, criarHistorico, registrar, desfazer, refazer, calendario };
+    return { validarBackup, criarHistorico, registrar, desfazer, refazer };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = GradeArquivos;

@@ -983,7 +983,7 @@ test('explorador destaca aviso de Grade parcial com nomes omitidos por opção e
     // Gera com 3 opções: completa, 1 omitida e 2 omitidas
     document.getElementById('gerarGrade').onclick();
     const ultimaBusca = trabalhos.at(-1);
-    assert.equal(ultimaBusca.dados.tipo, 'gerar');
+    assert.equal('tipo' in ultimaBusca.dados, false);
     assert.equal('parcial' in ultimaBusca.dados, false);
     ultimaBusca.onmessage({
         data: {
@@ -1695,4 +1695,265 @@ test('turma curta de faixa unica exibe datas na grade semanal, visao por dia e P
     const tudo = textos.join('\n');
     assert.match(tudo, /11\/01–20\/01 · UAC 12/);
     assert.match(tudo, /INTRODUÇÃO A SAÚDE DO TRABALHADOR · T\.01 · 11\/01–20\/01/);
+});
+
+test('seletor de limite máximo de horas alerta no modo manual, persiste no plano e filtra no gerador', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            trabalhos.push(this);
+        }
+        postMessage(dados) {
+            this.dados = dados;
+        }
+        terminate() {}
+    }
+    const oferta = [
+        {
+            codigo: 'MAT0026',
+            nome: 'CÁLCULO 2',
+            turmas: [{ ...disciplina.turmas[0], numero: '01', horarios: ['24M12'] }],
+        },
+        {
+            codigo: 'CIC0004',
+            nome: 'ALGORITMOS',
+            turmas: [{ ...disciplina.turmas[0], numero: '01', horarios: ['35M12'] }],
+        },
+        {
+            codigo: 'SEM0001',
+            nome: 'SEMINÁRIO',
+            turmas: [{ ...disciplina.turmas[0], numero: '01', horarios: ['6M12'] }],
+        },
+    ];
+    const componentes = {
+        MAT0026: { nome: 'CÁLCULO 2', cargaHoraria: 240 },
+        CIC0004: { nome: 'ALGORITMOS', cargaHoraria: 180 },
+    };
+    const plano = {
+        id: 'lim-h',
+        nome: 'Limite',
+        semestre: '2026.2',
+        inicio: '',
+        fim: '',
+        disciplinas: [
+            { codigo: 'MAT0026', obrigatoria: true },
+            { codigo: 'CIC0004', obrigatoria: true },
+        ],
+        selecionadas: [
+            { codigo: 'MAT0026', nome: 'CÁLCULO 2', turma: oferta[0].turmas[0] },
+            { codigo: 'CIC0004', nome: 'ALGORITMOS', turma: oferta[1].turmas[0] },
+        ],
+    };
+    const { document, buscar, storage } = await interfaceGrade(
+        { versao: 1, ativo: plano.id, planos: [plano] },
+        Worker,
+        oferta,
+        undefined,
+        'manual',
+        componentes,
+    );
+    const Event = document.defaultView.Event;
+    const campo = document.getElementById('limiteHorasGrade');
+    const wrap = document.getElementById('limiteHorasWrapGrade');
+
+    // Sem limite inicialmente (330 a 960 h, passo de 15 h; instrução via aria-describedby; sem créditos)
+    assert.equal(campo.value, '');
+    const htmlGerador = parseHTML(fs.readFileSync('public/gerador-grade/index.html', 'utf8')).document;
+    for (const doc of [document, htmlGerador]) {
+        const input = doc.getElementById('limiteHorasGrade');
+        assert.equal(input.getAttribute('min'), '330');
+        assert.equal(input.getAttribute('max'), '960');
+        assert.equal(input.getAttribute('step'), '15');
+        assert.equal(input.getAttribute('aria-describedby'), 'ajudaLimiteHorasGrade');
+        assert.ok(doc.getElementById('ajudaLimiteHorasGrade'));
+    }
+    assert.equal(document.getElementById('limiteCreditosGrade'), null);
+    assert.equal(wrap.classList.contains('grade-pill-limite-ativo'), false);
+    assert.equal(document.getElementById('resumoGrade').textContent, '2 disciplina(s) · 420 h');
+    assert.equal(document.querySelector('#conflitosGrade .grade-aviso-limite'), null);
+
+    // Definir limite de 360 h salva no plano, destaca o seletor, exibe razão em horas no resumo e alerta estouro (+60 h)
+    campo.value = '360';
+    campo.dispatchEvent(new Event('input'));
+    assert.equal(wrap.classList.contains('grade-pill-limite-ativo'), true);
+    campo.dispatchEvent(new Event('change'));
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].limiteHoras, 360);
+    assert.equal(document.getElementById('resumoGrade').textContent, '2 disciplina(s) · 420 / 360 h');
+    const aviso = document.querySelector('#conflitosGrade .grade-aviso-limite');
+    assert.ok(aviso);
+    assert.match(aviso.textContent, /420 h de 360 h \(\+60 h\)/);
+
+    // Valores inválidos (fora de 330..960, fora do passo de 15, decimal, badInput ou checkValidity=false) restauram o último válido
+    for (const caso of [
+        { value: '0', badInput: false, valid: false },
+        { value: '1', badInput: false, valid: false },
+        { value: '100', badInput: false, valid: false },
+        { value: '315', badInput: false, valid: false },
+        { value: '340', badInput: false, valid: false },
+        { value: '360.5', badInput: false, valid: false },
+        { value: '975', badInput: false, valid: false },
+        { value: '1000', badInput: false, valid: false },
+        { value: '', badInput: true, valid: false },
+        { value: '360', badInput: false, valid: false },
+    ]) {
+        campo.value = caso.value;
+        Object.defineProperty(campo, 'validity', {
+            configurable: true,
+            value: { badInput: caso.badInput },
+        });
+        campo.checkValidity = () => caso.valid;
+        campo.dispatchEvent(new Event('change'));
+        assert.equal(campo.value, '360');
+        assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].limiteHoras, 360);
+        assert.equal(campo.getAttribute('aria-describedby'), 'ajudaLimiteHorasGrade mensagemGrade');
+        assert.match(document.getElementById('mensagemGrade').textContent, /330 a 960 horas, de 15 em 15/i);
+    }
+    Object.defineProperty(campo, 'validity', { configurable: true, value: { badInput: false } });
+    campo.checkValidity = () => true;
+
+    // No gerador, envia maxHoras e cargaHoraria de cada pedido ao Worker e regenera ao alterar o limite
+    document.getElementById('modoGeradorGrade').onclick();
+    buscar('SEM0001').onclick();
+    document.getElementById('gerarGrade').onclick();
+    const cargaEnviada = trabalhos.at(-1).dados;
+    assert.equal(cargaEnviada.maxHoras, 360);
+    assert.deepEqual(
+        Array.from(cargaEnviada.pedidos, (p) => [p.codigo, p.cargaHoraria]),
+        [
+            ['MAT0026', 240],
+            ['CIC0004', 180],
+            ['SEM0001', null],
+        ],
+    );
+    trabalhos.at(-1).onmessage({
+        data: {
+            resultado: {
+                grupos: [[{ codigo: 'MAT0026', turmas: [oferta[0].turmas[0]] }]],
+                truncado: false,
+                diagnostico: '',
+            },
+        },
+    });
+    assert.match(document.getElementById('estadoGeradorGrade').textContent, /sem carga informada/i);
+    assert.match(document.querySelector('.grade-explorador-metricas').textContent, /240 h/);
+
+    // Alterar limite para 450 h após uma busca refaz a geração automaticamente com o novo teto e limpa associação de erro
+    const antesRegerar = trabalhos.length;
+    campo.value = '450';
+    campo.dispatchEvent(new Event('change'));
+    assert.equal(campo.getAttribute('aria-describedby'), 'ajudaLimiteHorasGrade');
+    assert.equal(trabalhos.length, antesRegerar + 1);
+    assert.equal(trabalhos.at(-1).dados.maxHoras, 450);
+
+    // Limpar o campo remove limiteHoras do plano e permite desfazer
+    campo.value = '';
+    campo.dispatchEvent(new Event('change'));
+    assert.equal(Object.hasOwn(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0], 'limiteHoras'), false);
+    assert.equal(wrap.classList.contains('grade-pill-limite-ativo'), false);
+    assert.equal(document.getElementById('resumoGrade').textContent, '2 disciplina(s) · 420 h');
+    document.getElementById('desfazerGrade').onclick();
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].limiteHoras, 450);
+    assert.equal(campo.value, '450');
+});
+
+test('falha em componentes.json bloqueia geração com limite de horas e tenta novamente ao clicar de novo', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            trabalhos.push(this);
+        }
+        postMessage(dados) {
+            this.dados = dados;
+        }
+        terminate() {}
+    }
+    let falharComponentes = true;
+    let chamadasComponentes = 0;
+    const plano = {
+        id: 'err-comp',
+        nome: 'Com limite',
+        semestre: '2026.2',
+        inicio: '',
+        fim: '',
+        limiteHoras: 360,
+        disciplinas: [{ codigo: disciplina.codigo, obrigatoria: true }],
+        selecionadas: [{ codigo: disciplina.codigo, nome: disciplina.nome, turma: disciplina.turmas[0] }],
+    };
+    const { document, HTMLElement } = parseHTML(fs.readFileSync(path.join(publicRoot, 'grade/index.html'), 'utf8'));
+    for (const select of document.querySelectorAll('select')) {
+        let value;
+        Object.defineProperty(select, 'value', {
+            configurable: true,
+            get: () => value ?? select.options[0]?.value ?? '',
+            set: (next) => {
+                value = next;
+            },
+        });
+    }
+    HTMLElement.prototype.focus = function () {};
+    const storage = new Map([
+        ['trajetoria-unb:grade:v1', JSON.stringify({ versao: 1, ativo: plano.id, planos: [plano] })],
+    ]);
+    const context = vm.createContext({
+        document,
+        URL,
+        TextEncoder,
+        crypto: webcrypto,
+        setTimeout,
+        clearTimeout,
+        Worker,
+        window: { Worker },
+        location: { href: 'https://exemplo.test/grade/' },
+        matchMedia: () => ({ matches: false }),
+        CSS: { escape: (s) => s },
+        localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+        fetch: async (url) => {
+            if (url.pathname.endsWith('index.json')) {
+                return {
+                    ok: true,
+                    json: async () => ({ semestres: [{ semestre: '2026.2', arquivo: '2026-2.json' }] }),
+                };
+            }
+            if (url.pathname.endsWith('componentes.json')) {
+                chamadasComponentes++;
+                if (falharComponentes) return { ok: false, status: 503 };
+                return {
+                    ok: true,
+                    json: async () => ({ componentes: { MAT0026: { nome: 'CÁLCULO 2', cargaHoraria: 60 } } }),
+                };
+            }
+            if (url.pathname.endsWith('unidades.json')) return { ok: true, json: async () => ({ unidades: {} }) };
+            return { ok: true, json: async () => ({ disciplinas: [disciplina] }) };
+        },
+    });
+    for (const file of ['common.js', 'grade-calculos.js', 'grade-arquivos.js', 'grade.js']) {
+        vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
+    }
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    // Aviso na semana diferencia falha de carregamento de disciplina sem carga
+    assert.match(
+        document.querySelector('#conflitosGrade .grade-aviso-limite')?.textContent,
+        /Não foi possível carregar/,
+    );
+
+    // No gerador, tenta recarregar componentes.json e não dispara Worker enquanto continuar falhando
+    document.getElementById('modoGeradorGrade').onclick();
+    document.getElementById('gerarGrade').onclick();
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(chamadasComponentes, 2);
+    assert.equal(trabalhos.length, 0);
+    assert.match(document.getElementById('mensagemGrade').textContent, /Não foi possível carregar as cargas horárias/);
+
+    // Quando o catálogo volta a responder, clicar novamente recarrega e envia a carga real (60 h) ao Worker
+    falharComponentes = false;
+    document.getElementById('gerarGrade').onclick();
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(chamadasComponentes, 3);
+    assert.equal(trabalhos.length, 1);
+    assert.equal(trabalhos[0].dados.maxHoras, 360);
+    assert.equal(trabalhos[0].dados.pedidos[0].cargaHoraria, 60);
 });

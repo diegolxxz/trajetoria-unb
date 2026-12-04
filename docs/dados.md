@@ -139,6 +139,6 @@ do catálogo público do SIGAA, usando os prefixos encontrados no semestre de
 componentes publicados no catálogo de especialização.
 
 Essa carga não é a carga do professor nem uma estimativa pelos horários. Campos
-sem fonte publicada continuam ausentes. A interface converte horas/aula em
-créditos pela equivalência de 15 horas/aula por crédito. O funcionamento dos
-planos e das exportações está em [grade.md](grade.md).
+sem fonte publicada continuam ausentes. Na consulta de Turmas, a interface
+também converte horas/aula em créditos pela equivalência de 15 horas/aula por
+crédito. O funcionamento dos planos e das exportações está em [grade.md](grade.md).

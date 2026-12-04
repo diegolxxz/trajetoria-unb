@@ -48,13 +48,15 @@ oferta só aparece após nova coleta e publicação do site.
 O formato de backup continua na versão 1 e aceita campos opcionais nas matérias:
 `ativa` (ausente equivale a true) e `permitidas` (ausente ou null equivale a todas;
 uma lista não vazia guarda as identidades estáveis das turmas aceitas). Os filtros
-podem ser guardados no plano em `filtros`. Backups antigos mantêm seus campos e
-suas escolhas manuais.
+podem ser guardados no plano em `filtros`, e o teto opcional de carga horária fica
+em `limiteHoras` (múltiplo de `15` entre `330` e `960` horas; ausente ou `null`
+significa sem limite). Backups antigos sem `limiteHoras` mantêm todos os campos e
+escolhas manuais.
 
 - `grade-calculos.js`: interpreta os códigos SIGAA, identifica variantes de
   turma, detecta conflitos, avalia métricas (dias/janelas) e gera combinações.
-- `grade-arquivos.js`: valida backups, mantém até 50 passos de histórico e
-  exporta calendário com recorrência semanal.
+- `grade-arquivos.js`: valida backups (preservando campos e datas de planos
+  antigos) e mantém até 50 passos de histórico.
 - `grade.js`: busca disciplinas, controla os planos, gerencia os cartões
   recolhíveis, o explorador paginado e desenha a semana e o PNG.
 - `grade-worker.js`: executa a busca fora da interface, limitada a 20 resultados
@@ -72,8 +74,7 @@ sua classificação no currículo do curso. Turmas sem horário válido podem se
 escolhidas manualmente, com aviso, mas não entram no gerador. Turmas com faixas de
 datas (`horariosPeriodos`) continuam visíveis na grade e elegíveis no gerador com
 detecção de conflitos por intervalo de datas; horários restritos a datas específicas
-aparecem tracejados com o intervalo no próprio bloco (e limitados às suas datas na
-exportação ICS). O filtro `Sem conflitos`
+aparecem tracejados com o intervalo no próprio bloco. O filtro `Sem conflitos`
 fica disponível apenas em **Escolher turmas** (o gerador já evita choques
 automaticamente), preservando a preferência salva ao trocar de modo. Em **Gerar
 combinações**, `Ocultar extras` também remove as disciplinas extras da geração sem
@@ -84,7 +85,7 @@ Backups JSON são validados antes de substituir os planos. Há limite de 1 MB,
 20 planos e 20 disciplinas por plano. A importação também entra no histórico
 para permitir desfazer. Não há sincronização entre dispositivos.
 
-## Horas, créditos e calendário
+## Horas e horários
 
 A carga curricular vem da consulta pública de componentes do SIGAA e fica em
 `public/data/turmas/componentes.json`, separada da oferta. O comando
@@ -93,23 +94,20 @@ O mesmo cadastro aparece na consulta de Turmas, dentro de cada disciplina expand
 Ausências não recebem carga inventada. Carga de professor e quantidade de
 blocos semanais não são usadas para deduzir a carga da disciplina.
 
-A conversão exibida é de 15 horas/aula por crédito, conforme a seção sobre
-créditos nas [dúvidas frequentes do Portal SIG](https://portalsig.unb.br/duvidas-frequentes/).
-Valores são mostrados com até quatro casas decimais e somados apenas quando
-todas as disciplinas escolhidas têm carga informada.
+Na Grade, o resumo exibe os totais em horas (`h`) — somados apenas quando
+todas as disciplinas escolhidas têm carga informada — com até quatro casas
+decimais. Quando um limite máximo de horas está definido no plano (de 330 a
+960 h, em passos de 15 h), o resumo exibe a razão em horas (`total / limite h`),
+o modo manual alerta ao ultrapassar o teto e o gerador filtra combinações para
+respeitar o limite (sinalizando disciplinas sem carga publicada que não entram
+na soma).
 
 Os horários dos blocos seguem as tabelas oficiais da UnB, incluindo os turnos
 matutino, vespertino e noturno. Referências:
 [tabela do PPG-CDC](https://cdc.unb.br/wp-content/uploads/2024/09/OFERTA_DE_DISCIPLINAS_PPG-CDC_2024_1_-_23_de_fev.pdf)
 e [salas da Prefeitura](https://prefeitura.unb.br/images/phocadownload/Contempladas.pdf).
 
-A função `GradeArquivos.calendario` (exportação ICS) permanece no módulo para
-compatibilidade de formato e testes — usando o fuso `America/Sao_Paulo`, começando na
-primeira ocorrência de cada dia a partir da data indicada e repetindo semanalmente até
-o último dia inclusive — enquanto a interface atual prioriza a exportação em imagem PNG
-e backup JSON. Blocos separados por intervalos geram eventos separados. Exige datas
-reais, em ordem, a partir de 2020 e com intervalo máximo de 366 dias. Não conhece
-feriados, recessos ou aulas canceladas.
+A interface exporta a semana em imagem PNG e os planos em backup JSON.
 
 ## Verificação
 
