@@ -303,20 +303,24 @@ if (root !== source) {
       check(match[1] === hashReal, `dist: hash divergente em ${file} (esperado ${hashReal}).`);
     }
   }
+  const horariosDist = [...files].find((f) => /^js\/grade-horarios\.[0-9a-f]{8}\.js$/.test(f));
+  const classificacaoDist = [...files].find((f) => /^js\/grade-classificacao\.[0-9a-f]{8}\.js$/.test(f));
   const calculosDist = [...files].find((f) => /^js\/grade-calculos\.[0-9a-f]{8}\.js$/.test(f));
   const workerDist = [...files].find((f) => /^js\/grade-worker\.[0-9a-f]{8}\.js$/.test(f));
   const gradeDist = [...files].find((f) => /^js\/grade\.[0-9a-f]{8}\.js$/.test(f));
   check(
-    Boolean(calculosDist && workerDist && gradeDist),
+    Boolean(horariosDist && classificacaoDist && calculosDist && workerDist && gradeDist),
     'dist: arquivos versionados da grade ou do Web Worker ausentes.',
   );
-  if (calculosDist && workerDist && gradeDist) {
+  if (horariosDist && classificacaoDist && calculosDist && workerDist && gradeDist) {
     const workerSrc = await readFile(path.join(root, workerDist), 'utf8');
     const gradeSrc = await readFile(path.join(root, gradeDist), 'utf8');
-    check(
-      workerSrc.includes(path.posix.basename(calculosDist)),
-      `${workerDist}: importScripts não aponta para ${path.posix.basename(calculosDist)}.`,
-    );
+    for (const dep of [horariosDist, classificacaoDist, calculosDist]) {
+      check(
+        workerSrc.includes(path.posix.basename(dep)),
+        `${workerDist}: importScripts não aponta para ${path.posix.basename(dep)}.`,
+      );
+    }
     check(gradeSrc.includes(workerDist), `${gradeDist}: Worker não aponta para ${workerDist}.`);
   }
   const swDist = await readFile(path.join(root, 'sw.js'), 'utf8');

@@ -77,7 +77,14 @@ async function interfaceGrade(
             };
         },
     });
-    for (const file of ['common.js', 'grade-calculos.js', 'grade-arquivos.js', 'grade.js']) {
+    for (const file of [
+        'common.js',
+        'grade-horarios.js',
+        'grade-classificacao.js',
+        'grade-calculos.js',
+        'grade-arquivos.js',
+        'grade.js',
+    ]) {
         vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
     }
     await new Promise((resolve) => setImmediate(resolve));
@@ -1396,7 +1403,14 @@ test('trocar de semestre enquanto unidades.json carrega mantém o filtro de unid
             return { ok: true, json: async () => ({ disciplinas: [disciplina] }) };
         },
     });
-    for (const file of ['common.js', 'grade-calculos.js', 'grade-arquivos.js', 'grade.js']) {
+    for (const file of [
+        'common.js',
+        'grade-horarios.js',
+        'grade-classificacao.js',
+        'grade-calculos.js',
+        'grade-arquivos.js',
+        'grade.js',
+    ]) {
         vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
     }
     await new Promise((resolve) => setImmediate(resolve));
@@ -1471,7 +1485,14 @@ test('plano histórico sem oferta no catálogo recebe a carga horária quando co
             return { ok: true, json: async () => ({ disciplinas: [disciplina] }) };
         },
     });
-    for (const file of ['common.js', 'grade-calculos.js', 'grade-arquivos.js', 'grade.js']) {
+    for (const file of [
+        'common.js',
+        'grade-horarios.js',
+        'grade-classificacao.js',
+        'grade-calculos.js',
+        'grade-arquivos.js',
+        'grade.js',
+    ]) {
         vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
     }
     await new Promise((resolve) => setImmediate(resolve));
@@ -1926,7 +1947,14 @@ test('falha em componentes.json bloqueia geração com limite de horas e tenta n
             return { ok: true, json: async () => ({ disciplinas: [disciplina] }) };
         },
     });
-    for (const file of ['common.js', 'grade-calculos.js', 'grade-arquivos.js', 'grade.js']) {
+    for (const file of [
+        'common.js',
+        'grade-horarios.js',
+        'grade-classificacao.js',
+        'grade-calculos.js',
+        'grade-arquivos.js',
+        'grade.js',
+    ]) {
         vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
     }
     await new Promise((resolve) => setImmediate(resolve));
@@ -1956,4 +1984,284 @@ test('falha em componentes.json bloqueia geração com limite de horas e tenta n
     assert.equal(trabalhos.length, 1);
     assert.equal(trabalhos[0].dados.maxHoras, 360);
     assert.equal(trabalhos[0].dados.pedidos[0].cargaHoraria, 60);
+});
+
+test('exibe avisos de confirmação ou corte no gerador e descarta resposta atrasada após cancelar', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            this.terminated = false;
+            trabalhos.push(this);
+        }
+        postMessage(dados) {
+            this.dados = dados;
+        }
+        terminate() {
+            this.terminated = true;
+        }
+    }
+    const plano = {
+        id: 'status-worker',
+        nome: 'Status',
+        semestre: '2026.2',
+        inicio: '',
+        fim: '',
+        disciplinas: [{ codigo: disciplina.codigo, obrigatoria: true }],
+        selecionadas: [],
+    };
+    const { document, HTMLElement, Event } = parseHTML(
+        fs.readFileSync(path.join(publicRoot, 'grade/index.html'), 'utf8'),
+    );
+    for (const select of document.querySelectorAll('select')) {
+        let value;
+        Object.defineProperty(select, 'value', {
+            configurable: true,
+            get: () => value ?? select.options[0]?.value ?? '',
+            set: (next) => {
+                value = next;
+            },
+        });
+    }
+    HTMLElement.prototype.focus = function () {};
+    const storage = new Map([
+        ['trajetoria-unb:grade:v1', JSON.stringify({ versao: 1, ativo: plano.id, planos: [plano] })],
+    ]);
+    const context = vm.createContext({
+        document,
+        URL,
+        TextEncoder,
+        crypto: webcrypto,
+        setTimeout,
+        clearTimeout,
+        Worker,
+        window: { Worker },
+        location: { href: 'https://exemplo.test/grade/' },
+        matchMedia: () => ({ matches: false }),
+        CSS: { escape: (s) => s },
+        localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+        fetch: async (url) => {
+            if (url.pathname.endsWith('index.json')) {
+                return {
+                    ok: true,
+                    json: async () => ({ semestres: [{ semestre: '2026.2', arquivo: '2026-2.json' }] }),
+                };
+            }
+            if (url.pathname.endsWith('unidades.json')) return { ok: true, json: async () => ({ unidades: {} }) };
+            if (url.pathname.endsWith('componentes.json')) return { ok: true, json: async () => ({ componentes: {} }) };
+            return { ok: true, json: async () => ({ disciplinas: [disciplina] }) };
+        },
+    });
+    for (const file of [
+        'common.js',
+        'grade-horarios.js',
+        'grade-classificacao.js',
+        'grade-calculos.js',
+        'grade-arquivos.js',
+        'grade.js',
+    ]) {
+        vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
+    }
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    document.getElementById('modoGeradorGrade').onclick();
+    const grupoExemplo = [[{ codigo: disciplina.codigo, turmas: [disciplina.turmas[0]] }]];
+    const vinteGrupos = Array.from({ length: 20 }, () => grupoExemplo[0]);
+    const estado = () => document.getElementById('estadoGeradorGrade').textContent;
+
+    // Critério de otimização confirmado ao concluir a busca
+    document.getElementById('ordenarGrade').value = 'menos-dias';
+    document.getElementById('gerarGrade').onclick();
+    trabalhos.at(-1).onmessage({
+        data: {
+            resultado: {
+                grupos: vinteGrupos,
+                truncado: true,
+                cortadoPorTempo: false,
+                cortadoPorNos: false,
+                confirmado: true,
+                diagnostico: '',
+            },
+        },
+    });
+    assert.match(estado(), /20 grade\(s\) encontrada\(s\)\. Mostrando as 20 melhores opções\./);
+
+    // Corte por tempo em critério de otimização
+    document.getElementById('gerarGrade').onclick();
+    trabalhos.at(-1).onmessage({
+        data: {
+            resultado: {
+                grupos: vinteGrupos,
+                truncado: true,
+                cortadoPorTempo: true,
+                cortadoPorNos: false,
+                confirmado: false,
+                diagnostico: '',
+            },
+        },
+    });
+    assert.match(estado(), /Tempo limite atingido — mostrando as melhores opções encontradas\./);
+
+    // Corte por tempo e resultado regular em Variedade
+    document.getElementById('ordenarGrade').value = 'variedade';
+    document.getElementById('gerarGrade').onclick();
+    trabalhos.at(-1).onmessage({
+        data: {
+            resultado: {
+                grupos: vinteGrupos,
+                truncado: true,
+                cortadoPorTempo: true,
+                cortadoPorNos: false,
+                confirmado: false,
+                diagnostico: '',
+            },
+        },
+    });
+    assert.match(estado(), /Tempo limite atingido — mostrando opções variadas encontradas\./);
+
+    document.getElementById('gerarGrade').onclick();
+    trabalhos.at(-1).onmessage({
+        data: {
+            resultado: {
+                grupos: vinteGrupos,
+                truncado: true,
+                cortadoPorTempo: false,
+                cortadoPorNos: false,
+                confirmado: false,
+                diagnostico: '',
+            },
+        },
+    });
+    assert.match(estado(), /Mostrando 20 opções variadas\./);
+
+    // Corte por nós em otimização
+    document.getElementById('ordenarGrade').value = 'mais-cedo';
+    document.getElementById('gerarGrade').onclick();
+    trabalhos.at(-1).onmessage({
+        data: {
+            resultado: {
+                grupos: vinteGrupos,
+                truncado: true,
+                cortadoPorTempo: false,
+                cortadoPorNos: true,
+                confirmado: false,
+                diagnostico: '',
+            },
+        },
+    });
+    assert.match(estado(), /Limite da busca atingido — mostrando as melhores opções encontradas\./);
+
+    // Cancelar encerra o Worker e descarta completamente respostas ou erros atrasados
+    document.getElementById('gerarGrade').onclick();
+    const cancelado = trabalhos.at(-1);
+    assert.equal(document.getElementById('cancelarGrade').hidden, false);
+    document.getElementById('cancelarGrade').onclick();
+    assert.equal(cancelado.terminated, true);
+    assert.equal(document.getElementById('cancelarGrade').hidden, true);
+    assert.equal(estado(), 'Busca cancelada.');
+    assert.equal(document.getElementById('combinacoesGrade').children.length, 0);
+
+    cancelado.onmessage({
+        data: {
+            resultado: {
+                grupos: grupoExemplo,
+                truncado: false,
+                cortadoPorTempo: false,
+                cortadoPorNos: false,
+                confirmado: true,
+                diagnostico: '',
+            },
+        },
+    });
+    cancelado.onerror();
+    assert.equal(estado(), 'Busca cancelada.');
+    assert.equal(document.getElementById('combinacoesGrade').children.length, 0);
+    assert.equal(document.getElementById('mensagemGrade').textContent, '');
+
+    // Alterar turno, dia ou ordenação enquanto um Worker ainda roda reinicia a busca e descarta a resposta antiga
+    document.getElementById('gerarGrade').onclick();
+    const antigo = trabalhos.at(-1);
+    const manha = document.querySelector('input[name="turnoGrade"][value="M"]');
+    manha.checked = false;
+    manha.dispatchEvent(new Event('change'));
+    const novo = trabalhos.at(-1);
+    assert.notEqual(novo, antigo);
+    assert.equal(antigo.terminated, true);
+    assert.deepEqual(Array.from(novo.dados.turnos), ['T', 'N']);
+
+    // Resposta atrasada do Worker anterior (com grade matutina) é descartada
+    antigo.onmessage({
+        data: {
+            resultado: {
+                grupos: grupoExemplo,
+                truncado: false,
+                cortadoPorTempo: false,
+                cortadoPorNos: false,
+                confirmado: true,
+                diagnostico: '',
+            },
+        },
+    });
+    assert.equal(estado(), 'Procurando combinações…');
+    assert.equal(document.getElementById('combinacoesGrade').children.length, 0);
+
+    // Resposta do novo Worker (sem turmas compatíveis com T/N) é publicada normalmente
+    novo.onmessage({
+        data: {
+            resultado: {
+                grupos: [],
+                truncado: false,
+                cortadoPorTempo: false,
+                cortadoPorNos: false,
+                confirmado: false,
+                diagnostico: 'Sem turmas compatíveis com os turnos/dias selecionados para: MAT0026.',
+            },
+        },
+    });
+    assert.match(estado(), /0 grade\(s\) encontrada\(s\)\./);
+    assert.match(estado(), /Sem turmas compatíveis/);
+});
+
+test('grade-worker aplica orçamento híbrido de 3 milhões de nós e teto de 1 segundo', () => {
+    const mensagens = [];
+    let opcoesCapturadas = null;
+    const selfObj = {
+        postMessage(msg) {
+            mensagens.push(msg);
+        },
+    };
+    const ctx = vm.createContext({
+        self: selfObj,
+        performance,
+        importScripts(...arquivos) {
+            for (const arquivo of arquivos) {
+                vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', arquivo), 'utf8'), ctx, {
+                    filename: arquivo,
+                });
+            }
+        },
+    });
+    vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', 'grade-worker.js'), 'utf8'), ctx, {
+        filename: 'grade-worker.js',
+    });
+    const gradeCalculos = vm.runInContext('GradeCalculos', ctx);
+    const originalGerar = gradeCalculos.gerarGrades;
+    gradeCalculos.gerarGrades = (pedidos, opcoes) => {
+        opcoesCapturadas = opcoes;
+        return originalGerar(pedidos, opcoes);
+    };
+    selfObj.onmessage({
+        data: {
+            pedidos: [{ codigo: disciplina.codigo, obrigatoria: true, turmas: disciplina.turmas }],
+            ordenar: 'menos-dias',
+            diversificar: false,
+        },
+    });
+    assert.equal(opcoesCapturadas.maxResultados, 20);
+    assert.equal(opcoesCapturadas.maxNos, 3000000);
+    assert.equal(opcoesCapturadas.maxTempoMs, 1000);
+    assert.equal(mensagens.length, 1);
+    assert.equal(mensagens[0].resultado.confirmado, true);
+    assert.equal(mensagens[0].resultado.cortadoPorTempo, false);
+    assert.equal(mensagens[0].resultado.cortadoPorNos, false);
 });

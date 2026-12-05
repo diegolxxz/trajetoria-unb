@@ -53,14 +53,22 @@ em `limiteHoras` (múltiplo de `15` entre `330` e `960` horas; ausente ou `null`
 significa sem limite). Backups antigos sem `limiteHoras` mantêm todos os campos e
 escolhas manuais.
 
-- `grade-calculos.js`: interpreta os códigos SIGAA, identifica variantes de
-  turma, detecta conflitos, avalia métricas (dias/janelas) e gera combinações.
+- `grade-horarios.js`: interpreta os códigos SIGAA, faixas de datas
+  (`horariosPeriodos`), identidades estáveis de turma, conflitos e métricas
+  (dias, janelas e horário médio).
+- `grade-classificacao.js`: concentra as políticas de classificação (`Menos
+  dias`, `Menos janelas` e `Mais cedo`), as cotas de poda e a seleção viva de
+  `Variedade`.
+- `grade-calculos.js`: valida pedidos e executa a busca sob controle único de
+  prazo e orçamento, reexportando a API pública de horários e métricas.
 - `grade-arquivos.js`: valida backups (preservando campos e datas de planos
   antigos) e mantém até 50 passos de histórico.
 - `grade.js`: busca disciplinas, controla os planos, gerencia os cartões
   recolhíveis, o explorador paginado e desenha a semana e o PNG.
-- `grade-worker.js`: executa a busca fora da interface, limitada a 20 resultados
-  e 25 mil tentativas. Cancelar encerra o Worker.
+- `grade-worker.js`: executa a busca fora da interface, exibindo até 20 opções
+  com orçamento híbrido de até 3 milhões de nós e teto de 1 segundo (incluindo
+  preparo, análise de conflitos, busca e classificação). Cancelar encerra o
+  Worker e descarta respostas atrasadas.
 
 Os planos ficam na chave `trajetoria-unb:grade:v1` do localStorage. Cada plano
 tem semestre, disciplinas desejadas, prioridade de cada disciplina, snapshot

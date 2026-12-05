@@ -199,7 +199,6 @@
     let geracaoAtiva = 0;
     let emPrevia = false;
     let buscaRealizada = false;
-    let ultimoTruncado = false;
     let limiteBuscaAtual = 12;
     let buscaAberta = false;
     let interacaoNaBusca = false;
@@ -279,7 +278,6 @@
         geracaoAtiva = 0;
         emPrevia = false;
         buscaRealizada = false;
-        ultimoTruncado = false;
         $('combinacoesGrade').replaceChildren();
         $('estadoGeradorGrade').textContent = '';
     }
@@ -1930,7 +1928,6 @@
             escolhasGeracao = [];
             geracaoAtiva = 0;
             emPrevia = false;
-            ultimoTruncado = false;
             $('combinacoesGrade').replaceChildren();
             $('estadoGeradorGrade').textContent = '';
             if (atual()) renderizarSemana(atual());
@@ -1971,12 +1968,33 @@
             geracaoAtiva = 0;
             emPrevia = geracoes.length > 0 && !combinacaoIgualSalva(atual(), geracaoAtiva);
             buscaRealizada = true;
-            ultimoTruncado = !!data.resultado.truncado;
+            const { truncado, cortadoPorTempo, cortadoPorNos, confirmado, diagnostico } = data.resultado;
+            const ehVariedade = prefs.diversificar || prefs.ordenar === 'variedade';
+            let avisoLimite = '';
+            if (geracoes.length > 0) {
+                if (cortadoPorTempo) {
+                    avisoLimite = `Tempo limite atingido — mostrando ${ehVariedade ? 'opções variadas' : 'as melhores opções'} encontradas.`;
+                } else if (cortadoPorNos) {
+                    avisoLimite = `Limite da busca atingido — mostrando ${ehVariedade ? 'opções variadas' : 'as melhores opções'} encontradas.`;
+                } else if (truncado && confirmado) {
+                    avisoLimite = `Mostrando as ${geracoes.length} melhores opções.`;
+                } else if (truncado && ehVariedade) {
+                    avisoLimite = `Mostrando ${geracoes.length} opções variadas.`;
+                } else if (truncado) {
+                    avisoLimite = 'Mostrando até 20 opções.';
+                }
+            }
             const avisoSemCarga = semCargaCount
                 ? `(${semCargaCount} ${semCargaCount === 1 ? 'disciplina sem carga informada não entrou' : 'disciplinas sem carga informada não entraram'} na soma do limite.)`
                 : '';
-            $('estadoGeradorGrade').textContent =
-                `${geracoes.length} grade(s) encontrada(s).${ultimoTruncado ? ' Mostrando até 20 opções.' : ''} ${data.resultado.diagnostico || ''} ${avisoSemCarga}`.trim();
+            $('estadoGeradorGrade').textContent = [
+                `${geracoes.length} grade(s) encontrada(s).`,
+                avisoLimite,
+                diagnostico || '',
+                avisoSemCarga,
+            ]
+                .filter(Boolean)
+                .join(' ');
             renderizarExplorador();
             renderizarSemana(atual());
         };
@@ -2438,7 +2456,7 @@
     ]) {
         if (controle) {
             controle.addEventListener('change', () => {
-                if (buscaRealizada && !worker) gerar();
+                if (worker || buscaRealizada) gerar();
             });
         }
     }
@@ -2478,18 +2496,12 @@
             mensagem('');
             return;
         }
-        const tinhaBusca = buscaRealizada;
+        const tinhaBusca = Boolean(worker || buscaRealizada);
         alterar((plano) => {
             if (valor === null) delete plano.limiteHoras;
             else plano.limiteHoras = valor;
         });
-        if (
-            modo === 'gerador' &&
-            tinhaBusca &&
-            !worker &&
-            pedidosGerador().length &&
-            semestreCarregado === atual()?.semestre
-        ) {
+        if (modo === 'gerador' && tinhaBusca && pedidosGerador().length && semestreCarregado === atual()?.semestre) {
             gerar();
         }
     }

@@ -112,13 +112,17 @@ for (const arquivo of arquivos) {
 // Renomeia CSS/JS em dist/ com hash do conteúdo final (em ordem de dependência para o Web Worker).
 const mapaVersionados = new Map();
 if (arquivosVersionaveis.has('js/grade-calculos.js') && arquivosVersionaveis.has('js/grade-worker.js')) {
-  const novoCalculos = await versionarArquivo('js/grade-calculos.js', mapaVersionados);
-  arquivosVersionaveis.delete('js/grade-calculos.js');
-  await substituirReferencia(
-    path.join(destination, 'js/grade-worker.js'),
-    /grade-calculos\.js(?:\?v=[^'"\s)]+)?/g,
-    path.posix.basename(novoCalculos),
-  );
+  for (const moduloWorker of ['js/grade-horarios.js', 'js/grade-classificacao.js', 'js/grade-calculos.js']) {
+    if (!arquivosVersionaveis.has(moduloWorker)) continue;
+    const novoModulo = await versionarArquivo(moduloWorker, mapaVersionados);
+    arquivosVersionaveis.delete(moduloWorker);
+    const nomeBase = path.posix.basename(moduloWorker).replace('.', '\\.');
+    await substituirReferencia(
+      path.join(destination, 'js/grade-worker.js'),
+      new RegExp(`${nomeBase}(?:\\?v=[^'"\\s)]+)?`, 'g'),
+      path.posix.basename(novoModulo),
+    );
+  }
   const novoWorker = await versionarArquivo('js/grade-worker.js', mapaVersionados);
   arquivosVersionaveis.delete('js/grade-worker.js');
   if (arquivosVersionaveis.has('js/grade.js')) {

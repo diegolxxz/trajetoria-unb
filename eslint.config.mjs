@@ -26,7 +26,14 @@ export default [
     languageOptions: { globals: { module: 'readonly', GlossarioUnB: 'off' } },
   },
   { files: ['public/js/glossario.js'], languageOptions: { globals: { GlossarioUnB: 'readonly' } } },
-  { files: ['public/js/grade-calculos.js'], languageOptions: { globals: { module: 'readonly' } } },
+  { files: ['public/js/grade-horarios.js'], languageOptions: { globals: { module: 'readonly' } } },
+  { files: ['public/js/grade-classificacao.js'], languageOptions: { globals: { module: 'readonly' } } },
+  {
+    files: ['public/js/grade-calculos.js'],
+    languageOptions: {
+      globals: { module: 'readonly', require: 'readonly', GradeHorarios: 'readonly', GradeClassificacao: 'readonly' },
+    },
+  },
   {
     files: ['public/js/common.js'],
     languageOptions: { globals: { AppUnB: 'off' } },
