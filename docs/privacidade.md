@@ -21,7 +21,8 @@ sincronização automática entre dispositivos:
 | `calculadora-unb:modo-ira` | Índices exibidos na calculadora (`completo` para IRA e MP ou `ira` para Somente IRA). |
 | `calculadora-unb:perfil-intercambio:v1` | IRA, IPF e curso reutilizados nas simulações de intercâmbio, sincronizados entre abas do mesmo navegador. |
 | `calculadora-unb:filtros:<slug>` | Filtros salvos individualmente em cada página de edital de intercâmbio. |
-| `trajetoria-unb:grade:v1` | Planos de grade por semestre, disciplinas, turmas escolhidas, filtros e snapshots. |
+| `trajetoria-unb:grade:v1` | Planos de grade por semestre, disciplinas, turmas escolhidas, filtros, preferências do gerador e snapshots. |
+| `trajetoria-unb:grade:filtros-interface:v1` | Termo de busca, unidade priorizada e filtros rápidos de turmas abertos na interface da grade. |
 | `trajetoria-unb:turmas:semestre` | Último semestre escolhido na consulta de turmas. |
 | `calculadora-ira-tema` | Preferência de tema (`escuro` ou `claro`). |
 

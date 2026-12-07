@@ -3,6 +3,130 @@
     const $ = (id) => document.getElementById(id);
     const el = AppUnB.elemento;
     const chave = 'trajetoria-unb:grade:v1';
+    const chaveFiltrosInterface = 'trajetoria-unb:grade:filtros-interface:v1';
+    const objetoPlano = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+    const mapaNulo = () => Object.create(null);
+    function normalizarFiltrosInterface(bruto) {
+        if (!objetoPlano(bruto)) return {};
+        const resultado = {};
+        if (typeof bruto.busca === 'string' && bruto.busca) resultado.busca = bruto.busca;
+        if (typeof bruto.unidade === 'string' && bruto.unidade) resultado.unidade = bruto.unidade;
+        if (objetoPlano(bruto.turmas)) {
+            const turmas = mapaNulo();
+            for (const [planoId, porMateria] of Object.entries(bruto.turmas)) {
+                if (!objetoPlano(porMateria)) continue;
+                const materias = mapaNulo();
+                for (const [codigo, texto] of Object.entries(porMateria)) {
+                    if (typeof texto === 'string' && texto.trim()) materias[codigo] = texto;
+                }
+                if (Object.keys(materias).length) turmas[planoId] = materias;
+            }
+            if (Object.keys(turmas).length) resultado.turmas = turmas;
+        }
+        return resultado;
+    }
+    let filtrosMemoria = {};
+    let persistenciaFiltrosOk = true;
+    function lerFiltrosInterface() {
+        if (!persistenciaFiltrosOk) return normalizarFiltrosInterface(filtrosMemoria);
+        let texto;
+        try {
+            texto = localStorage.getItem(chaveFiltrosInterface);
+        } catch {
+            return normalizarFiltrosInterface(filtrosMemoria);
+        }
+        if (texto === null) return {};
+        try {
+            return normalizarFiltrosInterface(JSON.parse(texto));
+        } catch {
+            return {};
+        }
+    }
+    function atualizarFiltrosInterface(mutar) {
+        const atualizados = lerFiltrosInterface();
+        const mudou = mutar(atualizados) !== false;
+        filtrosMemoria = atualizados;
+        if (mudou) persistenciaFiltrosOk = AppUnB.salvar(chaveFiltrosInterface, atualizados);
+        return atualizados;
+    }
+    function obterFiltroTurma(planoId, codigo, filtros = lerFiltrosInterface()) {
+        return filtros.turmas?.[planoId]?.[codigo] || '';
+    }
+    function editarFiltroTurma(filtros, planoId, codigo, valor) {
+        const limpo = typeof valor === 'string' && valor.trim() ? valor : '';
+        const atualValor = filtros.turmas?.[planoId]?.[codigo] || '';
+        if (atualValor === limpo) return false;
+        if (limpo) {
+            filtros.turmas ||= mapaNulo();
+            filtros.turmas[planoId] ||= mapaNulo();
+            filtros.turmas[planoId][codigo] = limpo;
+            return true;
+        }
+        delete filtros.turmas[planoId][codigo];
+        if (!Object.keys(filtros.turmas[planoId]).length) delete filtros.turmas[planoId];
+        if (!Object.keys(filtros.turmas).length) delete filtros.turmas;
+        return true;
+    }
+    function definirFiltroTurma(planoId, codigo, valor) {
+        atualizarFiltrosInterface((filtros) => editarFiltroTurma(filtros, planoId, codigo, valor));
+    }
+    function paresEstado(dados) {
+        const pares = [];
+        const conjunto = new Set();
+        for (const p of dados?.planos || []) {
+            for (const d of p.disciplinas || []) {
+                const chavePar = `${p.id}\0${d.codigo}`;
+                if (!conjunto.has(chavePar)) {
+                    conjunto.add(chavePar);
+                    pares.push([p.id, d.codigo, chavePar]);
+                }
+            }
+        }
+        return { pares, conjunto };
+    }
+    function capturarFiltrosTurmas(dados, filtros = lerFiltrosInterface()) {
+        const salvas = [];
+        for (const [planoId, codigo] of paresEstado(dados).pares) {
+            const texto = obterFiltroTurma(planoId, codigo, filtros);
+            if (texto) salvas.push([planoId, codigo, texto]);
+        }
+        return salvas;
+    }
+    function podarFiltrosInicio(dados) {
+        const { conjunto } = paresEstado(dados);
+        atualizarFiltrosInterface((filtros) => {
+            if (!filtros.turmas) return false;
+            let mudou = false;
+            for (const [planoId, porMateria] of Object.entries(filtros.turmas)) {
+                for (const codigo of Object.keys(porMateria)) {
+                    if (!conjunto.has(`${planoId}\0${codigo}`)) {
+                        editarFiltroTurma(filtros, planoId, codigo, '');
+                        mudou = true;
+                    }
+                }
+            }
+            return mudou;
+        });
+    }
+    function sincronizarDeltaTurmas(estadoAnterior, estadoAtual, entradasRestaurar = []) {
+        const antes = paresEstado(estadoAnterior);
+        const depois = paresEstado(estadoAtual);
+        const removidos = antes.pares.filter(([, , chavePar]) => !depois.conjunto.has(chavePar));
+        const adicionados = depois.pares.filter(([, , chavePar]) => !antes.conjunto.has(chavePar));
+        if (!removidos.length && !adicionados.length) return;
+        const mapaRestaurar = new Map(entradasRestaurar.map(([p, c, t]) => [`${p}\0${c}`, t]));
+        atualizarFiltrosInterface((filtros) => {
+            let mudou = false;
+            for (const [planoId, codigo] of removidos) {
+                if (editarFiltroTurma(filtros, planoId, codigo, '')) mudou = true;
+            }
+            for (const [planoId, codigo, chavePar] of adicionados) {
+                if (editarFiltroTurma(filtros, planoId, codigo, mapaRestaurar.get(chavePar) || '')) mudou = true;
+            }
+            return mudou;
+        });
+    }
+    const ordemPadrao = 'menos-janelas';
     const dias = [2, 3, 4, 5, 6, 7];
     const nomesDias = { 2: 'Segunda', 3: 'Terça', 4: 'Quarta', 5: 'Quinta', 6: 'Sexta', 7: 'Sábado' };
     const cores = [
@@ -193,12 +317,11 @@
             : 'manual';
     const abertas = new Set();
     const selecaoLimpa = new Set();
-    const filtrosCard = new Map();
     let geracoes = [];
     let escolhasGeracao = [];
     let geracaoAtiva = 0;
     let emPrevia = false;
-    let buscaRealizada = false;
+    let geracaoSolicitada = false;
     let limiteBuscaAtual = 12;
     let buscaAberta = false;
     let interacaoNaBusca = false;
@@ -208,18 +331,22 @@
     const LIMITE_HORAS_MAX = 960;
     const LIMITE_HORAS_PASSO = 15;
 
+    const criarHistoricoLocal = (dados) =>
+        GradeArquivos.criarHistorico({ dados, filtrosTurmas: capturarFiltrosTurmas(dados) });
+    const estadoAtual = () => historico.atual.dados;
+
     try {
-        historico = GradeArquivos.criarHistorico(
-            GradeArquivos.validarBackup(AppUnB.ler(chave, { versao: 1, ativo: '', planos: [] })),
-        );
+        const backupInicial = GradeArquivos.validarBackup(AppUnB.ler(chave, { versao: 1, ativo: '', planos: [] }));
+        podarFiltrosInicio(backupInicial);
+        historico = criarHistoricoLocal(backupInicial);
     } catch {
-        historico = GradeArquivos.criarHistorico({ versao: 1, ativo: '', planos: [] });
+        historico = criarHistoricoLocal({ versao: 1, ativo: '', planos: [] });
         mensagem(
             'Não foi possível ler os planos salvos. O conteúdo anterior será mantido até você criar ou importar um plano.',
         );
     }
 
-    const atual = () => historico.atual.planos.find((p) => p.id === historico.atual.ativo);
+    const atual = () => estadoAtual().planos.find((p) => p.id === estadoAtual().ativo);
     const corDisciplina = (plano, codigo) => {
         const idx = plano?.disciplinas.findIndex((d) => d.codigo === codigo) ?? -1;
         return cores[(idx < 0 ? 0 : idx) % cores.length];
@@ -252,7 +379,7 @@
         });
         const base = `Grade · ${data.replace(',', '')}`;
         let nome = base;
-        for (let n = 2; historico.atual.planos.some((p) => p.nome === nome); n++) nome = `${base} (${n})`;
+        for (let n = 2; estadoAtual().planos.some((p) => p.nome === nome); n++) nome = `${base} (${n})`;
         return {
             id: crypto.randomUUID(),
             nome,
@@ -277,7 +404,7 @@
         escolhasGeracao = [];
         geracaoAtiva = 0;
         emPrevia = false;
-        buscaRealizada = false;
+        geracaoSolicitada = false;
         $('combinacoesGrade').replaceChildren();
         $('estadoGeradorGrade').textContent = '';
     }
@@ -288,20 +415,25 @@
     ) {
         const validado = GradeArquivos.validarBackup(proximo);
         mensagem('');
+        const dadosAnteriores = estadoAtual();
         const anterior = atual();
-        historico = GradeArquivos.registrar(historico, validado);
+        const filtrosAnteriores = capturarFiltrosTurmas(dadosAnteriores);
+        const conjuntoNovo = paresEstado(validado).conjunto;
+        const filtrosProximos = filtrosAnteriores.filter(([p, c]) => conjuntoNovo.has(`${p}\0${c}`));
+        historico.atual.filtrosTurmas = filtrosAnteriores;
+        historico = GradeArquivos.registrar(historico, { dados: validado, filtrosTurmas: filtrosProximos });
+        sincronizarDeltaTurmas(dadosAnteriores, estadoAtual());
         const plano = atual();
         if (anterior?.id !== plano?.id || anterior?.semestre !== plano?.semestre) {
             abertas.clear();
             selecaoLimpa.clear();
-            filtrosCard.clear();
             if ($('buscaGrade').value.trim().length < 2) buscaAberta = false;
         } else {
             const codigosValidos = new Set((plano?.disciplinas || []).map((d) => d.codigo));
             for (const c of [...abertas]) if (!codigosValidos.has(c)) abertas.delete(c);
             for (const c of [...selecaoLimpa]) if (!codigosValidos.has(c) || !preservarLimpa) selecaoLimpa.delete(c);
         }
-        AppUnB.salvar(chave, historico.atual);
+        AppUnB.salvar(chave, estadoAtual());
         if (!preservarGeracoes) {
             cancelar();
             limparGeracoes();
@@ -311,7 +443,7 @@
     }
 
     function alterar(fn, opcoes = {}) {
-        const proximo = copiar(historico.atual);
+        const proximo = copiar(estadoAtual());
         fn(proximo.planos.find((p) => p.id === proximo.ativo));
         registrar(proximo, opcoes);
     }
@@ -380,7 +512,7 @@
         const select = $('unidadeGrade');
         const wrap = $('unidadeBuscaWrapGrade');
         if (select) {
-            const anterior = select.value;
+            const anterior = lerFiltrosInterface().unidade || '';
             const fragmento = document.createDocumentFragment();
             const todas = el('option', '', 'Todas as unidades');
             todas.value = '';
@@ -537,8 +669,9 @@
     }
 
     function opcoesPlanos() {
+        const dados = estadoAtual();
         $('planoGrade').replaceChildren(
-            ...historico.atual.planos.map((p) => {
+            ...dados.planos.map((p) => {
                 const opcao = el('option', '', p.nome);
                 opcao.value = p.id;
                 return opcao;
@@ -546,11 +679,11 @@
         );
         const nova = el('option', '', '+ Criar nova grade');
         let valorNovo = '__nova_grade__';
-        while (historico.atual.planos.some((p) => p.id === valorNovo)) valorNovo += '_';
+        while (dados.planos.some((p) => p.id === valorNovo)) valorNovo += '_';
         nova.value = valorNovo;
         nova.dataset.acao = 'novo';
         $('planoGrade').append(nova);
-        $('planoGrade').value = historico.atual.ativo;
+        $('planoGrade').value = dados.ativo;
         const p = atual();
         if (!p) return;
         if (![...$('semestreGrade').options].some((o) => o.value === p.semestre)) {
@@ -562,6 +695,12 @@
         $('somenteVagasGrade').checked = p.filtros?.vagas || false;
         $('encaixeGrade').checked = p.filtros?.encaixe || false;
         $('ocultarExtrasGrade').checked = p.filtros?.extras || false;
+        const prefs = p.preferenciasGerador;
+        $('ordenarGrade').value = prefs?.ordenar ?? ordemPadrao;
+        for (const turno of document.querySelectorAll('input[name="turnoGrade"]'))
+            turno.checked = prefs?.turnos?.includes(turno.value) ?? true;
+        for (const dia of document.querySelectorAll('input[name="diaAceitoGrade"]'))
+            dia.checked = !prefs?.diasBloqueados?.includes(Number(dia.value));
         const campoLimite = $('limiteHorasGrade');
         if (campoLimite) {
             const textoLimite = p.limiteHoras != null ? String(p.limiteHoras) : '';
@@ -1029,6 +1168,7 @@
     }
 
     function corpoTurmas(pedido, salva, corpo) {
+        const planoId = atual().id;
         const todas = disciplinas.get(pedido.codigo)?.turmas || [];
         const turmasBase = visiveis(pedido.codigo);
         const idSalvaAtual = salva ? idTurmaAtual(pedido.codigo, salva.turma) : '';
@@ -1067,9 +1207,10 @@
         const vazioMsg = el('p', 'grade-muted grade-aviso-card', 'Nenhuma turma com estes filtros.');
         const idsPermitidos =
             pedido.permitidas == null ? null : new Set(resolverPermitidas(pedido.codigo, pedido.permitidas));
+        let filtro = obterFiltroTurma(planoId, pedido.codigo);
 
         function preencherLinhas() {
-            const termo = normalizar((filtrosCard.get(pedido.codigo) || '').trim());
+            const termo = normalizar(filtro.trim());
             const filtradas = termo
                 ? turmasBase.filter((t) =>
                       normalizar([t.numero, professores(t), ...(t.horarios || []), t.local || ''].join(' ')).includes(
@@ -1119,18 +1260,20 @@
             vazioMsg.hidden = filtradas.length > 0;
         }
 
-        const precisaFerramentas = turmasBase.length > 8 || modo === 'gerador';
+        const mostrarFiltro = turmasBase.length > 8 || filtro.trim().length > 0;
+        const precisaFerramentas = mostrarFiltro || modo === 'gerador';
         if (precisaFerramentas) {
             const ferramentas = el('div', 'grade-turmas-ferramentas');
-            if (turmasBase.length > 8) {
+            if (mostrarFiltro) {
                 const filtroInput = el('input', 'form-control grade-turmas-busca');
                 filtroInput.id = `filtroCardGrade-${pedido.codigo}`;
                 filtroInput.type = 'search';
                 filtroInput.placeholder = 'Filtrar professor ou horário…';
-                filtroInput.value = filtrosCard.get(pedido.codigo) || '';
+                filtroInput.value = filtro;
                 filtroInput.setAttribute('aria-label', `Filtrar turmas de ${pedido.codigo}`);
                 filtroInput.oninput = () => {
-                    filtrosCard.set(pedido.codigo, filtroInput.value);
+                    filtro = filtroInput.value;
+                    definirFiltroTurma(planoId, pedido.codigo, filtro);
                     preencherLinhas();
                 };
                 ferramentas.append(filtroInput);
@@ -1870,7 +2013,7 @@
         $('refazerGrade').disabled = !historico.futuro.length;
         $('excluirPlanoGrade').disabled = !p;
         if ($('renomearPlanoGrade')) $('renomearPlanoGrade').disabled = !p;
-        $('exportarGradeJson').disabled = !historico.atual.planos.length;
+        $('exportarGradeJson').disabled = !estadoAtual().planos.length;
         $('planoGrade').disabled = !p && !catalogo.length;
         $('modoManualGrade').disabled = !p;
         $('modoGeradorGrade').disabled = !p;
@@ -1909,7 +2052,7 @@
         const diasDesmarcados = [...document.querySelectorAll('input[name="diaAceitoGrade"]')]
             .filter((i) => !marcado(i))
             .map((i) => Number(i.value));
-        const ordenar = $('ordenarGrade')?.value || 'variedade';
+        const ordenar = $('ordenarGrade')?.value || ordemPadrao;
         return {
             turnos: turnosMarcados.length < 3 ? turnosMarcados : undefined,
             diasBloqueados: diasDesmarcados.length ? diasDesmarcados : undefined,
@@ -1967,7 +2110,7 @@
             escolhasGeracao = geracoes.map((comb) => new Map(comb.map((s) => [s.codigo, s.turmas[0]])));
             geracaoAtiva = 0;
             emPrevia = geracoes.length > 0 && !combinacaoIgualSalva(atual(), geracaoAtiva);
-            buscaRealizada = true;
+            geracaoSolicitada = true;
             const { truncado, cortadoPorTempo, cortadoPorNos, confirmado, diagnostico } = data.resultado;
             const ehVariedade = prefs.diversificar || prefs.ordenar === 'variedade';
             let avisoLimite = '';
@@ -2009,6 +2152,7 @@
 
     function gerar() {
         cancelar();
+        geracaoSolicitada = true;
         const tokenGeracao = ++geracaoExecucao;
         const maxHoras = atual()?.limiteHoras ?? null;
         if (maxHoras != null && componentesEstado !== 'ok') {
@@ -2401,11 +2545,35 @@
             buscar();
         }
     });
+    const buscaInicial = lerFiltrosInterface().busca;
+    if (buscaInicial) $('buscaGrade').value = buscaInicial;
     $('buscaGrade').addEventListener('input', () => {
-        if ($('buscaGrade').value.trim().length >= 2) buscaAberta = true;
+        const valor = $('buscaGrade').value;
+        atualizarFiltrosInterface((filtros) => {
+            if (valor) {
+                if (filtros.busca === valor) return false;
+                filtros.busca = valor;
+                return true;
+            }
+            if (!Object.hasOwn(filtros, 'busca')) return false;
+            delete filtros.busca;
+            return true;
+        });
+        if (valor.trim().length >= 2) buscaAberta = true;
         buscar();
     });
     $('unidadeGrade')?.addEventListener('change', () => {
+        const valor = $('unidadeGrade').value;
+        atualizarFiltrosInterface((filtros) => {
+            if (valor) {
+                if (filtros.unidade === valor) return false;
+                filtros.unidade = valor;
+                return true;
+            }
+            if (!Object.hasOwn(filtros, 'unidade')) return false;
+            delete filtros.unidade;
+            return true;
+        });
         buscaAberta = buscaAberta && $('buscaGrade').value.trim().length >= 2;
         buscar();
     });
@@ -2456,12 +2624,19 @@
     ]) {
         if (controle) {
             controle.addEventListener('change', () => {
-                if (worker || buscaRealizada) gerar();
+                if (!atual()) return;
+                const regenerar = geracaoSolicitada || !$('cancelarGrade').hidden;
+                const { turnos, diasBloqueados, ordenar } = preferenciasGerador();
+                alterar((p) => {
+                    p.preferenciasGerador = { turnos, diasBloqueados, ordenar };
+                });
+                if (regenerar && pedidosGerador().length && semestreCarregado === atual()?.semestre) gerar();
             });
         }
     }
     $('cancelarGrade').onclick = () => {
         cancelar();
+        geracaoSolicitada = false;
         $('estadoGeradorGrade').textContent = 'Busca cancelada.';
     };
 
@@ -2496,7 +2671,7 @@
             mensagem('');
             return;
         }
-        const tinhaBusca = Boolean(worker || buscaRealizada);
+        const tinhaBusca = Boolean(worker || geracaoSolicitada);
         alterar((plano) => {
             if (valor === null) delete plano.limiteHoras;
             else plano.limiteHoras = valor;
@@ -2520,18 +2695,19 @@
     });
 
     function criarPlano() {
-        if (historico.atual.planos.length >= 20) {
+        const dados = estadoAtual();
+        if (dados.planos.length >= 20) {
             mensagem('Você pode guardar até 20 planos. Exporte um backup e exclua um plano para criar outro.');
             renderizar();
             return;
         }
         const plano = novoPlano(atual()?.semestre || catalogo[0]?.semestre);
         if (!plano.semestre) return;
-        registrar({ ...historico.atual, ativo: plano.id, planos: [...historico.atual.planos, plano] });
+        registrar({ ...dados, ativo: plano.id, planos: [...dados.planos, plano] });
     }
 
     $('excluirPlanoGrade').onclick = () => {
-        const planos = historico.atual.planos.filter((p) => p.id !== atual().id);
+        const planos = estadoAtual().planos.filter((p) => p.id !== atual().id);
         if (!planos.length) planos.push(novoPlano(atual().semestre));
         registrar({ versao: 1, ativo: planos[0].id, planos });
         if (semestreCarregado !== atual().semestre) carregarOferta(atual().semestre);
@@ -2544,30 +2720,32 @@
             criarPlano();
             return;
         }
-        if (!historico.atual.planos.some((p) => p.id === $('planoGrade').value)) {
+        const dados = estadoAtual();
+        if (!dados.planos.some((p) => p.id === $('planoGrade').value)) {
             renderizar();
             return;
         }
-        registrar({ ...historico.atual, ativo: $('planoGrade').value });
+        registrar({ ...dados, ativo: $('planoGrade').value });
         if (semestreCarregado !== atual().semestre) carregarOferta(atual().semestre);
     };
 
     $('semestreGrade').onchange = () => {
         const semestre = $('semestreGrade').value;
-        const existente = historico.atual.planos.find((p) => p.semestre === semestre);
+        const dados = estadoAtual();
+        const existente = dados.planos.find((p) => p.semestre === semestre);
         if (!existente && !catalogo.some((item) => item.semestre === semestre)) {
             renderizar();
             return;
         }
-        if (existente) registrar({ ...historico.atual, ativo: existente.id });
+        if (existente) registrar({ ...dados, ativo: existente.id });
         else {
-            if (historico.atual.planos.length >= 20) {
+            if (dados.planos.length >= 20) {
                 mensagem('Limite de 20 planos. Exclua um plano para usar outro semestre.');
                 renderizar();
                 return;
             }
             const p = novoPlano(semestre);
-            registrar({ ...historico.atual, ativo: p.id, planos: [...historico.atual.planos, p] });
+            registrar({ ...dados, ativo: p.id, planos: [...dados.planos, p] });
         }
         carregarOferta(semestre);
     };
@@ -2578,8 +2756,11 @@
         cancelar();
         limparGeracoes();
         selecaoLimpa.clear();
+        const dadosAnteriores = estadoAtual();
+        historico.atual.filtrosTurmas = capturarFiltrosTurmas(dadosAnteriores);
         historico = GradeArquivos[metodo](historico);
-        AppUnB.salvar(chave, historico.atual);
+        sincronizarDeltaTurmas(dadosAnteriores, estadoAtual(), historico.atual.filtrosTurmas);
+        AppUnB.salvar(chave, estadoAtual());
         renderizar();
         buscar();
         if (atual() && semestreCarregado !== atual().semestre) carregarOferta(atual().semestre);
@@ -2620,7 +2801,7 @@
     });
 
     $('exportarGradeJson').onclick = () =>
-        baixar(JSON.stringify(historico.atual, null, 2), 'application/json', 'trajetoria-planos.json');
+        baixar(JSON.stringify(estadoAtual(), null, 2), 'application/json', 'trajetoria-planos.json');
     $('importarGradeJson').onclick = () => $('arquivoGrade').click();
     $('arquivoGrade').onchange = async () => {
         const arquivo = $('arquivoGrade').files[0];
@@ -2658,7 +2839,7 @@
             $('semestreGrade').disabled = !catalogo.length;
             if (!atual() && catalogo.length) {
                 const p = novoPlano(catalogo[0].semestre);
-                historico = GradeArquivos.criarHistorico({ versao: 1, ativo: p.id, planos: [p] });
+                historico = criarHistoricoLocal({ versao: 1, ativo: p.id, planos: [p] });
             }
             if (atual()) await carregarOferta(atual().semestre);
             else $('ofertaGrade').textContent = 'Nenhuma oferta publicada ainda.';

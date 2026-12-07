@@ -107,6 +107,21 @@ const GradeArquivos = (() => {
                 plano.filtros[campo] = p.filtros[campo];
             }
         }
+        if (p.preferenciasGerador !== undefined) {
+            const prefs = p.preferenciasGerador;
+            if (!objeto(prefs) || !['menos-janelas', 'variedade', 'menos-dias', 'mais-cedo'].includes(prefs.ordenar))
+                falhar();
+            plano.preferenciasGerador = { ordenar: prefs.ordenar };
+            for (const [campo, aceitos] of [
+                ['turnos', ['M', 'T', 'N']],
+                ['diasBloqueados', [2, 3, 4, 5, 6, 7]],
+            ]) {
+                if (prefs[campo] === undefined) continue;
+                const valores = lista(prefs[campo], aceitos.length);
+                if (new Set(valores).size !== valores.length || valores.some((v) => !aceitos.includes(v))) falhar();
+                plano.preferenciasGerador[campo] = [...valores];
+            }
+        }
         if (p.limiteHoras !== undefined) {
             if (p.limiteHoras === null) plano.limiteHoras = null;
             else {

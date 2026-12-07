@@ -28,8 +28,9 @@ o botão `Obrigatória`/`Extra`, o botão para abrir a lista de turmas e `×` pa
 remover. Ao expandir, todas as turmas aparecem marcadas quando não há restrição;
 marcar ou desmarcar salva direto no plano (com suporte a Desfazer/Refazer), sem
 modo de rascunho travado. O gerador oferece filtros rápidos de turnos (`Manhã`,
-`Tarde`, `Noite`), dias da semana e critério de ordenação (`Variedade`, `Menos dias`,
-`Menos janelas`, `Mais cedo`). As sugestões respeitam os filtros escolhidos e
+`Tarde`, `Noite`), dias da semana e critério de ordenação (`Menos janelas` por
+padrão, `Variedade`, `Menos dias`, `Mais cedo`), salvos por plano. As sugestões
+respeitam os filtros escolhidos e
 priorizam o maior número de obrigatórias, seguido das extras; quando nem todas as
 disciplinas marcadas couberem, gera automaticamente as melhores grades parciais e
 exibe em cada opção o aviso `Grade parcial` com os nomes das matérias que ficaram de
@@ -48,9 +49,11 @@ oferta só aparece após nova coleta e publicação do site.
 O formato de backup continua na versão 1 e aceita campos opcionais nas matérias:
 `ativa` (ausente equivale a true) e `permitidas` (ausente ou null equivale a todas;
 uma lista não vazia guarda as identidades estáveis das turmas aceitas). Os filtros
-podem ser guardados no plano em `filtros`, e o teto opcional de carga horária fica
-em `limiteHoras` (múltiplo de `15` entre `330` e `960` horas; ausente ou `null`
-significa sem limite). Backups antigos sem `limiteHoras` mantêm todos os campos e
+podem ser guardados no plano em `filtros`, as preferências do gerador ficam em
+`preferenciasGerador` (`ordenar` obrigatório, com `turnos` e `diasBloqueados`
+opcionais), e o teto opcional de carga horária fica em `limiteHoras` (múltiplo de
+`15` entre `330` e `960` horas; ausente ou `null` significa sem limite). Backups
+antigos sem `preferenciasGerador` ou `limiteHoras` mantêm todos os campos e
 escolhas manuais.
 
 - `grade-horarios.js`: interpreta os códigos SIGAA, faixas de datas
@@ -70,7 +73,9 @@ escolhas manuais.
   preparo, análise de conflitos, busca e classificação). Cancelar encerra o
   Worker e descarta respostas atrasadas.
 
-Os planos ficam na chave `trajetoria-unb:grade:v1` do localStorage. Cada plano
+Os planos ficam na chave `trajetoria-unb:grade:v1` do localStorage, enquanto
+busca, unidade priorizada e filtros rápidos das turmas ficam em
+`trajetoria-unb:grade:filtros-interface:v1`. Cada plano
 tem semestre, disciplinas desejadas, prioridade de cada disciplina, snapshot
 das turmas escolhidas e datas opcionais das aulas. Uma atualização de vagas
 não muda a identidade da turma. Mudanças de professor, local ou horário podem

@@ -31,6 +31,7 @@ async function interfaceGrade(
     modo = 'gerador',
     componentes = {},
     unidades = {},
+    storage = new Map(),
 ) {
     const requisicoes = [];
     const { document, HTMLElement, Event } = parseHTML(
@@ -47,7 +48,6 @@ async function interfaceGrade(
         });
     }
     HTMLElement.prototype.focus = function () {};
-    const storage = new Map();
     if (backup) storage.set('trajetoria-unb:grade:v1', JSON.stringify(backup));
     const context = vm.createContext({
         document,
@@ -109,6 +109,316 @@ function criarPlano(document) {
     select.value = [...select.options].find((o) => o.dataset.acao === 'novo')?.value;
     select.onchange();
 }
+
+test('restaura a prioridade e os filtros do gerador após recarregar o plano', async () => {
+    const oferta = [
+        {
+            ...disciplina,
+            turmas: Array.from({ length: 9 }, (_, i) => ({
+                ...disciplina.turmas[0],
+                numero: String(i + 1),
+                professores: [i === 0 ? 'ANA' : 'CARLOS'],
+            })),
+        },
+    ];
+    let dadosWorker;
+    class Worker {
+        postMessage(dados) {
+            dadosWorker = dados;
+        }
+        terminate() {}
+    }
+    const abrir = (storage) =>
+        interfaceGrade(undefined, Worker, oferta, undefined, 'gerador', {}, { 1: 'Matemática' }, storage);
+    const primeira = await abrir();
+    const { document, storage } = primeira;
+    const campo = (id) => document.getElementById(id);
+    const mudar = (input, prop, valor) => {
+        input[prop] = valor;
+        input.dispatchEvent(new document.defaultView.Event('change'));
+    };
+    const manha = 'input[name="turnoGrade"][value="M"]';
+    const sabado = 'input[name="diaAceitoGrade"][value="7"]';
+    assert.equal(campo('ordenarGrade').value, 'menos-janelas');
+    mudar(campo('ordenarGrade'), 'value', 'variedade');
+    mudar(document.querySelector(manha), 'checked', false);
+    mudar(document.querySelector(sabado), 'checked', false);
+    mudar(campo('unidadeGrade'), 'value', '1');
+    primeira.buscar().onclick();
+    campo('somenteVagasGrade').checked = true;
+    campo('somenteVagasGrade').onchange();
+    document.querySelector('.grade-seta').onclick();
+    const filtro = document.querySelector('.grade-turmas-busca');
+    filtro.value = 'ANA';
+    filtro.oninput();
+
+    const recarregada = (await abrir(storage)).document;
+    assert.equal(recarregada.getElementById('ordenarGrade').value, 'variedade');
+    assert.equal(recarregada.querySelector(manha).checked, false);
+    assert.equal(recarregada.querySelector(sabado).checked, false);
+    assert.equal(recarregada.getElementById('somenteVagasGrade').checked, true);
+    assert.equal(recarregada.getElementById('unidadeGrade').value, '1');
+    assert.equal(recarregada.getElementById('buscaGrade').value, 'MAT0026');
+    recarregada.querySelector('.grade-seta').onclick();
+    assert.equal(recarregada.querySelector('.grade-turmas-busca').value, 'ANA');
+    assert.equal(recarregada.querySelectorAll('.grade-turmas-tabela tbody tr').length, 1);
+    recarregada.getElementById('gerarGrade').onclick();
+    assert.equal(dadosWorker.ordenar, 'variedade');
+    assert.deepEqual(Array.from(dadosWorker.turnos), ['T', 'N']);
+    assert.deepEqual(Array.from(dadosWorker.diasBloqueados), [7]);
+    criarPlano(recarregada);
+    assert.equal(recarregada.getElementById('ordenarGrade').value, 'menos-janelas');
+    assert.equal(recarregada.querySelector(manha).checked, true);
+    assert.equal(recarregada.querySelector(sabado).checked, true);
+});
+
+test('mantém o filtro de turmas visível quando as turmas caem para 8 ou menos e limpa entradas órfãs', async () => {
+    const oferta = [
+        {
+            ...disciplina,
+            turmas: Array.from({ length: 9 }, (_, i) => ({
+                ...disciplina.turmas[0],
+                numero: String(i + 1),
+                professores: [i === 0 ? 'ANA' : 'CARLOS'],
+                vagas: 30,
+                matriculados: i === 0 ? 30 : 10,
+            })),
+        },
+    ];
+    const storage = new Map([['trajetoria-unb:grade:filtros-interface:v1', '"valor-invalido"']]);
+    const { document, buscar } = await interfaceGrade(
+        undefined,
+        undefined,
+        oferta,
+        undefined,
+        'manual',
+        {},
+        {},
+        storage,
+    );
+    const criar = document.createElement.bind(document);
+    document.createElement = (tag) => {
+        const node = criar(tag);
+        if (tag === 'dialog') {
+            node.showModal = () => node.setAttribute('open', '');
+            node.close = () => {
+                node.removeAttribute('open');
+                node.dispatchEvent(new document.defaultView.Event('close'));
+            };
+        }
+        return node;
+    };
+    buscar().onclick();
+
+    const filtro = document.querySelector('.grade-turmas-busca');
+    filtro.value = 'ANA';
+    filtro.oninput();
+    assert.equal(document.querySelectorAll('.grade-turmas-tabela tbody tr').length, 1);
+
+    // Ativar Somente com vagas reduz turmasBase para 8 (todas de CARLOS), mas o input continua visível para limpar
+    const vagas = document.getElementById('somenteVagasGrade');
+    vagas.checked = true;
+    vagas.onchange();
+    const filtroAposVagas = document.querySelector('.grade-turmas-busca');
+    assert.ok(filtroAposVagas);
+    assert.equal(filtroAposVagas.value, 'ANA');
+    assert.equal(document.querySelectorAll('.grade-turmas-tabela tbody tr').length, 0);
+
+    filtroAposVagas.value = '';
+    filtroAposVagas.oninput();
+    assert.equal(document.querySelectorAll('.grade-turmas-tabela tbody tr').length, 8);
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:filtros-interface:v1')).turmas, undefined);
+
+    // Remover disciplina limpa no storage, Desfazer recupera o filtro, Refazer limpa de novo e readicionar inicia vazio
+    vagas.checked = false;
+    vagas.onchange();
+    const filtroNovo = document.querySelector('.grade-turmas-busca');
+    filtroNovo.value = 'ANA';
+    filtroNovo.oninput();
+    assert.ok(JSON.parse(storage.get('trajetoria-unb:grade:filtros-interface:v1')).turmas);
+
+    document.getElementById('removerGrade-MAT0026').onclick();
+    document.querySelector('dialog.grade-confirmacao .grade-principal').onclick();
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:filtros-interface:v1')).turmas, undefined);
+
+    document.getElementById('desfazerGrade').onclick();
+    document.querySelector('.grade-seta').onclick();
+    assert.equal(document.querySelector('.grade-turmas-busca').value, 'ANA');
+    assert.equal(document.querySelectorAll('.grade-turmas-tabela tbody tr').length, 1);
+
+    document.getElementById('refazerGrade').onclick();
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:filtros-interface:v1')).turmas, undefined);
+
+    buscar().onclick();
+    assert.equal(document.querySelector('.grade-turmas-busca').value, '');
+    assert.equal(document.querySelectorAll('.grade-turmas-tabela tbody tr').length, 9);
+
+    // Excluir plano remove entradas de turmas e Desfazer restaura o filtro do plano
+    const filtroPlano = document.querySelector('.grade-turmas-busca');
+    filtroPlano.value = 'CARLOS';
+    filtroPlano.oninput();
+    assert.ok(JSON.parse(storage.get('trajetoria-unb:grade:filtros-interface:v1')).turmas);
+    document.getElementById('excluirPlanoGrade').onclick();
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:filtros-interface:v1')).turmas, undefined);
+    document.getElementById('desfazerGrade').onclick();
+    document.querySelector('.grade-seta').onclick();
+    assert.equal(document.querySelector('.grade-turmas-busca').value, 'CARLOS');
+    assert.equal(document.querySelectorAll('.grade-turmas-tabela tbody tr').length, 8);
+});
+
+test('plano com id __proto__ preserva o filtro de turmas após recarregar', async () => {
+    const oferta = [
+        {
+            ...disciplina,
+            turmas: Array.from({ length: 9 }, (_, i) => ({
+                ...disciplina.turmas[0],
+                numero: String(i + 1),
+                professores: [i === 0 ? 'ANA' : 'CARLOS'],
+            })),
+        },
+    ];
+    const backup = {
+        versao: 1,
+        ativo: '__proto__',
+        planos: [
+            {
+                id: '__proto__',
+                nome: 'Plano especial',
+                semestre: '2026.2',
+                disciplinas: [{ codigo: 'MAT0026', obrigatoria: true }],
+                selecionadas: [],
+                inicio: '',
+                fim: '',
+            },
+        ],
+    };
+    const storage = new Map();
+    const primeira = await interfaceGrade(backup, undefined, oferta, undefined, 'gerador', {}, {}, storage);
+    primeira.document.querySelector('.grade-seta').onclick();
+    const filtro = primeira.document.querySelector('.grade-turmas-busca');
+    filtro.value = 'ANA';
+    filtro.oninput();
+
+    const recarregada = (await interfaceGrade(undefined, undefined, oferta, undefined, 'gerador', {}, {}, storage))
+        .document;
+    recarregada.querySelector('.grade-seta').onclick();
+    assert.equal(recarregada.querySelector('.grade-turmas-busca').value, 'ANA');
+    assert.equal(recarregada.querySelectorAll('.grade-turmas-tabela tbody tr').length, 1);
+});
+
+test('duas abas abertas salvam filtros da interface por campo sem sobrescrever a outra aba', async () => {
+    const oferta = [
+        {
+            ...disciplina,
+            turmas: Array.from({ length: 9 }, (_, i) => ({
+                ...disciplina.turmas[0],
+                numero: String(i + 1),
+                professores: [i === 0 ? 'ANA' : 'CARLOS'],
+            })),
+        },
+    ];
+    const storage = new Map();
+    const abrir = () =>
+        interfaceGrade(undefined, undefined, oferta, undefined, 'gerador', {}, { 1: 'Matemática' }, storage);
+
+    const aba1 = await abrir();
+    const aba2 = await abrir();
+
+    const unidade1 = aba1.document.getElementById('unidadeGrade');
+    unidade1.value = '1';
+    unidade1.dispatchEvent(new aba1.document.defaultView.Event('change'));
+
+    const busca2 = aba2.document.getElementById('buscaGrade');
+    busca2.value = 'MAT0026';
+    busca2.dispatchEvent(new aba2.document.defaultView.Event('input'));
+
+    aba1.buscar('MAT0026').onclick();
+    aba1.document.querySelector('.grade-seta').onclick();
+    const filtro1 = aba1.document.querySelector('.grade-turmas-busca');
+    filtro1.value = 'ANA';
+    filtro1.oninput();
+
+    busca2.value = 'CALCULO';
+    busca2.dispatchEvent(new aba2.document.defaultView.Event('input'));
+
+    const recarregada = (await abrir()).document;
+    assert.equal(recarregada.getElementById('unidadeGrade').value, '1');
+    assert.equal(recarregada.getElementById('buscaGrade').value, 'CALCULO');
+    recarregada.querySelector('.grade-seta').onclick();
+    assert.equal(recarregada.querySelector('.grade-turmas-busca').value, 'ANA');
+});
+
+test('desmarcar todos os turnos ou dias e remarcar um volta a regenerar mesmo na primeira busca em andamento', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            this.terminated = false;
+            trabalhos.push(this);
+        }
+        postMessage(dados) {
+            this.dados = dados;
+        }
+        terminate() {
+            this.terminated = true;
+        }
+    }
+    const { document, buscar } = await interfaceGrade(undefined, Worker, [disciplina], undefined, 'gerador');
+    buscar().onclick();
+
+    // Primeira busca ainda rodando (nenhum resultado recebido ainda)
+    document.getElementById('gerarGrade').onclick();
+    assert.equal(trabalhos.length, 1);
+    const turnos = [...document.querySelectorAll('input[name="turnoGrade"]')];
+    for (const input of turnos) input.checked = false;
+    turnos[0].dispatchEvent(new document.defaultView.Event('change'));
+    assert.equal(trabalhos[0].terminated, true);
+    assert.equal(trabalhos.length, 1);
+    assert.match(document.getElementById('mensagemGrade').textContent, /pelo menos um turno/i);
+
+    turnos[0].checked = true;
+    turnos[0].dispatchEvent(new document.defaultView.Event('change'));
+    assert.equal(trabalhos.length, 2);
+    assert.deepEqual(Array.from(trabalhos.at(-1).dados.turnos), ['M']);
+
+    // Ainda sem resposta do Worker, zerar todos os dias e remarcar um também retoma a busca
+    const diasInputs = [...document.querySelectorAll('input[name="diaAceitoGrade"]')];
+    for (const input of diasInputs) input.checked = false;
+    diasInputs[0].dispatchEvent(new document.defaultView.Event('change'));
+    assert.equal(trabalhos[1].terminated, true);
+    assert.equal(trabalhos.length, 2);
+    assert.match(document.getElementById('mensagemGrade').textContent, /pelo menos um dia/i);
+
+    diasInputs[0].checked = true;
+    diasInputs[0].dispatchEvent(new document.defaultView.Event('change'));
+    assert.equal(trabalhos.length, 3);
+    assert.deepEqual(Array.from(trabalhos.at(-1).dados.diasBloqueados), [3, 4, 5, 6, 7]);
+
+    // Cancelar explicitamente limpa o pedido de geração e não retoma ao alterar turnos depois
+    document.getElementById('cancelarGrade').onclick();
+    turnos[1].checked = true;
+    turnos[1].dispatchEvent(new document.defaultView.Event('change'));
+    assert.equal(trabalhos.length, 3);
+
+    // Após um resultado concluído, zerar turnos e remarcar também retoma automaticamente
+    document.getElementById('gerarGrade').onclick();
+    trabalhos.at(-1).onmessage({
+        data: {
+            resultado: {
+                grupos: [[{ codigo: disciplina.codigo, turmas: [disciplina.turmas[0]] }]],
+                truncado: false,
+                diagnostico: '',
+            },
+        },
+    });
+    for (const input of turnos) input.checked = false;
+    turnos[0].dispatchEvent(new document.defaultView.Event('change'));
+    assert.match(document.getElementById('mensagemGrade').textContent, /pelo menos um turno/i);
+    const antesRetomada = trabalhos.length;
+    turnos[0].checked = true;
+    turnos[0].dispatchEvent(new document.defaultView.Event('change'));
+    assert.equal(trabalhos.length, antesRetomada + 1);
+    assert.deepEqual(Array.from(trabalhos.at(-1).dados.turnos), ['M']);
+});
 
 test('a busca reflete o plano atual ao criar, desfazer e refazer um plano', async () => {
     const { document, buscar, storage } = await interfaceGrade();

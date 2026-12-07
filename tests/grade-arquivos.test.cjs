@@ -275,3 +275,59 @@ test('backup aceita limiteHoras opcional valido e rejeita valores fora do interv
         assert.throws(() => api.validarBackup(origem), Error, String(invalido));
     }
 });
+
+test('backup valida preferenciasGerador, devolve cópia independente e rejeita valores inválidos', () => {
+    const semPrefs = api.validarBackup(backup());
+    assert.equal(Object.hasOwn(semPrefs.planos[0], 'preferenciasGerador'), false);
+
+    const validas = [
+        { ordenar: 'menos-janelas' },
+        { ordenar: 'variedade', turnos: ['T', 'N'], diasBloqueados: [7] },
+        { ordenar: 'menos-dias', turnos: [] },
+        { ordenar: 'mais-cedo', turnos: ['M', 'T', 'N'], diasBloqueados: [2, 3, 4, 5, 6, 7] },
+    ];
+    for (const prefs of validas) {
+        const origem = backup();
+        origem.planos[0].preferenciasGerador = { ...prefs, extra: 'ignorar' };
+        const copia = api.validarBackup(origem);
+        assert.deepEqual(copia.planos[0].preferenciasGerador, prefs);
+        assert.deepEqual(api.validarBackup(JSON.parse(JSON.stringify(copia))), copia);
+    }
+
+    const origemCopia = backup();
+    origemCopia.planos[0].preferenciasGerador = {
+        ordenar: 'variedade',
+        turnos: ['M', 'T'],
+        diasBloqueados: [6, 7],
+    };
+    const copia = api.validarBackup(origemCopia);
+    copia.planos[0].preferenciasGerador.turnos.push('N');
+    copia.planos[0].preferenciasGerador.diasBloqueados.push(2);
+    assert.deepEqual(origemCopia.planos[0].preferenciasGerador.turnos, ['M', 'T']);
+    assert.deepEqual(origemCopia.planos[0].preferenciasGerador.diasBloqueados, [6, 7]);
+
+    const invalidas = [
+        null,
+        [],
+        'menos-janelas',
+        true,
+        {},
+        { ordenar: 'invalida' },
+        { ordenar: 'variedade', turnos: null },
+        { ordenar: 'variedade', turnos: 'M' },
+        { ordenar: 'variedade', turnos: ['M', 'M'] },
+        { ordenar: 'variedade', turnos: ['X'] },
+        { ordenar: 'variedade', turnos: ['M', 'T', 'N', 'M'] },
+        { ordenar: 'variedade', diasBloqueados: null },
+        { ordenar: 'variedade', diasBloqueados: ['7'] },
+        { ordenar: 'variedade', diasBloqueados: [1] },
+        { ordenar: 'variedade', diasBloqueados: [8] },
+        { ordenar: 'variedade', diasBloqueados: [7, 7] },
+        { ordenar: 'variedade', diasBloqueados: [2, 3, 4, 5, 6, 7, 2] },
+    ];
+    for (const prefs of invalidas) {
+        const origem = backup();
+        origem.planos[0].preferenciasGerador = prefs;
+        assert.throws(() => api.validarBackup(origem), Error, JSON.stringify(prefs));
+    }
+});
