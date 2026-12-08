@@ -370,14 +370,14 @@
         if (menuPlanoAberto()) $('ferramentasPlanoGrade').hidePopover();
     }
 
-    function novoPlano(semestre) {
+    function novoPlano(semestre, nomeBase) {
         const data = new Date().toLocaleString('pt-BR', {
             day: '2-digit',
             month: '2-digit',
             hour: '2-digit',
             minute: '2-digit',
         });
-        const base = `Grade · ${data.replace(',', '')}`;
+        const base = nomeBase ?? `Grade · ${data.replace(',', '')}`;
         let nome = base;
         for (let n = 2; estadoAtual().planos.some((p) => p.nome === nome); n++) nome = `${base} (${n})`;
         return {
@@ -470,7 +470,7 @@
         }
         const idsDisponiveis = [...prefixosPorUnidade.keys()].filter((id) => unidades[id]);
         const siglasPorId = new Map();
-        catalogoUnidades = idsDisponiveis
+        const unidadesOferta = idsDisponiveis
             .map((id) => {
                 const nomeOriginal = unidades[id];
                 const rotulo = limparNomeUnidade(nomeOriginal) || nomeOriginal;
@@ -508,7 +508,49 @@
                 };
             })
             .sort((a, b) => a.rotulo.localeCompare(b.rotulo, 'pt-BR'));
+        return { unidadesOferta, siglasPorId };
+    }
 
+    function prepararOferta(dados) {
+        const lista = dados?.disciplinas;
+        if (!Array.isArray(lista) || !lista.every((d) => d && typeof d.codigo === 'string' && Array.isArray(d.turmas)))
+            throw new Error('A oferta de turmas recebida é inválida.');
+        const { unidadesOferta, siglasPorId } = construirCatalogoUnidades(lista);
+        const materias = new Map(
+            lista.map((d) => {
+                const unidadesIds = [...new Set(d.turmas.flatMap((t) => t.unidades || []))];
+                const nomesUnidades = unidadesIds.map((id) => limparNomeUnidade(unidades[id])).filter(Boolean);
+                const siglasUnidades = unidadesIds.flatMap((id) => siglasPorId.get(id) || []);
+                const codigoNorm = normalizar(d.codigo);
+                const nomeNorm = normalizar(d.nome);
+                const alternativosNorm = (d.nomesAlternativos || []).map(normalizar);
+                const profsNorm = normalizar(d.turmas.map(professores).join(' '));
+                const unidadesNorm = normalizar([...nomesUnidades, ...siglasUnidades].join(' '));
+                return [
+                    d.codigo,
+                    {
+                        ...d,
+                        codigoNorm,
+                        nomeNorm,
+                        palavrasNome: palavrasTexto(d.nome),
+                        alternativosNorm,
+                        profsNorm,
+                        unidadesIds,
+                        unidadeRotulo: nomesUnidades[0] || '',
+                        unidadesNorm,
+                        busca: [codigoNorm, nomeNorm, ...alternativosNorm, profsNorm, unidadesNorm]
+                            .filter(Boolean)
+                            .join(' '),
+                    },
+                ];
+            }),
+        );
+        return { materias, unidadesOferta };
+    }
+
+    function ativarOferta(semestre, { materias, unidadesOferta }) {
+        disciplinas = materias;
+        catalogoUnidades = unidadesOferta;
         const select = $('unidadeGrade');
         const wrap = $('unidadeBuscaWrapGrade');
         if (select) {
@@ -527,7 +569,11 @@
             select.disabled = !catalogoUnidades.length;
         }
         if (wrap) wrap.hidden = !catalogoUnidades.length;
-        return siglasPorId;
+        buscaAberta = false;
+        $('buscaGrade').disabled = false;
+        $('ofertaGrade').textContent = '';
+        $('ofertaGrade').hidden = true;
+        semestreCarregado = semestre;
     }
 
     function carregarComponentes() {
@@ -593,40 +639,7 @@
                 carregarUnidades(),
             ]);
             if (token !== carregamento) return;
-            const siglasPorId = construirCatalogoUnidades(dados.disciplinas);
-            disciplinas = new Map(
-                dados.disciplinas.map((d) => {
-                    const unidadesIds = [...new Set((d.turmas || []).flatMap((t) => t.unidades || []))];
-                    const nomesUnidades = unidadesIds.map((id) => limparNomeUnidade(unidades[id])).filter(Boolean);
-                    const siglasUnidades = unidadesIds.flatMap((id) => siglasPorId.get(id) || []);
-                    const codigoNorm = normalizar(d.codigo);
-                    const nomeNorm = normalizar(d.nome);
-                    const alternativosNorm = (d.nomesAlternativos || []).map(normalizar);
-                    const profsNorm = normalizar(d.turmas.map(professores).join(' '));
-                    const unidadesNorm = normalizar([...nomesUnidades, ...siglasUnidades].join(' '));
-                    return [
-                        d.codigo,
-                        {
-                            ...d,
-                            codigoNorm,
-                            nomeNorm,
-                            palavrasNome: palavrasTexto(d.nome),
-                            alternativosNorm,
-                            profsNorm,
-                            unidadesIds,
-                            unidadeRotulo: nomesUnidades[0] || '',
-                            unidadesNorm,
-                            busca: [codigoNorm, nomeNorm, ...alternativosNorm, profsNorm, unidadesNorm]
-                                .filter(Boolean)
-                                .join(' '),
-                        },
-                    ];
-                }),
-            );
-            semestreCarregado = semestre;
-            $('buscaGrade').disabled = false;
-            $('ofertaGrade').textContent = '';
-            $('ofertaGrade').hidden = true;
+            ativarOferta(semestre, prepararOferta(dados));
             renderizar();
             buscar();
         } catch (erro) {
@@ -1592,7 +1605,9 @@
         const comb = geracoes[geracaoAtiva];
         const mapa = escolhasGeracao[geracaoAtiva];
         const pedidos = pedidosGerador();
-        const omitidas = pedidos.filter((d) => !comb.some((s) => s.codigo === d.codigo));
+        const incluidos = new Set(comb.map((s) => s.codigo));
+        const obrigatoriasFora = pedidos.filter((d) => d.obrigatoria && !incluidos.has(d.codigo));
+        const extrasIncluidas = pedidos.filter((d) => !d.obrigatoria && incluidos.has(d.codigo));
         const metricas = GradeCalculos.avaliarGrade(
             comb.map((s) => ({ codigo: s.codigo, turmas: [mapa.get(s.codigo) || s.turmas[0]] })),
         );
@@ -1634,29 +1649,37 @@
         topo.append(nav, usar);
         card.append(topo);
 
-        const formatarLista = (itens) => {
-            if (itens.length <= 1) return itens[0] || '';
-            if (itens.length === 2) return `${itens[0]} e ${itens[1]}`;
-            return `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}`;
+        const formatarDisciplinas = (itens) => {
+            const nomes = itens.map((d) => disciplinas.get(d.codigo)?.nome || d.codigo);
+            const distintos = nomes.map((nome, i) =>
+                nomes.indexOf(nome) === nomes.lastIndexOf(nome) ? nome : `${nome} (${itens[i].codigo})`,
+            );
+            return new Intl.ListFormat('pt-BR').format(distintos);
         };
 
-        if (omitidas.length) {
-            const contagemNomes = new Map();
-            const nomesBase = omitidas.map((d) => disciplinas.get(d.codigo)?.nome || d.codigo);
-            for (const nome of nomesBase) contagemNomes.set(nome, (contagemNomes.get(nome) || 0) + 1);
-            const nomesOmitidas = omitidas.map((d, i) => {
-                const nome = nomesBase[i];
-                return contagemNomes.get(nome) > 1 && nome !== d.codigo ? `${nome} (${d.codigo})` : nome;
-            });
+        if (pedidos.length > incluidos.size && (obrigatoriasFora.length || extrasIncluidas.length)) {
             const avisoParcial = el('div', 'grade-explorador-parcial');
-            avisoParcial.append(
-                el('strong', 'grade-explorador-parcial-titulo', 'Grade parcial'),
-                el(
-                    'p',
-                    'grade-explorador-parcial-texto',
-                    `${omitidas.length === 1 ? 'Ficou' : 'Ficaram'} de fora: ${formatarLista(nomesOmitidas)}.`,
-                ),
-            );
+            avisoParcial.append(el('strong', 'grade-explorador-parcial-titulo', 'Grade parcial'));
+            if (extrasIncluidas.length) {
+                const rotulo = extrasIncluidas.length === 1 ? 'Extra incluída' : 'Extras incluídas';
+                avisoParcial.append(
+                    el(
+                        'p',
+                        'grade-explorador-parcial-texto grade-explorador-extras',
+                        `${rotulo}: ${formatarDisciplinas(extrasIncluidas)}.`,
+                    ),
+                );
+            }
+            if (obrigatoriasFora.length) {
+                const rotulo = obrigatoriasFora.length === 1 ? 'Obrigatória de fora' : 'Obrigatórias de fora';
+                avisoParcial.append(
+                    el(
+                        'p',
+                        'grade-explorador-parcial-texto grade-conflito',
+                        `${rotulo}: ${formatarDisciplinas(obrigatoriasFora)}.`,
+                    ),
+                );
+            }
             card.append(avisoParcial);
         }
 
@@ -2013,6 +2036,8 @@
         $('refazerGrade').disabled = !historico.futuro.length;
         $('excluirPlanoGrade').disabled = !p;
         if ($('renomearPlanoGrade')) $('renomearPlanoGrade').disabled = !p;
+        $('copiarPlanoGrade').disabled =
+            !p?.disciplinas.length || !catalogo.some((item) => item.semestre !== p.semestre);
         $('exportarGradeJson').disabled = !estadoAtual().planos.length;
         $('planoGrade').disabled = !p && !catalogo.length;
         $('modoManualGrade').disabled = !p;
@@ -2612,6 +2637,7 @@
         if (event.target.closest('button')) fecharMenuPlano();
     });
     if ($('renomearPlanoGrade')) $('renomearPlanoGrade').onclick = abrirRenomearPlano;
+    $('copiarPlanoGrade').onclick = abrirCopiaPlano;
     $('aplicarPreviaGrade').onclick = aplicarCombinacaoAtiva;
     $('sairPreviaGrade').onclick = () => {
         emPrevia = false;
@@ -2706,6 +2732,109 @@
         registrar({ ...dados, ativo: plano.id, planos: [...dados.planos, plano] });
     }
 
+    function abrirCopiaPlano() {
+        fecharMenuPlano();
+        if (estadoAtual().planos.length >= 20) {
+            mensagem('Limite de 20 planos. Exclua um plano para criar a cópia.');
+            return;
+        }
+        const origem = atual();
+        const destinos = catalogo.filter((item) => item.semestre !== origem.semestre);
+        const dialog = el('dialog', 'grade-confirmacao');
+        const titulo = el('h2', '', 'Copiar para outro semestre');
+        titulo.id = 'tituloCopiaGrade';
+        dialog.setAttribute('aria-labelledby', titulo.id);
+        const formulario = el('form');
+        const rotulo = el('label', 'form-label', 'Semestre de destino');
+        const semestre = el('select', 'form-select form-control');
+        semestre.id = 'destinoCopiaGrade';
+        rotulo.htmlFor = semestre.id;
+        for (const destino of destinos) {
+            const opcao = el('option', '', rotuloSemestre(destino.semestre));
+            opcao.value = destino.semestre;
+            semestre.append(opcao);
+        }
+        const estado = el('p');
+        estado.setAttribute('role', 'status');
+        semestre.onchange = () => {
+            estado.textContent = '';
+        };
+        const acoes = el('div', 'grade-acoes');
+        const cancelarCopia = el('button', 'grade-botao', 'Cancelar');
+        cancelarCopia.type = 'button';
+        cancelarCopia.onclick = () => dialog.close();
+        const copiarPlano = el('button', 'grade-botao grade-principal', 'Copiar disciplinas');
+        copiarPlano.type = 'submit';
+        acoes.append(cancelarCopia, copiarPlano);
+        formulario.append(rotulo, semestre, estado, acoes);
+        dialog.append(
+            titulo,
+            el('p', '', 'A cópia usa as disciplinas ofertadas. Escolha as turmas no novo plano.'),
+            formulario,
+        );
+        dialog.addEventListener('close', () => {
+            dialog.remove();
+            const foco =
+                dialog.returnValue === 'copiado'
+                    ? $('planoGrade')
+                    : document.querySelector('[popovertarget="ferramentasPlanoGrade"]');
+            foco?.focus();
+        });
+        formulario.onsubmit = async (event) => {
+            event.preventDefault();
+            if (copiarPlano.disabled) return;
+            const destino = destinos.find((item) => item.semestre === semestre.value);
+            if (!destino) return;
+            copiarPlano.disabled = true;
+            semestre.disabled = true;
+            estado.textContent = 'Consultando a oferta do semestre…';
+            try {
+                const [oferta] = await Promise.all([json(`data/turmas/${destino.arquivo}`), carregarUnidades()]);
+                if (!dialog.hasAttribute('open')) return;
+                const preparada = prepararOferta(oferta);
+                const temTurmas = (d) => preparada.materias.get(d.codigo)?.turmas.length;
+                const ofertadas = origem.disciplinas.filter(temTurmas);
+                const ausentes = origem.disciplinas
+                    .filter((d) => !temTurmas(d))
+                    .map(({ codigo }) => {
+                        const nome =
+                            disciplinas.get(codigo)?.nome ||
+                            origem.selecionadas.find((s) => s.codigo === codigo)?.nome ||
+                            componentes[codigo]?.nome;
+                        return nome ? `${nome} (${codigo})` : codigo;
+                    });
+                const resumo = ausentes.length
+                    ? ` Sem oferta em ${destino.semestre}: ${new Intl.ListFormat('pt-BR').format(ausentes)}.`
+                    : '';
+                if (!ofertadas.length) {
+                    estado.textContent = `Nenhuma disciplina pôde ser copiada.${resumo}`;
+                    return;
+                }
+                const nome = `${origem.nome.slice(0, 180).trimEnd()} · ${destino.semestre}`;
+                const plano = {
+                    ...origem,
+                    ...novoPlano(destino.semestre, nome),
+                    disciplinas: ofertadas.map(({ codigo, obrigatoria, ativa }) => ({ codigo, obrigatoria, ativa })),
+                };
+                const dados = estadoAtual();
+                ++carregamento;
+                ativarOferta(destino.semestre, preparada);
+                registrar({ ...dados, ativo: plano.id, planos: [...dados.planos, plano] });
+                dialog.close('copiado');
+                if (semestreCarregado === destino.semestre)
+                    mensagem(`Grade copiada para ${destino.semestre}.${resumo}`);
+            } catch {
+                estado.textContent = 'Não foi possível copiar a grade. Tente novamente.';
+            } finally {
+                copiarPlano.disabled = false;
+                semestre.disabled = false;
+            }
+        };
+        document.body.append(dialog);
+        dialog.showModal();
+        semestre.focus();
+    }
+
     $('excluirPlanoGrade').onclick = () => {
         const planos = estadoAtual().planos.filter((p) => p.id !== atual().id);
         if (!planos.length) planos.push(novoPlano(atual().semestre));
@@ -2786,7 +2915,10 @@
             return;
         }
         if (event.defaultPrevented || event.isComposing || event.altKey || !(event.ctrlKey || event.metaKey)) return;
-        if (event.target?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))
+        if (
+            document.querySelector('dialog[open]') ||
+            event.target?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])')
+        )
             return;
         const tecla = event.key.toLowerCase();
         const metodo =
@@ -2838,7 +2970,8 @@
             );
             $('semestreGrade').disabled = !catalogo.length;
             if (!atual() && catalogo.length) {
-                const p = novoPlano(catalogo[0].semestre);
+                const principal = catalogo.find((s) => s.semestre === dados.semestrePrincipal) ?? catalogo[0];
+                const p = novoPlano(principal.semestre);
                 historico = criarHistoricoLocal({ versao: 1, ativo: p.id, planos: [p] });
             }
             if (atual()) await carregarOferta(atual().semestre);

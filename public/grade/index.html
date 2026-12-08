@@ -150,7 +150,7 @@
                         class="grade-botao grade-plano-menu grade-icone"
                         type="button"
                         popovertarget="ferramentasPlanoGrade"
-                        aria-label="Opções do plano: renomear, importar, exportar ou excluir"
+                        aria-label="Opções do plano"
                         title="Opções do plano"
                     >
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -163,6 +163,9 @@
                         <p class="grade-ferramentas-titulo">Opções do plano</p>
                         <button id="renomearPlanoGrade" class="grade-botao" type="button" title="Renomear grade atual">
                             Renomear grade
+                        </button>
+                        <button id="copiarPlanoGrade" class="grade-botao" type="button" disabled>
+                            Copiar para outro semestre
                         </button>
                         <button
                             id="importarGradeJson"
@@ -362,8 +365,8 @@
                             <p class="grade-muted">
                                 Tenta encaixar todas as disciplinas marcadas em Incluir, priorizando as obrigatórias e
                                 depois as extras dentro dos turnos e dias escolhidos. Quando alguma não couber, mostra
-                                as melhores grades parciais e avisa o que ficou de fora. São até 20 sugestões; turmas
-                                sem horário informado ficam fora da busca.
+                                as melhores grades parciais, com as extras incluídas e as obrigatórias que ficaram de
+                                fora. São até 20 sugestões. Turmas sem horário informado ficam fora da busca.
                             </p>
                             <p class="grade-muted">
                                 “Obrigatória” e “extra” definem a prioridade neste plano, não o currículo do curso.

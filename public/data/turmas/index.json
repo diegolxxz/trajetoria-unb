@@ -1,13 +1,22 @@
 {
   "versao": 1,
+  "semestrePrincipal": "2026.4",
   "semestres": [
+    {
+      "semestre": "2027.1",
+      "arquivo": "2027-1.json",
+      "atualizadoEm": "2026-12-08T04:46:04+00:00",
+      "fonte": "https://sigaa.unb.br/sigaa/public/turmas/listar.jsf",
+      "disciplinas": 3330,
+      "turmas": 6042
+    },
     {
       "semestre": "2026.4",
       "arquivo": "2026-4.json",
-      "atualizadoEm": "2026-12-02T03:10:04+00:00",
+      "atualizadoEm": "2026-12-08T04:47:42+00:00",
       "fonte": "https://sigaa.unb.br/sigaa/public/turmas/listar.jsf",
-      "disciplinas": 140,
-      "turmas": 145
+      "disciplinas": 169,
+      "turmas": 176
     },
     {
       "semestre": "2026.2",

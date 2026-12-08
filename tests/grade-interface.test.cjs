@@ -32,6 +32,7 @@ async function interfaceGrade(
     componentes = {},
     unidades = {},
     storage = new Map(),
+    semestrePrincipal,
 ) {
     const requisicoes = [];
     const { document, HTMLElement, Event } = parseHTML(
@@ -68,12 +69,12 @@ async function interfaceGrade(
                 ok: true,
                 json: async () =>
                     url.pathname.endsWith('index.json')
-                        ? { semestres }
+                        ? { semestres, semestrePrincipal }
                         : url.pathname.endsWith('componentes.json')
                           ? { componentes }
                           : url.pathname.endsWith('unidades.json')
                             ? { unidades }
-                            : { disciplinas: oferta },
+                            : { disciplinas: Array.isArray(oferta) ? oferta : oferta[url.pathname.split('/').at(-1)] },
             };
         },
     });
@@ -860,6 +861,103 @@ test('Grade validates catalog and changes without losing plans', async () => {
     assert.equal(buscar().disabled, true);
 });
 
+test('Grade abre o semestre principal em um perfil novo, mesmo com oferta mais recente', async () => {
+    const semestres = [
+        { semestre: '2027.1', arquivo: '2027-1.json' },
+        { semestre: '2026.4', arquivo: '2026-4.json' },
+    ];
+    const { document, requisicoes } = await interfaceGrade(
+        undefined,
+        undefined,
+        undefined,
+        semestres,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        '2026.4',
+    );
+    assert.equal(document.getElementById('semestreGrade').value, '2026.4');
+    assert.ok(requisicoes.includes('/data/turmas/2026-4.json'));
+    assert.ok(!requisicoes.includes('/data/turmas/2027-1.json'));
+});
+
+test('copiar grade mantém o original, carrega só as ofertadas e informa as ausentes', async () => {
+    const ausente = { ...disciplina, codigo: 'CIC0004', nome: 'ALGORITMOS' };
+    const origem = {
+        id: 'origem',
+        nome: 'Minha grade',
+        semestre: '2026.2',
+        inicio: '2026-08-01',
+        fim: '2026-12-01',
+        disciplinas: [
+            { codigo: disciplina.codigo, obrigatoria: true, ativa: false, permitidas: ['turma-antiga'] },
+            { codigo: ausente.codigo, obrigatoria: false },
+        ],
+        selecionadas: [{ codigo: disciplina.codigo, nome: disciplina.nome, turma: disciplina.turmas[0] }],
+    };
+    const oferta = {
+        '2026-2.json': [disciplina, ausente],
+        '2026-4.json': [],
+        '2027-1.json': [disciplina],
+    };
+    const semestres = [
+        { semestre: '2026.2', arquivo: '2026-2.json' },
+        { semestre: '2026.4', arquivo: '2026-4.json' },
+        { semestre: '2027.1', arquivo: '2027-1.json' },
+    ];
+    const backup = { versao: 1, ativo: origem.id, planos: [origem] };
+    const { document, storage, requisicoes } = await interfaceGrade(backup, undefined, oferta, semestres);
+    const criar = document.createElement.bind(document);
+    document.createElement = (tag) => {
+        const node = criar(tag);
+        if (tag === 'dialog') {
+            node.showModal = () => node.setAttribute('open', '');
+            node.close = () => {
+                node.removeAttribute('open');
+                node.dispatchEvent(new document.defaultView.Event('close'));
+            };
+        }
+        return node;
+    };
+    document.getElementById('copiarPlanoGrade').onclick();
+    const dialog = document.querySelector('dialog[open]');
+    const [semestreNovo, verao] = dialog.querySelectorAll('option');
+    assert.equal(semestreNovo.value, '2027.1');
+    const formulario = dialog.querySelector('form');
+    verao.setAttribute('selected', '');
+    await formulario.onsubmit({ preventDefault() {} });
+    assert.match(dialog.querySelector('[role="status"]').textContent, /Nenhuma disciplina pôde ser copiada/);
+    assert.deepEqual(JSON.parse(storage.get('trajetoria-unb:grade:v1')), backup);
+    for (const turmas of ['texto', [null]]) {
+        oferta['2026-4.json'] = [{ ...disciplina, turmas }];
+        await formulario.onsubmit({ preventDefault() {} });
+        assert.deepEqual(JSON.parse(storage.get('trajetoria-unb:grade:v1')), backup);
+        assert.equal(dialog.hasAttribute('open'), true);
+        assert.match(dialog.querySelector('[role="status"]').textContent, /Não foi possível copiar/);
+        assert.equal(document.getElementById('semestreGrade').value, origem.semestre);
+    }
+    verao.removeAttribute('selected');
+    semestreNovo.setAttribute('selected', '');
+    dialog.querySelector('select').dispatchEvent(new document.defaultView.Event('change'));
+    assert.equal(dialog.querySelector('[role="status"]').textContent, '');
+    await formulario.onsubmit({ preventDefault() {} });
+    const salvo = JSON.parse(storage.get('trajetoria-unb:grade:v1'));
+    assert.equal(salvo.planos.length, 2);
+    assert.deepEqual(salvo.planos[0], origem);
+    const copia = salvo.planos[1];
+    assert.equal(salvo.ativo, copia.id);
+    assert.equal(copia.semestre, '2027.1');
+    assert.deepEqual(copia.disciplinas, [{ codigo: disciplina.codigo, obrigatoria: true, ativa: false }]);
+    assert.deepEqual(copia.selecionadas, []);
+    assert.equal(copia.inicio, '');
+    assert.equal(copia.fim, '');
+    assert.match(document.getElementById('mensagemGrade').textContent, /Sem oferta em 2027\.1.*ALGORITMOS/);
+    assert.equal(requisicoes.filter((url) => url.endsWith('2027-1.json')).length, 1);
+    document.getElementById('desfazerGrade').onclick();
+    assert.deepEqual(JSON.parse(storage.get('trajetoria-unb:grade:v1')), backup);
+});
+
 test('Grade preserves unavailable historical backup with empty catalog', async () => {
     const plano = {
         id: 'p1',
@@ -896,6 +994,30 @@ test('o seletor cria grades com nome automático e atalhos desfazem/refazem', as
     tecla(document, 'z', { shiftKey: true });
     assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[1].disciplinas.length, 1);
     assert.equal(tecla(document.getElementById('buscaGrade'), 'z').defaultPrevented, false);
+});
+
+test('modal aberto bloqueia desfazer e refazer mesmo com foco fora dele', async () => {
+    const { document, buscar, storage, tecla } = await interfaceGrade();
+    buscar().onclick();
+    const chave = 'trajetoria-unb:grade:v1';
+    const comDisciplina = storage.get(chave);
+    const modal = document.createElement('dialog');
+    modal.setAttribute('open', '');
+    document.body.append(modal);
+    assert.equal(tecla(document.body, 'z').defaultPrevented, false);
+    assert.equal(storage.get(chave), comDisciplina);
+
+    modal.removeAttribute('open');
+    assert.equal(tecla(document.body, 'z').defaultPrevented, true);
+    const semDisciplina = storage.get(chave);
+    modal.setAttribute('open', '');
+    assert.equal(tecla(document.body, 'y', { ctrlKey: false, metaKey: true }).defaultPrevented, false);
+    assert.equal(tecla(document.body, 'z', { shiftKey: true }).defaultPrevented, false);
+    assert.equal(storage.get(chave), semDisciplina);
+
+    modal.removeAttribute('open');
+    assert.equal(tecla(document.body, 'y').defaultPrevented, true);
+    assert.equal(storage.get(chave), comDisciplina);
 });
 
 test('encaixes manuais filtram conflitos e troca de modo preserva o plano sem recarregar', async () => {
@@ -1249,7 +1371,7 @@ test('PNG detalhado exibe nome da disciplina, turma com professor e local como n
     assert.equal(textos.includes('M1'), true);
 });
 
-test('explorador destaca aviso de Grade parcial com nomes omitidos por opção e sem botão extra', async () => {
+test('explorador destaca extras incluídas e obrigatórias ausentes em linhas distintas', async () => {
     const trabalhos = [];
     class Worker {
         constructor() {
@@ -1316,6 +1438,10 @@ test('explorador destaca aviso de Grade parcial com nomes omitidos por opção e
                         { codigo: 'MAT0026', turmas: [oferta[1].turmas[0]] },
                         { codigo: 'CIC0004', turmas: [oferta[2].turmas[0]] },
                     ],
+                    [
+                        { codigo: 'EST0023', turmas: [oferta[0].turmas[0]] },
+                        { codigo: 'MAT0026', turmas: [oferta[1].turmas[0]] },
+                    ],
                 ],
                 truncado: false,
                 diagnostico: '',
@@ -1329,17 +1455,25 @@ test('explorador destaca aviso de Grade parcial com nomes omitidos por opção e
     assert.equal(filhos.indexOf('grade-explorador-parcial'), filhos.indexOf('grade-explorador-topo') + 1);
     assert.ok(filhos.indexOf('grade-explorador-parcial') < filhos.indexOf('grade-explorador-metricas'));
     assert.equal(card.querySelector('.grade-explorador-parcial-titulo').textContent, 'Grade parcial');
-    assert.equal(card.querySelector('.grade-explorador-parcial-texto').textContent, 'Ficou de fora: CÁLCULO 2.');
+    assert.equal(card.querySelector('.grade-explorador-extras').textContent, 'Extra incluída: ALGORITMOS.');
+    assert.equal(
+        card.querySelector('.grade-explorador-parcial .grade-conflito').textContent,
+        'Obrigatória de fora: CÁLCULO 2.',
+    );
 
     // Opção 2: 2 matérias omitidas com "e"
     document.getElementById('proximaCombinacaoGrade').onclick();
     card = document.querySelector('.grade-explorador');
     assert.equal(
-        card.querySelector('.grade-explorador-parcial-texto').textContent,
-        'Ficaram de fora: ESTATÍSTICA e CÁLCULO 2.',
+        card.querySelector('.grade-explorador-parcial .grade-conflito').textContent,
+        'Obrigatórias de fora: ESTATÍSTICA e CÁLCULO 2.',
     );
 
     // Opção 3: todas incluídas -> aviso some
+    document.getElementById('proximaCombinacaoGrade').onclick();
+    card = document.querySelector('.grade-explorador');
+    assert.equal(card.querySelector('.grade-explorador-parcial'), null);
+
     document.getElementById('proximaCombinacaoGrade').onclick();
     card = document.querySelector('.grade-explorador');
     assert.equal(card.querySelector('.grade-explorador-parcial'), null);

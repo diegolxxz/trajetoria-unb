@@ -275,6 +275,9 @@ if (files.has('data/turmas/index.json')) {
     }
     check(total === entry.turmas, `${entry.arquivo}: contagem de turmas incorreta.`);
   }
+  if (catalog.semestrePrincipal !== undefined) {
+    check(semesters.has(catalog.semestrePrincipal), 'O semestre principal não tem oferta publicada.');
+  }
 }
 if (root !== source) {
   for (const privateFile of [

@@ -760,31 +760,23 @@
 .grade-explorador-parcial {
     margin: 0.5rem 0 0.45rem;
     padding: 0.45rem 0.6rem;
-    border: 1px solid color-mix(in oklab, #f0b44c 42%, var(--pilot-border));
-    border-left: 3px solid #f0b44c;
+    border: 1px solid var(--pilot-border);
     border-radius: 6px;
-    background: color-mix(in oklab, #f0b44c 12%, var(--pilot-bg));
+    background: var(--pilot-bg);
     font-size: 0.8125rem;
     line-height: 1.4;
 }
 .grade-explorador-parcial-titulo {
     display: block;
-    color: #f6c970;
     font-size: 0.78rem;
     font-weight: 650;
 }
 .grade-explorador-parcial-texto {
     margin: 0.15rem 0 0;
-    color: var(--pilot-text);
     overflow-wrap: anywhere;
 }
-[data-tema='claro'] .grade-explorador-parcial {
-    border-color: #d9a441;
-    border-left-color: #9a5b00;
-    background: #fef6e4;
-}
-[data-tema='claro'] .grade-explorador-parcial-titulo {
-    color: #7c4700;
+.grade-explorador-extras {
+    color: var(--pilot-success);
 }
 @media (forced-colors: active) {
     .grade-explorador-parcial {

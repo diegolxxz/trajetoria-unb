@@ -88,11 +88,13 @@ com indentação de dois espaços, após concluir sua coleta.
 | --- | --- |
 | `classroom_code_units.json` | Cadastro completo, unidades sem oferta e prefixos |
 | `unidades.json` | Seleção usada nas consultas frequentes |
-| `index.json` | Uma entrada por semestre, com arquivo, fonte, data e contagens |
+| `index.json` | Uma entrada por semestre, com arquivo, fonte, data e contagens, e `semestrePrincipal` opcional |
 | `2026-2.json` | Disciplinas e turmas de um semestre |
 
 Reexecutar 2026.2 substitui somente sua entrada no índice e seu arquivo. Semestres
 anteriores permanecem disponíveis, ordenados do mais recente para o mais antigo.
+O `semestrePrincipal` define a oferta inicial em Turmas e Grade para quem ainda
+não tem uma escolha salva. Os scrapers preservam esse campo nas próximas coletas.
 
 O arquivo do semestre contém apenas `disciplinas`: código, nome e lista de
 `turmas`. Cada turma guarda `numero` como texto, `professores` como lista de

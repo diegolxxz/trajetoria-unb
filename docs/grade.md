@@ -33,12 +33,16 @@ padrão, `Variedade`, `Menos dias`, `Mais cedo`), salvos por plano. As sugestõe
 respeitam os filtros escolhidos e
 priorizam o maior número de obrigatórias, seguido das extras; quando nem todas as
 disciplinas marcadas couberem, gera automaticamente as melhores grades parciais e
-exibe em cada opção o aviso `Grade parcial` com os nomes das matérias que ficaram de
-fora. As sugestões aparecem em um explorador paginado (`Opção 1 de N`) com prévia ao
+exibe nas opções parciais as extras incluídas em verde e as obrigatórias de fora
+em vermelho. A ausência de extras não gera um aviso. As sugestões aparecem em
+um explorador paginado (`Opção 1 de N`) com prévia ao
 vivo na grade semanal; aplicar uma opção não apaga as demais alternativas geradas.
 
-O seletor de planos permite criar novas grades, e o menu `⋯` reúne `Renomear grade`,
-`Importar JSON`, `Exportar JSON` e `Excluir grade`. `Ctrl/Cmd+Z` desfaz e
+O seletor de planos permite criar novas grades. No menu `⋯`, use
+`Copiar para outro semestre` para criar um plano com as disciplinas ofertadas
+no destino, mantendo suas prioridades. A Grade lista as disciplinas sem oferta
+ao final. O plano original fica salvo e a escolha das turmas começa de novo na cópia.
+`Ctrl/Cmd+Z` desfaz e
 `Ctrl/Cmd+Shift+Z` ou `Ctrl/Cmd+Y` refaz. Limites de 20 disciplinas e 20 planos
 continuam valendo.
 

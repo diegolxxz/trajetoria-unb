@@ -118,28 +118,6 @@
       ]
     },
     {
-      "codigo": "CEM0060",
-      "nome": "CIÊNCIA E TECNOLOGIA PARA O DESENVOLVIMENTO SUSTENTÁVEL 2",
-      "turmas": [
-        {
-          "numero": "01",
-          "horarios": [
-            "35T2345",
-            "6T23456"
-          ],
-          "local": "A definir",
-          "vagas": 20,
-          "matriculados": 0,
-          "unidades": [
-            "650"
-          ],
-          "professores": [
-            "ARTHUR OSCAR GUIMARAES"
-          ]
-        }
-      ]
-    },
-    {
       "codigo": "CEM0142",
       "nome": "PRÁTICA DESPORTIVA – FUTMANOBOL",
       "turmas": [
@@ -151,7 +129,7 @@
             "2N1234",
             "7N12"
           ],
-          "local": "A definir",
+          "local": "BSA-Sul A1-16/22",
           "vagas": 75,
           "matriculados": 0,
           "horariosPeriodos": [
@@ -197,7 +175,7 @@
             "36M1234",
             "24T2345"
           ],
-          "local": "A definir",
+          "local": "PAT AT-012",
           "vagas": 60,
           "matriculados": 0,
           "horariosPeriodos": [
@@ -342,6 +320,51 @@
       ]
     },
     {
+      "codigo": "CET0023",
+      "nome": "TÓPICOS ESPECIAIS EM GASTRONOMIA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T23456"
+          ],
+          "local": "A definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "314"
+          ],
+          "professores": [
+            "CAROLINA MENEZES PALHARES",
+            "ALESSANDRA SANTOS DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CET0035",
+      "nome": "SEMINÁRIOS EM TURISMO 5",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234T6",
+            "56T56",
+            "23456N1"
+          ],
+          "local": "CET",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "314"
+          ],
+          "professores": [
+            "FERNANDA CRISTINA MATOS PARENTE"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "CET0046",
       "nome": "SEMINÁRIOS EM TURISMO 1",
       "turmas": [
@@ -424,7 +447,7 @@
           ],
           "professores": [
             "FILIPE EMIDIO TORRES",
-            "DANIEL SUNDFELD LIMA"
+            "DANIEL VALLE DE LIMA"
           ]
         }
       ]
@@ -488,6 +511,27 @@
           ],
           "professores": [
             "VINICIUS RUELA PEREIRA BORGES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "DAP0164",
+      "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO 7",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "35T2345"
+          ],
+          "local": "A definir",
+          "vagas": 25,
+          "matriculados": 0,
+          "unidades": [
+            "351"
+          ],
+          "professores": [
+            "ANDERSON GOMES PAES BARRETTO"
           ]
         }
       ]
@@ -622,6 +666,82 @@
       ]
     },
     {
+      "codigo": "EFL0047",
+      "nome": "MANEJO E ADMINISTRACAO DE AREAS SILVESTRES",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "24M34",
+            "24T2345"
+          ],
+          "local": "EFL5 - 2º Andar",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "433"
+          ],
+          "professores": [
+            "REUBER ALBUQUERQUE BRANDAO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ENF0003",
+      "nome": "ATENÇÃO INTEGRAL A SAÚDE DO RECÉM NASCIDO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M12345"
+          ],
+          "local": "A definir",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "422"
+          ],
+          "professores": [
+            "ANNA TEREZA ALVES GUEDES",
+            "NAYARA DOS SANTOS RODRIGUES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ENF0103",
+      "nome": "DEMÊNCIAS: UM OLHAR NECESSÁRIO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M234",
+            "24T234"
+          ],
+          "local": "A definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "246M234",
+                "24T234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-01"
+            }
+          ],
+          "unidades": [
+            "422"
+          ],
+          "professores": [
+            "KEILA CRISTIANNE TRINDADE DA CRUZ"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "ENM0130",
       "nome": "PROJETO DE GRADUACAO 2",
       "turmas": [
@@ -638,6 +758,143 @@
           ],
           "professores": [
             "ANDRE VON BORRIES LOPES"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "23456N1234"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "449"
+          ],
+          "professores": [
+            "JORGE LUIZ DE ALMEIDA FERREIRA"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "234567N1234"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "449"
+          ],
+          "professores": [
+            "CARLOS ALBERTO GURGEL VERAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "EPR0001",
+      "nome": "PROJETO DE SISTEMAS DE PRODUÇÃO 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234567T6",
+            "7N1234"
+          ],
+          "local": "A definir",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "760"
+          ],
+          "professores": [
+            "MARCELO CARNEIRO GONCALVES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "EPR0002",
+      "nome": "PLANEJAMENTO E CONTROLE DA PRODUÇÃO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456N1234"
+          ],
+          "local": "ULEG",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "760"
+          ],
+          "professores": [
+            "SANDERSON CESAR MACEDO BARBALHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "EPR0012",
+      "nome": "LOGÍSTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456N1234"
+          ],
+          "local": "ULEG",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "760"
+          ],
+          "professores": [
+            "MARIA GABRIELA MENDONCA PEIXOTO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "EST0090",
+      "nome": "COMPUTAÇÃO EM ESTATÍSTICA 2: SAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234M12",
+            "56M123"
+          ],
+          "local": "Sala AT-15/28 - prédio CIC/EST (Lab 1)",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "514"
+          ],
+          "professores": [
+            "ALAN RICARDO DA SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAR0049",
+      "nome": "PRÁTICAS EM FARMÁCIA CLÍNICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M2345"
+          ],
+          "local": "Laboratório de Evidências e Estudos Farmacêuticos",
+          "vagas": 2,
+          "matriculados": 0,
+          "unidades": [
+            "678"
+          ],
+          "professores": [
+            "RODRIGO FONSECA LIMA"
           ]
         }
       ]
@@ -734,9 +991,10 @@
         {
           "numero": "01",
           "horarios": [
-            "2356M1234"
+            "35M1234",
+            "26T2345"
           ],
-          "local": "a definir",
+          "local": "A definir",
           "vagas": 40,
           "matriculados": 0,
           "unidades": [
@@ -744,6 +1002,48 @@
           ],
           "professores": [
             "EVERALDO ANASTACIO PEREIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAV0240",
+      "nome": "SAUDE E CLINICA DOS SUINOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "245T2345"
+          ],
+          "local": "A definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "363"
+          ],
+          "professores": [
+            "SIMONE PERECMANIS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAV0266",
+      "nome": "AGROMETEOROLOGIA E CLIMATOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "a definir",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "363"
+          ],
+          "professores": [
+            "SELMA REGINA MAGGIOTTO"
           ]
         }
       ]
@@ -942,6 +1242,27 @@
       ]
     },
     {
+      "codigo": "FCE0145",
+      "nome": "SUPORTE E MOVIMENTO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "Laboratório de Ciências da Saúde - FCE (UEP)",
+          "vagas": 25,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JORGE LUIS LOPES ZEREDO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FCE0151",
       "nome": "ENFERMAGEM NO CONTEXTO DO ENVELHECIMENTO HUMANO",
       "turmas": [
@@ -1032,6 +1353,27 @@
       ]
     },
     {
+      "codigo": "FCE0192",
+      "nome": "DO ÁTOMO À CÉLULA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "256T12345"
+          ],
+          "local": "FCE (AT 48/43 - UAC 03)",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "KAREN OFUJI OSIRO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FCE0206",
       "nome": "EPIDEMIOLOGIA ANALÍTICA",
       "turmas": [
@@ -1050,6 +1392,39 @@
           ],
           "professores": [
             "FERNANDO VIANNA CABRAL PUCCI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0229",
+      "nome": "LEITURA E PRODUÇÃO DE TEXTOS ACADÊMICOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "34567M1234",
+            "3456T1234"
+          ],
+          "local": "A definir",
+          "vagas": 40,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "34567M1234",
+                "3456T1234"
+              ],
+              "inicio": "2027-01-19",
+              "fim": "2027-01-23"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JORCIANE DA CONCEICAO COSTA SOARES",
+            "LARISSA BRENDA DE MELO BEZERRA FONTOURA"
           ]
         }
       ]
@@ -1095,6 +1470,28 @@
           ],
           "professores": [
             "POLLIANA BATISTA DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0282",
+      "nome": "INTERAÇÃO PARASITO-HOSPEDEIRO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T23"
+          ],
+          "local": "FCE (A1 48/23 - UAC 08)",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "KAIO LUIS DA SILVA BENTES",
+            "AMANDA PEREIRA ROCHA"
           ]
         }
       ]
@@ -1315,6 +1712,38 @@
       ]
     },
     {
+      "codigo": "FCE0741",
+      "nome": "PESQUISA EM MOTRICIDADE OROFACIAL E DISFAGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M345",
+            "23456T1"
+          ],
+          "local": "Sala do Professor",
+          "vagas": 5,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M345",
+                "23456T1"
+              ],
+              "inicio": "2027-01-12",
+              "fim": "2027-01-22"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "LAURA DAVISON MANGILLI TONI"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FCE0745",
       "nome": "PESQUISA EM DISTÚRBIOS DA COMUNICAÇÃO",
       "turmas": [
@@ -1403,6 +1832,37 @@
       ]
     },
     {
+      "codigo": "FCE0938",
+      "nome": "PRÁTICAS E INTERAÇÃO PARASITO-HOSPEDEIRO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T45"
+          ],
+          "local": "Laboratório Multiuso 1 - FCE",
+          "vagas": 25,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "246T45"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "KAIO LUIS DA SILVA BENTES",
+            "AMANDA PEREIRA ROCHA"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FCI0008",
       "nome": "SEMINÁRIO EM MUSEOLOGIA 2",
       "turmas": [
@@ -1419,6 +1879,40 @@
           ],
           "professores": [
             "MATHEUS SILVEIRA FURTADO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCI0130",
+      "nome": "TRABALHO DE CONCLUSÃO DE CURSO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "6M1234",
+            "7M12345",
+            "7T123456"
+          ],
+          "local": "FCI",
+          "vagas": 1,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "6M1234",
+                "7M12345",
+                "7T123456"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "674"
+          ],
+          "professores": [
+            "ANA LUCIA DE ABREU GOMES"
           ]
         }
       ]
@@ -1600,7 +2094,8 @@
         {
           "numero": "01",
           "horarios": [
-            "3456T234"
+            "24T2345",
+            "356T234"
           ],
           "local": "FCTE - I10",
           "vagas": 80,
@@ -1616,17 +2111,38 @@
       ]
     },
     {
+      "codigo": "FGA0060",
+      "nome": "SISTEMAS DE BANCO DE DADOS 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "35M1234",
+            "7M12345"
+          ],
+          "local": "FCTE - S10",
+          "vagas": 80,
+          "matriculados": 0,
+          "unidades": [
+            "673"
+          ],
+          "professores": [
+            "THIAGO LUIZ DE SOUZA GOMES",
+            "LUCAS URSULINO BOAVENTURA"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FGA0085",
       "nome": "MATEMÁTICA DISCRETA 1",
       "turmas": [
         {
           "numero": "01",
           "horarios": [
-            "24M2345",
-            "5M234",
-            "2T1"
+            "245M2345"
           ],
-          "local": "FCTE / S9",
+          "local": "FCTE - S9",
           "vagas": 80,
           "matriculados": 0,
           "unidades": [
@@ -1667,9 +2183,8 @@
         {
           "numero": "01",
           "horarios": [
-            "3M2345",
-            "4M34",
-            "56M234"
+            "246M234",
+            "35M1234"
           ],
           "local": "FCTE - I10",
           "vagas": 80,
@@ -1701,6 +2216,28 @@
           "professores": [
             "DANIEL SUNDFELD LIMA",
             "BRUNO CESAR RIBAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FIL0050",
+      "nome": "HISTÓRIA DA FILOSOFIA NO BRASIL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "35M12345",
+            "7M123"
+          ],
+          "local": "A Definir",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "552"
+          ],
+          "professores": [
+            "ANA MIRIAM WUENSCH"
           ]
         }
       ]
@@ -1744,6 +2281,27 @@
           ],
           "professores": [
             "JUVENIL ENRIQUE CARES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FMD0068",
+      "nome": "PRINCÍPIOS DE VIROLOGIA HUMANA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T45"
+          ],
+          "local": "Sala 43 do NMT",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "402"
+          ],
+          "professores": [
+            "HUGO COSTA PAES"
           ]
         }
       ]
@@ -1824,7 +2382,7 @@
           "horarios": [
             "246T2345"
           ],
-          "local": "PAT",
+          "local": "PJC BT 020",
           "vagas": 30,
           "matriculados": 0,
           "unidades": [
@@ -1903,6 +2461,27 @@
       ]
     },
     {
+      "codigo": "ICB0083",
+      "nome": "TÓPICOS ESPECIAIS EM ENSINO DE CIÊNCIAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "24M1234"
+          ],
+          "local": "IB NECBio",
+          "vagas": 12,
+          "matriculados": 0,
+          "unidades": [
+            "455"
+          ],
+          "professores": [
+            "MARIA RITA AVANZI"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "ICH0007",
       "nome": "GEOGRAFIA RURAL",
       "turmas": [
@@ -1962,6 +2541,25 @@
     {
       "codigo": "ICH0026",
       "nome": "GEOGRAFIA HUMANA E ECONÔMICA DO BRASIL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "544"
+          ],
+          "professores": [
+            "FERNANDO LUIZ ARAUJO SOBRINHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ICH0031",
+      "nome": "REGIONALIZAÇÃO DA AMÉRICA LATINA",
       "turmas": [
         {
           "numero": "01",
@@ -2178,7 +2776,7 @@
           "horarios": [
             "246M1234"
           ],
-          "local": "A definir",
+          "local": "BSA S BT 11/10",
           "vagas": 60,
           "matriculados": 0,
           "unidades": [
@@ -2440,6 +3038,69 @@
           ],
           "professores": [
             "ANNE LOUISE DIAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0148",
+      "nome": "PIANO SUPLEMENTAR 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "35T234"
+          ],
+          "local": "Sala de teclados",
+          "vagas": 10,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "ELAINE MILAZZO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0151",
+      "nome": "PIANO SUPLEMENTAR 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T23"
+          ],
+          "local": "Sala de Teclados",
+          "vagas": 12,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "GUILHERME FELIPE DE MELLO BALDOVINO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0254",
+      "nome": "ACÚSTICA MUSICAL 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "a definir",
+          "vagas": 12,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "BRUNO CASTRO DA CUNHA"
           ]
         }
       ]
@@ -2739,6 +3400,27 @@
       ]
     },
     {
+      "codigo": "MUS1439",
+      "nome": "REGÊNCIA 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "24T345"
+          ],
+          "local": "a definir",
+          "vagas": 12,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "RAFAEL DE ABREU RIBEIRO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "NUT0005",
       "nome": "INTEGRADORA 4",
       "turmas": [
@@ -2836,7 +3518,7 @@
           "horarios": [
             "246T2345"
           ],
-          "local": "a definir",
+          "local": "IP 7",
           "vagas": 50,
           "matriculados": 0,
           "unidades": [
@@ -2857,7 +3539,7 @@
           "horarios": [
             "246T2345"
           ],
-          "local": "a definir",
+          "local": "IP 9",
           "vagas": 35,
           "matriculados": 0,
           "unidades": [
@@ -2872,7 +3554,7 @@
           "horarios": [
             "246M1234"
           ],
-          "local": "a definir",
+          "local": "IP 9",
           "vagas": 35,
           "matriculados": 0,
           "unidades": [
@@ -2887,7 +3569,7 @@
           "horarios": [
             "235M1234"
           ],
-          "local": "a definir",
+          "local": "IP 11",
           "vagas": 35,
           "matriculados": 0,
           "unidades": [
@@ -2908,7 +3590,7 @@
           "horarios": [
             "234T2345"
           ],
-          "local": "a definir",
+          "local": "IP 3",
           "vagas": 50,
           "matriculados": 0,
           "unidades": [
@@ -2923,7 +3605,7 @@
           "horarios": [
             "2345M123"
           ],
-          "local": "a definir",
+          "local": "IP 3",
           "vagas": 50,
           "matriculados": 0,
           "unidades": [
@@ -2944,7 +3626,7 @@
           "horarios": [
             "246M2345"
           ],
-          "local": "a definir",
+          "local": "IP 5",
           "vagas": 30,
           "matriculados": 0,
           "unidades": [
@@ -2965,7 +3647,7 @@
           "horarios": [
             "234T2345"
           ],
-          "local": "a definir",
+          "local": "IP 5",
           "vagas": 50,
           "matriculados": 0,
           "unidades": [
@@ -2986,7 +3668,7 @@
           "horarios": [
             "246M1234"
           ],
-          "local": "a definir",
+          "local": "IP 1",
           "vagas": 35,
           "matriculados": 0,
           "unidades": [
@@ -3007,7 +3689,7 @@
           "horarios": [
             "246M1234"
           ],
-          "local": "a definir",
+          "local": "IP 7",
           "vagas": 50,
           "matriculados": 0,
           "unidades": [
@@ -3028,7 +3710,7 @@
           "horarios": [
             "246T2345"
           ],
-          "local": "a definir",
+          "local": "IP 1",
           "vagas": 30,
           "matriculados": 0,
           "unidades": [
@@ -3083,14 +3765,34 @@
       ]
     },
     {
+      "codigo": "PST0047",
+      "nome": "TOPICOS EM PSICOLOGIA ORGANIZACIONAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "IP 13",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "583"
+          ],
+          "professores": [
+            "JOSEMBERG MOURA DE ANDRADE"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "SER0062",
       "nome": "TÓPICOS ESPECIAIS EM SERVIÇO SOCIAL",
       "turmas": [
         {
           "numero": "01",
           "horarios": [
-            "345N1234",
-            "6N1"
+            "23456N1234"
           ],
           "local": "A definir",
           "vagas": 40,
@@ -3132,7 +3834,7 @@
         {
           "numero": "01",
           "horarios": [
-            "345T2345"
+            "246T2345"
           ],
           "local": "A definir",
           "vagas": 40,

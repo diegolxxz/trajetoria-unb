@@ -59,7 +59,7 @@ test('consulta mostra carga curricular por disciplina sem usar horas do professo
     assert.equal(document.querySelector('.turma-materia').open, true);
 });
 
-async function seletorTurmas(semestres, storage = new Map()) {
+async function seletorTurmas(semestres, storage = new Map(), semestrePrincipal) {
     const root = path.join(__dirname, '../public');
     const { document, Event } = parseHTML(fs.readFileSync(path.join(root, 'turmas/index.html'), 'utf8'));
     // Linkedom exposes select.value without a setter; emulate browser selection.
@@ -92,7 +92,7 @@ async function seletorTurmas(semestres, storage = new Map()) {
                 ok: true,
                 json: async () =>
                     url.pathname.endsWith('index.json')
-                        ? { semestres }
+                        ? { semestres, semestrePrincipal }
                         : { unidades: {}, componentes: {}, disciplinas: [] },
             };
         },
@@ -145,6 +145,19 @@ test('Turmas disables selection without valid entries', async () => {
     assert.equal(document.getElementById('semestreTurmas').disabled, true);
     assert.equal(document.getElementById('semestreTurmas').options.length, 0);
     assert.equal(requisicoes.length, 3);
+});
+
+test('Turmas abre o semestre principal quando a preferência salva está ausente', async () => {
+    const { document, requisicoes } = await seletorTurmas(
+        [
+            { semestre: '2027.1', arquivo: '2027-1.json' },
+            { semestre: '2026.4', arquivo: '2026-4.json' },
+        ],
+        undefined,
+        '2026.4',
+    );
+    assert.equal(document.getElementById('semestreTurmas').value, '2026-4.json');
+    assert.ok(requisicoes.at(-1).endsWith('/2026-4.json'));
 });
 
 test('Turmas mantém o semestre escolhido após recarregar e cai para o primeiro quando indisponível', async () => {

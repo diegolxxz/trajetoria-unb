@@ -1,6 +1,6 @@
 {
   "fonte": "https://sigaa.unb.br/sigaa/public/componentes/busca_componentes.jsf",
-  "atualizadoEm": "2026-12-02T02:50:17+00:00",
+  "atualizadoEm": "2026-12-08T04:50:21+00:00",
   "componentes": {
     "ADM0002": {
       "nome": "ESTUDOS E PESQUISAS EM ADMINISTRAÇÃO",
@@ -30,8 +30,16 @@
       "nome": "ADMINISTRAÇÃO PÚBLICA E GESTÃO SOCIAL",
       "cargaHoraria": 60
     },
+    "ADM0015": {
+      "nome": "ESTADO, GOVERNO E SOCIEDADE",
+      "cargaHoraria": 60
+    },
     "ADM0016": {
       "nome": "ORGANIZAÇÃO E GESTÃO DE SERVIÇOS PÚBLICOS",
+      "cargaHoraria": 60
+    },
+    "ADM0017": {
+      "nome": "GESTÃO DE COMPRAS PÚBLICAS",
       "cargaHoraria": 60
     },
     "ADM0018": {
@@ -286,6 +294,10 @@
       "nome": "ABORDAGENS CRÍTICAS AO ESTUDO DE ORGANIZAÇÕES",
       "cargaHoraria": 60
     },
+    "ADM0367": {
+      "nome": "LGBT NAS ORGANIZAÇÕES",
+      "cargaHoraria": 60
+    },
     "BOT0004": {
       "nome": "INTRODUCAO A ANATOMIA VEGETAL",
       "cargaHoraria": 60
@@ -318,6 +330,10 @@
       "nome": "ORGANOGRAFIA E SISTEMÁTICA FANEROFÍTICA",
       "cargaHoraria": 60
     },
+    "BOT0048": {
+      "nome": "FISIOLOGIA DA GERMINACAO DAS SEMENTES",
+      "cargaHoraria": 60
+    },
     "BOT0071": {
       "nome": "METABOLISMO E DESENVOLVIMENTO VEGETAL",
       "cargaHoraria": 90
@@ -334,12 +350,28 @@
       "nome": "DIVERSIDADE VEGETAL",
       "cargaHoraria": 60
     },
+    "BOT0102": {
+      "nome": "BIOÉTICA E TECNOCIÊNCIAS",
+      "cargaHoraria": 60
+    },
     "CBH0002": {
       "nome": "BIOÉTICA E BIOTECNOCIÊNCIAS",
       "cargaHoraria": 60
     },
+    "CBH0004": {
+      "nome": "BIOÉTICA E SAÚDE PÚBLICA",
+      "cargaHoraria": 60
+    },
     "CBH0005": {
       "nome": "INTRODUÇÃO À BIOÉTICA",
+      "cargaHoraria": 60
+    },
+    "CBH0013": {
+      "nome": "BIOÉTICA, DIREITOS HUMANOS E PLURALISMO",
+      "cargaHoraria": 60
+    },
+    "CBH0015": {
+      "nome": "TEMAS PERSISTENTES E EMERGENTES EM BIOÉTICA",
       "cargaHoraria": 60
     },
     "CCA0002": {
@@ -678,6 +710,10 @@
       "nome": "TOPICOS EM BIOQUIMICA 2",
       "cargaHoraria": 60
     },
+    "CEL0058": {
+      "nome": "TOPICOS EM BIOLOGIA CELULAR",
+      "cargaHoraria": 60
+    },
     "CEL0060": {
       "nome": "TOPICOS EM BIOLOGIA MOLECULAR",
       "cargaHoraria": 60
@@ -766,9 +802,21 @@
       "nome": "UNIVERSIDADE, SOCIEDADE E ESTADO",
       "cargaHoraria": 60
     },
+    "CEM0017": {
+      "nome": "HISTÓRIA DA DITADURA MILITAR E DA LUTA ARMADA NO BRASIL",
+      "cargaHoraria": 60
+    },
     "CEM0018": {
       "nome": "LAYA YOGA - MEDITAÇÃO TERAPÊUTICA",
       "cargaHoraria": 30
+    },
+    "CEM0020": {
+      "nome": "PENSAMENTO SOCIAL, YOGA E NÃO-VIOLÊNCIA",
+      "cargaHoraria": 30
+    },
+    "CEM0022": {
+      "nome": "ESTUDOS AMAZÔNICOS",
+      "cargaHoraria": 120
     },
     "CEM0023": {
       "nome": "APRENDIZAGEM E DESENVOLVIMENTO MOTOR HUMANO 2",
@@ -777,6 +825,10 @@
     "CEM0037": {
       "nome": "INFÂNCIA E JUVENTUDE NA CONTEMPORANEIDADE",
       "cargaHoraria": 30
+    },
+    "CEM0043": {
+      "nome": "CULTURA PODER E RELAÇÕES RACIAIS",
+      "cargaHoraria": 60
     },
     "CEM0047": {
       "nome": "TÓPICOS ESPECIAIS SOBRE A AMAZÔNIA",
@@ -794,6 +846,10 @@
       "nome": "PROCESSOS SÓCIO-HISTÓRICO CUBANO E CONTEXTO ATUAL",
       "cargaHoraria": 30
     },
+    "CEM0058": {
+      "nome": "DIREITOS DA CRIANCA E DO ADOLESCENTE",
+      "cargaHoraria": 60
+    },
     "CEM0060": {
       "nome": "CIÊNCIA E TECNOLOGIA PARA O DESENVOLVIMENTO SUSTENTÁVEL 2",
       "cargaHoraria": 60
@@ -809,6 +865,10 @@
     "CEM0070": {
       "nome": "AGRICULTURA E POLITICA DE CIENCIA E TECNOLOGIA",
       "cargaHoraria": 30
+    },
+    "CEM0083": {
+      "nome": "INTEGRAÇÃO NO MERCOSUL",
+      "cargaHoraria": 60
     },
     "CEM0088": {
       "nome": "CIÊNCIA E TECNOLOGIA PARA O DESENVOLVIMENTO SUSTENTÁVEL 1",
@@ -834,6 +894,14 @@
       "nome": "HISTÓRIA E CINEMA: PERSPECTIVAS DOS FEMINISMOS NEGROS, DECOLONIAIS E INTERSECCIONAIS",
       "cargaHoraria": 60
     },
+    "CEM0129": {
+      "nome": "ESTUDOS DISCURSIVOS CRÍTICOS, CORPOS E INTERSECCIONALIDADES",
+      "cargaHoraria": 60
+    },
+    "CEM0133": {
+      "nome": "MULHERES INSPIRADORAS: PERSPECTIVAS CRÍTICAS PARA A EDUCAÇÃO EM DIREITOS HUMANOS",
+      "cargaHoraria": 60
+    },
     "CEM0136": {
       "nome": "A ORIGEM DA VIDA",
       "cargaHoraria": 60
@@ -846,6 +914,10 @@
       "nome": "PRÁTICA DESPORTIVA – FUTMANOBOL",
       "cargaHoraria": 60
     },
+    "CEM0146": {
+      "nome": "LÍNGUA DE ACOLHIMENTO",
+      "cargaHoraria": 60
+    },
     "CEM0148": {
       "nome": "TÓPICOS ESPECIAIS SOBRE O JAPÃO",
       "cargaHoraria": 30
@@ -856,6 +928,10 @@
     },
     "CEM0153": {
       "nome": "TERAPIA COMUNITÁRIA INTEGRATIVA: CIÊNCIA, FILOSOFIA E ESPIRITUALIDADE NO DESENVOLVIMENTO DA RESILIÊNCIA, AUTOESTIMA E SAÚDE PSICOEMOCIONAL",
+      "cargaHoraria": 60
+    },
+    "CEM0159": {
+      "nome": "FUNDAMENTOS DA PSICOLOGIA ANALÍTICA",
       "cargaHoraria": 60
     },
     "CEN0005": {
@@ -1062,6 +1138,14 @@
       "nome": "ELABORAÇAO DE PROJETOS EM TURISMO",
       "cargaHoraria": 60
     },
+    "CET0023": {
+      "nome": "TÓPICOS ESPECIAIS EM GASTRONOMIA 2",
+      "cargaHoraria": 30
+    },
+    "CET0035": {
+      "nome": "SEMINÁRIOS EM TURISMO 5",
+      "cargaHoraria": 30
+    },
     "CET0037": {
       "nome": "SEMINÁRIOS EM TURISMO 7",
       "cargaHoraria": 30
@@ -1166,6 +1250,14 @@
       "nome": "FISIOLOGIA ANIMAL 2",
       "cargaHoraria": 60
     },
+    "CFS0052": {
+      "nome": "BASES BIOLÓGICAS DA REPRODUÇÃO EM MAMÍFEROS",
+      "cargaHoraria": 60
+    },
+    "CFS0054": {
+      "nome": "PRINCÍPIOS DE ELETROFISIOLOGIA",
+      "cargaHoraria": 60
+    },
     "CFS0055": {
       "nome": "FISIOLOGIA",
       "cargaHoraria": 60
@@ -1184,6 +1276,10 @@
     },
     "CFS0093": {
       "nome": "INTRODUÇÃO À DIVULGAÇÃO CIENTÍFICA",
+      "cargaHoraria": 60
+    },
+    "CFS0109": {
+      "nome": "TAXONOMIA E MORFOLOGIA DE SERPENTES",
       "cargaHoraria": 60
     },
     "CIC0002": {
@@ -1248,6 +1344,10 @@
     },
     "CIC0124": {
       "nome": "REDES DE COMPUTADORES",
+      "cargaHoraria": 60
+    },
+    "CIC0130": {
+      "nome": "INTRODUÇÃO AOS SISTEMAS EMBARCADOS",
       "cargaHoraria": 60
     },
     "CIC0135": {
@@ -1404,6 +1504,10 @@
     },
     "CIC0256": {
       "nome": "PRÁTICA EXTENSIONISTA EM COMPUTAÇÃO A",
+      "cargaHoraria": 60
+    },
+    "CIC0269": {
+      "nome": "PROCESSAMENTO DE LINGUAGEM NATURAL",
       "cargaHoraria": 60
     },
     "CIC0287": {
@@ -1750,6 +1854,10 @@
       "nome": "DIREÇÃO DE ATORES",
       "cargaHoraria": 60
     },
+    "DAP0150": {
+      "nome": "OFICINA DE ANIMAÇÃO",
+      "cargaHoraria": 60
+    },
     "DAP0154": {
       "nome": "DOCUMENTÁRIO 1",
       "cargaHoraria": 30
@@ -1970,6 +2078,10 @@
       "nome": "SAUDE MENTAL EM SAUDE COLETIVA",
       "cargaHoraria": 45
     },
+    "DSC0045": {
+      "nome": "VIGILANCIA SANITARIA",
+      "cargaHoraria": 60
+    },
     "DSC0049": {
       "nome": "LABORATÓRIO DA ANTROPOLOGIA DA SAÚDE E DA DOENÇA",
       "cargaHoraria": 60
@@ -2118,6 +2230,10 @@
       "nome": "VIGILÂNCIA EPIDEMIOLÓGICA PARTICIPATIVA",
       "cargaHoraria": 30
     },
+    "ECL0005": {
+      "nome": "ECOLOGIA VEGETAL",
+      "cargaHoraria": 60
+    },
     "ECL0010": {
       "nome": "CONSERVAÇÃO DE RECURSOS NATURAIS",
       "cargaHoraria": 60
@@ -2166,6 +2282,10 @@
       "nome": "ECOLOGIA DO FOGO NO CERRADO",
       "cargaHoraria": 60
     },
+    "ECL0046": {
+      "nome": "SOLOS E VEGETAÇÃO",
+      "cargaHoraria": 60
+    },
     "ECL0049": {
       "nome": "BIOLOGIA E ECOLOGIA DE PEIXES",
       "cargaHoraria": 60
@@ -2176,6 +2296,18 @@
     },
     "ECL0051": {
       "nome": "DELINEAMENTO EXPERIMENTAL E ANÁLISE DE DADOS",
+      "cargaHoraria": 30
+    },
+    "ECL0052": {
+      "nome": "BIODIVERSIDADE",
+      "cargaHoraria": 60
+    },
+    "ECL0053": {
+      "nome": "MUDANÇAS AMBIENTAIS GLOBAIS E BIODIVERSIDADE",
+      "cargaHoraria": 30
+    },
+    "ECL0054": {
+      "nome": "ETNOBIOLOGIA",
       "cargaHoraria": 30
     },
     "ECL0055": {
@@ -2334,6 +2466,10 @@
       "nome": "ANÁLISE CUSTO BENEFÍCIO AMBIENTAL DE PROJETOS",
       "cargaHoraria": 60
     },
+    "ECO0270": {
+      "nome": "PLANEJAMENTO DE INVESTIMENTOS AMBIENTAIS",
+      "cargaHoraria": 60
+    },
     "ECO0272": {
       "nome": "MICROECONOMIA AMBIENTAL",
       "cargaHoraria": 60
@@ -2342,8 +2478,16 @@
       "nome": "ECONOMIA DO SETOR EXTERNO E MEIO AMBIENTE",
       "cargaHoraria": 60
     },
+    "ECO0274": {
+      "nome": "ESPAÇO REGIONAL URBANO E MEIO AMBIENTE",
+      "cargaHoraria": 60
+    },
     "ECO0275": {
       "nome": "INSTRUMENTO DE POLÍTICA AMBIENTAL",
+      "cargaHoraria": 60
+    },
+    "ECO0276": {
+      "nome": "AVALIAÇÃO AMBIENTAL ESTRATÉGICA",
       "cargaHoraria": 60
     },
     "ECO0279": {
@@ -2357,6 +2501,10 @@
     "ECO0284": {
       "nome": "TÓPICOS ESPECIAIS EM MACROECONOMIA",
       "cargaHoraria": 60
+    },
+    "ECO0350": {
+      "nome": "INTRODUÇÃO À UNB-ECO",
+      "cargaHoraria": 30
     },
     "EFL0001": {
       "nome": "MANEJO DE VEGETAÇÃO NATIVA",
@@ -2378,6 +2526,10 @@
       "nome": "INCENDIOS FLORESTAIS",
       "cargaHoraria": 30
     },
+    "EFL0019": {
+      "nome": "DENDROLOGIA DO CERRADO",
+      "cargaHoraria": 60
+    },
     "EFL0020": {
       "nome": "ESTRUTURAS DE MADEIRAS",
       "cargaHoraria": 60
@@ -2396,6 +2548,10 @@
     },
     "EFL0029": {
       "nome": "DASONOMIA",
+      "cargaHoraria": 60
+    },
+    "EFL0030": {
+      "nome": "CELULOSE E PAPEL",
       "cargaHoraria": 60
     },
     "EFL0033": {
@@ -2430,6 +2586,10 @@
       "nome": "MANEJO FLORESTAL",
       "cargaHoraria": 60
     },
+    "EFL0057": {
+      "nome": "ARBORIZACAO E PAISAGISMO",
+      "cargaHoraria": 60
+    },
     "EFL0063": {
       "nome": "PROJETO PARA TRABALHO FINAL",
       "cargaHoraria": 60
@@ -2441,6 +2601,10 @@
     "EFL0070": {
       "nome": "PROCESSAMENTO MECÂNICO DA MADEIRA",
       "cargaHoraria": 30
+    },
+    "EFL0071": {
+      "nome": "SENSORIAMENTO REMOTO APLICADO A CIENCIA FLORESTAL",
+      "cargaHoraria": 60
     },
     "EFL0078": {
       "nome": "DISPERSAO E GERMINACAO DE SEMENTES FLORESTAIS",
@@ -2456,6 +2620,10 @@
     },
     "EFL0095": {
       "nome": "SISTEMAS E PRÁTICAS SILVICULTURAIS",
+      "cargaHoraria": 60
+    },
+    "EFL0096": {
+      "nome": "AVALIAÇÃO ECONÔMICA DE PROJETOS FLORESTAIS",
       "cargaHoraria": 60
     },
     "EFL0099": {
@@ -2524,6 +2692,10 @@
     },
     "EFL0187": {
       "nome": "COMPÓSITOS LIGNOCELULÓSICOS",
+      "cargaHoraria": 30
+    },
+    "EFL0190": {
+      "nome": "PRODUTOS ENGENHEIRADOS DE MADEIRA",
       "cargaHoraria": 30
     },
     "ELA0001": {
@@ -2610,6 +2782,10 @@
       "nome": "AVALIAÇÃO E CONTROLE DE POLUIÇÃO DO SOLO",
       "cargaHoraria": 60
     },
+    "ENC0019": {
+      "nome": "TRATAMENTO AVANÇADO DE ÁGUAS PARA CONSUMO HUMANO",
+      "cargaHoraria": 30
+    },
     "ENC0025": {
       "nome": "ESTÁGIO CURRICULAR EM ENGENHARIA AMBIENTAL",
       "cargaHoraria": 30
@@ -2650,6 +2826,10 @@
       "nome": "PROJETO DE INSTALAÇÃO PREDIAL 1",
       "cargaHoraria": 60
     },
+    "ENC0040": {
+      "nome": "ANÁLISE DE CONFIABILIDADE E RISCO ESTRUTURAL",
+      "cargaHoraria": 60
+    },
     "ENC0042": {
       "nome": "PLANEJAMENTO DE REDES LOGÍSTICAS NA CONSTRUÇÃO",
       "cargaHoraria": 60
@@ -2661,6 +2841,10 @@
     "ENC0045": {
       "nome": "BIM APLICADO À ENGENHARIA I - ARQUITETURA E ESTRUTURAS DE EDIFICAÇÕES",
       "cargaHoraria": 60
+    },
+    "ENC0046": {
+      "nome": "TÓPICOS ESPECIAIS EM ENGENHARIA AMBIENTAL",
+      "cargaHoraria": 30
     },
     "ENC0049": {
       "nome": "MANUTENÇÃO DE RODOVIAS COM GERÊNCIA DE PAVIMENTOS",
@@ -2722,12 +2906,24 @@
       "nome": "ESTRUTURA DE CONCRETO ARMADO 1",
       "cargaHoraria": 60
     },
+    "ENC0147": {
+      "nome": "ESTRUTURAS DE CONCRETO ARMADO 2",
+      "cargaHoraria": 60
+    },
     "ENC0148": {
       "nome": "ESTRUTURAS METALICAS E DE MADEIRA",
       "cargaHoraria": 60
     },
+    "ENC0149": {
+      "nome": "ESTRUTURA DE ACO",
+      "cargaHoraria": 60
+    },
     "ENC0150": {
       "nome": "ESTRUTURA DE CONCRETO PROTENDIDO",
+      "cargaHoraria": 60
+    },
+    "ENC0151": {
+      "nome": "ESTRUTURAS DE FUNDACOES",
       "cargaHoraria": 60
     },
     "ENC0152": {
@@ -2754,8 +2950,20 @@
       "nome": "SISTEMAS HIDRAULICOS DE SANEAMENTO",
       "cargaHoraria": 60
     },
+    "ENC0174": {
+      "nome": "CARTOGRAFIA GEOTECNICA",
+      "cargaHoraria": 60
+    },
+    "ENC0181": {
+      "nome": "SISTEMAS DE DRENAGEM URBANA",
+      "cargaHoraria": 30
+    },
     "ENC0183": {
       "nome": "GEOTECNIA AMBIENTAL",
+      "cargaHoraria": 60
+    },
+    "ENC0188": {
+      "nome": "INVESTIGACOES GEOTECNICAS",
       "cargaHoraria": 60
     },
     "ENC0191": {
@@ -2790,12 +2998,28 @@
       "nome": "ASPECTOS GEOTÉCNICOS DE FUNDAÇÕES",
       "cargaHoraria": 60
     },
+    "ENC0214": {
+      "nome": "BARRAGENS DE TERRA E ENROCAMENTO",
+      "cargaHoraria": 60
+    },
     "ENC0217": {
       "nome": "TOPICOS ESPECIAIS EM TRANSPORTE 2",
       "cargaHoraria": 60
     },
     "ENC0218": {
-      "nome": "TOPICOS ESPECIAIS EM TRANSPOTES 3",
+      "nome": "TOPICOS ESPECIAIS EM TRANSPORTES 3",
+      "cargaHoraria": 60
+    },
+    "ENC0219": {
+      "nome": "INTRODUCAO AO METODO DOS ELEMENTOS FINITOS",
+      "cargaHoraria": 60
+    },
+    "ENC0225": {
+      "nome": "AVALIACAO ECONOMICA DE PROJETOS EM ENGENHARIA CIVIL",
+      "cargaHoraria": 60
+    },
+    "ENC0227": {
+      "nome": "TECNOLOGIA DE TRANSPORTE",
       "cargaHoraria": 60
     },
     "ENC0229": {
@@ -2933,6 +3157,10 @@
     "ENC0285": {
       "nome": "INTRODUÇÃO À EXTENSÃO EM ENGENHARIA AMBIENTAL E SANITÁRIA",
       "cargaHoraria": 30
+    },
+    "ENC0290": {
+      "nome": "GEOPROCESSAMENTO APLICADO À CARTOGRAFIA GEOTÉCNICA E GEOAMBIENTAL",
+      "cargaHoraria": 60
     },
     "ENC0301": {
       "nome": "MICROBIOLOGIA AMBIENTAL E EXPERIMENTAL",
@@ -3082,6 +3310,10 @@
       "nome": "SISTEMAS DE INFORMAÇÃO DISTRIBUÍDOS",
       "cargaHoraria": 60
     },
+    "ENE0089": {
+      "nome": "CABEAMENTO ESTRUTURADO",
+      "cargaHoraria": 60
+    },
     "ENE0090": {
       "nome": "SEGURANÇA DE REDES",
       "cargaHoraria": 60
@@ -3100,6 +3332,10 @@
     },
     "ENE0177": {
       "nome": "ELETROMAGNETISMO 1",
+      "cargaHoraria": 60
+    },
+    "ENE0194": {
+      "nome": "ANTENAS",
       "cargaHoraria": 60
     },
     "ENE0202": {
@@ -3124,6 +3360,22 @@
     },
     "ENE0251": {
       "nome": "TRANSMISSAO DE ENERGIA ELETRICA",
+      "cargaHoraria": 60
+    },
+    "ENE0254": {
+      "nome": "DISTRIBUICAO DE ENERGIA ELETRICA",
+      "cargaHoraria": 60
+    },
+    "ENE0260": {
+      "nome": "IDENTIFICAÇÃO DE SISTEMAS DINÂMICOS",
+      "cargaHoraria": 60
+    },
+    "ENE0265": {
+      "nome": "TOPICOS ESPECIAIS EM TELECOMUNICACOES",
+      "cargaHoraria": 60
+    },
+    "ENE0267": {
+      "nome": "TOPICOS ESPECIAIS EM SISTEMA DE POTENCIA",
       "cargaHoraria": 60
     },
     "ENE0270": {
@@ -3164,6 +3416,10 @@
     },
     "ENE0328": {
       "nome": "TOPICOS EM CONTROLE E AUTOMACAO",
+      "cargaHoraria": 60
+    },
+    "ENE0329": {
+      "nome": "COMUNICACOES OPTICAS",
       "cargaHoraria": 60
     },
     "ENE0332": {
@@ -3220,6 +3476,10 @@
     },
     "ENF0001": {
       "nome": "CUIDADO EM SITUAÇÕES CIRÚRGICAS",
+      "cargaHoraria": 30
+    },
+    "ENF0003": {
+      "nome": "ATENÇÃO INTEGRAL A SAÚDE DO RECÉM NASCIDO",
       "cargaHoraria": 30
     },
     "ENF0005": {
@@ -3354,12 +3614,20 @@
       "nome": "CUIDADO UROLÓGICO INFANTIL DIRECIONADO A ESTUDANTES DE ENFERMAGEM",
       "cargaHoraria": 60
     },
+    "ENM0019": {
+      "nome": "MAQUINAS HIDRAULICAS",
+      "cargaHoraria": 60
+    },
     "ENM0027": {
       "nome": "TECNOLOGIAS DE COMANDO NUMERICO",
       "cargaHoraria": 60
     },
     "ENM0056": {
       "nome": "TOPICOS ESPECIAIS EM SISTEMAS MECANICOS",
+      "cargaHoraria": 60
+    },
+    "ENM0065": {
+      "nome": "TÓPICOS ESPECIAIS EM MECÂNICA DOS FLUIDOS",
       "cargaHoraria": 60
     },
     "ENM0068": {
@@ -3390,6 +3658,10 @@
       "nome": "TOPICOS ESPECIAIS EM SISTEMAS TERMICOS",
       "cargaHoraria": 60
     },
+    "ENM0078": {
+      "nome": "TOPICOS ESPECIAIS EM TERMODINAMICA APLICADA",
+      "cargaHoraria": 60
+    },
     "ENM0080": {
       "nome": "FENOMENOS DE TRANSPORTE",
       "cargaHoraria": 75
@@ -3418,12 +3690,20 @@
       "nome": "TECNOLOGIA MECANICA 2",
       "cargaHoraria": 60
     },
+    "ENM0106": {
+      "nome": "MAQUINAS DE ELEVACAO E TRANSPORTE",
+      "cargaHoraria": 60
+    },
     "ENM0109": {
       "nome": "VIBRACOES 1",
       "cargaHoraria": 90
     },
     "ENM0113": {
       "nome": "INTRODUCAO A MECANICA EXPERIMENTAL",
+      "cargaHoraria": 60
+    },
+    "ENM0116": {
+      "nome": "TECNOLOGIA DE FABRICACAO 2",
       "cargaHoraria": 60
     },
     "ENM0120": {
@@ -3498,6 +3778,18 @@
       "nome": "ESCOAMENTO COMPRESSIVEL",
       "cargaHoraria": 60
     },
+    "ENM0159": {
+      "nome": "INTRODUCAO A TURBULENCIA",
+      "cargaHoraria": 60
+    },
+    "ENM0160": {
+      "nome": "METODOS NUMERICOS EM TERMOFLUIDOS",
+      "cargaHoraria": 60
+    },
+    "ENM0161": {
+      "nome": "TRANSFERENCIA DE CALOR E TRANSFERENCIA DE MASSA APLICADAS",
+      "cargaHoraria": 60
+    },
     "ENM0164": {
       "nome": "MECANICA DOS MATERIAIS 1",
       "cargaHoraria": 60
@@ -3522,8 +3814,20 @@
       "nome": "SISTEMAS MECANICOS",
       "cargaHoraria": 60
     },
+    "ENM0178": {
+      "nome": "SISTEMAS RECONFIGURÁVEIS PARA AUTOMAÇÃO",
+      "cargaHoraria": 60
+    },
+    "ENM0179": {
+      "nome": "INTRODUÇÃO À AEROACÚSTICA",
+      "cargaHoraria": 60
+    },
     "ENM0183": {
       "nome": "VIBRAÇÕES : APLICAÇÕES INDUSTRIAIS E TECNOLÓGICAS",
+      "cargaHoraria": 60
+    },
+    "ENM0187": {
+      "nome": "PROCESSO DE DESENVOLVIMENTO DE PRODUTO",
       "cargaHoraria": 60
     },
     "ENM0190": {
@@ -3542,6 +3846,10 @@
       "nome": "ESTÁTICA APLICADA",
       "cargaHoraria": 60
     },
+    "ENM0217": {
+      "nome": "DINÂMICA APLICADA",
+      "cargaHoraria": 60
+    },
     "ENM0227": {
       "nome": "CÁLCULO NUMÉRICO APLICADO",
       "cargaHoraria": 60
@@ -3554,12 +3862,20 @@
       "nome": "DINÂMICA DOS FLUIDOS COMPUTACIONAL",
       "cargaHoraria": 60
     },
+    "ENM0286": {
+      "nome": "ANÁLISE MODAL EXPERIMENTAL",
+      "cargaHoraria": 60
+    },
     "ENM0289": {
       "nome": "PROJETO DE MÁQUINAS CONTROLADAS POR COMPUTADOR",
       "cargaHoraria": 60
     },
     "ENM0323": {
       "nome": "PRINCÍPIOS DE INTERNET DAS COISAS",
+      "cargaHoraria": 60
+    },
+    "ENM0324": {
+      "nome": "METROLOGIA",
       "cargaHoraria": 60
     },
     "EPR0001": {
@@ -3610,6 +3926,10 @@
       "nome": "TÓPICOS ESPECIAIS EM PESQUISA ORGANIZACIONAL",
       "cargaHoraria": 60
     },
+    "EPR0029": {
+      "nome": "TÓPICOS ESPECIAIS EM LOGÍSTICA",
+      "cargaHoraria": 60
+    },
     "EPR0030": {
       "nome": "GESTÃO DA QUALIDADE NA PRODUÇÃO",
       "cargaHoraria": 60
@@ -3620,6 +3940,10 @@
     },
     "EPR0036": {
       "nome": "FINANÇAS COMPORTAMENTAIS E PESSOAIS",
+      "cargaHoraria": 30
+    },
+    "EPR0039": {
+      "nome": "PLANEJAMENTO E CONTROLE DE SERVIÇOS",
       "cargaHoraria": 30
     },
     "EPR0048": {
@@ -3694,6 +4018,10 @@
       "nome": "INTRODUÇÃO À ENGENHARIA DE PRODUÇÃO",
       "cargaHoraria": 30
     },
+    "EPR0148": {
+      "nome": "INTRODUÇÃO À ANÁLISE DE DADOS",
+      "cargaHoraria": 30
+    },
     "EST0001": {
       "nome": "COMPUTAÇÃO EM ESTATÍSTICA 1",
       "cargaHoraria": 30
@@ -3712,6 +4040,14 @@
     },
     "EST0011": {
       "nome": "MODELOS LINEARES GENERALIZADOS",
+      "cargaHoraria": 60
+    },
+    "EST0014": {
+      "nome": "TEORIA DA RESPOSTA AO ÍTEM",
+      "cargaHoraria": 60
+    },
+    "EST0015": {
+      "nome": "TÓPICOS EM ESTATÍSTICA 1",
       "cargaHoraria": 60
     },
     "EST0017": {
@@ -3758,8 +4094,24 @@
       "nome": "CONTROLE ESTATISTICO DE QUALIDADE",
       "cargaHoraria": 60
     },
+    "EST0046": {
+      "nome": "DEMOGRAFIA",
+      "cargaHoraria": 60
+    },
     "EST0048": {
       "nome": "PROCESSOS ESTOCASTICOS",
+      "cargaHoraria": 60
+    },
+    "EST0051": {
+      "nome": "ANÁLISE DE SÉRIES TEMPORAIS",
+      "cargaHoraria": 60
+    },
+    "EST0054": {
+      "nome": "PESQUISA OPERACIONAL 1",
+      "cargaHoraria": 60
+    },
+    "EST0064": {
+      "nome": "ANALISE DE DADOS CATEGORIZADOS",
       "cargaHoraria": 60
     },
     "EST0069": {
@@ -3778,12 +4130,20 @@
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO 1",
       "cargaHoraria": 60
     },
+    "EST0086": {
+      "nome": "ANÁLISE DE SOBREVIVÊNCIA",
+      "cargaHoraria": 60
+    },
     "EST0087": {
       "nome": "PRÁTICAS DE EXTENSÃO EM ESTATÍSTICA 1",
       "cargaHoraria": 30
     },
     "EST0088": {
       "nome": "PRÁTICAS DE EXTENSÃO EM ESTATÍSTICA 2",
+      "cargaHoraria": 60
+    },
+    "EST0090": {
+      "nome": "COMPUTAÇÃO EM ESTATÍSTICA 2: SAS",
       "cargaHoraria": 60
     },
     "EST0091": {
@@ -3796,6 +4156,14 @@
     },
     "EST0161": {
       "nome": "FUNDAMENTOS DE APRENDIZADO DE MÁQUINA",
+      "cargaHoraria": 60
+    },
+    "EST0162": {
+      "nome": "INTRODUÇÃO À INFERÊNCIA ESTATÍSTICA",
+      "cargaHoraria": 60
+    },
+    "EST0174": {
+      "nome": "APRENDIZADO NÃO SUPERVISIONADO",
       "cargaHoraria": 60
     },
     "FAR0001": {
@@ -4362,6 +4730,10 @@
       "nome": "CAPRINOCULTURA E OVINOCULTURA",
       "cargaHoraria": 60
     },
+    "FAV0240": {
+      "nome": "SAUDE E CLINICA DOS SUINOS",
+      "cargaHoraria": 60
+    },
     "FAV0243": {
       "nome": "DIAGNOSTICO POR IMAGEM",
       "cargaHoraria": 60
@@ -4384,6 +4756,10 @@
     },
     "FAV0253": {
       "nome": "NUTRICAO MINERAL DE PLANTAS",
+      "cargaHoraria": 60
+    },
+    "FAV0261": {
+      "nome": "DIAGNOSTICO RURAL PARTICIPATIVO",
       "cargaHoraria": 60
     },
     "FAV0263": {
@@ -4501,6 +4877,10 @@
     "FAV0354": {
       "nome": "MÉTODOS QUALITATIVOS APLICADOS AO AGRONEGÓCIO",
       "cargaHoraria": 60
+    },
+    "FAV0355": {
+      "nome": "PRINCÍPIOS DE SOCIOLOGIA ECONÔMICA",
+      "cargaHoraria": 30
     },
     "FAV0512": {
       "nome": "NEUROLOGIA VETERINÁRIA",
@@ -5282,6 +5662,10 @@
       "nome": "ANÁLISES TOXICOLÓGICAS",
       "cargaHoraria": 30
     },
+    "FCE0406": {
+      "nome": "TECNOLOGIA DE COSMÉTICOS APLICADA A FARMÁCIA",
+      "cargaHoraria": 30
+    },
     "FCE0409": {
       "nome": "ESTÁGIO SUPERVISIONADO 1",
       "cargaHoraria": 435
@@ -5550,12 +5934,20 @@
       "nome": "ESTÁGIO EM FARMÁCIA 2",
       "cargaHoraria": 60
     },
+    "FCE0924": {
+      "nome": "GESTÃO DA ASSISTÊNCIA FARMACÊUTICA",
+      "cargaHoraria": 30
+    },
     "FCE0926": {
       "nome": "PLANTAS MEDICINAIS E FITOTERÁPICOS 1",
       "cargaHoraria": 60
     },
     "FCE0927": {
       "nome": "ASPECTOS TECNOLÓGICOS EM FARMACOTÉCNICA 1",
+      "cargaHoraria": 60
+    },
+    "FCE0929": {
+      "nome": "ASPECTOS TECNOLÓGICOS EM FARMACOTÉCNICA 2",
       "cargaHoraria": 60
     },
     "FCE0931": {
@@ -5566,8 +5958,16 @@
       "nome": "FARMACOLOGIA 1",
       "cargaHoraria": 60
     },
+    "FCE0934": {
+      "nome": "FARMACOLOGIA 2",
+      "cargaHoraria": 30
+    },
     "FCE0935": {
       "nome": "TÉCNICAS E MÉTODOS NO LABORATÓRIO DE ANÁLISES CLÍNICAS",
+      "cargaHoraria": 60
+    },
+    "FCE0936": {
+      "nome": "FARMACOLOGIA CLÍNICA",
       "cargaHoraria": 60
     },
     "FCE0937": {
@@ -5577,6 +5977,14 @@
     "FCE0938": {
       "nome": "PRÁTICAS E INTERAÇÃO PARASITO-HOSPEDEIRO",
       "cargaHoraria": 30
+    },
+    "FCE0939": {
+      "nome": "TOXICOLOGIA GERAL",
+      "cargaHoraria": 60
+    },
+    "FCE0943": {
+      "nome": "ANÁLISES CLÍNICAS: BIOQUÍMICA, HEMATOLOGIA E MICROBIOLOGIA 1",
+      "cargaHoraria": 60
     },
     "FCE0947": {
       "nome": "CONTROLE DA QUALIDADE FÍSICO-QUÍMICO E MICROBIOLÓGICO DE MEDICAMENTOS",
@@ -5794,6 +6202,14 @@
       "nome": "POLÍTICAS E PRÁTICAS DO PATRIMONIO CULTURAL NO BRASIL",
       "cargaHoraria": 60
     },
+    "FCI0086": {
+      "nome": "MUSEU, MUSEOLOGIA E PESQUISA NA CONTEMPORANEIDADE",
+      "cargaHoraria": 60
+    },
+    "FCI0091": {
+      "nome": "MUSEOLOGIA APLICADA A ACERVOS: MOBILIÁRIO",
+      "cargaHoraria": 60
+    },
     "FCI0092": {
       "nome": "MUSEOLOGIA APLICADA A ACERVOS: INDUMENTÁRIA",
       "cargaHoraria": 60
@@ -5864,6 +6280,14 @@
     },
     "FCI0130": {
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO",
+      "cargaHoraria": 60
+    },
+    "FCI0131": {
+      "nome": "TÓPICOS ESPECIAIS EM MUSEOLOGIA APLICADA A ACERVOS",
+      "cargaHoraria": 60
+    },
+    "FCI0216": {
+      "nome": "EDUCAÇÃO ANTIRRACISTA PARA AS RELAÇÕES ÉTNICO-RACIAIS",
       "cargaHoraria": 60
     },
     "FCS0004": {
@@ -6242,8 +6666,24 @@
       "nome": "EDUCAÇÃO E TRABALHO",
       "cargaHoraria": 60
     },
+    "FED0130": {
+      "nome": "ENSINO DE CIÊNCIA E TECNOLOGIA",
+      "cargaHoraria": 60
+    },
+    "FED0132": {
+      "nome": "EDUCAÇÃO INFANTIL",
+      "cargaHoraria": 60
+    },
+    "FED0150": {
+      "nome": "PESQUISA EM EDUCAÇÃO",
+      "cargaHoraria": 60
+    },
     "FED0163": {
       "nome": "DIDÁTICA FUNDAMENTAL",
+      "cargaHoraria": 60
+    },
+    "FED0166": {
+      "nome": "HISTÓRIA DA EDUCAÇÃO",
       "cargaHoraria": 60
     },
     "FED0168": {
@@ -6262,13 +6702,33 @@
       "nome": "ESCOLARIZAÇÃO DE SURDOS E LIBRAS",
       "cargaHoraria": 60
     },
+    "FED0194": {
+      "nome": "INFÂNCIA, CRIANÇA E EDUCAÇÃO",
+      "cargaHoraria": 60
+    },
+    "FED0213": {
+      "nome": "ENSINO DE CIÊNCIAS E TECNOLOGIA II",
+      "cargaHoraria": 60
+    },
     "FED0226": {
       "nome": "PSICOLOGIA, CULTURA E EDUCAÇÃO",
+      "cargaHoraria": 60
+    },
+    "FED0232": {
+      "nome": "EDUCAÇÃO EM GEOGRAFIA II",
+      "cargaHoraria": 60
+    },
+    "FED0233": {
+      "nome": "EDUCAÇÃO PROFISSIONAL E TECNOLÓGICA",
       "cargaHoraria": 60
     },
     "FED0238": {
       "nome": "ESTÁGIO SUPERVISIONADO III: GESTÃO ESCOLAR",
       "cargaHoraria": 120
+    },
+    "FED0240": {
+      "nome": "ESTÁGIO SUPERVISIONADO IV: ESPAÇOS EDUCATIVOS NÃO ESCOLARES",
+      "cargaHoraria": 90
     },
     "FEF0004": {
       "nome": "EDUCAÇÃO FÍSICA NO ENSINO FUNDAMENTAL",
@@ -6284,6 +6744,10 @@
     },
     "FEF0010": {
       "nome": "FUNDAMENTOS DO DESENVOLVIMENTO APRENDIZAGEM APLICADOS A EDF EM E EJA",
+      "cargaHoraria": 30
+    },
+    "FEF0011": {
+      "nome": "ESTUDOS E PESQUISA EM EDUCAÇÃO FÍSICA ESCOLAR",
       "cargaHoraria": 30
     },
     "FEF0012": {
@@ -6362,8 +6826,16 @@
       "nome": "ESTÁGIO SUPERVISIONADO LICENCIATURA EM EDUCAÇÃO FÍSICA 2",
       "cargaHoraria": 120
     },
+    "FEF0359": {
+      "nome": "METODOLOGIA DA CAPOEIRA",
+      "cargaHoraria": 60
+    },
     "FEF0409": {
       "nome": "ANATOMIA APLICADA À EDUCAÇÃO FÍSICA",
+      "cargaHoraria": 60
+    },
+    "FEF0413": {
+      "nome": "PRINCÍPIOS NUTRICIONAIS APLICADOS À ATIVIDADE FÍSICA",
       "cargaHoraria": 60
     },
     "FEF0415": {
@@ -6474,12 +6946,32 @@
       "nome": "PSICOLOGIA DO ESPORTE E DO EXERCÍCO FÍSICO",
       "cargaHoraria": 60
     },
+    "FEF0483": {
+      "nome": "ESTÁGIO SUPERVISIONADO BACHARELADO EM EDUCAÇÃO FÍSICA 2",
+      "cargaHoraria": 150
+    },
+    "FEF0484": {
+      "nome": "PESQUISA EM EDUCAÇÃO FÍSICA",
+      "cargaHoraria": 60
+    },
     "FEF0485": {
       "nome": "FUNDAMENTOS DO TREINAMENTO FÍSICO E ESPORTIVO",
       "cargaHoraria": 60
     },
+    "FEF0486": {
+      "nome": "BIOMECÂNICA DO TREINAMENTO FÍSICO E ESPORTIVO",
+      "cargaHoraria": 60
+    },
     "FEF0487": {
       "nome": "METODOLOGIA DA MUSCULAÇÃO",
+      "cargaHoraria": 60
+    },
+    "FEF0490": {
+      "nome": "EDUCAÇÃO FÍSICA PARA GRUPOS ESPECIAIS",
+      "cargaHoraria": 60
+    },
+    "FEF0491": {
+      "nome": "EDUCAÇÃO FÍSICA, INTERVENÇÃO MULTIPROFISSIONAL E SAÚDE PÚBLICA",
       "cargaHoraria": 60
     },
     "FEF0495": {
@@ -6490,8 +6982,16 @@
       "nome": "EDUCAÇÃO FÍSICA NA EDUCAÇÃO BÁSICA",
       "cargaHoraria": 60
     },
+    "FEF0497": {
+      "nome": "ESTÁGIO SUPERVISIONADO LICENCIATURA EM EDUCAÇÃO FÍSICA 2",
+      "cargaHoraria": 150
+    },
     "FEF0498": {
       "nome": "PESQUISA EM EDUCAÇÃO FÍSICA ESCOLAR",
+      "cargaHoraria": 60
+    },
+    "FEF0499": {
+      "nome": "POLÍTICAS EDUCACIONAIS E CURRÍCULO EM EDUCAÇÃO FÍSICA",
       "cargaHoraria": 60
     },
     "FEF0505": {
@@ -6501,6 +7001,14 @@
     "FEF0747": {
       "nome": "EDUCAÇÃO FÍSICA NA EDUCAÇÃO INFANTIL",
       "cargaHoraria": 60
+    },
+    "FEF0748": {
+      "nome": "ORIENTAÇÃO TUTORIAL AO ESTUDANTE-ATLETA",
+      "cargaHoraria": 30
+    },
+    "FEF0750": {
+      "nome": "EDUCAÇÃO DAS RELAÇÕES ÉTNICO-RACIAIS NA EDUCAÇÃO FÍSICA",
+      "cargaHoraria": 30
     },
     "FGA0003": {
       "nome": "COMPILADORES 1",
@@ -7042,6 +7550,10 @@
       "nome": "FILOSOFIA ORIENTAL",
       "cargaHoraria": 60
     },
+    "FIL0050": {
+      "nome": "HISTÓRIA DA FILOSOFIA NO BRASIL",
+      "cargaHoraria": 60
+    },
     "FIL0063": {
       "nome": "ANTROPOLOGIA FILOSÓFICA",
       "cargaHoraria": 60
@@ -7378,6 +7890,10 @@
       "nome": "PROCESSOS PATOLÓGICOS TEÓRICA",
       "cargaHoraria": 30
     },
+    "FMD0068": {
+      "nome": "PRINCÍPIOS DE VIROLOGIA HUMANA",
+      "cargaHoraria": 30
+    },
     "FMD0070": {
       "nome": "PATOLOGIA SISTÊMICA 1",
       "cargaHoraria": 60
@@ -7494,6 +8010,10 @@
       "nome": "TÓPICOS ESPECIAIS EM BIOLOGIA",
       "cargaHoraria": 60
     },
+    "FUP0005": {
+      "nome": "CURRÍCULO E AVALIAÇÃO",
+      "cargaHoraria": 60
+    },
     "FUP0007": {
       "nome": "TÓPICOS ESPECIAIS EM CIÊNCIAS NATURAIS",
       "cargaHoraria": 60
@@ -7528,6 +8048,14 @@
     },
     "FUP0044": {
       "nome": "LEITURA E PRODUÇÃO DE TEXTO 1",
+      "cargaHoraria": 30
+    },
+    "FUP0049": {
+      "nome": "CEBEP 2 - FORMAÇÃO NACIONAL E IDENTID CAMPONESA INDÍGENA E QUILOMBOLA",
+      "cargaHoraria": 30
+    },
+    "FUP0062": {
+      "nome": "PESQUISA E MEMÓRIA 2",
       "cargaHoraria": 30
     },
     "FUP0065": {
@@ -7654,6 +8182,10 @@
       "nome": "AGROECOLOGIA E ESCOLA DO CAMPO",
       "cargaHoraria": 45
     },
+    "FUP0161": {
+      "nome": "AGROECOLOGIA",
+      "cargaHoraria": 60
+    },
     "FUP0166": {
       "nome": "TRABALHO DE CONCLUSÃO 1",
       "cargaHoraria": 30
@@ -7710,6 +8242,10 @@
       "nome": "ESTÁGIO C. S. 4 - GESTÃO E DOCÊNCIA",
       "cargaHoraria": 105
     },
+    "FUP0218": {
+      "nome": "SIMULAÇÃO EM ENSINO DE FÍSICA",
+      "cargaHoraria": 60
+    },
     "FUP0220": {
       "nome": "TÓPICOS ESPECIAIS EM ENSINO DE FÍSICA",
       "cargaHoraria": 60
@@ -7742,12 +8278,20 @@
       "nome": "TEORIA, CONCEITOS E METODOLOGIAS EM EDUCAÇÃO AMBIENTAL",
       "cargaHoraria": 30
     },
+    "FUP0244": {
+      "nome": "QUÍMICA E ANÁLISE DO AMBIENTE",
+      "cargaHoraria": 60
+    },
     "FUP0246": {
       "nome": "LABORATÓRIO DE QUÍMICA 1",
       "cargaHoraria": 30
     },
     "FUP0247": {
       "nome": "FUNDAMENTOS QUÍMICA INORGÂNICA",
+      "cargaHoraria": 60
+    },
+    "FUP0248": {
+      "nome": "QUÍMICA MODERNA",
       "cargaHoraria": 60
     },
     "FUP0249": {
@@ -7966,6 +8510,10 @@
       "nome": "SOCIEDADE E NATUREZA",
       "cargaHoraria": 60
     },
+    "FUP0360": {
+      "nome": "FUNDAMENTOS DAS CIÊNCIAS DA NATUREZA",
+      "cargaHoraria": 60
+    },
     "FUP0362": {
       "nome": "ENERGIA E DINÂMICA DAS TRANSFORMAÇÕES QUÍMICAS",
       "cargaHoraria": 60
@@ -7976,6 +8524,10 @@
     },
     "FUP0367": {
       "nome": "COMPOSIÇÃO QUÍMICA DOS SERES VIVOS",
+      "cargaHoraria": 60
+    },
+    "FUP0368": {
+      "nome": "NOVA ECONOMIA INSTITUCIONAL",
       "cargaHoraria": 60
     },
     "FUP0369": {
@@ -8021,6 +8573,18 @@
     "FUP0390": {
       "nome": "ORGANIZAÇÃO ESCOLAR E MÉTODO DO TRABALHO PEDAGÓGICO 1",
       "cargaHoraria": 15
+    },
+    "FUP0392": {
+      "nome": "TEORIA PEDAGÓGICA 2",
+      "cargaHoraria": 30
+    },
+    "FUP0397": {
+      "nome": "ECONOMIA POLITICA 2",
+      "cargaHoraria": 30
+    },
+    "FUP0400": {
+      "nome": "FILOSOFIA 2",
+      "cargaHoraria": 30
     },
     "FUP0407": {
       "nome": "MECÂNICA APLICADA AS CIÊNCIAS",
@@ -8146,6 +8710,14 @@
       "nome": "PLANEJAMENTO E GESTÃO DE RECURSOS HÍDRICOS",
       "cargaHoraria": 60
     },
+    "FUP0532": {
+      "nome": "POLÍTICA E GESTÃO AMBIENTAL EM TERRAS INDÍGENAS",
+      "cargaHoraria": 60
+    },
+    "FUP0533": {
+      "nome": "RECUPERAÇÃO ÁREAS DEGRADADAS",
+      "cargaHoraria": 60
+    },
     "FUP0534": {
       "nome": "DIREITO E LEGISLAÇÃO AMBIENTAL",
       "cargaHoraria": 60
@@ -8157,6 +8729,14 @@
     "FUP0537": {
       "nome": "ESTÁGIO SUPERVISIONADO EM ENSINO DE CIÊNCIAS NATURAIS 1",
       "cargaHoraria": 105
+    },
+    "FUP0538": {
+      "nome": "LABORATÓRIO DE FÍSICA",
+      "cargaHoraria": 60
+    },
+    "FUP0540": {
+      "nome": "TERRA, AGRICULTURA FAMILIAR E LITERATURA",
+      "cargaHoraria": 60
     },
     "FUP0541": {
       "nome": "ESTÁGIO SUPERVISIONADO EM ENSINO DE CIÊNCIAS NATURAIS 2",
@@ -8185,6 +8765,14 @@
     "FUP0553": {
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO EM GESTÃO AMBIENTAL 1",
       "cargaHoraria": 30
+    },
+    "FUP0554": {
+      "nome": "MICROBIOLOGIA APLICADA À PRODUÇÃO VEGETAL",
+      "cargaHoraria": 60
+    },
+    "FUP0555": {
+      "nome": "POLÍTICA E GESTÃO DE RESÍDUOS URBANOS E RECICLAGEM",
+      "cargaHoraria": 60
     },
     "FUP0556": {
       "nome": "GEOPOLÍTICA, MEIO AMBIENTE E RELAÇÕES INTERNACIONAIS",
@@ -8218,6 +8806,10 @@
       "nome": "INTRODUÇÃO À ADMINISTRAÇÃO APLICADA À GESTÃO AMBIENTAL",
       "cargaHoraria": 60
     },
+    "FUP0790": {
+      "nome": "AGRICULTURA, BIODIVERSIDADE E ADEQUAÇÃO SOCIOTÉCNICA",
+      "cargaHoraria": 60
+    },
     "FUP0791": {
       "nome": "BIODIVERSIDADE PARA GESTÃO AMBIENTAL",
       "cargaHoraria": 60
@@ -8234,12 +8826,20 @@
       "nome": "CONTABILIDADE SOCIAL E AMBIENTAL",
       "cargaHoraria": 60
     },
+    "FUP0808": {
+      "nome": "EDUCAÇÃO AMBIENTAL NA GESTÃO AMBIENTAL",
+      "cargaHoraria": 60
+    },
     "FUP0818": {
       "nome": "FUNDAMENTOS DE ESTADO, POLÍTICA, AMBIENTE E SUSTENTABILIDADE",
       "cargaHoraria": 60
     },
     "FUP0819": {
       "nome": "ESTUDO DA ECONOMIA E MEIO AMBIENTE",
+      "cargaHoraria": 60
+    },
+    "FUP0820": {
+      "nome": "PRINCÍPIOS DE ECOLOGIA DE ECOSSISTEMAS",
       "cargaHoraria": 60
     },
     "FUP0832": {
@@ -8250,12 +8850,20 @@
       "nome": "GESTÃO ORGANIZACIONAL E ANÁLISES SOCIOAMBIENTAIS",
       "cargaHoraria": 60
     },
+    "FUP0835": {
+      "nome": "FUNDAMENTOS EM URBANISMO SUSTENTÁVEL",
+      "cargaHoraria": 60
+    },
     "FUP0836": {
       "nome": "GESTÃO DE PESSOAS ATUAL",
       "cargaHoraria": 60
     },
     "FUP0837": {
       "nome": "INTRODUÇÃO ÀS CIÊNCIAS SOCIAIS APLICADAS À GESTÃO AMBIENTAL",
+      "cargaHoraria": 60
+    },
+    "FUP0851": {
+      "nome": "GESTÃO DE RECURSOS HÍDRICOS",
       "cargaHoraria": 60
     },
     "GEA0003": {
@@ -8354,6 +8962,10 @@
       "nome": "INTRODUCAO A CIENCIA GEOGRAFICA",
       "cargaHoraria": 60
     },
+    "GEA0052": {
+      "nome": "ANALISES CLIMATOLOGICAS REGIONAIS",
+      "cargaHoraria": 60
+    },
     "GEA0060": {
       "nome": "CLIMATOLOGIA GERAL",
       "cargaHoraria": 60
@@ -8382,6 +8994,10 @@
       "nome": "GEOGRAFIA E TURISMO",
       "cargaHoraria": 60
     },
+    "GEA0081": {
+      "nome": "TÓPICOS ESPECIAIS EM GEOGRAFIA 1",
+      "cargaHoraria": 60
+    },
     "GEA0085": {
       "nome": "ESTÁGIO SUPERVISIONADO EM GEOGRAFIA 1",
       "cargaHoraria": 120
@@ -8398,8 +9014,16 @@
       "nome": "POPULAÇÃO E GEOGRAFIA",
       "cargaHoraria": 60
     },
+    "GEA0095": {
+      "nome": "INTRODUÇÃO AO ESTUDO DO CARSTE",
+      "cargaHoraria": 60
+    },
     "GEA0136": {
       "nome": "GEOGRAFIA E POLÍTICA CONTENCIOSA: REVOLUÇÕES E MOVIMENTOS SOCIAIS",
+      "cargaHoraria": 60
+    },
+    "GEA0143": {
+      "nome": "CIDADES E REDES AGROALIMENTARES",
       "cargaHoraria": 60
     },
     "GEM0001": {
@@ -8414,6 +9038,10 @@
       "nome": "BIOLOGIA DO CÂNCER",
       "cargaHoraria": 60
     },
+    "GEM0004": {
+      "nome": "INVASÕES BIOLÓGICAS",
+      "cargaHoraria": 60
+    },
     "GEM0005": {
       "nome": "GENÉTICA E BIOLOGIA MOLECULAR",
       "cargaHoraria": 60
@@ -8425,6 +9053,10 @@
     "GEM0007": {
       "nome": "FUNDAMENTOS DE GENETICA DA CONSERVACAO ANIMAL",
       "cargaHoraria": 60
+    },
+    "GEM0010": {
+      "nome": "FUNDAMENTOS DE TECNICAS HISTOLOGICAS",
+      "cargaHoraria": 90
     },
     "GEM0011": {
       "nome": "EMBRIOLOGIA GERAL",
@@ -8476,6 +9108,14 @@
     },
     "GEM0062": {
       "nome": "BIOLOGIA ESTRUTURAL DOS TECIDOS",
+      "cargaHoraria": 60
+    },
+    "GEM0063": {
+      "nome": "EMBRIOLOGIA HUMANA FUNDAMENTAL",
+      "cargaHoraria": 60
+    },
+    "GEM0065": {
+      "nome": "BIOLOGIA SINTÉTICA",
       "cargaHoraria": 60
     },
     "GEM0066": {
@@ -8578,12 +9218,32 @@
       "nome": "TÓPICOS ESPECIAIS EM TEORIA DA HISTÓRIA 3",
       "cargaHoraria": 60
     },
+    "HIS0032": {
+      "nome": "TÓPICOS ESPECIAIS EM TEORIA DA HISTÓRIA 2",
+      "cargaHoraria": 60
+    },
+    "HIS0041": {
+      "nome": "TÓPICOS ESPECIAIS EM ANTIGUIDADE 2",
+      "cargaHoraria": 60
+    },
     "HIS0043": {
       "nome": "TÓPICOS ESPECIAIS EM HISTÓRIA DO BRASIL 3",
       "cargaHoraria": 60
     },
     "HIS0048": {
       "nome": "TÓPICOS ESPECIAIS EM HISTÓRIA CONTEMPORÂNEA 3",
+      "cargaHoraria": 60
+    },
+    "HIS0051": {
+      "nome": "TÓPICO ESPECIAL EM HISTÓRIA MEDIEVAL 1",
+      "cargaHoraria": 60
+    },
+    "HIS0052": {
+      "nome": "TÓPICO ESPECIAL EM HISTÓRIA MEDIEVAL 3",
+      "cargaHoraria": 60
+    },
+    "HIS0063": {
+      "nome": "TÓPICOS ESPECIAIS EM ANTIGUIDADE 1",
       "cargaHoraria": 60
     },
     "HIS0084": {
@@ -8666,12 +9326,20 @@
       "nome": "HISTÓRIA REGIONAL",
       "cargaHoraria": 60
     },
+    "HIS0152": {
+      "nome": "HISTÓRIA DA AMAZÔNIA",
+      "cargaHoraria": 60
+    },
     "HIS0157": {
       "nome": "TÓPICOS ESPECIAIS EM HISTÓRIA DA AMÉRICA 1",
       "cargaHoraria": 60
     },
     "HIS0167": {
       "nome": "TÓPICOS ESPECIAIS EM HISTÓRIA MODERNA 1",
+      "cargaHoraria": 60
+    },
+    "HIS0176": {
+      "nome": "TÓPICOS ESPECIAIS EM HISTÓRIA CONTEMPORÂNEA 2",
       "cargaHoraria": 60
     },
     "HIS0188": {
@@ -8710,6 +9378,10 @@
       "nome": "ESTUDOS DAS RELAÇÕES ÉTNICO-RACIAIS E DE GÊNERO",
       "cargaHoraria": 60
     },
+    "HIS0249": {
+      "nome": "TÓPICO ESPECIAL EM TEORIA DA HISTÓRIA 1",
+      "cargaHoraria": 60
+    },
     "HIS0250": {
       "nome": "HISTÓRIA ANTIGA 1",
       "cargaHoraria": 60
@@ -8722,6 +9394,14 @@
       "nome": "HISTÓRIA DA ÁFRICA",
       "cargaHoraria": 60
     },
+    "HIS0253": {
+      "nome": "TÓPICOS ESPECIAIS EM HISTÓRIA DO BRASIL 1",
+      "cargaHoraria": 60
+    },
+    "ICB0040": {
+      "nome": "LABORATÓRIO DE ENSINO DE CIÊNCIAS",
+      "cargaHoraria": 90
+    },
     "ICB0041": {
       "nome": "ELEMENTOS DA PRÁTICA EDUCACIONAL",
       "cargaHoraria": 30
@@ -8732,6 +9412,10 @@
     },
     "ICB0043": {
       "nome": "DIDÁTICA DA BIOLOGIA",
+      "cargaHoraria": 60
+    },
+    "ICB0076": {
+      "nome": "ILUSTRAÇÃO CIENTÍFICA APLICADA À PRÁTICA DE CAMPO",
       "cargaHoraria": 60
     },
     "ICB0083": {
@@ -8822,9 +9506,21 @@
       "nome": "TÉCNICAS AVANÇADAS DE ILUSTRAÇÃO CIENTÍFICA",
       "cargaHoraria": 60
     },
+    "ICB0329": {
+      "nome": "TÓPICOS EM ILUSTRAÇÃO CIENTÍFICA",
+      "cargaHoraria": 60
+    },
+    "ICB0394": {
+      "nome": "TÓPICOS EM MORFOLOGIA E ANATOMIA",
+      "cargaHoraria": 60
+    },
     "ICE0006": {
       "nome": "FORMAÇÃO EM INTELIGÊNCIA ARTIFICIAL",
       "cargaHoraria": 30
+    },
+    "ICH0001": {
+      "nome": "PRÁTICAS INOVADORAS NO ENSINO DE GEOGRAFIA",
+      "cargaHoraria": 60
     },
     "ICH0007": {
       "nome": "GEOGRAFIA RURAL",
@@ -8858,6 +9554,14 @@
       "nome": "GEOGRAFIA AFRICANA E AFRO-BRASILEIRA",
       "cargaHoraria": 60
     },
+    "ICH0031": {
+      "nome": "REGIONALIZAÇÃO DA AMÉRICA LATINA",
+      "cargaHoraria": 60
+    },
+    "ICH0032": {
+      "nome": "ESTÁGIO SUPERVISIONADO EM GEOGRAFIA NO ENSINO MÉDIO",
+      "cargaHoraria": 210
+    },
     "ICH0047": {
       "nome": "DIDÁTICA PARA O ENSINO DE GEOGRAFIA",
       "cargaHoraria": 60
@@ -8868,6 +9572,10 @@
     },
     "ICH0052": {
       "nome": "CARTOGRAFIA E EDUCAÇÃO 2",
+      "cargaHoraria": 90
+    },
+    "ICH0053": {
+      "nome": "GEOGRAFIA DAS CIDADES",
       "cargaHoraria": 90
     },
     "ICH0054": {
@@ -8894,8 +9602,20 @@
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO -TCC",
       "cargaHoraria": 60
     },
+    "IDA0011": {
+      "nome": "TRABALHO DE CONCLUSÃO DO CURSO DE TEATRO 2",
+      "cargaHoraria": 90
+    },
+    "IDA0012": {
+      "nome": "METODOLOGIA DE PESQUISA EM ARTES CÊNICAS",
+      "cargaHoraria": 60
+    },
     "IDA0295": {
       "nome": "PRÁTICAS MUSICAIS DA CULTURA 3",
+      "cargaHoraria": 60
+    },
+    "IDA0306": {
+      "nome": "ARTE E CULTURA POPULAR",
       "cargaHoraria": 60
     },
     "IDA0320": {
@@ -8908,6 +9628,10 @@
     },
     "IDA0323": {
       "nome": "ESTÁGIO CURRICULAR SUPERVISIONADO EM TEATRO 2",
+      "cargaHoraria": 90
+    },
+    "IDA0334": {
+      "nome": "PEDAGOGIA DO TEATRO 2",
       "cargaHoraria": 90
     },
     "IDA0338": {
@@ -8926,6 +9650,14 @@
       "nome": "TECNOLOGIAS CONTEMPORÂNEAS NA ESCOLA 2",
       "cargaHoraria": 90
     },
+    "IDA0389": {
+      "nome": "ESTÁGIO CURRICULAR SUPERVISIONADO EM TEATRO 3",
+      "cargaHoraria": 105
+    },
+    "IDA0401": {
+      "nome": "HISTÓRIA DO ENSINO DAS ARTES VISUAIS",
+      "cargaHoraria": 90
+    },
     "IDA0405": {
       "nome": "INTRODUÇÃO À APRENDIZAGEM EAD",
       "cargaHoraria": 30
@@ -8934,6 +9666,10 @@
       "nome": "PRÁTICAS DE ARTES VISUAIS - TRÂNSITOS",
       "cargaHoraria": 90
     },
+    "IDA0426": {
+      "nome": "PRÁTICA DE ENSINO EM ESPAÇOS CULTURAIS OU MUSEUS",
+      "cargaHoraria": 60
+    },
     "IDA0433": {
       "nome": "PRÁTICA DE ENSINO EM AMBIENTES VIRTUAIS DE APRENDIZAGEM",
       "cargaHoraria": 75
@@ -8941,6 +9677,14 @@
     "IDA0434": {
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO 1",
       "cargaHoraria": 90
+    },
+    "IDA0435": {
+      "nome": "TRABALHO DE CONCLUSÃO DE CURSO 2",
+      "cargaHoraria": 90
+    },
+    "IDA0436": {
+      "nome": "SEMINÁRIO PRESENCIAL DE CONCLUSÃO DE CURSO",
+      "cargaHoraria": 60
     },
     "IFD0002": {
       "nome": "PRÁTICA DE APOIO DA FÍSICA 1- 2",
@@ -9266,6 +10010,14 @@
       "nome": "CRISTALOGRAFIA",
       "cargaHoraria": 60
     },
+    "IGD0028": {
+      "nome": "PEDOLOGIA",
+      "cargaHoraria": 90
+    },
+    "IGD0033": {
+      "nome": "PETROLOGIA METAMÓRFICA",
+      "cargaHoraria": 135
+    },
     "IGD0036": {
       "nome": "PETROLOGIA ÍGNEA",
       "cargaHoraria": 135
@@ -9294,13 +10046,45 @@
       "nome": "GEOLOGIA DO PETRÓLEO",
       "cargaHoraria": 30
     },
+    "IGD0083": {
+      "nome": "TECTÔNICA",
+      "cargaHoraria": 60
+    },
     "IGD0085": {
       "nome": "GEOLOGIA HISTÓRICA",
       "cargaHoraria": 60
     },
+    "IGD0088": {
+      "nome": "GEOLOGIA DO BRASIL",
+      "cargaHoraria": 105
+    },
+    "IGD0090": {
+      "nome": "RECURSOS ENERGÉTICOS",
+      "cargaHoraria": 60
+    },
+    "IGD0096": {
+      "nome": "PROSPECÇÃO GERAL",
+      "cargaHoraria": 105
+    },
+    "IGD0098": {
+      "nome": "MICROPALEONTOLOGIA",
+      "cargaHoraria": 90
+    },
+    "IGD0114": {
+      "nome": "PREPARAÇÃO DO MAPEAMENTO GEOLÓGICO FINAL",
+      "cargaHoraria": 30
+    },
+    "IGD0118": {
+      "nome": "GEOLOGIA AMBIENTAL",
+      "cargaHoraria": 90
+    },
     "IGD0126": {
       "nome": "ESTÁGIO SUPERVISIONADO EM GEOCIÊNCIAS",
       "cargaHoraria": 90
+    },
+    "IGD0128": {
+      "nome": "GEMOLOGIA",
+      "cargaHoraria": 60
     },
     "IGD0132": {
       "nome": "BIOESTRATIGRAFIA E PALEOECOLOGIA",
@@ -9330,12 +10114,28 @@
       "nome": "GEOLOGIA ESTRUTURAL 1",
       "cargaHoraria": 60
     },
+    "IGD0150": {
+      "nome": "GEOLOGIA ESTRUTURAL 2",
+      "cargaHoraria": 105
+    },
     "IGD0153": {
       "nome": "MICROTECTÔNICA",
       "cargaHoraria": 60
     },
+    "IGD0155": {
+      "nome": "MICROSCOPIA DE MINÉRIOS",
+      "cargaHoraria": 60
+    },
+    "IGD0159": {
+      "nome": "INTRODUÇÃO AO PROCESSAMENTO DE IMAGENS",
+      "cargaHoraria": 60
+    },
     "IGD0160": {
       "nome": "INTRODUÇÃO AO SISTEMA DE INFORMAÇÕES GEOGRÁFICAS",
+      "cargaHoraria": 60
+    },
+    "IGD0162": {
+      "nome": "GEOQUÍMICA GERAL",
       "cargaHoraria": 60
     },
     "IGD0166": {
@@ -9390,6 +10190,10 @@
       "nome": "CARTOGRAFIA E GEODÉSIA",
       "cargaHoraria": 60
     },
+    "IGD0199": {
+      "nome": "GEOQUÍMICA DO AMBIENTE SUPERFICIAL",
+      "cargaHoraria": 30
+    },
     "IGD0200": {
       "nome": "PETROLOGIA SEDIMENTAR",
       "cargaHoraria": 60
@@ -9410,8 +10214,16 @@
       "nome": "ESTÁGIO EM GEOLOGIA",
       "cargaHoraria": 120
     },
+    "IGD0206": {
+      "nome": "CARTOGRAFIA GEOLÓGICA DIGITAL",
+      "cargaHoraria": 30
+    },
     "IGD0207": {
       "nome": "FUNDAMENTOS DE SENSORIAMENTO REMOTO E INTERPRETAÇÃO DE IMAGENS",
+      "cargaHoraria": 30
+    },
+    "IGD0208": {
+      "nome": "PALEOCEANOGRAFIA E PALEOCLIMA",
       "cargaHoraria": 30
     },
     "IGD0213": {
@@ -9425,6 +10237,14 @@
     "IGD0217": {
       "nome": "MÉTODOS POTENCIAIS",
       "cargaHoraria": 105
+    },
+    "IGD0220": {
+      "nome": "MÉTODOS ELÉTRICOS",
+      "cargaHoraria": 75
+    },
+    "IGD0223": {
+      "nome": "SISMICA DE REFRAÇÃO",
+      "cargaHoraria": 75
     },
     "IGD0224": {
       "nome": "INTRODUÇÃO A GEOLOGIA ESTRUTURAL",
@@ -9442,8 +10262,16 @@
       "nome": "TRABALHO FINAL - GEOFÍSICA",
       "cargaHoraria": 150
     },
+    "IGD0234": {
+      "nome": "MÉTODOS DE INVERSÃO",
+      "cargaHoraria": 60
+    },
     "IGD0238": {
       "nome": "GEOFÍSICA DE EXPLORAÇÃO MINERAL",
+      "cargaHoraria": 60
+    },
+    "IGD0240": {
+      "nome": "GEOFÍSICA MARINHA",
       "cargaHoraria": 60
     },
     "IGD0242": {
@@ -9470,8 +10298,32 @@
       "nome": "RECUPERAÇÃO DE ÁREAS DEGRADADAS",
       "cargaHoraria": 60
     },
+    "IGD0258": {
+      "nome": "INTRODUÇÃO A PEDOLOGIA",
+      "cargaHoraria": 60
+    },
     "IGD0259": {
       "nome": "TRABALHO INTERDISCIPLINAR INTEGRADO 2",
+      "cargaHoraria": 60
+    },
+    "IGD0260": {
+      "nome": "INTRODUÇÃO A GEOMORFOLOGIA",
+      "cargaHoraria": 30
+    },
+    "IGD0263": {
+      "nome": "MÉTODOS SÍSMICOS COM ONDAS SUPERFICIAIS",
+      "cargaHoraria": 60
+    },
+    "IGD0300": {
+      "nome": "PERFILAGEM GEOFÍSICA DE POÇOS",
+      "cargaHoraria": 60
+    },
+    "IGD0301": {
+      "nome": "PROPRIEDADES FÍSICAS DAS ROCHAS",
+      "cargaHoraria": 60
+    },
+    "IGD0308": {
+      "nome": "GEOFÍSICA NUCLEAR",
       "cargaHoraria": 60
     },
     "IGD0311": {
@@ -9494,9 +10346,21 @@
       "nome": "FUNDAMENTOS DE MICROSCOPIA ELETRÔNICA",
       "cargaHoraria": 30
     },
+    "IGD0326": {
+      "nome": "MÉTODOS MATEMÁTICOS PARA GEOFÍSICA",
+      "cargaHoraria": 60
+    },
+    "IGD0328": {
+      "nome": "INTRODUÇÃO À ANÁLISE DE BACIAS: TECTÔNICA E SEDIMENTAÇÃO",
+      "cargaHoraria": 60
+    },
     "IGD0400": {
       "nome": "EXTENSÃO EM GEOFÍSICA",
       "cargaHoraria": 30
+    },
+    "IGD0585": {
+      "nome": "GEOLOGIA DE ENGENHARIA",
+      "cargaHoraria": 90
     },
     "ILD0001": {
       "nome": "LÍNGUA DE SINAIS BRASILEIRA - BÁSICO",
@@ -9529,6 +10393,10 @@
     "ILD0217": {
       "nome": "ESTÁGIO SUPERVISIONADO EM PORTUGUÊS 2",
       "cargaHoraria": 90
+    },
+    "IPD0002": {
+      "nome": "TÓPICOS EM ERGONOMIA",
+      "cargaHoraria": 60
     },
     "IPD0007": {
       "nome": "TÓPICOS EM PSICOLOGIA SOCIAL APLICADA",
@@ -9970,8 +10838,16 @@
       "nome": "GÊNERO E RELAÇÕES INTERNACIONAIS",
       "cargaHoraria": 60
     },
+    "IRI0006": {
+      "nome": "MIGRAÇÃO E REFÚGIO",
+      "cargaHoraria": 60
+    },
     "IRI0007": {
       "nome": "RELAÇÕES INTERNACIONAIS DA CHINA",
+      "cargaHoraria": 60
+    },
+    "IRI0008": {
+      "nome": "RELAÇÕES INTERNACIONAIS DO ATLÂNTICO SUL",
       "cargaHoraria": 60
     },
     "IRI0009": {
@@ -10022,6 +10898,14 @@
       "nome": "SISTEMA FINANCEIRO INTERNACIONAL",
       "cargaHoraria": 60
     },
+    "IRI0068": {
+      "nome": "PROBLEMAS ESTRATÉGICOS CONTEMPORÂNEOS",
+      "cargaHoraria": 60
+    },
+    "IRI0092": {
+      "nome": "GLOBALIZAÇÃO E RELAÇÕES INTERCULTURAIS",
+      "cargaHoraria": 60
+    },
     "IRI0125": {
       "nome": "TÓPICOS ESPECIAIS EM TEORIA DAS RELAÇÕES INTERNACIONAIS 1",
       "cargaHoraria": 30
@@ -10066,6 +10950,10 @@
       "nome": "POLÍTICA, ECONOMIA E SOCIEDADE EM PERSPECTIVA COMPARADA",
       "cargaHoraria": 60
     },
+    "IRI0160": {
+      "nome": "RELAÇÕES INTERNACIONAIS DA AMÉRICA LATINA",
+      "cargaHoraria": 60
+    },
     "IRI0162": {
       "nome": "SEGURANÇA INTERNACIONAL",
       "cargaHoraria": 60
@@ -10080,6 +10968,18 @@
     },
     "IRI0169": {
       "nome": "ECONOMIA POLÍTICA INTERNACIONAL 2",
+      "cargaHoraria": 60
+    },
+    "IRI0170": {
+      "nome": "O BRASIL E O MULTILATERALISMO",
+      "cargaHoraria": 60
+    },
+    "IRI0172": {
+      "nome": "SISTEMA MULTILATERAL DE COMÉRCIO",
+      "cargaHoraria": 60
+    },
+    "IRI0174": {
+      "nome": "CINEMA, LITERATURA E POLÍTICA",
       "cargaHoraria": 60
     },
     "IRI0182": {
@@ -10125,6 +11025,10 @@
     "JOR0012": {
       "nome": "EMPREENDEDORISMO E GESTÃO EM COMUNICAÇÃO",
       "cargaHoraria": 30
+    },
+    "JOR0013": {
+      "nome": "JORNALISMO CULTURAL",
+      "cargaHoraria": 60
     },
     "JOR0014": {
       "nome": "JORNALISMO EM RÁDIO 2",
@@ -10218,6 +11122,10 @@
       "nome": "LEGISLAÇÃO E DIREITO A COMUNICAÇÃO",
       "cargaHoraria": 60
     },
+    "JOR0098": {
+      "nome": "JORNALISMO ECONÔMICO",
+      "cargaHoraria": 60
+    },
     "JOR0107": {
       "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO 1",
       "cargaHoraria": 60
@@ -10248,6 +11156,10 @@
     },
     "JOR0144": {
       "nome": "JORNALISMO AMBIENTAL",
+      "cargaHoraria": 60
+    },
+    "JOR0145": {
+      "nome": "JORNALISMO EM VEÍCULOS PÚBLICOS",
       "cargaHoraria": 60
     },
     "JOR0190": {
@@ -10450,6 +11362,10 @@
       "nome": "PRÁTICA DE TRADUÇÃO FRANCÊS-PORTUGUÊS: TEXTOS ECONÔMICOS",
       "cargaHoraria": 60
     },
+    "LET0226": {
+      "nome": "PRÁTICA DE TRADUÇÃO FRANCÊS-PORTUGUÊS: TEXTOS TÉCNICOS E CIENTÍFICOS",
+      "cargaHoraria": 60
+    },
     "LET0230": {
       "nome": "PRÁTICA DE TRADUÇÃO FRANCÊS-PORTUGUÊS: TEXTOS LITERÁRIOS",
       "cargaHoraria": 60
@@ -10622,6 +11538,10 @@
       "nome": "LINGÜÍSTICA APLICADA NA FORMAÇÃO DO PROFESSOR DE LÍNGUA",
       "cargaHoraria": 60
     },
+    "LET0410": {
+      "nome": "PESQUISA EM LINGÜÍSTICA APLICADA",
+      "cargaHoraria": 60
+    },
     "LET0420": {
       "nome": "FONÉTICA E FONOLOGIA DA LÍNGUA ESPANHOLA",
       "cargaHoraria": 60
@@ -10730,8 +11650,24 @@
       "nome": "TEORIAS LITERÁRIAS PARA A TRADUÇÃO",
       "cargaHoraria": 60
     },
+    "LET0505": {
+      "nome": "ESTUDO DE GÊNEROS TEXTUAIS PARA TRADUÇÃO",
+      "cargaHoraria": 60
+    },
+    "LET0512": {
+      "nome": "ESTUDOS DA TRADUÇÃO BASEADOS EM CORPUS",
+      "cargaHoraria": 60
+    },
+    "LET0513": {
+      "nome": "TRADUÇÃO COMENTADA - FRANCÊS",
+      "cargaHoraria": 60
+    },
     "LET0525": {
       "nome": "INTRODUÇÃO À PRÁTICA DA TRADUÇÃO",
+      "cargaHoraria": 60
+    },
+    "LET0527": {
+      "nome": "PRÁTICA DE TRADUÇÃO FRANCÊS-PORTUGUÊS: TEXTOS MIDIÁTICOS",
       "cargaHoraria": 60
     },
     "LET0528": {
@@ -11038,6 +11974,14 @@
       "nome": "LATIM 2",
       "cargaHoraria": 60
     },
+    "LIP0069": {
+      "nome": "LATIM 5",
+      "cargaHoraria": 60
+    },
+    "LIP0082": {
+      "nome": "TÓPICOS ATUAIS EM LINGÜÍSTICA",
+      "cargaHoraria": 60
+    },
     "LIP0085": {
       "nome": "OFICINA DE PRODUCAO DE TEXTOS",
       "cargaHoraria": 60
@@ -11088,6 +12032,10 @@
     },
     "LIP0108": {
       "nome": "GREGO 4",
+      "cargaHoraria": 60
+    },
+    "LIP0110": {
+      "nome": "GREGO 2",
       "cargaHoraria": 60
     },
     "LIP0113": {
@@ -11228,6 +12176,10 @@
     },
     "LIP0283": {
       "nome": "FUNDAMENTOS DE AQUISIÇÃO DE LÍNGUA",
+      "cargaHoraria": 60
+    },
+    "LIP0311": {
+      "nome": "INTRODUÇÃO À SINTAXE FUNCIONAL E TIPOLÓGICA",
       "cargaHoraria": 60
     },
     "LIP0318": {
@@ -11438,6 +12390,14 @@
       "nome": "INTRODUÇÃO À PESQUISA EM MÚSICA",
       "cargaHoraria": 30
     },
+    "MUS0005": {
+      "nome": "INSTRUMENTO PRINCIPAL CONTRABAIXO ELÉTRICO 3",
+      "cargaHoraria": 30
+    },
+    "MUS0007": {
+      "nome": "INSTRUMENTO PRINCIPAL CONTRABAIXO ELÉTRICO 4",
+      "cargaHoraria": 30
+    },
     "MUS0008": {
       "nome": "INSTRUMENTO PRINCIPAL OBOÉ 1",
       "cargaHoraria": 30
@@ -11470,12 +12430,20 @@
       "nome": "HISTÓRIA DA MÚSICA POPULAR DO BRASIL 1",
       "cargaHoraria": 30
     },
+    "MUS0022": {
+      "nome": "HISTÓRIA DA MÚSICA POPULAR DO BRASIL 2",
+      "cargaHoraria": 30
+    },
     "MUS0023": {
       "nome": "MÚSICA DE TRADIÇÃO ORAL PERFORMÁTICA",
       "cargaHoraria": 30
     },
     "MUS0027": {
       "nome": "INSTRUMENTO PRINCIPAL PIANO POPULAR 1",
+      "cargaHoraria": 30
+    },
+    "MUS0028": {
+      "nome": "INSTRUMENTO PRINCIPAL PIANO POPULAR 2",
       "cargaHoraria": 30
     },
     "MUS0030": {
@@ -11534,6 +12502,10 @@
       "nome": "LABORATÓRIO DE PERFORMANCE",
       "cargaHoraria": 30
     },
+    "MUS0087": {
+      "nome": "LABORATÓRIO DE MÚSICA E TECNOLOGIA",
+      "cargaHoraria": 60
+    },
     "MUS0097": {
       "nome": "LINGUAGEM E ESTRUTURAÇÃO MUSICAL 1",
       "cargaHoraria": 60
@@ -11558,6 +12530,10 @@
       "nome": "HARMONIA SUPERIOR 2",
       "cargaHoraria": 60
     },
+    "MUS0106": {
+      "nome": "CONTRAPONTO E FUGA 1",
+      "cargaHoraria": 60
+    },
     "MUS0108": {
       "nome": "CONTRAPONTO E FUGA 2",
       "cargaHoraria": 60
@@ -11573,6 +12549,10 @@
     "MUS0116": {
       "nome": "TEORIAS CONTEMPORANEAS DA MUSICA 3",
       "cargaHoraria": 30
+    },
+    "MUS0122": {
+      "nome": "INSTRUMENTAÇÃO E ORQUESTRAÇÃO 1",
+      "cargaHoraria": 60
     },
     "MUS0124": {
       "nome": "INSTRUMENTACAO E ORQUESTRACAO 2",
@@ -11630,6 +12610,10 @@
       "nome": "COMPOSICAO MUSICAL 5",
       "cargaHoraria": 60
     },
+    "MUS0172": {
+      "nome": "COMPOSICAO MUSICAL 6",
+      "cargaHoraria": 60
+    },
     "MUS0175": {
       "nome": "COMPOSICAO MUSICAL 7",
       "cargaHoraria": 60
@@ -11670,6 +12654,10 @@
       "nome": "REGENCIA 8",
       "cargaHoraria": 60
     },
+    "MUS0214": {
+      "nome": "INSTRUMENTO 1",
+      "cargaHoraria": 30
+    },
     "MUS0218": {
       "nome": "CANTO 1",
       "cargaHoraria": 30
@@ -11688,6 +12676,10 @@
     },
     "MUS0229": {
       "nome": "CANTO 5",
+      "cargaHoraria": 60
+    },
+    "MUS0248": {
+      "nome": "ANÁLISE MUSICAL 1",
       "cargaHoraria": 60
     },
     "MUS0254": {
@@ -11742,6 +12734,14 @@
       "nome": "VIOLINO 8",
       "cargaHoraria": 60
     },
+    "MUS0306": {
+      "nome": "VIOLA 1",
+      "cargaHoraria": 30
+    },
+    "MUS0308": {
+      "nome": "VIOLA 2",
+      "cargaHoraria": 30
+    },
     "MUS0324": {
       "nome": "INTRODUÇÃO AO VIOLONCELO 1",
       "cargaHoraria": 30
@@ -11762,6 +12762,10 @@
       "nome": "VIOLONCELO 4",
       "cargaHoraria": 30
     },
+    "MUS0348": {
+      "nome": "INTRODUCAO A CLARINETA 1",
+      "cargaHoraria": 30
+    },
     "MUS0350": {
       "nome": "INTRODUCAO A CLARINETA 2",
       "cargaHoraria": 30
@@ -11772,6 +12776,10 @@
     },
     "MUS0354": {
       "nome": "CLARINETA 2",
+      "cargaHoraria": 30
+    },
+    "MUS0356": {
+      "nome": "CLARINETA 3",
       "cargaHoraria": 30
     },
     "MUS0363": {
@@ -11802,6 +12810,10 @@
       "nome": "OBOE 5",
       "cargaHoraria": 60
     },
+    "MUS0385": {
+      "nome": "OBOE 6",
+      "cargaHoraria": 60
+    },
     "MUS0387": {
       "nome": "OBOE 7",
       "cargaHoraria": 60
@@ -11812,6 +12824,14 @@
     },
     "MUS0397": {
       "nome": "TROMPA 1",
+      "cargaHoraria": 30
+    },
+    "MUS0399": {
+      "nome": "TROMPA 2",
+      "cargaHoraria": 30
+    },
+    "MUS0401": {
+      "nome": "TROMPA 3",
       "cargaHoraria": 30
     },
     "MUS0414": {
@@ -11850,6 +12870,10 @@
       "nome": "FLAUTA 2",
       "cargaHoraria": 30
     },
+    "MUS0450": {
+      "nome": "FLAUTA 3",
+      "cargaHoraria": 30
+    },
     "MUS0452": {
       "nome": "FLAUTA 4",
       "cargaHoraria": 30
@@ -11858,8 +12882,16 @@
       "nome": "FLAUTA 5",
       "cargaHoraria": 60
     },
+    "MUS0457": {
+      "nome": "FLAUTA 6",
+      "cargaHoraria": 60
+    },
     "MUS0460": {
       "nome": "FLAUTA 7",
+      "cargaHoraria": 60
+    },
+    "MUS0463": {
+      "nome": "FLAUTA 8",
       "cargaHoraria": 60
     },
     "MUS0467": {
@@ -11918,6 +12950,10 @@
       "nome": "TROMPETE 1",
       "cargaHoraria": 30
     },
+    "MUS0523": {
+      "nome": "TROMPETE 2",
+      "cargaHoraria": 30
+    },
     "MUS0525": {
       "nome": "TROMPETE 3",
       "cargaHoraria": 30
@@ -11938,6 +12974,14 @@
       "nome": "TROMPETE 8",
       "cargaHoraria": 60
     },
+    "MUS0540": {
+      "nome": "INTRODUCAO AO CONTRABAIXO 1",
+      "cargaHoraria": 30
+    },
+    "MUS0551": {
+      "nome": "CONTRABAIXO 4",
+      "cargaHoraria": 30
+    },
     "MUS0562": {
       "nome": "INTRODUÇÃO AO SAXOFONE 1",
       "cargaHoraria": 30
@@ -11954,9 +12998,17 @@
       "nome": "SAXOFONE 2",
       "cargaHoraria": 30
     },
+    "MUS0572": {
+      "nome": "SAXOFONE 3",
+      "cargaHoraria": 30
+    },
     "MUS0574": {
       "nome": "SAXOFONE 4",
       "cargaHoraria": 30
+    },
+    "MUS0577": {
+      "nome": "SAXOFONE 5",
+      "cargaHoraria": 60
     },
     "MUS0580": {
       "nome": "SAXOFONE 6",
@@ -11964,6 +13016,10 @@
     },
     "MUS0587": {
       "nome": "INTRODUCAO AO VIOLAO 1",
+      "cargaHoraria": 30
+    },
+    "MUS0592": {
+      "nome": "VIOLAO 1",
       "cargaHoraria": 30
     },
     "MUS0594": {
@@ -12022,6 +13078,10 @@
       "nome": "MÚSICA DE CÂMARA 6",
       "cargaHoraria": 60
     },
+    "MUS0643": {
+      "nome": "HARMONIA SUPERIOR 3",
+      "cargaHoraria": 60
+    },
     "MUS0648": {
       "nome": "INTRODUCAO AO CANTO 1",
       "cargaHoraria": 30
@@ -12036,6 +13096,10 @@
     },
     "MUS0658": {
       "nome": "PRATICA DE ACOMPANHAMENTO 1",
+      "cargaHoraria": 60
+    },
+    "MUS0662": {
+      "nome": "CONTRAPONTO E FUGA 3",
       "cargaHoraria": 60
     },
     "MUS0664": {
@@ -12058,6 +13122,10 @@
       "nome": "ESTAGIO SUPERVISIONADO EM VIOLA",
       "cargaHoraria": 60
     },
+    "MUS0684": {
+      "nome": "ESTAGIO SUPERVISIONADO EM OBOE",
+      "cargaHoraria": 60
+    },
     "MUS0690": {
       "nome": "ESTAGIO SUPERVISIONADO EM FLAUTA",
       "cargaHoraria": 60
@@ -12074,12 +13142,24 @@
       "nome": "TROMBONE 5",
       "cargaHoraria": 60
     },
+    "MUS0708": {
+      "nome": "TROMBONE 6",
+      "cargaHoraria": 60
+    },
     "MUS0719": {
       "nome": "TECNOLOGIA MUSICAL BÁSICA",
       "cargaHoraria": 60
     },
     "MUS0721": {
       "nome": "TÓPICOS DE APLICAÇÃO DE TECNOLOGIA À COMPOSIÇÃO MUSICAL",
+      "cargaHoraria": 60
+    },
+    "MUS0726": {
+      "nome": "ÓPERA - ESTUDIO 3",
+      "cargaHoraria": 60
+    },
+    "MUS0727": {
+      "nome": "ÓPERA - ESTUDIO 4",
       "cargaHoraria": 60
     },
     "MUS0729": {
@@ -12110,6 +13190,14 @@
       "nome": "ESTRUTURACAO MUSICAL 1",
       "cargaHoraria": 60
     },
+    "MUS0743": {
+      "nome": "ÓPERA - ESTÚDIO 1",
+      "cargaHoraria": 60
+    },
+    "MUS0744": {
+      "nome": "ÓPERA - ESTÚDIO 2",
+      "cargaHoraria": 60
+    },
     "MUS0745": {
       "nome": "FUNDAMENTOS DA TÉCNICA VOCAL/INSTRUMENTAL 1",
       "cargaHoraria": 30
@@ -12138,6 +13226,10 @@
       "nome": "INTRODUÇÃO AO PIANO POPULAR 1",
       "cargaHoraria": 30
     },
+    "MUS0760": {
+      "nome": "INTRODUÇÃO AO PIANO POPULAR 2",
+      "cargaHoraria": 30
+    },
     "MUS0761": {
       "nome": "HISTÓRIA DA MÚSICA 3",
       "cargaHoraria": 30
@@ -12150,6 +13242,10 @@
       "nome": "LABORATÓRIO ORQUESTRAL 1",
       "cargaHoraria": 30
     },
+    "MUS0764": {
+      "nome": "LABORATÓRIO ORQUESTRAL 2",
+      "cargaHoraria": 30
+    },
     "MUS0765": {
       "nome": "INSTRUMENTO SUPLEMENTAR VIOLÃO 1",
       "cargaHoraria": 30
@@ -12158,12 +13254,20 @@
       "nome": "INSTRUMENTO PRINCIPAL VIOLÃO 1",
       "cargaHoraria": 30
     },
+    "MUS0768": {
+      "nome": "INSTRUMENTO PRINCIPAL CONTRABAIXO ELÉTRICO 1",
+      "cargaHoraria": 30
+    },
     "MUS0769": {
       "nome": "INSTRUMENTO PRINCIPAL GUITARRA 1",
       "cargaHoraria": 30
     },
     "MUS0770": {
       "nome": "INSTRUMENTO SUPLEMENTAR PERCUSSÃO 1",
+      "cargaHoraria": 30
+    },
+    "MUS0771": {
+      "nome": "RITMOS BRASILEIROS 1",
       "cargaHoraria": 30
     },
     "MUS0772": {
@@ -12214,6 +13318,10 @@
       "nome": "PROJETO DE ESTÁGIO E PRÁTICA DOCENTE",
       "cargaHoraria": 60
     },
+    "MUS0790": {
+      "nome": "INSTRUMENTO PRINCIPAL CONTRABAIXO ELÉTRICO 2",
+      "cargaHoraria": 30
+    },
     "MUS0791": {
       "nome": "INSTRUMENTO PRINCIPAL GUITARRA 2",
       "cargaHoraria": 30
@@ -12262,6 +13370,14 @@
       "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 6",
       "cargaHoraria": 30
     },
+    "MUS0818": {
+      "nome": "INSTRUMENTO PRINCIPAL PERCUSSÃO 5",
+      "cargaHoraria": 30
+    },
+    "MUS0819": {
+      "nome": "INSTRUMENTO PRINCIPAL PERCUSSÃO 6",
+      "cargaHoraria": 30
+    },
     "MUS0820": {
       "nome": "INSTRUMENTO PRINCIPAL VIOLÃO 5",
       "cargaHoraria": 30
@@ -12302,6 +13418,10 @@
       "nome": "FUNDAMENTOS DA ARTE MUSICAL",
       "cargaHoraria": 60
     },
+    "MUS1065": {
+      "nome": "DIDÁTICA FUNDAMENTAL E MÚSICA",
+      "cargaHoraria": 60
+    },
     "MUS1077": {
       "nome": "FORMAÇÃO E INSERÇÃO PROFISSIONAL",
       "cargaHoraria": 30
@@ -12329,6 +13449,18 @@
     "MUS1154": {
       "nome": "PRÁTICA DE ENSINO E APRENDIZAGEM DA ARTE MUSICAL 2",
       "cargaHoraria": 90
+    },
+    "MUS1315": {
+      "nome": "FUNDAMENTOS DE TECNOLOGIA MUSICAL",
+      "cargaHoraria": 60
+    },
+    "MUS1439": {
+      "nome": "REGÊNCIA 1",
+      "cargaHoraria": 30
+    },
+    "MUS1497": {
+      "nome": "HISTÓRIA DA MÚSICA BRASILEIRA 1",
+      "cargaHoraria": 30
     },
     "NUT0001": {
       "nome": "FUNDAMENTOS EM ALIMENTAÇÃO E NUTRIÇÃO",
@@ -12380,6 +13512,10 @@
     },
     "NUT0041": {
       "nome": "TECNICA DIETETICA 2",
+      "cargaHoraria": 60
+    },
+    "NUT0049": {
+      "nome": "FUNDAMENTOS DE ANALISE DE ALIMENTOS",
       "cargaHoraria": 60
     },
     "NUT0054": {
@@ -12526,6 +13662,10 @@
       "nome": "ESTÁGIO SUPERVISIONADO EM ODONTOLOGIA 2",
       "cargaHoraria": 180
     },
+    "ODT0019": {
+      "nome": "DISFUNÇÃO TEMPOROMANDIBULAR E DOR OROFACIAL",
+      "cargaHoraria": 30
+    },
     "ODT0024": {
       "nome": "CLÍNICA ODONTOLÓGICA 1",
       "cargaHoraria": 30
@@ -12606,6 +13746,10 @@
       "nome": "ORTODONTIA 2",
       "cargaHoraria": 60
     },
+    "ODT0146": {
+      "nome": "ODONTOLOGIA PEDIATRICA 3",
+      "cargaHoraria": 60
+    },
     "ODT0149": {
       "nome": "IMPLANTODONTIA BUCOMAXILOFACIAL",
       "cargaHoraria": 60
@@ -12645,6 +13789,10 @@
     "ODT0159": {
       "nome": "PROTESE TOTAL REMOVÍVEL",
       "cargaHoraria": 30
+    },
+    "ODT0237": {
+      "nome": "POLÍTICAS DE SAÚDE BUCAL, GESTÃO E PLANEJAMENTO DE SERVIÇOS",
+      "cargaHoraria": 60
     },
     "ODT0259": {
       "nome": "VULNERABILIDADE, SAÚDE E TERRITÓRIO - ODONTOLOGIA NA RUA",
@@ -12694,12 +13842,20 @@
       "nome": "PSICOTERAPIAS HUMANISTAS E FENOMENOLÓGICO-EXISTENCIAIS",
       "cargaHoraria": 60
     },
+    "PCL0010": {
+      "nome": "TÓPICOS EM PSICANÁLISE",
+      "cargaHoraria": 60
+    },
     "PCL0011": {
       "nome": "TÓPICOS EM PSICOLOGIA CLÍNICA",
       "cargaHoraria": 60
     },
     "PCL0012": {
       "nome": "TÓPICOS EM TERAPIA CONJUGAL E FAMILIAR",
+      "cargaHoraria": 60
+    },
+    "PCL0013": {
+      "nome": "PSICOLOGIA E SAÚDE PÚBLICA",
       "cargaHoraria": 60
     },
     "PCL0015": {
@@ -12742,6 +13898,14 @@
       "nome": "FUNDAMENTOS E TÉCNICAS DE DINÂMICA DE GRUPO",
       "cargaHoraria": 60
     },
+    "PCL0043": {
+      "nome": "PSICODRAMA",
+      "cargaHoraria": 90
+    },
+    "PCL0051": {
+      "nome": "TÓPICOS EM PSICOTERAPIA",
+      "cargaHoraria": 60
+    },
     "PCL0053": {
       "nome": "TERAPIA CONJUGAL E FAMILIAR",
       "cargaHoraria": 90
@@ -12752,6 +13916,10 @@
     },
     "PCL0061": {
       "nome": "FUNDAMENTOS DA PSICOLOGIA CLINICA",
+      "cargaHoraria": 60
+    },
+    "PCL0064": {
+      "nome": "TÓPICOS EM PSICOPATOLOGIA",
       "cargaHoraria": 60
     },
     "PCL0071": {
@@ -12776,6 +13944,14 @@
     },
     "PCL0104": {
       "nome": "PSICOLOGIA DA REABILITAÇÃO",
+      "cargaHoraria": 60
+    },
+    "PCL0111": {
+      "nome": "SAÚDE MENTAL E POLÍTICAS PÚBLICAS",
+      "cargaHoraria": 90
+    },
+    "PCL0113": {
+      "nome": "SAÚDE MENTAL, CLÍNICA E CULTURA",
       "cargaHoraria": 60
     },
     "PED0002": {
@@ -12898,6 +14074,10 @@
       "nome": "FUNDAMENTOS DE POLÍTICAS PÚBLICAS",
       "cargaHoraria": 60
     },
+    "POL0059": {
+      "nome": "TEORIA E MÉTODOS MARXISTAS",
+      "cargaHoraria": 60
+    },
     "POL0062": {
       "nome": "TÓPICOS ESPECIAIS EM CIÊNCIA POLÍTICA 2",
       "cargaHoraria": 60
@@ -12908,6 +14088,18 @@
     },
     "POL0074": {
       "nome": "REPRESENTAÇÃO POLÍTICA",
+      "cargaHoraria": 60
+    },
+    "POL0077": {
+      "nome": "POLÍTICA E MÍDIA",
+      "cargaHoraria": 60
+    },
+    "POL0079": {
+      "nome": "SEMINÁRIO DE CONJUNTURA POLÍTICA",
+      "cargaHoraria": 60
+    },
+    "POL0080": {
+      "nome": "MÉTODOS QUANTITATIVOS 1",
       "cargaHoraria": 60
     },
     "POL0081": {
@@ -12932,6 +14124,14 @@
     },
     "POL0165": {
       "nome": "INSTITUIÇÕES POLÍTICAS",
+      "cargaHoraria": 60
+    },
+    "POL0171": {
+      "nome": "MÉTODOS QUALITATIVOS 1",
+      "cargaHoraria": 60
+    },
+    "POL0173": {
+      "nome": "DIFUSÃO DE POLÍTICAS PÚBLICAS E CONSTITUIÇÕES",
       "cargaHoraria": 60
     },
     "POL0175": {
@@ -13086,6 +14286,10 @@
       "nome": "PROJETO DE ARQUITETURA E URBANISMO 8 - TÉCNICAS RETROSPECTIVAS",
       "cargaHoraria": 120
     },
+    "PRO0049": {
+      "nome": "SABER LOCAL - COMUNIDADE E ARQUITETURA",
+      "cargaHoraria": 60
+    },
     "PRO0051": {
       "nome": "PROJETO E PLANEJAMENTO DE HABITAÇÃO POPULAR",
       "cargaHoraria": 60
@@ -13104,6 +14308,14 @@
     },
     "PRO0060": {
       "nome": "PROJETO DE PAISAGISMO 1",
+      "cargaHoraria": 60
+    },
+    "PRO0061": {
+      "nome": "DESENHO DE ARQUITETURA",
+      "cargaHoraria": 30
+    },
+    "PRO0062": {
+      "nome": "INVENÇÕES E PATENTES EM ARQUITETURA E URBANISMO",
       "cargaHoraria": 60
     },
     "PRO0063": {
@@ -13126,12 +14338,20 @@
       "nome": "PSICOLOGIA SOCIAL 1",
       "cargaHoraria": 60
     },
+    "PST0012": {
+      "nome": "PSICOLOGIA SOCIAL 2",
+      "cargaHoraria": 90
+    },
     "PST0014": {
       "nome": "TECNICAS DO EXAME PSICOLOGICO",
       "cargaHoraria": 60
     },
     "PST0017": {
       "nome": "RECRUTAMENTO E SELEÇÃO PROFISSIONAL",
+      "cargaHoraria": 60
+    },
+    "PST0023": {
+      "nome": "TREINAMENTO E DESENVOLVIMENTO",
       "cargaHoraria": 60
     },
     "PST0034": {
@@ -13152,6 +14372,14 @@
     },
     "PST0051": {
       "nome": "PSICOLOGIA DAS ORGANIZAÇÕES",
+      "cargaHoraria": 60
+    },
+    "PST0059": {
+      "nome": "PSICOLOGIA AMBIENTAL",
+      "cargaHoraria": 60
+    },
+    "PST0064": {
+      "nome": "AVALIAÇÃO DE DESEMPENHO",
       "cargaHoraria": 60
     },
     "PST0195": {
@@ -13450,6 +14678,14 @@
       "nome": "PLANEJAMENTO URBANO",
       "cargaHoraria": 60
     },
+    "TAU0021": {
+      "nome": "PLANEJAMENTO HABITACIONAL",
+      "cargaHoraria": 60
+    },
+    "TAU0022": {
+      "nome": "SINTAXE URBANA",
+      "cargaHoraria": 60
+    },
     "TAU0025": {
       "nome": "ESTÉTICA E HISTÓRIA DA ARTE",
       "cargaHoraria": 60
@@ -13525,6 +14761,10 @@
     "TEC0029": {
       "nome": "CONFORTO AMBIENTAL LUMINOSO",
       "cargaHoraria": 30
+    },
+    "TEC0035": {
+      "nome": "PROJETO AMBIENTAL INTEGRADO",
+      "cargaHoraria": 60
     },
     "TEC0038": {
       "nome": "SISTEMAS ESTRUTURAIS 1",
@@ -14046,6 +15286,10 @@
       "nome": "TÓPICOS EM ZOOLOGIA 2",
       "cargaHoraria": 30
     },
+    "ZOO0005": {
+      "nome": "BIODIVERSIDADE URBANA",
+      "cargaHoraria": 60
+    },
     "ZOO0008": {
       "nome": "BIOLOGIA DOS MAMÍFEROS",
       "cargaHoraria": 60
@@ -14066,9 +15310,21 @@
       "nome": "ECOLOGIA DE CAMPO",
       "cargaHoraria": 60
     },
+    "ZOO0028": {
+      "nome": "COMPORTAMENTO ANIMAL",
+      "cargaHoraria": 60
+    },
     "ZOO0031": {
       "nome": "ORNITOLOGIA",
       "cargaHoraria": 60
+    },
+    "ZOO0032": {
+      "nome": "BIOLOGIA DOS REPTEIS",
+      "cargaHoraria": 60
+    },
+    "ZOO0033": {
+      "nome": "INTRODUCAO A BIOLOGIA MARINHA",
+      "cargaHoraria": 75
     },
     "ZOO0037": {
       "nome": "BIOLOGIA DOS ARACNIDEOS",

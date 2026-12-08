@@ -589,6 +589,7 @@
             const semestreSalvo = AppUnB.ler(chaveSemestre, '');
             const inicial =
                 (typeof semestreSalvo === 'string' && semestres.find((item) => item.semestre === semestreSalvo)) ||
+                semestres.find((item) => item.semestre === indice.semestrePrincipal) ||
                 semestres[0];
             await carregarSemestre(inicial.arquivo);
             await promessaComponentes;

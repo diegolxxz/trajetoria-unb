@@ -285,9 +285,10 @@ def test_unidades_preserves_current_semester_units_when_subsequent_scrape_fails(
 
 def test_index_preserves_other_semesters_without_duplicates():
     previous = {"semestre": "2026.1", "arquivo": "2026-1.json"}
-    index = {"versao": 1, "semestres": [previous]}
+    index = {"versao": 1, "semestrePrincipal": "2026.1", "semestres": [previous]}
     data = {"semestre": "2026.2", "atualizadoEm": "now", "disciplinas": [{"turmas": [{}, {}]}]}
     updated = update_index(update_index(index, data), data)
+    assert updated["semestrePrincipal"] == "2026.1"
     assert len(updated["semestres"]) == 2
     assert updated["semestres"][0]["turmas"] == 2
     assert updated["semestres"][1] == previous
