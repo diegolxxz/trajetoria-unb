@@ -1,0 +1,1950 @@
+{
+  "fonte": {
+    "nome": "Natural Earth 1:50m Admin 0 – Countries",
+    "versao": "5.1.2",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson",
+    "sha256": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+    "licenca": "Domínio público"
+  },
+  "largura": 2048,
+  "altura": 1024,
+  "paises": [
+    {
+      "id": "ABW",
+      "nome": "Aruba",
+      "rotulo": [
+        -69.9728,
+        12.5174
+      ]
+    },
+    {
+      "id": "AFG",
+      "nome": "Afeganistão",
+      "rotulo": [
+        66.4966,
+        34.1643
+      ]
+    },
+    {
+      "id": "AGO",
+      "nome": "Angola",
+      "rotulo": [
+        17.9842,
+        -12.1828
+      ]
+    },
+    {
+      "id": "AIA",
+      "nome": "Anguilla",
+      "rotulo": [
+        -63.0264,
+        18.243
+      ]
+    },
+    {
+      "id": "ALB",
+      "nome": "Albânia",
+      "rotulo": [
+        20.1138,
+        40.6549
+      ]
+    },
+    {
+      "id": "ALD",
+      "nome": "Åland",
+      "rotulo": [
+        19.8697,
+        60.1565
+      ]
+    },
+    {
+      "id": "AND",
+      "nome": "Andorra",
+      "rotulo": [
+        1.5394,
+        42.5476
+      ]
+    },
+    {
+      "id": "ARE",
+      "nome": "Emirados Árabes Unidos",
+      "rotulo": [
+        54.5473,
+        23.4663
+      ]
+    },
+    {
+      "id": "ARG",
+      "nome": "Argentina",
+      "rotulo": [
+        -64.1733,
+        -33.5012
+      ]
+    },
+    {
+      "id": "ARM",
+      "nome": "Arménia",
+      "rotulo": [
+        44.8006,
+        40.4591
+      ]
+    },
+    {
+      "id": "ASM",
+      "nome": "Samoa Americana",
+      "rotulo": [
+        -170.7472,
+        -14.3267
+      ]
+    },
+    {
+      "id": "ATA",
+      "nome": "Antártida",
+      "rotulo": [
+        35.8855,
+        -79.8432
+      ]
+    },
+    {
+      "id": "ATC",
+      "nome": "Ilhas Ashmore e Cartier",
+      "rotulo": [
+        123.5864,
+        -12.4326
+      ]
+    },
+    {
+      "id": "ATF",
+      "nome": "Terras Austrais e Antárticas Francesas",
+      "rotulo": [
+        69.1221,
+        -49.3037
+      ]
+    },
+    {
+      "id": "ATG",
+      "nome": "Antígua e Barbuda",
+      "rotulo": [
+        -61.7906,
+        17.3522
+      ]
+    },
+    {
+      "id": "AUS",
+      "nome": "Austrália",
+      "rotulo": [
+        134.0497,
+        -24.1295
+      ]
+    },
+    {
+      "id": "AUT",
+      "nome": "Áustria",
+      "rotulo": [
+        14.1305,
+        47.5189
+      ]
+    },
+    {
+      "id": "AZE",
+      "nome": "Azerbaijão",
+      "rotulo": [
+        47.211,
+        40.4024
+      ]
+    },
+    {
+      "id": "BDI",
+      "nome": "Burundi",
+      "rotulo": [
+        29.9171,
+        -3.3328
+      ]
+    },
+    {
+      "id": "BEL",
+      "nome": "Bélgica",
+      "rotulo": [
+        4.8004,
+        50.7854
+      ]
+    },
+    {
+      "id": "BEN",
+      "nome": "Benim",
+      "rotulo": [
+        2.352,
+        10.3248
+      ]
+    },
+    {
+      "id": "BFA",
+      "nome": "Burkina Faso",
+      "rotulo": [
+        -1.3639,
+        12.673
+      ]
+    },
+    {
+      "id": "BGD",
+      "nome": "Bangladesh",
+      "rotulo": [
+        89.685,
+        24.215
+      ]
+    },
+    {
+      "id": "BGR",
+      "nome": "Bulgária",
+      "rotulo": [
+        25.1571,
+        42.5088
+      ]
+    },
+    {
+      "id": "BHR",
+      "nome": "Bahrein",
+      "rotulo": [
+        50.5548,
+        26.056
+      ]
+    },
+    {
+      "id": "BHS",
+      "nome": "Bahamas",
+      "rotulo": [
+        -77.1467,
+        26.4018
+      ]
+    },
+    {
+      "id": "BIH",
+      "nome": "Bósnia e Herzegovina",
+      "rotulo": [
+        18.0684,
+        44.0911
+      ]
+    },
+    {
+      "id": "BLM",
+      "nome": "Coletividade de São Bartolomeu",
+      "rotulo": [
+        -62.8332,
+        17.902
+      ]
+    },
+    {
+      "id": "BLR",
+      "nome": "Bielorrússia",
+      "rotulo": [
+        28.4177,
+        53.8219
+      ]
+    },
+    {
+      "id": "BLZ",
+      "nome": "Belize",
+      "rotulo": [
+        -88.713,
+        17.2021
+      ]
+    },
+    {
+      "id": "BMU",
+      "nome": "Bermudas",
+      "rotulo": [
+        -64.7636,
+        32.2966
+      ]
+    },
+    {
+      "id": "BOL",
+      "nome": "Bolívia",
+      "rotulo": [
+        -64.5934,
+        -16.666
+      ]
+    },
+    {
+      "id": "BRA",
+      "nome": "Brasil",
+      "rotulo": [
+        -49.5594,
+        -12.0987
+      ]
+    },
+    {
+      "id": "BRB",
+      "nome": "Barbados",
+      "rotulo": [
+        -59.569,
+        13.1637
+      ]
+    },
+    {
+      "id": "BRN",
+      "nome": "Brunei",
+      "rotulo": [
+        114.5519,
+        4.4483
+      ]
+    },
+    {
+      "id": "BTN",
+      "nome": "Butão",
+      "rotulo": [
+        90.0403,
+        27.5367
+      ]
+    },
+    {
+      "id": "BWA",
+      "nome": "Botsuana",
+      "rotulo": [
+        24.1792,
+        -22.1026
+      ]
+    },
+    {
+      "id": "CAF",
+      "nome": "República Centro-Africana",
+      "rotulo": [
+        20.9069,
+        6.9897
+      ]
+    },
+    {
+      "id": "CAN",
+      "nome": "Canadá",
+      "rotulo": [
+        -101.9107,
+        60.3243
+      ]
+    },
+    {
+      "id": "CHE",
+      "nome": "Suíça",
+      "rotulo": [
+        7.464,
+        46.7191
+      ]
+    },
+    {
+      "id": "CHL",
+      "nome": "Chile",
+      "rotulo": [
+        -72.3189,
+        -38.1518
+      ]
+    },
+    {
+      "id": "CHN",
+      "nome": "China",
+      "rotulo": [
+        106.3373,
+        32.4982
+      ]
+    },
+    {
+      "id": "CIV",
+      "nome": "Costa do Marfim",
+      "rotulo": [
+        -5.5686,
+        7.4914
+      ]
+    },
+    {
+      "id": "CMR",
+      "nome": "Camarões",
+      "rotulo": [
+        12.4735,
+        4.585
+      ]
+    },
+    {
+      "id": "COD",
+      "nome": "República Democrática do Congo",
+      "rotulo": [
+        23.4588,
+        -1.8582
+      ]
+    },
+    {
+      "id": "COG",
+      "nome": "República do Congo",
+      "rotulo": [
+        15.9005,
+        0.1423
+      ]
+    },
+    {
+      "id": "COK",
+      "nome": "Ilhas Cook",
+      "rotulo": [
+        -159.7857,
+        -21.216
+      ]
+    },
+    {
+      "id": "COL",
+      "nome": "Colômbia",
+      "rotulo": [
+        -73.1743,
+        3.3731
+      ]
+    },
+    {
+      "id": "COM",
+      "nome": "Comores",
+      "rotulo": [
+        43.3181,
+        -11.7277
+      ]
+    },
+    {
+      "id": "CPV",
+      "nome": "Cabo Verde",
+      "rotulo": [
+        -23.6394,
+        15.0748
+      ]
+    },
+    {
+      "id": "CRI",
+      "nome": "Costa Rica",
+      "rotulo": [
+        -84.0779,
+        10.0651
+      ]
+    },
+    {
+      "id": "CUB",
+      "nome": "Cuba",
+      "rotulo": [
+        -77.9759,
+        21.334
+      ]
+    },
+    {
+      "id": "CUW",
+      "nome": "Curaçao",
+      "rotulo": [
+        -68.9206,
+        12.145
+      ]
+    },
+    {
+      "id": "CYM",
+      "nome": "Ilhas Caimão",
+      "rotulo": [
+        -81.2405,
+        19.3199
+      ]
+    },
+    {
+      "id": "CYN",
+      "nome": "República Turca do Chipre do Norte",
+      "rotulo": [
+        33.6924,
+        35.2161
+      ]
+    },
+    {
+      "id": "CYP",
+      "nome": "Chipre",
+      "rotulo": [
+        33.0842,
+        34.9133
+      ]
+    },
+    {
+      "id": "CZE",
+      "nome": "Chéquia",
+      "rotulo": [
+        15.3776,
+        49.8824
+      ]
+    },
+    {
+      "id": "DEU",
+      "nome": "Alemanha",
+      "rotulo": [
+        9.6783,
+        50.9617
+      ]
+    },
+    {
+      "id": "DJI",
+      "nome": "Djibouti",
+      "rotulo": [
+        42.4988,
+        11.9763
+      ]
+    },
+    {
+      "id": "DMA",
+      "nome": "Dominica",
+      "rotulo": [
+        -61.345,
+        15.4588
+      ]
+    },
+    {
+      "id": "DNK",
+      "nome": "Dinamarca",
+      "rotulo": [
+        9.0182,
+        55.967
+      ]
+    },
+    {
+      "id": "DOM",
+      "nome": "República Dominicana",
+      "rotulo": [
+        -70.654,
+        19.1041
+      ]
+    },
+    {
+      "id": "DZA",
+      "nome": "Argélia",
+      "rotulo": [
+        2.8082,
+        27.3974
+      ]
+    },
+    {
+      "id": "ECU",
+      "nome": "Equador",
+      "rotulo": [
+        -78.1884,
+        -1.2591
+      ]
+    },
+    {
+      "id": "EGY",
+      "nome": "Egito",
+      "rotulo": [
+        29.4458,
+        26.1862
+      ]
+    },
+    {
+      "id": "ERI",
+      "nome": "Eritreia",
+      "rotulo": [
+        38.2856,
+        15.7874
+      ]
+    },
+    {
+      "id": "ESP",
+      "nome": "Espanha",
+      "rotulo": [
+        -3.4647,
+        40.091
+      ]
+    },
+    {
+      "id": "EST",
+      "nome": "Estónia",
+      "rotulo": [
+        25.8671,
+        58.7249
+      ]
+    },
+    {
+      "id": "ETH",
+      "nome": "Etiópia",
+      "rotulo": [
+        39.0886,
+        8.0328
+      ]
+    },
+    {
+      "id": "FIN",
+      "nome": "Finlândia",
+      "rotulo": [
+        27.2764,
+        63.2524
+      ]
+    },
+    {
+      "id": "FJI",
+      "nome": "Fiji",
+      "rotulo": [
+        177.9754,
+        -17.8261
+      ]
+    },
+    {
+      "id": "FLK",
+      "nome": "Ilhas Malvinas",
+      "rotulo": [
+        -58.7386,
+        -51.6089
+      ]
+    },
+    {
+      "id": "FRA",
+      "nome": "França",
+      "rotulo": [
+        2.5523,
+        46.6961
+      ]
+    },
+    {
+      "id": "FRO",
+      "nome": "Ilhas Feroe",
+      "rotulo": [
+        -7.0584,
+        62.1856
+      ]
+    },
+    {
+      "id": "FSM",
+      "nome": "Micronésia",
+      "rotulo": [
+        158.234,
+        6.8876
+      ]
+    },
+    {
+      "id": "GAB",
+      "nome": "Gabão",
+      "rotulo": [
+        11.8359,
+        -0.4377
+      ]
+    },
+    {
+      "id": "GBR",
+      "nome": "Reino Unido",
+      "rotulo": [
+        -2.1163,
+        54.4027
+      ]
+    },
+    {
+      "id": "GEO",
+      "nome": "Geórgia",
+      "rotulo": [
+        43.7357,
+        41.8701
+      ]
+    },
+    {
+      "id": "GGY",
+      "nome": "Guernsey",
+      "rotulo": [
+        -2.5617,
+        49.4635
+      ]
+    },
+    {
+      "id": "GHA",
+      "nome": "Gana",
+      "rotulo": [
+        -1.0369,
+        7.7176
+      ]
+    },
+    {
+      "id": "GIN",
+      "nome": "Guiné",
+      "rotulo": [
+        -10.0164,
+        10.6185
+      ]
+    },
+    {
+      "id": "GMB",
+      "nome": "Gâmbia",
+      "rotulo": [
+        -14.9983,
+        13.6417
+      ]
+    },
+    {
+      "id": "GNB",
+      "nome": "Guiné-Bissau",
+      "rotulo": [
+        -14.5241,
+        12.1637
+      ]
+    },
+    {
+      "id": "GNQ",
+      "nome": "Guiné Equatorial",
+      "rotulo": [
+        8.9902,
+        2.333
+      ]
+    },
+    {
+      "id": "GRC",
+      "nome": "Grécia",
+      "rotulo": [
+        21.7257,
+        39.4928
+      ]
+    },
+    {
+      "id": "GRD",
+      "nome": "Granada",
+      "rotulo": [
+        -61.6805,
+        12.1132
+      ]
+    },
+    {
+      "id": "GRL",
+      "nome": "Groenlândia",
+      "rotulo": [
+        -39.3353,
+        74.3194
+      ]
+    },
+    {
+      "id": "GTM",
+      "nome": "Guatemala",
+      "rotulo": [
+        -90.4971,
+        14.9821
+      ]
+    },
+    {
+      "id": "GUM",
+      "nome": "Guam",
+      "rotulo": [
+        144.7036,
+        13.3542
+      ]
+    },
+    {
+      "id": "GUY",
+      "nome": "Guiana",
+      "rotulo": [
+        -58.9426,
+        5.1243
+      ]
+    },
+    {
+      "id": "HKG",
+      "nome": "Hong Kong",
+      "rotulo": [
+        114.0978,
+        22.4488
+      ]
+    },
+    {
+      "id": "HMD",
+      "nome": "Ilha Heard e Ilhas McDonald",
+      "rotulo": [
+        73.5052,
+        -53.1035
+      ]
+    },
+    {
+      "id": "HND",
+      "nome": "Honduras",
+      "rotulo": [
+        -86.8876,
+        14.7948
+      ]
+    },
+    {
+      "id": "HRV",
+      "nome": "Croácia",
+      "rotulo": [
+        16.3724,
+        45.8058
+      ]
+    },
+    {
+      "id": "HTI",
+      "nome": "Haiti",
+      "rotulo": [
+        -72.2241,
+        19.2638
+      ]
+    },
+    {
+      "id": "HUN",
+      "nome": "Hungria",
+      "rotulo": [
+        19.4479,
+        47.0868
+      ]
+    },
+    {
+      "id": "IDN",
+      "nome": "Indonésia",
+      "rotulo": [
+        101.8929,
+        -0.9544
+      ]
+    },
+    {
+      "id": "IMN",
+      "nome": "Ilha de Man",
+      "rotulo": [
+        -4.5301,
+        54.2208
+      ]
+    },
+    {
+      "id": "IND",
+      "nome": "Índia",
+      "rotulo": [
+        79.3581,
+        22.6869
+      ]
+    },
+    {
+      "id": "IOA",
+      "nome": "Territórios australianos do Oceano Índico",
+      "rotulo": [
+        105.6726,
+        -10.4908
+      ]
+    },
+    {
+      "id": "IOT",
+      "nome": "Território Britânico do Oceano Índico",
+      "rotulo": [
+        71.3483,
+        -6.1908
+      ]
+    },
+    {
+      "id": "IRL",
+      "nome": "República da Irlanda",
+      "rotulo": [
+        -7.7986,
+        53.0787
+      ]
+    },
+    {
+      "id": "IRN",
+      "nome": "Irão",
+      "rotulo": [
+        54.9315,
+        32.1662
+      ]
+    },
+    {
+      "id": "IRQ",
+      "nome": "Iraque",
+      "rotulo": [
+        43.2618,
+        33.094
+      ]
+    },
+    {
+      "id": "ISL",
+      "nome": "Islândia",
+      "rotulo": [
+        -18.6737,
+        64.7793
+      ]
+    },
+    {
+      "id": "ISR",
+      "nome": "Israel",
+      "rotulo": [
+        34.8479,
+        30.9111
+      ]
+    },
+    {
+      "id": "ITA",
+      "nome": "Itália",
+      "rotulo": [
+        11.0769,
+        44.7325
+      ]
+    },
+    {
+      "id": "JAM",
+      "nome": "Jamaica",
+      "rotulo": [
+        -77.3188,
+        18.1371
+      ]
+    },
+    {
+      "id": "JEY",
+      "nome": "Jersey",
+      "rotulo": [
+        -2.0901,
+        49.2208
+      ]
+    },
+    {
+      "id": "JOR",
+      "nome": "Jordânia",
+      "rotulo": [
+        36.376,
+        30.805
+      ]
+    },
+    {
+      "id": "JPN",
+      "nome": "Japão",
+      "rotulo": [
+        138.4422,
+        36.1425
+      ]
+    },
+    {
+      "id": "KAS",
+      "nome": "Glaciar de Siachen",
+      "rotulo": [
+        77.1296,
+        35.3406
+      ]
+    },
+    {
+      "id": "KAZ",
+      "nome": "Cazaquistão",
+      "rotulo": [
+        68.6855,
+        49.0541
+      ]
+    },
+    {
+      "id": "KEN",
+      "nome": "Quénia",
+      "rotulo": [
+        37.9076,
+        0.549
+      ]
+    },
+    {
+      "id": "KGZ",
+      "nome": "Quirguistão",
+      "rotulo": [
+        74.5326,
+        41.6685
+      ]
+    },
+    {
+      "id": "KHM",
+      "nome": "Camboja",
+      "rotulo": [
+        104.5049,
+        12.6476
+      ]
+    },
+    {
+      "id": "KIR",
+      "nome": "Kiribati",
+      "rotulo": [
+        -157.3846,
+        1.8204
+      ]
+    },
+    {
+      "id": "KNA",
+      "nome": "São Cristóvão e Nevis",
+      "rotulo": [
+        -62.758,
+        17.3366
+      ]
+    },
+    {
+      "id": "KOR",
+      "nome": "Coreia do Sul",
+      "rotulo": [
+        128.1295,
+        36.3849
+      ]
+    },
+    {
+      "id": "KOS",
+      "nome": "Kosovo",
+      "rotulo": [
+        20.8607,
+        42.5936
+      ]
+    },
+    {
+      "id": "KWT",
+      "nome": "Kuwait",
+      "rotulo": [
+        47.314,
+        29.4136
+      ]
+    },
+    {
+      "id": "LAO",
+      "nome": "Laos",
+      "rotulo": [
+        102.5339,
+        19.4318
+      ]
+    },
+    {
+      "id": "LBN",
+      "nome": "Líbano",
+      "rotulo": [
+        35.9929,
+        34.1334
+      ]
+    },
+    {
+      "id": "LBR",
+      "nome": "Libéria",
+      "rotulo": [
+        -9.4604,
+        6.4472
+      ]
+    },
+    {
+      "id": "LBY",
+      "nome": "Líbia",
+      "rotulo": [
+        18.011,
+        26.6389
+      ]
+    },
+    {
+      "id": "LCA",
+      "nome": "Santa Lúcia",
+      "rotulo": [
+        -60.9801,
+        13.8924
+      ]
+    },
+    {
+      "id": "LIE",
+      "nome": "Liechtenstein",
+      "rotulo": [
+        9.5594,
+        47.1114
+      ]
+    },
+    {
+      "id": "LKA",
+      "nome": "Sri Lanka",
+      "rotulo": [
+        80.7048,
+        7.5811
+      ]
+    },
+    {
+      "id": "LSO",
+      "nome": "Lesoto",
+      "rotulo": [
+        28.2466,
+        -29.4802
+      ]
+    },
+    {
+      "id": "LTU",
+      "nome": "Lituânia",
+      "rotulo": [
+        24.0899,
+        55.1037
+      ]
+    },
+    {
+      "id": "LUX",
+      "nome": "Luxemburgo",
+      "rotulo": [
+        6.0776,
+        49.7337
+      ]
+    },
+    {
+      "id": "LVA",
+      "nome": "Letónia",
+      "rotulo": [
+        25.4587,
+        57.0669
+      ]
+    },
+    {
+      "id": "MAC",
+      "nome": "Macau",
+      "rotulo": [
+        113.556,
+        22.1297
+      ]
+    },
+    {
+      "id": "MAF",
+      "nome": "São Martinho",
+      "rotulo": [
+        -63.0494,
+        18.0813
+      ]
+    },
+    {
+      "id": "MAR",
+      "nome": "Marrocos",
+      "rotulo": [
+        -7.1873,
+        31.6507
+      ]
+    },
+    {
+      "id": "MCO",
+      "nome": "Mónaco",
+      "rotulo": [
+        7.3983,
+        43.7397
+      ]
+    },
+    {
+      "id": "MDA",
+      "nome": "Moldávia",
+      "rotulo": [
+        28.4879,
+        47.435
+      ]
+    },
+    {
+      "id": "MDG",
+      "nome": "Madagáscar",
+      "rotulo": [
+        46.7042,
+        -18.6283
+      ]
+    },
+    {
+      "id": "MDV",
+      "nome": "Maldivas",
+      "rotulo": [
+        73.5076,
+        4.1744
+      ]
+    },
+    {
+      "id": "MEX",
+      "nome": "México",
+      "rotulo": [
+        -102.2894,
+        23.92
+      ]
+    },
+    {
+      "id": "MHL",
+      "nome": "Ilhas Marshall",
+      "rotulo": [
+        171.1936,
+        7.0826
+      ]
+    },
+    {
+      "id": "MKD",
+      "nome": "Macedónia do Norte",
+      "rotulo": [
+        21.5558,
+        41.5582
+      ]
+    },
+    {
+      "id": "MLI",
+      "nome": "Mali",
+      "rotulo": [
+        -2.0385,
+        18.6927
+      ]
+    },
+    {
+      "id": "MLT",
+      "nome": "Malta",
+      "rotulo": [
+        14.433,
+        35.8929
+      ]
+    },
+    {
+      "id": "MMR",
+      "nome": "Myanmar",
+      "rotulo": [
+        95.8045,
+        21.5739
+      ]
+    },
+    {
+      "id": "MNE",
+      "nome": "Montenegro",
+      "rotulo": [
+        19.1437,
+        42.8031
+      ]
+    },
+    {
+      "id": "MNG",
+      "nome": "Mongólia",
+      "rotulo": [
+        104.1504,
+        45.9975
+      ]
+    },
+    {
+      "id": "MNP",
+      "nome": "Ilhas Marianas do Norte",
+      "rotulo": [
+        145.7344,
+        15.1882
+      ]
+    },
+    {
+      "id": "MOZ",
+      "nome": "Moçambique",
+      "rotulo": [
+        37.8379,
+        -13.9432
+      ]
+    },
+    {
+      "id": "MRT",
+      "nome": "Mauritânia",
+      "rotulo": [
+        -9.7403,
+        19.5871
+      ]
+    },
+    {
+      "id": "MSR",
+      "nome": "Montserrat",
+      "rotulo": [
+        -62.1883,
+        16.7372
+      ]
+    },
+    {
+      "id": "MUS",
+      "nome": "Maurícia",
+      "rotulo": [
+        57.5658,
+        -20.2995
+      ]
+    },
+    {
+      "id": "MWI",
+      "nome": "Malawi",
+      "rotulo": [
+        33.6081,
+        -13.3867
+      ]
+    },
+    {
+      "id": "MYS",
+      "nome": "Malásia",
+      "rotulo": [
+        113.8371,
+        2.5287
+      ]
+    },
+    {
+      "id": "NAM",
+      "nome": "Namíbia",
+      "rotulo": [
+        17.1082,
+        -20.5753
+      ]
+    },
+    {
+      "id": "NCL",
+      "nome": "Nova Caledónia",
+      "rotulo": [
+        165.084,
+        -21.0647
+      ]
+    },
+    {
+      "id": "NER",
+      "nome": "Níger",
+      "rotulo": [
+        9.5044,
+        17.4462
+      ]
+    },
+    {
+      "id": "NFK",
+      "nome": "Ilha Norfolk",
+      "rotulo": [
+        167.9545,
+        -29.033
+      ]
+    },
+    {
+      "id": "NGA",
+      "nome": "Nigéria",
+      "rotulo": [
+        7.5032,
+        9.4398
+      ]
+    },
+    {
+      "id": "NIC",
+      "nome": "Nicarágua",
+      "rotulo": [
+        -85.0693,
+        12.6707
+      ]
+    },
+    {
+      "id": "NIU",
+      "nome": "Niue",
+      "rotulo": [
+        -169.8626,
+        -19.046
+      ]
+    },
+    {
+      "id": "NLD",
+      "nome": "Países Baixos",
+      "rotulo": [
+        5.6114,
+        52.4222
+      ]
+    },
+    {
+      "id": "NOR",
+      "nome": "Noruega",
+      "rotulo": [
+        9.68,
+        61.3571
+      ]
+    },
+    {
+      "id": "NPL",
+      "nome": "Nepal",
+      "rotulo": [
+        83.6399,
+        28.2979
+      ]
+    },
+    {
+      "id": "NRU",
+      "nome": "Nauru",
+      "rotulo": [
+        166.9326,
+        -0.5203
+      ]
+    },
+    {
+      "id": "NZL",
+      "nome": "Nova Zelândia",
+      "rotulo": [
+        172.787,
+        -39.759
+      ]
+    },
+    {
+      "id": "OMN",
+      "nome": "Omã",
+      "rotulo": [
+        57.3366,
+        22.1204
+      ]
+    },
+    {
+      "id": "PAK",
+      "nome": "Paquistão",
+      "rotulo": [
+        68.5456,
+        29.3284
+      ]
+    },
+    {
+      "id": "PAN",
+      "nome": "Panamá",
+      "rotulo": [
+        -80.3521,
+        8.722
+      ]
+    },
+    {
+      "id": "PCN",
+      "nome": "Ilhas Pitcairn",
+      "rotulo": [
+        -128.3175,
+        -24.3646
+      ]
+    },
+    {
+      "id": "PER",
+      "nome": "Peru",
+      "rotulo": [
+        -72.9002,
+        -12.9767
+      ]
+    },
+    {
+      "id": "PHL",
+      "nome": "Filipinas",
+      "rotulo": [
+        122.465,
+        11.198
+      ]
+    },
+    {
+      "id": "PLW",
+      "nome": "Palau",
+      "rotulo": [
+        134.5802,
+        7.5183
+      ]
+    },
+    {
+      "id": "PNG",
+      "nome": "Papua-Nova Guiné",
+      "rotulo": [
+        143.9102,
+        -5.6953
+      ]
+    },
+    {
+      "id": "POL",
+      "nome": "Polónia",
+      "rotulo": [
+        19.4905,
+        51.9903
+      ]
+    },
+    {
+      "id": "PRI",
+      "nome": "Porto Rico",
+      "rotulo": [
+        -66.4811,
+        18.2347
+      ]
+    },
+    {
+      "id": "PRK",
+      "nome": "Coreia do Norte",
+      "rotulo": [
+        126.4445,
+        39.8853
+      ]
+    },
+    {
+      "id": "PRT",
+      "nome": "Portugal",
+      "rotulo": [
+        -8.2718,
+        39.6067
+      ]
+    },
+    {
+      "id": "PRY",
+      "nome": "Paraguai",
+      "rotulo": [
+        -60.1464,
+        -21.6745
+      ]
+    },
+    {
+      "id": "PSX",
+      "nome": "Palestina",
+      "rotulo": [
+        35.2913,
+        32.0474
+      ]
+    },
+    {
+      "id": "PYF",
+      "nome": "Polinésia Francesa",
+      "rotulo": [
+        -149.4616,
+        -17.6281
+      ]
+    },
+    {
+      "id": "QAT",
+      "nome": "Catar",
+      "rotulo": [
+        51.1435,
+        25.2374
+      ]
+    },
+    {
+      "id": "ROU",
+      "nome": "Roménia",
+      "rotulo": [
+        24.9726,
+        45.7332
+      ]
+    },
+    {
+      "id": "RUS",
+      "nome": "Rússia",
+      "rotulo": [
+        44.6865,
+        58.2494
+      ]
+    },
+    {
+      "id": "RWA",
+      "nome": "Ruanda",
+      "rotulo": [
+        30.1039,
+        -1.8972
+      ]
+    },
+    {
+      "id": "SAH",
+      "nome": "Sara Ocidental",
+      "rotulo": [
+        -12.6303,
+        23.9676
+      ]
+    },
+    {
+      "id": "SAU",
+      "nome": "Arábia Saudita",
+      "rotulo": [
+        44.6996,
+        23.8069
+      ]
+    },
+    {
+      "id": "SDN",
+      "nome": "Sudão",
+      "rotulo": [
+        29.2607,
+        16.3307
+      ]
+    },
+    {
+      "id": "SDS",
+      "nome": "Sudão do Sul",
+      "rotulo": [
+        30.3902,
+        7.2305
+      ]
+    },
+    {
+      "id": "SEN",
+      "nome": "Senegal",
+      "rotulo": [
+        -14.7786,
+        15.1381
+      ]
+    },
+    {
+      "id": "SGP",
+      "nome": "Singapura",
+      "rotulo": [
+        103.8169,
+        1.3666
+      ]
+    },
+    {
+      "id": "SGS",
+      "nome": "Ilhas Geórgia do Sul e Sandwich do Sul",
+      "rotulo": [
+        -31.0632,
+        -55.6834
+      ]
+    },
+    {
+      "id": "SHN",
+      "nome": "Santa Helena",
+      "rotulo": [
+        -5.7126,
+        -15.9505
+      ]
+    },
+    {
+      "id": "SLB",
+      "nome": "Ilhas Salomão",
+      "rotulo": [
+        159.1705,
+        -8.0295
+      ]
+    },
+    {
+      "id": "SLE",
+      "nome": "Serra Leoa",
+      "rotulo": [
+        -11.7637,
+        8.6174
+      ]
+    },
+    {
+      "id": "SLV",
+      "nome": "El Salvador",
+      "rotulo": [
+        -88.8901,
+        13.6854
+      ]
+    },
+    {
+      "id": "SMR",
+      "nome": "San Marino",
+      "rotulo": [
+        12.4412,
+        43.9339
+      ]
+    },
+    {
+      "id": "SOL",
+      "nome": "Somalilândia",
+      "rotulo": [
+        46.7316,
+        9.4439
+      ]
+    },
+    {
+      "id": "SOM",
+      "nome": "Somália",
+      "rotulo": [
+        45.1924,
+        3.5689
+      ]
+    },
+    {
+      "id": "SPM",
+      "nome": "Saint-Pierre e Miquelon",
+      "rotulo": [
+        -56.3324,
+        47.0403
+      ]
+    },
+    {
+      "id": "SRB",
+      "nome": "Sérvia",
+      "rotulo": [
+        20.788,
+        44.1899
+      ]
+    },
+    {
+      "id": "STP",
+      "nome": "São Tomé e Príncipe",
+      "rotulo": [
+        7.021,
+        0.9709
+      ]
+    },
+    {
+      "id": "SUR",
+      "nome": "Suriname",
+      "rotulo": [
+        -55.9109,
+        4.144
+      ]
+    },
+    {
+      "id": "SVK",
+      "nome": "Eslováquia",
+      "rotulo": [
+        19.0499,
+        48.734
+      ]
+    },
+    {
+      "id": "SVN",
+      "nome": "Eslovénia",
+      "rotulo": [
+        14.9153,
+        46.0608
+      ]
+    },
+    {
+      "id": "SWE",
+      "nome": "Suécia",
+      "rotulo": [
+        19.0171,
+        65.8592
+      ]
+    },
+    {
+      "id": "SWZ",
+      "nome": "Essuatíni",
+      "rotulo": [
+        31.4673,
+        -26.5337
+      ]
+    },
+    {
+      "id": "SXM",
+      "nome": "São Martinho",
+      "rotulo": [
+        -63.0701,
+        18.0409
+      ]
+    },
+    {
+      "id": "SYC",
+      "nome": "Seychelles",
+      "rotulo": [
+        55.4802,
+        -4.6767
+      ]
+    },
+    {
+      "id": "SYR",
+      "nome": "Síria",
+      "rotulo": [
+        38.2778,
+        35.0066
+      ]
+    },
+    {
+      "id": "TCA",
+      "nome": "Turks e Caicos",
+      "rotulo": [
+        -71.7527,
+        21.8166
+      ]
+    },
+    {
+      "id": "TCD",
+      "nome": "Chade",
+      "rotulo": [
+        18.645,
+        15.143
+      ]
+    },
+    {
+      "id": "TGO",
+      "nome": "Togo",
+      "rotulo": [
+        1.0581,
+        8.8072
+      ]
+    },
+    {
+      "id": "THA",
+      "nome": "Tailândia",
+      "rotulo": [
+        101.0732,
+        15.4597
+      ]
+    },
+    {
+      "id": "TJK",
+      "nome": "Tajiquistão",
+      "rotulo": [
+        72.5873,
+        38.1998
+      ]
+    },
+    {
+      "id": "TKM",
+      "nome": "Turquemenistão",
+      "rotulo": [
+        58.6766,
+        39.8552
+      ]
+    },
+    {
+      "id": "TLS",
+      "nome": "Timor-Leste",
+      "rotulo": [
+        125.8547,
+        -8.8037
+      ]
+    },
+    {
+      "id": "TON",
+      "nome": "Tonga",
+      "rotulo": [
+        -175.163,
+        -21.21
+      ]
+    },
+    {
+      "id": "TTO",
+      "nome": "Trinidad e Tobago",
+      "rotulo": [
+        -60.9184,
+        10.9989
+      ]
+    },
+    {
+      "id": "TUN",
+      "nome": "Tunísia",
+      "rotulo": [
+        9.0079,
+        33.6873
+      ]
+    },
+    {
+      "id": "TUR",
+      "nome": "Turquia",
+      "rotulo": [
+        34.5083,
+        39.3454
+      ]
+    },
+    {
+      "id": "TUV",
+      "nome": "Tuvalu",
+      "rotulo": [
+        179.2096,
+        -8.5137
+      ]
+    },
+    {
+      "id": "TWN",
+      "nome": "Taiwan",
+      "rotulo": [
+        120.8682,
+        23.6524
+      ]
+    },
+    {
+      "id": "TZA",
+      "nome": "Tanzânia",
+      "rotulo": [
+        34.9592,
+        -6.0519
+      ]
+    },
+    {
+      "id": "UGA",
+      "nome": "Uganda",
+      "rotulo": [
+        32.9486,
+        1.9726
+      ]
+    },
+    {
+      "id": "UKR",
+      "nome": "Ucrânia",
+      "rotulo": [
+        32.1409,
+        49.7247
+      ]
+    },
+    {
+      "id": "URY",
+      "nome": "Uruguai",
+      "rotulo": [
+        -55.9669,
+        -32.9611
+      ]
+    },
+    {
+      "id": "USA",
+      "nome": "Estados Unidos",
+      "rotulo": [
+        -97.4826,
+        39.5385
+      ]
+    },
+    {
+      "id": "UZB",
+      "nome": "Uzbequistão",
+      "rotulo": [
+        64.0054,
+        41.6936
+      ]
+    },
+    {
+      "id": "VAT",
+      "nome": "Vaticano",
+      "rotulo": [
+        12.4534,
+        41.9033
+      ]
+    },
+    {
+      "id": "VCT",
+      "nome": "São Vicente e Granadinas",
+      "rotulo": [
+        -61.3359,
+        13.0879
+      ]
+    },
+    {
+      "id": "VEN",
+      "nome": "Venezuela",
+      "rotulo": [
+        -64.5994,
+        7.1825
+      ]
+    },
+    {
+      "id": "VGB",
+      "nome": "Ilhas Virgens Britânicas",
+      "rotulo": [
+        -64.6366,
+        18.4266
+      ]
+    },
+    {
+      "id": "VIR",
+      "nome": "Ilhas Virgens Americanas",
+      "rotulo": [
+        -64.7792,
+        17.7467
+      ]
+    },
+    {
+      "id": "VNM",
+      "nome": "Vietname",
+      "rotulo": [
+        105.3873,
+        21.7154
+      ]
+    },
+    {
+      "id": "VUT",
+      "nome": "Vanuatu",
+      "rotulo": [
+        166.9088,
+        -15.3715
+      ]
+    },
+    {
+      "id": "WLF",
+      "nome": "Wallis e Futuna",
+      "rotulo": [
+        -178.1374,
+        -14.2864
+      ]
+    },
+    {
+      "id": "WSM",
+      "nome": "Samoa",
+      "rotulo": [
+        -172.4382,
+        -13.6391
+      ]
+    },
+    {
+      "id": "YEM",
+      "nome": "Iémen",
+      "rotulo": [
+        45.8744,
+        15.3282
+      ]
+    },
+    {
+      "id": "ZAF",
+      "nome": "África do Sul",
+      "rotulo": [
+        23.6657,
+        -29.7088
+      ]
+    },
+    {
+      "id": "ZMB",
+      "nome": "Zâmbia",
+      "rotulo": [
+        26.3953,
+        -14.6608
+      ]
+    },
+    {
+      "id": "ZWE",
+      "nome": "Zimbábue",
+      "rotulo": [
+        29.9254,
+        -18.9116
+      ]
+    }
+  ],
+  "mapa": "AMPGBFcQANEPVwIAAVc8AKYPVwcACFcHAAdXRgD1DScHAAMnCQCFAVcCAARXJgADVyIAB1chAMYNJw8ABScQAAMnJwAHJwIAalcGAANXdgC7DScGAAYnDQAEJy0ABScUAGdXFAAEV28Aqw0nagBaVwwABFeCAQCUDScKAAkneAA6Vw4AClcLAANXegCWDScTAAMnBAADJ3AAGFcVAARXBQAJVxIAC1cEAAFXWgCqDScKAAEnBgAFJxoAAydjABNXIAAEVwkACFcVAAlXVAAGVxUAC1cLAApXAwDnDCeaAQAQVwwAAlccAANXLAAEV3MABlcNAAxXAQASVwIAogO4BwCkCScGAAEnjQEAGlcRAAJX0AEAG1cZAKkDuAcAkgknBQAEJ30ABicGABVXFgACV8oBAAdXCwAHVyAAhQO4BwCdCScJABEnQQADJzQABCcOABhX3wEAB1cwAIIDuA4ABrgBAJ0JJwcACycTAAUnCgAEJxgABCdEABJXCQABV94BAAVXMQDpArgDAEu4BgCNAbgIABO4CQC9BycWAA4nEAAFJyIABCdBAA9XCAABV+QBAAJXLwCHA7gOAAO4CQAJuAQAC7gNAE64BwBIuBYAvQcnFgAOJwoAAycjAAknOwAQV6ICAN0CuAkABLgMABO4EQADuAMABbgPAAO4CwCiAbgbALAHJwcABScTABgnDwAGJwUADCc+AA9XmgIA4AK4CwAMuAsAD7gBAB64DgCxAbgYALgHJyUABCcCACUnPwABJwUADleiAgDLAaMDAA6jBACIAbgOACq4CgC7AbgfALQHJygAAycGAAYnDwAGJ0cAElePAgADVw4AywGjCgAJowQAA6MJAHq4DQASuAkAB7gCAAS4BgABuAYAvwG4HgCeBycHAAwnBQAHJygABicUAAQnQwAYVwUABVf9AQDaAaMWAAGjGwCCAbgBAAS4AgAtuAQAvgG4BgAEuAEAArgOAJoHJwcADSc2AAMnGAADJzwAJFf+AQAGVwoAvwGjCAAEozMA7AK4DgAEuBMABLgIAKYHJwgAAScpAAcnFwAFJywABCcEACdXhAIABVcDAKMBoxEABKMDAAWjDAAQoyAA9QK4BgAFuCIAqAcnNgACJwEABCdCAC5XhQIAqwGjDwAEowcAA6MLAAKjAwAHoyIAoQK4BQBZuCYAqQcnBQADJwQACScBAAEnJAADJzAAPVeGAgCsAaMRAAGjCAADoxAAF6MOAIgDuB8AC7gBAAK4BADfBicPADonKQAIJzYAMleKAgCrAaMDAAKjFgACoxAArgO4GwALuAkA4wYnDAACJwUAKicrAAwnIwAIJwMALFeVAgC1AaMYAAGjGACrA7gYAAe4CQABuAcA2wYnAQAEJxEAKyceAAInBAAIJwsABSctACFXmAIArgGjAgAFozUAJ6MBAIsDuAsACLgYALEGJwgAIicXAAknCgARJx4ABydHABZXmgIAtgGjAQAFow4AAqMCAAGjHgAjowEAoQO4HQCoBicTABknHgAIJxEADicQAAEnBwACJwEABCcOAAEnMQAVV6QCALcBowMABaMLAAWjAwAEoxAABaMLALwDuB0ApQYnAgAGJwIABCcDAAInAgAcJwUABScRAAonEQAQJwkAAycDAAInBAAGJw4AASc3AA9XpAIAC1cCAK8BowIABKMIAAijEwAJowoAuQO4GAANuAIA1gYnAQAMJwoADCcMACsnAwAEJwQABCczABFXpQIAC1cCAMABoxgAC6MOALEDuAkAH7gHAI0GJwUACCcRADMnCQALJwoAOScPAAEnIgAZV6ACAA5XAQC6AaMbABGjCwDvCScFAAMnDgABJwIALCcIAB8nAQAqJwoABicMAAInGwAsV5QCAANXCAAKVwMAtAGjBQAHow0AEaMTAO8JJxIAGCcDADMnEQAMJwUADicLAAQnCgACJx0ALVcQAAVXhAIABlcCAMIBoxQAEKMRAMEDuAsAkQYnBwASJwoAHicEAE4nCQALJw0ACicMAAInEQAhVwQAHleGAgDEAaMVABujBgDAA7gVAP4FJxUAOicGAE8nBAAQJx0ABCcDAENXmQIAA1cDALoBoxIAmAO4AwBFuBUACrgCAPIFJxUAnQEnNQAuV60CAL4BowwAvgO4BQAbuBkA+wUnFwBuJxIAGic5AAInBAApVwUAAVeXAgAFVwkAwAGjCgCaArgKALgBuCUA7gUnDgADJwoACycDABgnBQArJwMAFCcVAA8nBQABJwUAASc7ADBXjAIABFcCANYBowUAlwK4EAC3AbghAAe4AQADuAUAA7gFANYBuAMA/QMnEAADJwcAJycHABcnBgAQJwcAAycFAA0nDgABJw4AAycCAAEnBgABJwsAAScMAAEnCgACJxQANleMAgAPVwMA3gO4FAC2AbgfAAi4GAABuAMAxgUnFgAEJwUACCcJABUnDAAWJwcABycEAAUnDwAMJx8AGScJABMnCQA4V48CABBXAgDZA7gWAK8BuE0AxAUnEgACJwIAFycNABEnCQAWJwoABScEAAQnDwAbJwgAAicKAC8nAwBDVwoAAVcDAANXBgARV+0BAAdXAQDFA7glAKABuAQAArgBAAm4AwAEuEoAArgCAMEFJwQAAScFAAInBgAIJwMABicZAA8nCgAGJwQADCcJAAMnCAACJw4AHScNAD4nAgBAVwUAJFfnAQDHA7gkAJcBuBEAB7gBAAG4WwCLAbgIAAq4BQCrBCcBAAgnBgAOJxIADicKAAEnBAACJwcADScEAAInAgACJxYAECcCAA0nDwA4JwIAcVfiAQC/A7gkAKEBuHQAhwG4DQAGuAoABLgCAKcEJwcABicJAAInFQAOJxQAECcPAAUnCgAeJxAAGycTAIEBV94BALoDuCAAngG4eQADuAIAfLgDAAe4EgADuAcABLgLALQEJzsAHycOAAEnAQACJwMAAScBAAInCgAKJxIAAicLAAQnIQB+V90BALcDuBsAbrgBACy4hwEAfbgDAAe4HAADuA0ACLgCAKAEJxQAAictAAYnBgASJw8ACicOAAcnSgB4V94BAANXBQCpA7gcAHG4AwAluI4BAIUBuB8AArgMAAi4DQCdBCcLAAMnBgADJwIABCceAAYnBwATJw0AAScBAAcnEQAIJ0YAfFfSAQANVwYAowO4AwABuBgAlQG4AwABuJEBAIgBuB8AA7gIAAu4FgACuAEApAQnFQADJwMAAycEADwnEAAIJ0gAfVfLAQABVwQAA1cCALMDuBYAlQG4AQABuAEAAriQAQCPAbgWAAK4BgAZuBIAnwQnFABWJwoACScSAAInHQABJxEAhAFXzgEAAVcFAK4DuBkAkwG4AQAEuI4BAJUBuAcAM7gIAKIEJxIAVycCABwnBwAEJx0AAycQAIYBV9MBAKsDuBUAArgBAJYBuI4BAMsFJw0AKicHAL0CV8UBAAFXDwDYAaMDAM4BuBEAkwG4AgAJuAEAAriGAQAJuAcAtwUnGgDpAlfDAQACVwoAAlcCAKkDuBQAnQG4hgEACrgJAJsBuAMAmgQnHgABJwwAaycCABEnDADPAVfBAQC3A7gTAIoBuAcAEriBAQCVAbgCABe4BgCaBCctAFwnAgADJwcAEScaAMUBV8cBAKwDuBQApwG4ewAGuAgACbgBAEC4AgBBuAEAuAQnLgA4JwUAGCcWAAknAQACJxkAEScPABcnAwCLAVeuAQABVwUAAVcVAKYDuBUAmgG4AgADuAgAA7h3AAi4BAADuAUABbgDAD+4AgBcuAwAkQQnMQAxJw0AEicDAAInEgAKJxsADycQAAknDgADJxMAeleyAQAGVxIAqQO4EgBpuAEAGrggAAG4dgASuBIAA7gbABu4DABWuBAAjAQnMgA0JwsAEycXAAknGgANJxEABycTAAInFgB7V6ABAAFXCQACVwcABFcIALEDuAEABbgJAEq4CAA0uB4AAbh3AA24FwADuBsAHLgRAAK4BwBDuAIABrgNAIsEJy0ABycIACMnBAABJwMAAycHABgnAwABJwsADScYAA0nEQAFJxkABCcUAHlXpAEABFcOALQDuBIATbgJADO4IQABuG8AC7g9ABy4HgDdBCcqAAQnDwAhJw0AAicEAA4nAwAKJwoACCcCAAYnFwANJxEABicaAAMnFgB1V7ABAAFXCwCwA7gRAGa4AwAZuAEACLiPAQACuCkAAbgiABa4IADbBCcnAAQnEwAEJwgACCcGAAgnDwAQJwcABicRAAonFQAPJw8ABicFAAInFgADJwgABycHAHpXpQEAA1cCAAJXDgCpA7gUAEq4DgAnuAUACLiMAQACuIQBAEK4BACVBCciAAYnFAAFJw0ABicHAAYnDwAPJx8AAicCAAYnCQAZJxAABiceAA0nCAB0VwYAA1egAQABVwoAAVcOAKkDuBEATLgVAAy4AwAeuLkBAAK4WQBDuA8AhwQnIgAEJygABCcMAAQnDwASJyAABycKABUnFAAFJxoADicRAHRXrAEABFcMAKkDuA8ATbgWAA24AwAKuAYADriPAgBFuB0A+QMnIgAHJyUAAScRAAUnDwATJx0ACCcJABYnFAAJJxQAAScCAAMnAwABJwIAAicBAAInEgBwVwIAAVcFAAFXpwEAB1cFAKsDuA8ATLgXAA24BAAGuAYAAbgJAAy4hgIAArgHADi4HwAPuAIA7QMnHwAJJzoABCcQABknFgAJJwcAGCcTAAUnBAABJxUAAycHAAEnFQByVwgAAVeqAQAHVwEAqQO4EgBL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EwANJwMADCcJAAEnKQBeV5EBAOoBowIACqMPzgNGCKMURhK4LQBCuAkAFrgEABm4AQALuB4ADbgXABq43gMAArgtAAi4OABL5I8BJx0AAycLAAEnaAAIJxsADCcGAAwnAQAQJwIACCcCAAEnEQAEJwMAAicSAAQnCgARJxUAGycEAAYnIQACJwEAAicCAF9XjwEA6AGjAwABowMAAaMCAAWjEc4FRgajEUYUuDAAP7gGABW4BQAXuAcACLglAAu4FQAMuAoABrjbAwABuC8ABLg/AEbkkAEnlwEABicUAAsnDgATJwIAFycLAAwnEgAEJwsADCcZACInAgADJwMAAScgAFdXBQAGV4kBAOsBowEAAaMDAAGjBgABoxTOCEYSowJGFLg0ACC4AQAyuAgADLgBAAi4CgAEuCsACLgZAAe4DgAEuNoDAAG4dQBE5JABJ5kBACAnCwAEJwIAAycDACUnAwAEJwEADycTAAMnDAAMJxIAAycBACYnAgAGJyYAAScBAE5XjQEA9wGjBQADowQAAqMDzgajBs4MRiO4OAAfuAwAILgEAAO4BwAHuBYABbgtAAW4GwAFuBAABLjQBAABuAIAQOSQASeZAQAfJwUACCcIACQnCQAQJxYAAScKAAEnAgAMJxMAEycBAA4nBgAMJyQAUVcGAAJXbQACVwoAA1cBAPkBowQABqMLzhxGILg6AB64DAAZuA8ACbhpAAe4EAAEuNYEAD/kjQEnkwEALycNACMnCgABJwMACCckAAcnAwADJxYAHScLAAsnIwABJwMASlcGAARXbgAFVwQA+QGjBAAJowQAAaMKzh5GILg7AAK4AQAZuAwAFbiDAQAJuA4AA7jbBABA5IkBJ5IBABwnAgAFJwEABycbABknBAACJwgABCcpAAgnAwABJxcAHCcMAAInBwADJyUAAScCAAEnAQACJwEAQld5AIACowEAC6MCAAKjAwABowPOJkYiuD0AFrgPAA+4hwEACbgOAAK44AQAP+SGASeXAQARJwoACicfAAgnCgADJwQABScGAAMnKgAJJxwAGScNAA4nKAABJwUAPlcEAAZXAwACV2gAjgKjC84nRiS4PQAUuAgAE7iKAQAJuA4AArjiBAA/5IQBJ7YBAAUnAQABJ0EABScrAAgnHQAXJw0ADicyADlXAgABVw0AAVdkAJQCowfOKEYkuD8AEbgHAA+4jQEAC7gSAAe42gQAAbgBAD/kggEnugEAAScBAAInQQAFJywABScfABcnCwAQJzAAOld0AJECowUAAaMDzitGIrhBAA+4BgARuIwBAAm4+AQAP+SCASe8AQACJ0MAAyctAAEnIQA0JzQANVdzAJcCowXOKUYhuEMAD7gJAA64igEAC7j4BAACuAgAOOR/J7kBAAEnAQAEJ0QAASdOADInNgACJwEAM1dyAJACow3OKkYfuBIAA7gwABG4CAALuIoBAAu4+gQABLgEAAG4CAA05AIAA+R2J7sBAAInQgABJz4AAScCAAEnDQA0JzUAAicJADVXaQCPAqMNzi1GHbgUAAO4LwASuAgAB7iKAQAMuPsEAAW4DwA05AEAAeR3J8ICAAInCQA1J0MALlcIAAFXZACOAqMOzi5GH7gUAAa4KAAJuAEACriMAQACuAMAAbgCAAG4BQAIuIAFAAO4EgAj5AUAFORuJ74BAAEnewACJwgAAicEADYnIwABJwEAAScdAC5XCAABV2QAjwKjDc4vRiG4FQAKuCAAFbiOAQADuAIAA7gBAAm4hgUAAbgTABzkCgAP5HMntQIACScHADgnIwACJwIAAycYAAEnAwAuVwUAAVdSAANXCgABVwUAQmkFACFpBQAEaQIAnQGjDs4vRiG4FwANuBkACrgIAAS4lQEAA7gDAAW46QQABLgwABrkCQAN5HYnuQIAQichAAInBAAIJwcAAScNADJXAwABV1UAA1cKAElpBgAQaQEACWkBAANpCQCcAaMBAASjAQABowjOMUYjuBkAErgMAAy4CwADuIYGAAW4MgAT5JMBJ7gCAAYnAQADJwMANyciAAInBAAHJwMAAycNADVXVwABVwoARmkEAAFpAQABaQYABmkCAANpBgABaQQAAWkPAJwBowEAAaMJzjZGIbgbACS4mAYABrgvABHklwEnoAIABicQAAQnAgACJwIAAycCADknIAAQJxEANFdWAAJXBwBJaQ4ABWkEAAFpBwABaRMAnAGjC84sAAHOAQABzgdGIrgbACC4nQYABbgiAAG4BwABuAMADuSaASekAgAFJwwABCcFAAEnAgAGJwEANychAA8nCQADJwMANVcIAAFXSwADVwMAAVcCAElpDwAEaQEAAWkiAJUBowEAAqMNziwADkYduBsAH7ifBgATuBUAG+SYASemAgAGJwcABScGAD4nJwANJwoAPVcBAAJXRABaaQQACWkDAANpKQCTAaMOzioAE0YZuBwAHbigBgAVuBUAI+SPASerAgANJwcAAScDACYnCAACJwEAAyctAA0nCQA9V0oAYmkxAJMBow3OKQAVRhm4GwAfuJ4GABe4FAAf5JMBJ7MCAAUnDwAhJwwAAScwAA8nBQBAVwcAAVc+AGVpAQABaS8AkQGjAgABowrOKgAVRhq4GwAFuAIABrgDAA+4nAYAGLgTACLkkQEnsgIABicRAB0nDgABJzEAAScBAFFXCAABVzcAZGk2AI0BowIAAaMPzikAF0YYuB4AC7gGAA64hAYAAbgUAB+4DAAk5BoABuRxJ7ECAAYnFQAZJxMAAicvAAEnAwBNVwcAAlc5AF5pAgAGaTEAjwGjAQABow3OKgATRh+4HAAJuAwACLgBAAG4/gUAA7gEAAe4CQAmuAgAJeQRAAHkBAAJ5HEnsAIABycZABUnFAADJzIATFcDAARXAwABVzgAZmkDAAFpKQCRAaMPzisAEkYguBsADLgPAAG4jwYAMrgCAAG4AgABuAIAN+QBAAfkdCeuAgAJJxoAFicMAA0nMABKVwIAAVdAAGhpKgCPAaMUzioAD0YiuB0AC7ifBgB65HInrQIACicaABsnAgAUJywATFcBAAFXBgABVzMAA1cBAGxpJACTAaMVzigAEEYluCAAC7icBgABuAIAduRxJ40CAAEnFAACJwcADCcQAAMnBwAEJwEALicrAFBXPABqaSEAlQGjEs4BowTOJwAPRii4IAALuJ4GAHbkcSeOAgABJwEAAicQABEnEwAHJwoALicuAEpXPgBmaQgAAWkaAJYBowYAAqMIzi4ADkYpuCYAA7iiBgA35AEAPeRxJ5UCAAQnCAARJxMACCcMAC4nEwACJxMAAScDAEpXPgByaRAAlQGjAgAEowcAAqMHzi4ADkYpuM4GADbkCgAy5HMnmgIAIScHABEnAwAUJwQAHicPAAQnAQACJw4AAScCAEtXPAB3aQsAlgGjBAABowUAA6MIziwAD0YtuMsGADfkAwAE5AYAKOR6J54CAB0nBgAjJwQAIScUAAYnDQACJwEATFc5AJcCowEAA6MUzikAEUYwuMsGAD7kCAAY5AUABeR8J54CAB0nBAAmJwQAIicTAAgnCgBQVzgAmAKjF84mAA1GAQACRja4ywYAPuQBABzkhwEnngIAcCcTAAcnAQABJwcAUVcyAJgCowUAAaMVziMAEkY5uMkGAFrkiAEnlgIAAScEACwnCQA9JwIAAicTAAknAwBTVwEAAVcvAJUCox7OIwARRjq4ygYAWeSIASeWAgAwJwkAKycDABInAwAFJw8ACScBAFRXKgCfAqMaziEAEkY6uPMFAAO4RwACuAwAV+QCAAHkhwEnkwIAMicIABsnBgAqJxAACScDAFBXLgCTAqMiziAAE0Y5uPAFAAy4QAAJuAYAV+SLASeTAgAyJwYAECcDAAgnDQAJJwUAGicOAF1XLACQAqMmzh0AFkY3uPEFAAW4RABo5IwBJ5ECAEknBQAGJx4AICcHAF1XKgDHAUoBAAFKAgBDoynOHgAVRjW48gUABrhAAGvkjQEnjwIASicFAAgnHwAiJwMAYFcoAI0CoynOHQAWRjO49AUABbg+AGzkjwEnjwIASycDAAknIQAoJwIAWFcpAIwCoynOHgAXRjG41QUAArgCAAe4AgADuA8ABrg6AHDkjwEnjQIAWycfAAEnAwAjJwQAWFcnAI4CoyrOGwAZRi641AUAErgMAAS4AQAEuDcAdeRcAAHkMSeMAgBcJyEAJycCAFlXJQCPAqMszhkAGEYuuNMFABS4CgALuDMAAbgBAHnkAQAB5FIABeQzJ4sCAF0nIwCCAVcjAI8CowgAAaMDAAGjH84ZABhGLLjVBQATuAkADbgyAIAB5E4AB+QLAAHkBgAC5B8niwIAXCcoAIABVw0AAVcSAI4CowEABaMGAAGjIM4aABhGKrjVBQAVuAcADrgyAIIB5AUAAeREAAXkCAAC5AQAAeQDAAbkICeKAgBcJy0AAicCAHpXBwACVwEAAVcTAJACoynOHAAYRii41QUAGbgEAA+4MACCAeQEAALkAQAC5EIAA+QRAArkAQAB5B4niQIAWScBAAUnLgB7VwEAB1cCAAFXEwCQAqMqzhsAGEYmuNYFABm4AgAOuDEAgwHkSwAF5BAAAuQBAA3kBAAB5BYniAIAYScsAAknAQB/VwQAAVcFAAJXAwDtAU0BACajKM4dAAHOAQATRgEAAkYiuAEABLjRBQAouCAAB7gKAFzkAwAi5AEABuRJAAXkEgAC5AEABeQDAAbkAQAB5BYniAIAYCctAAgnAwASJwEAblcLAO4BTQIAIqMIAAKjIc4hABRGAQADRhQAD7jPBQAnuBcAArgFAA64BQB95AoAB+QLAALkNgAH5BMABeQBAA/kGScB5AUn/AEAYictABonAwBtVw0A7AFNAwAiowEAAaMEAAGjJM4jAAUGBAALRgEAAUYPABa4ywUAKbgUAAW4AwARuAQAf+QJAAjkCQAC5DcABeQNAAHkBQAE5AIAEuQDAAnkAwAB5A0n/AEAYycrABsnBQBvVwgAkwKjBAABoyTOJQAVRgEAA0YGACG4xAUAJ7gOAAG4AgABuAMABrgDABO4AgCEAeQCAAzkBQAG5DMAB+QMAAvkAQAk5AkAAeQBAALkAif6AQBTJwEADycsABknBgByVwIAlgKjAgACoyPOKAAXRgEAIbjJBQAnuA0ACLgBAAa4AQC1AeQvAAHkAQAJ5AIAAeQHADvkBicP5AQn5gEAUicBAA4nLgAXJwkAiQOjAQABowEAAaMizigANLiyBQAFuBgAJrgNAMYB5C4ADeQFAD7kCScL5Acn5QEAYCcvABknCACJA6MFAAGjFwABowfOJgAkRAsAB7ivBQABuAIAB7gCAAS4DwACuAEAIbgQAMYB5CwADeQGAELkCCcI5Agn5QEAYCcwABYnCgABJwEAhgOjAwACoxkAAqMGziMAAc4DAB9EF7iNBQARuAMABbgDAAO4AwARuBMAHLgSAMYB5CwAWeQFJwXkBwAB5AQn4wEAXycxABUnDQCLA6MZAASjBM4lAB5EGLiMBQA0uAEAAbgIAAO4AwAguBIAB7gBAMAB5AYAAuQKAAHkHABX5AQnAeQCAAHkAwAB5AQAAeQFJ+EBAF0nMwAUJw8A1gJNAgAwowEAAaMBAAGjEwABowEABs4CowHOJAAaRAIABEQXuIsFADS4BgACuAIAJ7gSAAW4BQC/AeQDAArkAwAD5AUAA+QUAFnkBwAB5AYAAuQFJ+IBAFonMAAEJwYADScSANMCTQEAMaMWAAvOIwAdRAEABUQWuIsFAGW4EQAGuAMAwQHkAQAD5AIACeQDAAjkFQBb5AgAAuQEAAHkByfnAQBUJzkACicDAAEnEQDTAk0CADGjFAAMzh0AI0QBAAJEAgABRBa4iQUAZbgSAAa4AQDUAeQCAAfkFAAH5AEAV+QHAAHkBAAC5Agn3gEAAScHAFUnOQAGJwUAAScOAAEnAQABJwIAwAJNAQAGTQsANKMQAA7OHwAeRAcAA0QWuIYFAGa4EQDmAeQTAAbkBgBX5AEAB+QCAALkByfmAQBXJzUAAScDAAEnGwC+Ak0DAAdNCgA3owwAEc4eAB1EBgAJRBG4hQUAZrgTAOYB5BEAB+QEAFvkBgAB5AEAAuQKJ+UBAFgnUQABJwMAuwJNAwAGTQoAO6MHABTOHgAfRAEADEQSuIMFAGW4FADmAeQPAAnkAQAB5AEAXeQJAAHkAwAB5AEAAeQBAAHkAyfkAQBaJy0AAScnALoCTQEACE0HAFrOHAANzgEAHUQBhAdEDLiBBQBhuBoAA7gBAOEB5AwACuQIAFzkBQAE5AMABOQEJ+QBAFonVADBAk0JAFrOGwALzgMAHoQKRAi4ggUAXrglAN4B5AsAB+QDAAHkCQBc5AIAA+QCAAHkBAAC5AIAAeQDJ+MBAFonVAC3Ak0BAARNAgADTRYAQz0CAAnOGgAJzgQAEYQFAAqEC0QChAJEAriABQBhuCMA3QHkCQAK5AsAYuQDAAPkAwAD5AYn4wEAWidUALoCTQMAAk0WAEI9BQAJzhkACc4EABCECAAIhBK4/QQAY7ghAJkB5AEAQ+QLAAvkBwBj5AIAAeQDAAHkAwAE5Acn4gEABycEAE8nVAC2Ak0BAAVNGABCPQYACc4ZAALOAQAGzgMAEIQKAAaEFLj5BABluCIA2wHkDAAM5AUAZeQBAAPkAgAF5AIABOQEJ+EBAAEnAQABJwwATSdWAL0CTRQAPD0LAAvOGAAchAsABIQVuPgEAGW4IwDbAeQKABHkAQBp5AQAAuQCAAHkBQAB5AMn9QEASCdWALwCTRQAPD0DAAI9BwAMzhYAAs4BABiEJbj3BABluCUA2AHkCgCAAeQCAALkBgAB5AIAAeQEJ/YBADMnAQARJ1EAAicDALsCTRQAPj0BAAE9CQANzhUAAc4BABmEJ7j0BABkuCoA0QHkCwAT5AEAAeQBAG3kAgAD5AEAAuQDAAHkAQAC5AYn9QEAMycBAA8nVAC8Ak0CAAJNEAA9PRAAC84TAAHOAgAZhCi48gQAZbgqAM8B5AoAhwHkAQAC5AIABeQCAAHkAgAB5Acn9AEALScCAAInAgABJwEACydWALoCTQMAAk0QAD09EAALzhIAAs4BABqEBIIHhAGCAoQGggKEErjxBABluCYAArgDAM4B5AwAiQHkAgAC5AMAAuQEAALkByfzAQAtJwMAAicBAAwnVwC9Ak0PAD89DQANzgwAAs4CAAHOAgAdhAGCF4QQuO8EAGe4JQADuAMAyQHkAQAE5AoAjgHkAQAC5AMAAuQBAAHkAwAC5AYn8wEAKicBAAEnAQABJwEADSdYALsCTQEAAU0BAAFNAQACTQgAAk0DAD09CwAKPQMAAc4KACaCG4QLHQW4AR0CuOgEAGi4JADNAeQGAAHkAQAB5AMAF+QBAH3kBgAC5AIAAeQDAAHkBSf4AQA2J10AtAJNAgADTQEAA00RADk9CwAIPQEAAj0DAAPOBwAngh2EBB0ChAIdCrgDHQO43wQAabgkAMwB5AsAmgHkBQAB5AIAAeQJJ/wBADEnXwC0Ak0BAANNAwACTREAOD0KAAc9CQACzgcAJ4IfHRi42gQAbLgjAMwB5AQAAeQDAJsB5AIAAuQEAAPkCif+AQAtJ2IAtgJNAgABTQEAAk0SADk9BwABPQUAAz0GAATOBwAogh4dGbjXBABuuCMAygHkBQAG5AMAmQHkAQAB5AUAAuQBAAHkAgAC5AQnAQABJ/0BAAEnAQADJwQAISdjAAMnAQCqAmYCAAxNEwA6PQYAAT0FAAM9BwAygh8dF7jYAXEGuARxArjzAgBvuCMAF7gDAK0B5AQAAeQBAAzkAQAC5AEAlQHkAQAB5AEAAeQDAALkAgAC5AQAASf+AQABJxAAGCdqAAEnAgChAmYGAAFNBgAGTRQAOT0FAAQ9AwAGPQIADz0CACO4A4IZHRu41AFxD7jwAgALuAMAZLgkABi4AQCoAeQEAAHkAQAE5AEApgHkAQAD5AIAA+QBAALkBAABJ5ACABQnbAABJwQAnwJmBk0JAARNCQACTQoANzoBAAE9BgABPQEAAT0BAAI9AQABPQEAAz0DACy4BAACuAmCEh0duNIBcRK47QIACrgBAAG4BABkuCUAGLgBAKQB5AgArQHkAQAD5AEACCcBAAEnkQIAECd7AJgCZgZNCwADTQEACE0NADc6AQABOgYABz0EACCvBwAHuBGCEB0euMwBcRi47QIADrgBAGW4JQAZuAEABbgBAJwB5AQAvQEnAQACJ5ICAA8nfgCYAmYDTQ0AC00PADg6BgASOgMAEa8KAAi4EIIRHR+4wwFxIbj1AgBsuB4AAbgDACO4AQCmAeQBALcBJ5ECABEnfACXAmYDTQ4ADE0RADQ6CwALOgMAAToDAA+vDgAErwe4C4IRHSC4wQFxIrgfcQG41QIAbLgbAMEB5AEAyAEnAgACJ4wCABIndwCTAmYMTQRmAk0GAAZiAgAGTREANToMAAY6BgAPryuCCh0CggIdH7i4AXEquAZxAbgWcQS41QIAA7gCAAa4AgADuAEAD7gDAEm4GQDAAeQBALsBJwUAAicBAAYnAgABJ5ACABIndAACJwYAjgJmFQATTQ8ANDoLAAQ6DAABOgEABa8xggcdKLivAXE4uAFxArgOcQa41wIAArgCAAe4CAAOuAIASrgXALsB5AMAAeQBAL0BJwcACCcJAAIniAIAESdwAAMnCgCPAmYSABNNEAA2OhyvNR0vuKcBcUe4CXEIuNYCAAK4AwAEuAEAAbgJAA64AQBKuBcAvQHkAwC9AScDAAInAgAJJwYAASeLAgARJ2wABScLAAInAwCJAmYVABJNDgACTQEAMDohrwEAAa8zHTK4owFxRrgHcQ642AIABLgCAAG4CgANuAEASrgWALYB5AIABOQDAMABJwUACScCAAEnBgABJ4gCABInbAACJxUAhQJmFwASTREAKDoGAAE6AQABOiCvNR0zuKUBcUO4AXEWuIQCKgS4UgABuA8ACbgDAEm4FwC0AeQDAAHkAgDFAScBAAEnAgALJwEAAScCAAIniwIAEidqAAEnGACGAmYVAAlNAgAGTRMAIKIGAAE6Kq81HTO4ogFxXrj6ASoPuGAABLgIAEm4FgCyAeQCAM8BJwIADCcCAAEnAgABJ4cCAAInBQAMJ4QBAIoCZhAACk0bAB2iCjoprzYdK7gCHQO4pwFxXLj0ASoXuAEqAbhcAAO4CABJuBMAArgBALEB5AIAzwEnAwAOJ4sCAAInBgALJ4MBAIgCZhQACU0aAByiDDoorzcdKrivAXFbuPEBKh64VwAFuAgASbgNAAK4AQBO5AIAYeQCANUBJwIAECcDAAInBgABJ/8BAAUnAwALJ4IBAIgCZhMACE0BAANNGAABTQcAEqINOimvNx0ruKcBcWO47wEqILhYAAO4CABJuA4AUeQDAFvkAQDbAScDAA0nAQABJwMAASeHAgASJ4MBAIcCZgIAAWYQAAxNIQAQog46K680HSy4pwFxZLjtASoiuFcAA7gIAEq4DQCNAycBABAnAwABJ4gCABEnggEAhgJmEwANTSEAEKIMOi2vMh0vuKcBcWS48AEqH7hVAAO4CQBLuAwAVeQCAEPkAgAI5AEA6QEnAQASJwIAAScDAAEngQIAEieCAQCFAmYUAAxNIQAQog86K68xHTC4BOIBuAPiBbiaAXFluO4BKiG4VQACuAgATLgLAJkB5AMAAeQDAIECJwIAASeIAgAQJ4IBAIUCZg4AEE0jAA+iDzotrzIdL7gD4gq4lgFxabjuASoguFYAAbgIAEy4CwCOAeQBAJMCJwEAASeLAgALJ4IBAIUCZg0AD00lABCiEDotrzIdKeITuJQBcWy4cJMDuHkqIrhUAAK4CQBLuAoAbeQBAAXkAQAF5AIADOQCAALkAQAC5AMAlAInjAIACieAAQCJAmYJABJNIgASogs6Ma8zHQTiDx0V4ha4lAFxa7htkwi4dSokuFIABLgIAEu4CQCkAycBAAEnAQABJ4sCAAYnAQADJ30AjAJmBQAaTQEAAU0bABKiDDoxrzLiFx0D4gEdBOIBHQjiFLhecQS4A3EDuDBxarhrkw+4bSomuFEABbgIAEu4CAB35AEAsAInjAIABScEAAEndwAIJwUAqAJNAgACTRQAE6ICFAKiARQBogY6Mq8y4iAdAeIEHQLiFbhccRG4LXFnuGqTFbhnKie4UAAHuAgASrgGAHvkAQCtAieMAgABJwMAASd5AAonBACuAk0ZAAgUBaICFAmiAzoyrzLiPbhZcRW4LHFnuAZxAbhhkxi4ZSoouE4ACbgIAEq4BACrAyeIAwAKJwcApQJNHgAIFBOiATozrzPiQLhRcRu4FXEDuBJxaLgEcQO4YJMYuGQqKbhOAAm4CABLuAEAsAMnAQACJ4ADAAwnBgCkAk0eAAZJBRQRogI6LzkCOgGvATkCrzLiQLhQcRy4AnECuAdxDrgPcWq4AXEHuAhxBbhRkxm4YioruE0ACbgIAEO4AQCxAycFAAUnCQABJ/UCAAsnBwCkAk0KAAFNBAAETQIAD0kJFBA6LDkMry/iQbhNcR+4AXEDuAVxELgGcQK4BHGDAbgvkwK4AZMBuByTGbhiKiy4SwAJuAkARrgBAAG4AQCtAycCAAInBAACJwQAASf3AgAMJwcApAJNCAAdSQoUEDooORKvLOJAuExxPrgBcYsBuCmTELgXkxi4YCotuEsACbgKAES4AgCwAycNAAInAQABJ/ICAA4nBgCkAk0FAAFNAwAdSQwUDzojORavAzkCryXiR7gF4gK4OXECuAVxygG4JpMUuBaTGrgLkwe4TCotuEsACrgJAEK4AwCyAycPAAInzAIAGicDABUnBgCiAk0EACVJDxQLOiI5Ga8COQWvIOJRuDdxBLgEcc0BuCCTF7gVkx64BZMPuCmTBLgaKi+4SQAKuAkAQbgDALYDJwwAAifJAgA1JwUAAycBAMYCSREUCYMCOiM5H68BOQGvHeJTuALiAbgzcQW4BHHOAbgckxy4EZM1uCSTCbgXKi+4SwAJuAoA+wMnAQABJwkAAycCAAEnwwIADycGACAnBgABJwUAwAJJGRQFgwM6IzkjrxniWrgB4gG4LHEIuAFx0AG4GpMquAOTO7gekxS4CiozuEoACrgLAPoDJwIAAicHAAMnAQABJwEAAifBAgATJwYAGycMAAknAgCoAkkEAAhJHRQDgwQ6IjkkrxfiX7gqcdoBuAdxAbgQk2m4HZMUKgO4Bio3uEgACrgLAPwDJwoABScDAAEnvgIAFScIABcnDAABJwEABicBAKcCTwEABEkDAAhJIYMBSQE6JDkizAKvAcwCrxLiY7gmceQBuA2TbbgXkxcqR7hCAAq4CwA8uAEAwQMnCwAIJ54B5AEnmwEAGScIABUnEQACJwcApwJJLzolOR7MCa8CzAqvBOJjuCdx5AG4BpN5uAuTHSpLuD4ACbgJAAG4AwA7uAEAxAMnCgAEJ6AB5AEnmAEACScLAAwnBQAVJw8AAScJAKgCSTE6AkkBOiA5HMwYrwPiYbgpceUBuAEqApOhASpOuDsACrgGAAa4AQCEBCcHAAEnAQAE5J8BJ5QBAAknEAAhJxsAqQJJNzofOQgRATkBEQE5Dswa4mK4KHHjASoHk6EBKk+4OwAJuAUAiwQnCgAE5J8BJ5MBAAcnEwAhJxsAngJJAwAISTc6ITkGEQY5AhEBOQPMHuJjuChx4wEqB5OgASpTuDcACbgGAD+4AQDOAycGAALkAQAD5KMBJwPkAieHAQAGJxYAHicBAAEnHAADJwEAlAJJCgACSQIAAUk3OiIRAjkCEQE5AREMzB7iZLgnceQBKgeTnwEqVLg3AAm4BQCSBCcFAATkqwEnegABJwkABCcYACEnHwCTAklHOiARFMwUYAfMA+IdiQPiRbgmceEBKg2TnAEqVbg1AAu4BACPBOQCAArkrgEnE+QCJ2cAAScCAAMnGQAhJx8AlgJJRjoeERbME2AM4hi3AYkI4kO4KXHbASoRk5sBKlW4ESoFuB4ADbgDAI8E5AkAAeQBAALkrwEnAeQIJwXkCCdmAAMnDwAGJwMAIicfAAMnAQCTAklFOh4RGMwNYBTiE7cFiQriP7gpcdsBKhOTlwEqV7gNKgm4HAAPuAIAkATkCwAC5McBJ2QAAScWACQnIAACJwIAlQJJRDofERdgAswIYBe3CuIFtwqJC+I8uCpx2wEqF5OUASoLkwYqRrgKKgu4GwAQuAIAkQTkCQAB5AEAAeTKASdgAAInFgACJwQAHycRAAInCQACJwEAAScDAJoCST86BSgBOhgRFWABEQJgHrcciQviNrg2cdUBKhqTkgEqAZMHKgGTCCpFuAIqAbgGKg24GQAQuAMAO7gBANYD5AkAAuTMASdcAAInHQASJwEAHycEAAMnAgADJwUAAScBAJwCSTsoCzoBEQE6ChEHOgERFWAftx6JCuI0uDlx1AEqG5OkASpYuBkAEbgEAJEE5AYAAeTTASdYAAInBeQBJxgANycCAAUnBwCeAkk1KBARAzoBESNgH7cgiQriM7g6cdMBKhyTpAEqVbgbABG4BQCQBOQHAAPk0gEnVQACJwXkCCcQADgnAgAGJwYAoQJJMygPESdgH7ciiQriMbgCAAG4AgABuDZx0gEqHJOmASpSuBoAE7gGAJAE5N0BJ1EAAycF5AonEQAwyAEAAicEAAYnAgABJwQAoQJJMigSEQxrAREZYB23JIkJ4g0AAeIfAAq4NnEMAAVxsgEqBHEJKh+TpQEqUrgZABS4BgAzuAEA3APk3wEnTgABJwfkCycRAAMnAgASJwMAFsgBAAwnAQACJwQAoQJJMSgWawIRAmsHERXNAmAetyWJCuIoAAm4O3EJAAlxAQAFcaoBKgpxASoik6UBKlG4GQATuAgAMLgBAN8D5N8BJ0kAAicJ5AwnEgACJwIAEScEACYnAQABJwEAowJJLygXawwREs0EYB23J4kJ4gsAAeIZAAq4O3EJABFxqQEqL5OaASoFkwUqULgZABS4BAABuAQAjgTk4QEnAeQBJ1DkDScSAAMnBQAMJwQAzgJJLSgWaxXNAREFzQheAmAbtyiJBOIBiQXiBAAF4gMAAeITAAy4P3EDABVxqQEqL5OWASpeuBkAFLgDAAW4AgCNBOTkASdP5A0nEwAEJwkABicEANECSS4oCGsBKAVrASgBawIoAWsSzQ9eBWAYtyiJBeIKAATiAQAB4hMAEbg/ABZxqAEqL5OTASpiuBgAFbgCAAe4AQCOBOTjASdO5A4nFwAFJwIABycJAM4CSS0oB2sDKANrGs0LXglgDckEYAG3LIkF4gkACuIEAAHiArgC4gUAFbg7ABhxqAEqMJOQASpjuBgAFrgCAC24AgDnA+TmASc6AAEnEOQOJxYADicEAAEnBQDMAkkBAAFJLigFawUoAWsazQxeCmAJyQi3LIkE4gkAErgG4gEAErg9ABlxpwEqMJOQASpjuBgAGLgBACy4AgDoA+TmASc5AAEnEOQPJxIAAicGAAcnAQACJwMAAicDANACSS1rJ80KXg1gBF4CyQq3K4kD4ggAE7gI4gEAELg8ABpxqAEqL5ORASpiuBgARLgCAOoD5OgBJ0fkEicPAAInFgDTAkktayMABGsBzQheFckKtyqJAuIGABO4DQAOuDgAHnGoASowk48BKmS4FwBEuAEA7APk6gEnMgADJxDkEicMAAMnFADXAkkBAAFJLGseAAdeH8kLtyriCAAQuBAABbgBAAe4OAAdcQEAAXEd5QVxhwEqLpONASpluBcAGm8BACW4AgDwA+TrAScwAAEnD+QWJwoABycBAAInEQDUAkkvax4AB14EAAJeG8kLtyriAbcFABO4FAACuDwAFnEh5QxxfioCcQUqL5OGASpjuAEqBrgWABtvAwAguAEAAbgCAPID5OwBJz7kGQABJwIACScTANgCSS1rIAAIXgwbAl4BGwheARsDXgTJDbcvABa4CwABuAQAA7g7ABZxHuUScXcqP5OBASpjuAYqArgVABxvBAAeuAIA9APk7QEnKuQtAAonEQDcAkktayEACF4BAAFeAQADXgUbEV4ByQ63KgABtwMAF7gJAAy4OAAWcRzlF3FyKk6TZioGkwcqYrgfAB1vBQAbuAIA9gPk7QEnKOQvAAgnEADgAkkuax4AD14FGxTJDbcpABu4BQARuDYAGHEb5RlxcypMk2UqbrgfAB9vBQAZuAIA9wPk7QEnJuQtAAonCgABJwMA4wJJLmsfABBeBRsSyRS3IwAauAUAFbgyABRxBAADcRnlG3FwKlCTYSpwuB0AIG8HABa4AQD5A+TuASck5CgAAeQBAAHkAQAMJwoA5wJJLmsKAAJrEwARXgUbEckTtyMAN7gxABNxIOUdcW4qUZNgKnC4GwAhbwkAELgDAPwD5O4BJyLkKQAC5AEADicJAOgCSTBrBwAGaxEAD14GGxLJE7ciADq4MAAUcR3lHnFtKlWTXCpwuBoAIm8LAAlvAQADuAEA/wPk7gEnIeQqABEnCADoAkk0awMACmsPAA1eAQABXgYbEskRGAO3ExgGtwcAPLguABVxHOUfcWwqVZNdKnC4GAAjbw8ABG8BAAO4AQCABOTuAScg5CcAFScHAOkCSTNrAgANaxAAD14GGw/JERgDtwEYA7cNGAy3BAA9uC4AFHEc5SBxbCpWk10qbbgZACJvFQABuAEAggTk7wEnHuQlABonAgDGAkMEACJJMQASaxEADl4GGw/JERgQtwEYEgA+uC4AFHEb5SFxEuUBcVgqVpNcKm64FwAjbxYAgwTk8AEnEeQyAOECQxIACEMBAAtJHwACSRAAE2sSABFeAxsLkgHJExgiAEG4AU4EuCYAFnEa5SNxAeURcVgqVpNaKm+4FwAjbxYAgwTk7wEnEuQxAN4CQwEAAUMkAAFDAkkeAApJCAAWaxIAD14DAAFeARsJkgTJExgeAEROB7gjABZxGuU2cVcqVpNWKnS4FAAlbxcAAW8BAP8D5O8BJxPkMADeAkMsSRoADkkEABhrEwAPXgIAAl4BGweSBskFeALJDBgcAEdODrgaABhxGOU3cS9zA3ElKlaTVCp0uAMAAbgBAAK4DAAibxwAgQTk7wEnFOQuAN4CQy9JGAAjSQEABmsTABFeAQABXgEAARsFkgrJAngEyQkYHQBKTgy4GQAZcRflOHEscwhxHypak1IqdbgCAAW4CgAkbxgAhQTk7wEnE+QvAOACQzJJBUMBSQwAJEkBAARrAQACaxIAFl4BGwOSCngHyQYYHwBLTg64FwAccRPlOnEgcwFxCXMecQkqW5NQKm6xAyoCuAQACrgCACdvFACKBOTuAScS5DIA3wJDOwcBSQkAIUkDAAlrEQAXXgEbAZIJeArJBBgdAE9ODbgCTga4DwAbcRPlDdgD5SpxHXMJcQRzIXEFKmqTBSoEkzYqcbEEKgG4AQA0bxUAiwTk7QEnEOQ0AOECQzoHAUMCSQVDAUkBAB9JBQAKaxEAGJIGBQR4CMkFGB0AT04YuA0AGnET5QzYAeUB2AXlJ3Eccw1xAXMjcQMqe5MrKnSxBbgBADNvBAACbwIABm8HAIwE5OsBJw3kOQDiAkNEAB5JBQAMaxAAGZIDBQZ4B8kBjgMYHwBPThe4DgAZcQbYBHEJ5QvYDOUjcRtzNXEBKnuTGyqAAbEHADZvAgANbwUAjQTk6gEnCeQ+AN8CQwOyAUNBAB9JBQANaxEAGZIBBQd4Ao4KGB4ATk4YuA4AF3ED2AMAAtgFcQflCNgP5SNxGuUCczQqf5MVKoIBsQcANG8BAANvBAAMbwIAjgTk6gEnB+RBAN8CsgNDBrIEQzcAH0kEABBrEgACawIAEpIBBQd4AY4MGBXdCAAd3QwAJk4auAsAF3EC2AEABtgFcQblB9gR5SRxFeUEczMqhgGTDSp/sQsAOm8FAJsE5OwBJwPkRAAB5AEA3AKyDUM2ACFJAwARaxYAEwUGjg4YE90KABjdEQAkThoSA7gKEgEAFtgCAAbYBnEF5QbYEuUlcRPlA3MyKo8BkwUqggGxCQA7bwMAAW8BAJwE5K4CAALkAQDfArIPQzIAI0kDABJrEwAVBQaODhgSVQLdCQAW3RcAH04G3QFOFBIFuAcSAwAV2AIAB9gGcQTlBtgS5SVxEOUEczEqkAKxAyoHsQgAOm8DAJ8E5KsCAAXkAQDfArIOQzEAPGsTABMFBo4NGAVVBRgJVQLdCwAS3RoAHd0KTgwSAk4GEgS4BBIGABXYAQAI2AZxA+UH2BHlJXEO5QlzBeUBcyYqkgKxEgA/bwIAmwTkowIA7QKyDEMwACprAQAZaxAAEQUGjgxVFd0PAAHdAQAM3SAAFt0NTgkKARIFTgQSBrgBEggAHtgl5QLYAuUccQ7lCnMD5QNzJCqSArETAD9vAwCaBOSgAgAF5AEAAeQCAOgCsgpDLQAtawMAGWsSAA4FB44GVRrdCgAC3TUAB90DAAXdEQoKEhcAH9gp5SNxBOUUcx8qkwKxFQA8bwIAngTkngIAAeQHAOsCsgpDKwAtawYAGWsTAAwFCI4CVREAAlUBAAVVA90HAArdUgoLEhYAFNgBAAnYKuUicQPlCtcC5QtzGCr8AQADKhexFwA8bwIAAW8DAJkE5J0CAAHkBQDuArILQywAKmsIABtrFAAIBQlVEAAFVQEAB90HAAzdUgoJEhgAE9gFAAHYLuUjcQLlBNcC5QHXBeUNcxUq/AEAByoTsRYAPG8JAJgE5J0CAPQCsgtDKgAsawkAHWsSAAcFCVUKAAFVBgAQ3QEAC91UCgsSGgAP2DblKNcH5QtzECoCcwUq/AEACSoPsRgAPW8JAJgE5J4CAPMCsgtDKQAuawcAHmsLAANrBQAGBQhVCwACVQQAAVUCAAzdAQAB3QQAAt1aCgwSGgAO2DflJ9cH5QlzECoEcwIq/gEACSoPsRcAP28KAJcE5J4CAPMCsgpDKQAvawcAH2sJAAdrAwAGBQdVCgAHVQEACt0CAAHdZAoMEhUAEtg35SPXB3MC1wRzFSqEAgAKKg6xFwBBbwsAmATknAIA8gKyDEMnABZDAgAYawcAImsFAAlrAgAIBQNVDQAEVQEACVUCAATdaAoGEhYAFNg25STXBHMG1wFzAuUBcxAqhQIACyoOAAGxFABEbwsAmATkmwIA8wKyC0MnABBDAwAfawYAI2sEABQFAlUOABPdaQoHEhQAFNgBAALYNeUh1wRzB9cBcxIqhAIACyoMAAWxEgBHbwsAmATkmgIA8gKyCUMqAA9DBQAdawcAI2sEABJVAQABVRAAE91oZwISAgoFEgpnARIIABjYNuUf1wRzGiqDAgAMKgkAC7EPAEdvCwCYBOSPAgAB5AIAAeQGAPUBsgEAfbIKQygAEkMDAB1rBwAkawYAEFUBAAFVEQAV3WRnAxIFCgMSBmcFEgYAFdg65RjXEnMC1wNzDCqDAgAMKgcAELENAEdvCwCYBOSNAgAC5AQAAeQEAPMCsgxDJwAyawcAJGsGABNVDgABVQEAEFUCAALdY2cGEgQKBBIDZwYSBgAW2AEAAdg65RXXGXMB1wFzAdcIKoMCAA4qAwASsQwAR28LAJkE5I0CAAHkBQAD5AEA8wKyDkMnADFrAwAoawYAFFUNABNVAgAC3WJnBxIECgISAmcIEgYAGtg55RbXIir7AQADKgEAEioCABOxDgBFbwsAmQTkjQIAAeQGAPYCsg5DJwAIQwIAKGsCAClrBAAYVQoAAVUCAAZVAQAN3WJnCRICCgISAWcIEgUAHNg85RbXICr5AQAUKgMAFLEQAENvCwCbBOSMAgAB5AcAjwKyAgBksgIAAbIKQyoAW2sCABdVAQABVQwAAlUCABLdY2cWEgQAHNg+5RPXICr6AQAUKgEAF7EQAEJvCgCdBOSGAgAB5AQAAeQHAIcCsgEABLIBAGqyCkMqAFprBAAaVQ0AAVUDAApVAQAC3QEAAt1jZxcSAwAc2EDlEdchKgHXAyr1AQArsRIAQG8LAJ8E5IQCAALkAgAC5AcAigKyAQBusghDKABcawQAF1UBAAJVAQABVQUAAVUGAAFVAwAKVQEAAd0BAAPdYmcYEgFnAQAc2EHlEdcOAgLXFirzAQAqsRJ3AgA+bwwAoATkhQIAAuQBAAPkBAD6ArIJQyYAWmsGABdVAgAGVQIABFUIAAlVAQAC3WZnGgAc2A9nAtgy5QHYAeUO1wwCBdcTKvYBACexDHcKADdvAQAFbwkAogTkAwAG5IACAATkAgD7ArIKQyQAS2sCAAFrAwAGawUAAWsDAB1VCAABVQcAAVUCAA3dY2caABzYCWcL2DTlC9cLAgbXFCr7AQAksQl3CgA2bwIABW8JAKYE5IMCAAHkAgAD5AIAmgKyAQBgsghDJgBLaxAAHlUBAAJVCwAEVQIABFUBAA3dYWcbABvYB2cQ2DLlCdcLAgjXEyr7AQAjsQMAAbEFdwwANm8BAANvCwClBOQBAAHkgwIAAeQBAAPkAQD8ArIIQyUATGsPACBVAQACVQsABFUBAA9VAt1kZxkAG9gGZxPYL+UJ1w0CB9cTKvsBAAgqBAAedw8AOG8MAKUE5IcCAALkAgD8ArIHQyMAUmsMACVVBgABVQMAFt1jZxsAGdgGZxnYJQIB2APlCNcJAgzXFCr6AQAHKgcAHncOAAl3AQAsbw0ApgTkhQIAA+QBAP0CsghDIABWawoAJVUHABndWGgB3QpnIAAV2AJnHdgjAgXlAQIC5QXXCQIM1wkCA9cDAgPXAir6AQAFKhAAF3cOACtvAwAHbw4ApgTkhgIA/wKyCQADQx0APtwGABRrCAAlVQcACVUBABHdUtIC3QFoCd0EZx8AFWcg2B4CENcFAgPXAgIL1wgCCSr/AQADKhAAGHcPACpvAQAHbxAApwTkgwIAAeQBAKMCsgEAaUMaAC8/AQAEPwIAB9wIAATcAQASawYAJFUCAAFVBQAJVQEAA1UBAAhVAQAH3UXSC2gOZyEAE2ci2BsCEtcCAhPXBQIMqAEqkAIAGXcOACpvAQAEbxMAqQTkhQIAjANDGAAgPwgABT8Q3AoAAdwDABNrBAAmVQEAAlUEABdVAQAE3Q8AA90bAALdCtID3QnSC2gQZyMADGcEAAFnI9gaAifXAwIDqBAqhwIAGncSACpvAgACbxMAqgTkhQIAjANDCwAoPyHcDgBBVQEAAlUBABzdAQAF3QkABt0QAATdAwAD3QLSBN0B0hloEmclAAVnLdgZAiqoFSqCAgAfdxAAKW8XAKoE5IcCAIsDQwcAIz8p3A4ARlUBACLdCAAJ3QsAC90D0htoFWdc2BMCKqgXKoACACB3EAAobxgAqwTkhQIAjQNDBQAiPyvcDQBGVQEAG1UCAAfdBgAL3QkAC90E0htoFmdb2BMCKKgZKv8BACF3EAAWbwEAEG8ZAKwE5P8BAAHkAQCSA0MCACA/LtwNAGJVAgAZ3QQAD90D0hxoF2da2BECKKgbKvsBAAIqAQAidxAAJm8aAK0E5IICAAHkAQCvAz8v3A0AYlUBAC3dAtIdaBhnWdgOAiyoGyr7AQAldxAAJW8aAK4E5IECAAHkAQCNA4cEABo/M9wOAF1VAQAx0h9oHGdV2AsCMKgdKvcBACZ3EAAlbxsArgTkggIAjQOHBAAYPzXcEABbVQEAKDcBAAfSIGgbZ1fYCgIwqB5wASrzAQAndxAAHG8FAARvFgACbwMAsATk+wEAAuQCAAPkAQCKA4cGABY/NtwQAEdVBAACVQEANDcBAArSH2gbZ1YCBdgFAjGoHnAFYwIq7AEAJ3cRABNvKAABbwMAsQTk/QEAkAOHCAAFhwEAA4cBAAg/OdwPAEdVDAADVQEAJTcGAAvSHmgcZ1YCBtgBAjSoH3ACYwQq6wEAKHcQABNvJgACbwEAAW8DALME5PoBAJEDhxY/PNwPAE9VCAAjOAY3AjgBAAvSHmgcZ1YCO6gfYwYq6wEAKHcMABZvIwACbwEABG8CALUE5PsBAI8Dhxk/OtwPAHo4BwAN0h5oGmdXAjuoH2MIKukBACl3BwABdwEAAncCABNvGgACbwgAA28BALsE5PoBAJADhxo/OdwOAALcAQB5OAQAD9IeaBpnVwI6qBFjAqgKYwsq6gEAJncCAAF3BQAZbw4AA28KAARvBQADbwIAuwTk9gEAkwOHGz843A4AkQF7AtIbaBlnVwI6qBBjCagCYxAq6gEAJXcEAAJ3AQALbwEAC28OAAhvCADOBOTuAQCUA4ccPzbcDgCRAXsF0hhoG2dXAjqoEGMdKuoBACV3AQAObwEACW8NAAlvAQABbwoAzwTk6wEAlQOHHD823A0AkgF7BdIWaB1nVQI8qBFjHCrrAQAzbwEACW8HAAhvBgADbwcAzATkAQAB5AIABuTmAQCVA4cdPzXcDgCSAXsE0hVoHmdWAjaoAQIFqBFjGyrtAQA9bwIAAm8CAARvAQADbwYAA28GANcE5OMBAJYDhx8/NdwPAAPcAgCLAXsF0hNoIWdVAjaoF2MbKu0BADlvAwAKbwsAA28FANsE5N4BAJYDhyE/NdwSAIwBewPSFGgkZ1QCN6gWYxsq7gEAOG8EAAhvCwAFbwQA3ATk3AEAlQOHJD813BMAigF7A9ISaCdnVQI1qBdjGiruAQAhdwMAEW8KAARvBwACbwIA6ATk2gEAkgOHJj823BQAiAF7A2oB0hBuAWgpZ1MCN6gVYxwq7gEAH3cDAA9vDAAFbwUA7gTk2QEAkgOHKD823BR9AQCGAXsCagLSDm4DaClnUwI1qBdjHSrtAQAzbwIAAW8JAARvBADvBOTWAQCTA4cpPzjcEn0EAIMBagTSDG4FaClnUwIyqBxjGyruAQAubwEABG8CAAFvCQADbwMA8ATk1AEA5QKyAgAthys/N9wSfQ4AKn0HAEdqBdIKbghoK2dQAjKoHGMcKu0BADJvBAABbwcABW8BAPIE5AWMCOTGAQCTA4ctPzbcEn0RACR9DQBEagNuA9IHbgpoLWdOAjKoHmMaKu0BACxvAQAFbwEABG8GAPkEjA7kwgEAlQOHLz823BJ9EwAffRAAQmoBtANuBdIEbgtoL2dNAjCoIWMTKgJjAirwAQAybwIAAW8GAPoEjBDkvgEAlgOHLj853A59FwAcfREAQmoBtANuFmguZ0wCMKgjYxEq9QEAMG8BAAJvBwD6BIwU5LkBAJcDhyU/Q9wLfRkAG30WAD5qAbQDbhS7AmgvZ0sCMKghYxQq7gEAASoGADFvBwD8BIwW5LUBAJcDhyU/RdwIfRwAGX0dADdqArQDbhK7CmgqZ0oCMKgfYxcq7wEAASoFADBvBwD8BIwZ5BeMC+SPAQCXA4ckP0fcB30dABl9HgA2agO0Am4OuxBoKGdKAimoBAICqB9jGCrwAQACKgEAASoBADBvBwD8BIwLAAOMAgABjAvkFIwL5I8BAJcDhyE/StwGfR8AGX0cQQEAAkEEABxBAQASagO0A24KuxZoJmdKAieoJ2MYKvIBAAEqAgAwbwIAAW8EAP0EjAoAB4wN5BGMDeSNAQCWA4ciP0rcBn0gABh9HEENABJBCAABQQEADLQBagK0AmoCbgm7GWgjZ1ACIqgnYxgqAWMBKvIBADBvAwABbwEAgQWMCAALjCnkiwEAlwOHIj9L3AV9JgATfRpBEAANQQwAC0ECagZuC7saaCFnUAIdqCxjGyryAQAxbwEAAW8BAIEFjAkACowq5IoBAJcDhyM/StwFfSoAD30bQRUABUEbagZuDLsbaB9nUQIbqC1jHCrxAQAybwEAgwWMCAAKjCzkiAEAlwOHIT9M3AV9LAAMfRxBFwABQR5qBW4NuxtoIGdPAhqoLWMgKu0BALgFjAgACYwu5IYBAJcDhx8/TtwFfS4ACX0dQTZqBG4PuxtoH2dOAhqoLWMiKuoBADdvAQCCBYwIAAmMLuRgAAHkBAAB5CAAmAOHGz9S3AN9MQAGfR5BNmoEbhC7HGgdZwYAAWdGAhuoLGMlKuYBAL0FjAcACowu5FIAAuQEAAjkAwAH5BsAmAOHGj9T3AF9NAADfR9BOGoDbg67H2gdZwQAAWdGAhyoK2MoKgOkBCrZAQA6bwEAhgWMBwAKjC7kUgAD5AEAAuQBABTkGACYA4cZP1N9WEE4agNuDrshaBxnAwADZwIAAmc/Ah2oK2MopAEqAaQFKtsBAAEqBAC6BYwIAAqMLuRUAAHkAQAX5AYAA+QPAJcDhxg/VX1XQTlqAW4NuyRoFHkFAAJoAQAJZz4CHqgpYymkCirfAQADKgEAtgWMCAAJjC7kDIwD5DgAAeQOABjkAwAH5A0AlgOHEz9bfVdBLAABQQxqAW4KuyhoE3kFAAF5AQALZzyoAQIdqCljKaQMKuABALkFjAgACYwu5AmMCeQkAAHkAwAI5AQAAeQBAAHkCwAa5AEACOQNAJUDhxA/AYcDP1x9VkErAAJBDGoBbgm7K2gQeQgADGc8qAQCFagtYyikDyrcAQABKgEAuwWMBwACjAEABowu5AiMCuQjAAHkAQAT5AcAAeQCACPkDQCTA4cQP2F9V0ErAAFBDAABbgi7LWgOeQYAEGc8qAYCBKgFAgKoM2MppBEq3AEAvQWMBgACjAEABowv5AaMC+QiABXkBAAB5AIAAuQDACPkCwCSA4cPP2R9VkEsAAFBCwABuwNuBLswaAx5CAAOZz2oQ2MppBIqAqQBKjxjASoFYwMqkwEAqAWMAQAVjAYABowz5AOMDeQgACHkAQAk5AsA/gJDAQARhw4/Zn1WQSwAAkEJAAG7QGgDeQkAD2c9qEFjKaQXKjljBSoCYwQqkQEAwQWMBgAFjETkHgBI5AoA/QJDAQARhw0/aH1WQSwAA0EIAAG7SHkEAA9nPag/YyqkGCo4Yw4qjwEAwgWMBgAHjEHkHABK5AsA5QJDAQAmhw4/aX1WQS0AAkEIAAG7SXkEAA9nPag8Yy2kGSo1Yw8qjwEAwwWMBgAHjEHkFgAC5AEATOQKAAHkAQDkAkMBABVDAQAPhw8/aX1WQS0AAkEHAAK7SXkFAA9nPag7YzCkFyoBpAEqLmMSKo8BAMQFjAcACIw/5BQAAeQBAE/kDADrAkMCAAxDAgAOhxA/aX1WQS4AAkEGAAK7TgAPZ0CoN2MzpBcqLmMUKgSRAiqIAQAsbwEAjwWMAQAGjAcACYw/5BIAUeQNAOoCQwMADEMBAA2HEj9pfVZBLwACQQUAAbtPABBnQag1YzSkGioXJAMqDmMakQQqgwEALm8BAJYFjAgACYxA5BIAUOQNAOsCQwEABEMCABKHFT9pfVZBMAACQQQABLtNAA9nQag0YzekGSoDpAEqCmMCKgQkCCoCJAEqB2MbkQQqggEAxwWMCAAMjD3kDwBS5AEAAeQLAPACQwIADocZP2l9VkExAAJBAgAGu00AEGc/qCpjA6gEYz2kHSoDpAJjBCoDJA0qBWMbkQUqgQEALm8BAJQFjA4AC4w+5A0AVeQLAOMCQwEAG4caP2l9VkExAAu7TAATZzyoKWNHpCBjBCoCJA5jH5EHKn8AxgWMDQAKjD/kDQBT5A0A/gKHGboBP2l9VkExAAu7TgATZzqoKWNJpB5jBCoBJA9jHpEKKn0AxwWMDAAKjD/kCgAB5AEAVOQNAP0Chxq6AT9ofVdBMgALu00AFGc5qChjVKQUYwUkEmMckQkqfQDIBYwMAAuMPeQLAFbkDQD8AocaugGWAT9ofVZBMwALu04AE2cTAAJnJqgkY1akE2MEJBJjF5EFYwGRCSp8AMsFjAsADIw85AoAVuQNAPsChw66A4cFugaWAz9mfVZBMwALu08AFWcNAAJnAQAEZySoI2NYpBJjBCQTYxWRESp6AM0FjAwACow85AoAWOQMAA4aAQDrAocMuhCWBD9lfVZBMwAMu08AFWcLAAFnAgAFZyOoJGNZpAJjAaQPYwckBGMCJARjAiQBYxWREyp3AAEqAQAubwEAowWMCAANjDrkCgBX5AwABxoDAAUaAQDpAocNuhCWBj9jfVZBMwANu08AGWcDAAJnAQAJZyCoKGNbpAFjAaQLYyiRFSp3AAEqAQAtbwEApQWMCAANjDnkCwBX5AsAEBoBAOYChw66EZYIP2B9V0E0AA27TgAoZx2oLWNepAFjAaQGYwIXAWMlkRUqeAAtbwEAqAWMBgANjDzkBwBY5AoA9gKHELoRlgk/Xn1YQTUADLtPACKnAQAEZxyoLmNoFwJjARcBYyKRFCp4ANgFjAYAC4w/5AYAWOQJABAaAQDlAocPuhKWCz9cfVhBNQANu00AAhkBAAO2AQAbpwIABGcbqC9jZxcFYwMXAWMekRQqdwAubwEAqwWMBgAKjEPkAYwBAFnkCAAQGgEA5AKHDroBliA/Wn1YQTYADbtMAAIZAQACtgMAGggBpwEABWcZqDBjZhcKYx6RFCp4ANkFjAUAC4xFAFrkBwD1AocOugGWIT9afVdBNgANu00ABLYDABkIAacBAAhnF6gxY2YXCWMdkRQqeADaBYwGAAyMQwBb5AUA9QKHD7oBliM/WX1WQTcAC7sBAAG7TAADtgQAFwgFAA1nEagaAAGoGGNlFwhjHZESKnoAASoBANgFjAcADYxAAFzkBQAVGgEA3wKHDroCliU/WH1VQTcADrtMAAK2BAAWCAYAE2cEAAFnBqgXAAWoF2NnFwZjG5EUKngAAioBANkFjAcADow/AFzkBAD2AocOugKWJj9XfVVBOAAOu0sAArYEABYIBgAaZwOoBgAEqAEABqgBAAuoGGNnFwdjGZESKnsADN8BAM4FjAkADow8AG4aAQADGgEA5AKHDroClig/VX1VQTkADbtMAAG2BQATCAgAOqgYY2QXFmMOkREqeQAM3wUAywWMCQAPjDwAbhoCAAkaAQDcAocOugOWH48LP1N9VUE5AA27TbYEABMIBacBCAKnAQA6qBljYRcZYwyREip4AAzfBQDPBYwGABCMOwBuGgMACBoBANwChw26BJYfjww/U31UQToADLtNtgQAEggGpwQAPagWY2EXGGMNkREqeAAM3wYAzgWMAQABjAUAEYw6AG0aBADkAocNugWWH48OP1J9AT8BfVFBOgANu08AEggHpwUAPagVY2EXF2MNkRIqdAAP3wcA0QWMBAASjDgAcBoBAA0aAQDWAocNugaWH48PP1d9TUE7AAy7TwAHCAEAAwgBAAYIB6cGADyoEWMBqAJjZBcUYw2RFCp0AA7fBwALbwEAAW8BAMUFjAYAEIw2AHAaAwAMGgEA1AKHDboHlh+PET9WfUxBPAAOu00IAgAKCAIAAQgKpwYAO6gIYwaoAWNrFxBjD5EUKnMADt8HANUFjAYAEIw1AHEaAgDgAocNugiWH48SP1Z9S0E9AA67TQgBAAIIE6cJADuoB2NyFw5jDJECYwOREyoCkQUqbAAP3wcA1gWMBgAQjDQAchoBAN4Chw26CpYfjxQ/VH1LQTwAELtNCBWnCwA8qAFjdBcPYwyRHypqABDfCADYBYwEABGMMwDSA4cLuguWH48VP1R9SkE8ABG7TQgUpxAAOGMBAAFjchcPYwQXAmMGkR8qaQAQ3wgA2gWMBQAQjDIA0QOHC7oMlh+PFz9SnQF9SUE8ABK7TAgTpxMAOGNzFwoAARcDYwQXAmMGkR8qZwAS3wgA2gWMBAARjDIA0QOHC7oJliOPFz9PnQh9D9QEfTFBPAASu00IEqcUADdjcxcKAAEXA2MDFwNjBpEgKiPrASpBABPfCADbBYwDABKMMQBXNAcA8gKHDLoHliWPGT9LnQ19CtQIfS9BPQASu00IEKcWADdjcxcJAAEXA2MDFwNjBpEhKiDrBCo/ABTfBwDcBYwBABWMMABSNBEA7QKHDLoGliaPGz9InRB9BtQMfS1BPQASu04ID6cXADhjBgACY2kXCQABFwljBZEkKh7rBioB6wEqKQABKg8AF98GAPMFjC8ATzQXAAE0AQAdGgEAyQKHDLoGliePHD9FnRN9A50C1A59K0E+ABK7VQgHpxgAPmNqFwgAARcBAAEXAwABFwVjBJEjKhjrASoC6wEqAesNKiYAAioIAAEqAQAb3wUA9QWMLQBONAgABjQMACAaAQDHAocMugaWJ48eP0GdG9QPfSlBQAAQu1ynGQA8Y2sXCgAFFwVjBJEjKhHrAyoC6wQqAesPKicAAioCAAEqAQAg3wQA9wWMLQBMNAcABjQQAAY0AQAcGgEAwQKHDboHliaPHz8+nR3UEX0nQUEAD7tdpxkAOGNuFwkAARcBAAMXAQABFwRjBJEjKg16ASoBegHrGSooAAJbAgAk3wIA9wWMLQBMNAYACDQUAAI0AQDcAocOugeWJo8hPzudHtQTfSVBQgAOu16nGAA0YxMAA2NdFwgAARcBAAEXAQADFwRjBJEiKg56BOsZKicAAlsCACTfAgDDA+QDALECjC0ATDQCABE0AgABNA4AATQBANoChw66CJYmjyI/OJ0g1BV9I0EkvAFBHwAMu16nGAA1YxIAAmNYAAFjAgABYwIXBAACFwEAARcBAAcXBJEBYwGRJyoKegXrGCokACzfAQDAA+QBALYCjC4ASDQBAAE0AgAHNAEADjQOANsChw26CZYnjyM/NJ0i1Bd9IbxEAAy7XqcXADdjEAADY1sAAWMBAAEXAgADFwIACBcFkSoqCnoF6xkqCAABKhUAASoBAKcGjCwAVDQCABA0DgDYAocNugmWJ48kPzKdI9QZfR+8RAAMu16nFgA5YxAAAmMCAAFjUwACYwMAAmMBABAXBJEqKgWRASoEegXrAXoB6xgqBwABKhIABSoBAPoD5AIAqwKMLAAzjAUAAowCABY0AwAXNAcAATQBANUChw26CpYnjyY/Lp0l1Bt9HbxEAA27XacWADtjDgADY1IAGxcEkSoqBJECegEqA3oH6xwqAQAGKgIAAioJAIIE5AMAqgKMLAAvjA4ALzQLANMCuheWJ48nPyudKNQcfRu8RQAMu1ynFgA9YwwAA2NSAB0XAZEBFwGRL3oCKgN6BusbAA0qBQCLBOQCAKYCjC0AKowSAC80DgAPGgEAARoBAL4Clj6PKT8onSrUHX0ZvEYAC7tcpxQAP2MMAARjUAAekTF6BSoBegbrGwAMKgQAtQaMLQAojBQAMDQQAAsaAwDAApY9jyo/JZ0t1B59F7xFAAy7XKcUAEFjCAAGY1AAHhcBkS96DusYAA4qBQCOBOQBAAHkAwCgAowvACeMFAAxNA8AzwKWPI8qPyOdLtQhfRW8RQANu1qnFABDYwUACWNPAB+RL3oP6wR6A+sNAAHrAQAPKgQAkgTkAgChAowuACaMFAA3NA4AywKWAQABljqPKz8hnTDUIn0TvEYADbtZpxMAUmNQAB+RLHoZ6wwAEioDALMGjDEAJYwTAAGMAQA3NA8AywKWOo8sPx+dMtQjfRG8RgAOu1inEAABpwIAAacBAE9jUAAhkSt6GOsMABMqBACyBowyACSMEgA6NBEAygKWOo8sPx2dNNQkfQ+8RgAPu1anEABVY08AI5Em1gV6GOsLABMqAwCVBOQCAJ0CjDIAI4wRADk0EwDKApY6jy8/GJ011Cd9DbxGABG7VKcQAFVjTgAlkSXWBnoZ6wgAGCoBAJME5AQAmwKMMwAijBIANzQGAAU0AwABNAEAzgKWOo8yPxSdNtQpfQW8TAASu1KnEQBVY00AJpEBAAKRH9YJehjrBwAUKggAkQTkBgCbAowyACGMEgBQXwcAAz4HALMCljyPND8RnTbULH0DvEwAFLtNpxMAVmNHAAJjAQAtkR7WCHoZ6wYAEyoKAJIE5AYAmwKMMgAgjBEAVF8HPgoAsQKWO480PxCdN9QufQG8TAAUu0qnFgBWY0gAL5EY1g96AtYBehHrCgASKgsAkgTkBgCbAowyACCMEgBUXwY+CwCwApY7jzQ/Dp051C+8TAAVu0anGgBVY0YAMZEBAAGRFdYUehDrCgARKgsAkwTkAwCgAowxAB6MEwBUXwY+DgCtApY7jzQ/CZ0+1C+8TAAVu0OnHQBVY0UAMZEY1hR6D+sLABAqCwCUBOQCAKMCjDAAHIwUAFRfBj4NAK8CljqPND8EjwKdQdQvvE0AFbs/pyAAVWNEADORAQABkRXWFHoR6wgAESoLADysAQD+BYwuABqMFQBSXwIAAl8FPhEAqwKWOo86nUHUL7xNABW7Oe8Fpx0AWmNCADaRFdYUehPrBgARKgsAQKwBAPwFjC0AF4wBAAKMEQABjAIAVF8BAAJfBD4TAKkCljuPOZ1B1C+8TgAVuzHvDKcbAFxjQgA3kRTWFHoV6wUAECoKAL4GjDIADIwFAAOMEgABjAIATF8EAAZfBD4UAKkCljuPOZ1B1C+8UAATuyzvEqcZAF1jQQA4kRPWFHoX6wQAECoIAD2sAwCBBowyAAaMHR4BAAOMAQA2bAgADl8PPgoABj4CAAewCgAD6gEAlgKWOo85nUHUL7xRABO7Ke8UpxkAXWNAADqREdYVegzWA3oI6wUAESoFAD2sBgACrAIA/gWMMAACjCAeAwA5bAkADl8CAANfAwAEXwE+BAAWsAgAmwKWOo85nUHUL7xSABK7Ju8YpxgAXWM+ADyREtYUegzWBXoH6wYAUawKAIEGjE4eBAA6bAkAGj4DABewBwCcApY6jzmdQdQvvFQAEbsk7xmnFwBeYz0APZET1hN6BNYEegPWB3oI6wUAT6wKAIYGjEgeBQA+bAEAHz4DALoCljqPOZ1A1DC8U0IBABK7I+8apxEAZGM7AD+REtYTegPWD3oI6wUAT6wKAIcGjDxYCx4FAF8+AQA2DwEAhAKWOo85nUDUMLxSQgMAErsh7xunEABlYzoAQJES1hJ6A9YRegjrBABPrAoAiAaMO1gLHgUAAh4BAJcDljuPOZ1A1DC8UEIFABO7B+8BuxfvHKcPAGZjOABCkRPWJ3oH6wQATqwKAIoGjDlYCx4FAJoDljuPOZ1A1DC8TkIIABO7Be8NuwvvHqcOAGZjNgBEkQ0AAZEG1iZ6COsEAE2sCwCLBow2WAweBQCWAQ8BAM8BMgIAMpY8jzidQNQwvE1CCQATuwTvFbsE7x+nDQBnYzQARJEOAAKRBtYlegnrBABMrAwAjQaMNFgLHgUA5gIyAQAylj2POJ1A1DC8SkIMABC7AQADuwPvFrsB7yGnBgBuYzMARZEOAAKRB9YkegrrBABLrAwAjwaMM1gKHgUA8wIyAQAllj2POJ0/1DG8SkINAA+7AQAEuwPvOKcDAHBjNABEkQ4AApEH1iR6CusFAEqsCwCUBowwWAgeBgDrAjICACuWCL4EljKPOJ0+1DK8SkINABS7Au84AHRjMwBFkQoAAZECAASRB9YjegrrBgBIrAwAlwaMLlgHHgUAmQFJAQD/AZYBvg2WMY83nT3UM7xKQg0AFLsB7zcAdmMyAEWRDAAHkQbWI3oM6wUAR6wLAJoGjBMAAowXWAceBACYAUkEAP4BlgG+DpYwjzadPtQzvEpCDQAV7zYAeGMsAEqRAgABkQcACZEH1iN6DOsGAEKsAQADrAoAnAaMDwAGjBVYBx4DAJoBSQEA2wEyAgAjvhKWLY82nT3UNLxKQg0AFe81AHljLABKkQEAApEGAAqRBtYlegzrBgBBrAIAAqwIAKIGjAkAC4wLWA4eAgAHXQEACF0EAAFdAwCFAUkBAP4BvhKWLY81nT3UNbxJQg8AE+82AHpjKgBOkQUADJEF1iZ6DOsFAEKsCgClBowEAA+MCVgVAAFdFgCBA74TliyPNZ081DS8AdQBvElCDwAT7zYAemMmAFWRAQANkQXWKHoJ6wcAQawKALkGjAdYFV0aAH88AQD+Ab4UlgmPAZYLjwGWFo80nTzUMrxNQhEAEu81AHxjJABkkQXWKHoK6wcAQKwJALsGjAZYFF0bAIABPAEA/AG+F5YGjwOWA48ElgGPSZ0CjwGdPNQzvE1CFAAP7zMAfmMkAGSRBdYnegzrBwA/rAkAvQaMBFgSXSAA0wIyAQAmvheWBo8ElgGPRZ1J1DO8TUISAAFCAQAP7zEAgAFjJABkkQPWKXoM6wcAQKwIAL4GjANYEV0iANICMgIAJL4algSPPxYDjwedSdQzvE1CFgAP7ysAhgFjIgBlkQPWKXoM6wgAP6wIAAKsAQCGAZQBALUFjAJYEF0goAIAfkkBANABMgEAKL4clgKPPhYHnU3UM7xOQhgADe8pAIkBYyIAZJED1il6DOsIAD+sCQABrAEAvQaMAVgRXRegAl0CoAYAfkkBAPkBvh2PPRYJnU3UM7xPQgdFAkIQAAzvJACNAWMiAGaRAdYpegt0AesJAD+sAgACrAQAwAZYEF0XoAwAfUkCAPkBvhuPPBYLnUzUMrxRQgdFA0IDRQJCAUUCQgkACu8iAJABYyEAZZED1ih6BXQBegR0AesKAECsAQACrAQAwQZYDcQDXRagDAD5Ar4bjzoWDZ1L1DO8UEIDRQJCAUUQQgYACe8iAJABYyEAZpED1hp0CtYBegV0COsKAEKsBQDCBlgMxARdFKAMAPoCvhyPNRYRnUvUM7xQRQVCAUUSQgQACe8hAJIBYyAAZpEE1hh0DXoEdAjrCgBBrAcAAqwFALwGWAjECF0CxAFdC6ABXQKgDACAAX4BAPsBvhuPNBYSnUvUMrxQRRpCBAAI7xsAmAFjIABmkQXWFnQRegJ0B+sLAECsCAABrAUAAawBAASsAQC8BsQOXQigEACAAX4BAPsBvglSAb4RjzMWFJ0bnwOdLNQxvFFFG0IFAAfvGQCaAWMfAGeRBdYUdBvrCwA9rAEABKwDAAOsAwABrAIAAawEAAGsAgC9BsQMXQWgEwD9Ar4GUgW+Do8yFhidFJ8LnSefA9QwvFFFHEIFAAbvFwCcAWMgAGaRBdYTdB3rCgBJrAIAAqwEAAOsAQDBBsQJXQagEgD9AlICAANSAr4CUga+C48xFhmdEp8NnSSfBdQwvFBFHkIFAAXvFACfAWMgAGeRBNYGAATWCHQe6woAP6wDAAWsAgACrAEAA6wDAHdZAQDPBcQFAAJdBKATAH7nAQD8AVIGvghSAr4OjyoWA48CFhmdEZ8PnQafAp0MnwmdBZ8H1C+8UEUfQgQABe8NAKYBYyAAR2MBAB+RBNYFAAXWCHQe6woAQKwEAAOsAQADrAEAA6wDAM8GXQKgFACIASIBAPMBvh6PKBYfnRGfEJ0CnwedCJ8NnQKfCdQtvFFFIEIFAAPvDACnAWMgAEdjAQAgkQPWBQAF1gl0HesKAEGsBAAIrAEAAawEAMwGoBgA/AK+Ho8pFh+dEJ8bnQWfGSwD1Cm8UkUhQgQABO8KAKkBYx8ARmMCACCRA9YFAAXWCXQc6wsAQawEAAmsAQACrAEAAawBAM0GoBYA/AK+Ho8oFiGdDp86LAPUKbxRRSNCBQAC7wYArQFjHgBIYwEAIJED1gUABdYJdB3rCgBBrAQADqwBAM4GoBUATAEBAK8CvgdTClEEvgmPKBYlnQmfPCwD1Cu8TEUmQgM7AgA67wYAdGMeAEhjAQAekQEAAZEE1gQAC9YEdBzrCQBDrAMAA6wBAAisAQDRBqATAEQwAgC3Ar4CUw9RBr4DUQSPDFECjxoWJZ0JnzwsBNQqvEtFJzsGADrvAwB3Yx0AR2MBAB2RAQABkQEAAZEF1gMADNYDdBzrCQBDrAMAA6wBAAKsAQADrAIABKwGAMkGoBIAQjAFAAw1AQADogEAJVYBAIACUwEAAVMNUQ6PC1EDjxkWJp0BFQSdBJ8+LALUK7w6vQO8DEUnOwcAtAFjHABqkQXWAwAN1gJ0GesMAD2sAQASrAMABKwGAMkGoBAAQjAGAAXoAwCwAlMPURGPAVEEjwFRBI8YFiidARUEnQOfPiwC1Cu8Or0DvAxFJjsIALUBYxoASWMBACGRBdYCAA7WAQAB1gF0FusOAD6sAgATrAEABKwFAMoGoA8AQjAFAAboAwCxAlMDAAFTClEcjxQWLBUFnQKfPiwD1Cq8N70GvAtFJzsGACvHAwCKAWMZAEhjAgAhkQbWAQARdBTrEAA9rAEAFqwBAASsBADKBqAQAD4wBegCAAjoAgC1AlMJUR2PFBYrFQefPywD1Cq8OL0EvAxFJjsFACzHBACLAWMYAEljAQAgkQEAAZEE1gEAENYBAAJ0EesSAD2sAQAMrAEAD6wDAMwGoA0APjAF6AEACugBAAHoAQCxAlMBAAJTBVEijxMWKhUInz8sA9QrvDe9BLwLRSc7BAABOwMAJ8cGAIsBYxgAbJEE1gEAE3QQ6xIAS6wEAAGsAQAGrAIAAqwDAM0GoAwAPDAG6AIACegJAK8CUwRRJI8SFiYVDJ89LAXULLw2vQS8C0UnOwfGAgAixwoAjAFjFwBskQPWAgAUdA/rEgBKrAcAB6wBAAGsBQDNBqALADcwC+gCAAboDgAZ6AEAjwJTAQAEUwJRJI8TFiQVD586LAfULLw2vQS8C0UnOwfGAwAaxgTHDQCMAWMXAGuRA9YCABV0EOsPAD2sAQAOrAYABawBAAKsAwABrAMAzQYzBKABMwOgBAAxMA7oBQAC6BEAF+gDAJUCUwFRJo8QFg9QDBYBUAPVAxYB1QEVEJ85LAjULLw2vQW8CkUnOwJFBMYEABTGCscNAI0BYxYAapEE1gIAFXQBAAJ0C+sBdALrDAA/rAEADqwFAAasAQACrAMA0QYzCaADADAwBAABMAnoBgAB6BIAKdsBAIcCUSWPEBYPUBDVBRUQnzksCNQnJgW8Nb0GvAdFAbwBRS3GBgALxgEABcYMxw0AjQFjFgBIYwEAIpEC1gMAGHQI6wV0AesLAECsAQAOrAQAAqwDAAKsAQAErAEA0gYzDAAuMA/oGgAX6AsABNsDAIgCUSSPCisCjwQWDlAR1QQVEp83LAnUJiYHvDO9CLwFRTDGCAAHxhTHDQCNAWMWAGqRAtYDABh0COsQAEKsAgANrAEAAqwBAAGsBAABrAIAAawBAAKsAgDQBjMNAC0wD+gHAAHoHwAN6AUACNsDAIgCUSSPCSsDjwQWD1AR1QMVEp83LArUJSYIvDG9CrwERTDGCQAExhbHDAABxwEAjQFjFQBqkQLWAwAddAHrDAAB6wEAAesBAEOsBAARrAMAAqwCAASsAgDQBjMOACwwD+gGAAPoHwAI6AoAB9sDAIkCUSWPASsCjwIrBY8BKwUWDVAS1QMVD585LArUJCYKvAq9BLwhvQy8A0UxxiLHDACPAWMSAG2RAtYCABvrAQAD6wsAR6wCABSsAwABrAIABawDAAGsAQDNBjMDAAEzCwArMA/oBgAE6CIAAugMAAHoAQAD2wQAjAJRIisRFg1QEtUFFQ6fNywM1CImDLwIvQa8Fb0DvAe9DrwCRTHGIscLAJABYxIAbZEB1gMAIesHAAHrAgBFrAIAFawCAAKsAQACrAIABqwBAM4GMwQAATMKACowD+gFAAXoMgAB6AEAkgJRC8MEURIrEhYMUBLVBhUMnzcsBtQoJg28CL0HvBO9BrwEvQ+8AkUyxiHHCwCRAWMQAGyRAQAC1gMAIusEAAHrAgAB6wEARKwBABWsBAABrAEAAqwEAAisAQDNBjMCAAEzCwApMA/oBQAG6DQAAegCAI8CUQfDCFERKxMWAysGFgJQEtUGFQufOCwF1CgmD7wGvQm8Eb0avAFFNMYgxwsAkgFjDwAFgAIAaNYDACHrBgAB6wIARKwCABSsBQABrAEAAawFANoGMwsAEakBABYwDugHAAXoOACOAlEGwwpRECsdFgFQEtUGFQqfOSwF1CcmD7wHvQq8Ar0GvAa9HLwBRTTGIMcLAJIBYw4ACIABAGbWBAAg6wgAAesBAEOsAgAWrAQADawBAAGsAQDUBjMHqQMAD6kHAA8wD+gIAAXoOgCOAlEEwwtRDysfUBLVBRUKnzcsCNQlJhC8Br0TvAW9HkU1xh/HCwCRAWMPAAeAAwBl1gUAH+sIAESsAgAYrAMADawDANYGMwWpBAAMqQwACzAQ6AEwAegHAAPoOgCPAlECww1RECseUBLVBRUKnzcsCNQkJhG8Br02RTfGHccKAJMBYw4AAmMBAASABABk1gUAAdYCABzrBgBFrAMAGawCAAKsAQAFrAEABKwEANYGMwWpAwACqQEABqkQAAkwFOgGAAHoPQCOAsMQUQ8rHVAT1QYVB585LArUHiYUvAe9NkU4xhvHCwCTAWMLAAmABQBj1gkAHOsEAEasAgAqrAQA1gYzBakHAASpBwAEqQcABzAV6EIAkgLDDlEPKx5QEtUGFQefOSwL1BcmG7wFvTdFOsYYxwsAlQFjCQAKgAYAYtYKABvrAwBFrAMAJ6wJANUGMwEAATMCqRIAB6kGAAUwF+hBAJECww9RECsdUBHVBxUHnzgsDdQYJhu8Ab05RT3GFccKAJcBYwgACoAHAGHWCgAc6wEACOsBAD2sAgAorAgA1gYzAgABMwKpEQAHqQYwAQADMBjoPwAD6AYAiwLDDlEQKx1QEtUGFQefNiwQ1BYmHr04RUDGEccLAJcBYwcACoAIAGHWCgBirAEAIawDAAOsDADYBjMBqRAAC6kFMAEAAjAZ6EdaAgCIAsMOUQHDAXwFUQcrIVAS1QUVBp83LBHUFCYfvTNFSMYNxwwAmAFjBgAKgAkAYNYLAIIBrAUAAqwMANkGqQEABakIAA2pBTACAAEwGehHWgMAiALDD3wFUQgrIFAR1QYVBp83LBHUEyYjvS9FTMYKxwsAmwFjAgALgAoAY9YJAIABrAYAAawNAOAGqQgAC6kHMAEAATAZ6EZaBgCHAsMNfAZRCCsfUBLVBhUGnzYsE9QPJie9LkVPxgbHCwCqAYAKAF/WAQAD1ggAXqwBAB6sFwDhBqkCAAGpBQAKqQYwHOhEWgkAhgLDDXwGUQgrHlAT1QYVBp82LBPUCiYtvS1FVMcLAKsBgAoAX9YBAAPWCAB8rBgA4gapAQABqQYACqkFMBzoQ1oLAIcCwwp8CFEDfAFRAiseUBTVBhUGnzUsFNQFJgLUASYwvTBFT8cMAKsBgAsAZNYFAH2sAgACrAMAA6wPAN4GqQEABakFAAupATAf6ENaDACFAsMJfAlRBHwCKx9QFNUGFQefNCwUJji9MUVNxw0AqwGACwBk1gUAfKwCAAWsAQAErA4ALa0BALYGqQMADakBMCDoQloMAIcCwwZ8DFECfAIrH1AV1QUVB58zLBQmOr0xRUvHDQCsAYAMAGTWBgBemgEAG6wCAAusCAABrAQA9QYwIehDWgoAigLDAnwSKx5QFNUGFQefMywTJj29L0VKxw0ArQGADABDYwEAIdYGAHmsAQALrA4A/QGNAQD4BDAr6DdaCwCLAsMBfBIrHVAV1QYVBp8qLAGfAiwBnwUsFCY+vTBFR8cOAK0BgAwAQ2MBACHWBwBamgEAAZoBABusAQAKrAkAAawBAAGsAgC1AUsBAMIFMCvoNFoQAIkCfBErHlAV1QYVB58oLAafBCwTJkC9MEVFxw4ArgGACwBn1goAVpoBAAGaAQAnrAcABKwBAPoGMCvoMVoTAIoCfA8rHlAW1QUVB58nLAifAiwUJkG9MEVDxw8ArwGACgBo1gGaAdYIAFSaBQAZrAMACqwIAAOsAQD6BjAs6DBaFACKAnwOKx5QFtUGFQWfBAABnyIsHiZCvTBFQscPALABgAkAapoD1gcAUpoHACWsCQD8BjAt6AkwA+gkWhYAiQJ8ECsbUBjVAxUBABCfGyweJkO9MEVBxxAAsAGACABrmgXWBgBQmggAJqwIAP0GMDjoI1oYAIsCfA0rG1AYABWfGSweJkW9MEU/xxEAsQGABABvmgTWBZoDAE6aCAATrAEAE6wHAP0GMDjoI1oYywUAAssJAPwBfA4rGlAXABafFywgJka9LkU+xxEApQKaBNYCmgHWApoDAE2aCAABmgMAKawCAP0GMDfoJVoXyxJJAQD6AXwOKxlQEgAcnxYsICZHvS1FPccRAKYCmgTWAZoIAEuaDwAnrAEA/QYwOOgmWhbLEQABSQQA+AF8DSsaUA8AH58ULCEmSL0tRTvHEgCJAmEDABqaDwBHmgEAAZoRAKQHMDboKFoUyxJJBwD3AXwMKxpQDQAinxMsISZIvS1yA0U3xxIAigJhBAAYmhEARpoVAKIHMDboKSEDWhDLEUkJAPcBfAorDQACKwIABSsCAAErAlAKACWfEywhJj0tBSYGvSxyBUU1xxIAiwJhDQAQmhAAR5oUAASsAQCdBzA26CkhBFoPyxBJDAD3AXwIKwkAE1AGACifEiwiJhotBCYeLQ29KnIFRTXHEwCMAmENABCaEABFmhAAAZoCAKQHMDboKSEEWgzLE0kMAPgBfAcrBwAXUAIAKp8SLCMmGC0HJhUtFb0ocgZFLccaAI0CYQ4AD5oQAEAjA5oRAKgHMDboJyEFWg3LE0kOAPgBfAUrBABHnwgAAZ8GAAIsIyYYLQgmDi0cvSZyCEUpxxwAjwJhDgAOmhEAPiMCmgEjApoRAKcHMDboJSEIWgzLE0kOAAFJAQD5AXwCKwIASp8HAAGfAQAJLCImFi0KJgwtHr0ELQK9Ai0CvRpyCkUnxx0AkAJhDgANmhEAO5oCIwOaAiMBmhMALmEBAPUGMDfoJCEKWgrLFEkQAMgCnwEAECwjJhQtECYGLSq9GHIRRSHHHACSAmENAA6aEAA7mgIjA5oGYQiaAgABmgIAMWEBAPUGMDjoESED6AohAegBIQ5aCcsVSQ8hAgDXAiwjJhQtQb0W4QFyEkUScgNFBscgAJQCYQwADpoPABthAQAgmgMjApoFYQoAAWECADJhAQD2BjA36BEhBOgHIRJaCcsVSQ4hBADYAiwBAAEsHyYULUK9FOECchRFDnIGRQJyAscgAJYCYQ0ADJoPABphAwAemgthCwCsBzA26BMhB+gCIRJaCssVSQ0hBADZAiwgJhQtRL0D4QG9COEDvQLhBHIVRQpyC8cgAJgCYQ0ADJoOADqaC2ENADNhAQD3BjA36BMhGVoMyxVJCyEFANQCVAIABCwgJgsuAyYFLUW9AeEGvQHhDXIXRQdyC8cfAJsCYQ0AC5oNADmaDGEJAK4HMDnoEiEZWgzLFUkKIQcA0gJUAgAGLCAmBi4MLUbhFHIoxx8AnQJhDQAKmg0AOJoNYQsALmEBAPwGMDnoEyEYWg/LEkkLIQcA0gJUAgAGLCEmBS4MLUXhFXInxx8AlwGLAQCHAWEOAAmaDAA3mg5hCgCsBzA46BQhGFoPyxJJCiEIANsCLCImAy4LLUbhFXImxx8AoQJhDgAJmgsANZoQYQwAqQcwOOgVIRhaEMsRSQohCADaAiwjJgMuCy1G4RZyJMcfAKMCYQ4AB5oNAAxhAQAjmhJhDgCoBzA76BQhF1oQyxBJCiEKANkCLCMmAi4MLUbhF3Ijxx4AmgJhAgAIYQ4ACJoMACyaFmEPAKUHMD7oEyEXWhHLD0kKIQoA2QIsJCYBLgstR+EXciPHHQCdAmEBAAhhDgAJmgwAKpoWYRAAPGEBAOUGMEHoFSEUWhHLBSEIywFJCiELANkCLCQuDC1I4RZyI8ccAJ8CYQEAB2EPAAmaCwArmhRhEQA7YQIA5QYwQegVIRVaEcsEIQlJAyEFSQEhDQDYAiwITAwsEC4LLUvhFXIixxsAqgJhDgACYQEAB5oKACmaFGESADthAgDlBjA+IQIwAegTIRdaEssEIR4AASEBANYCVAhMCy4KLAEuASwELgwtS+EVciLHGQCuAmENAAFhAgABYQIABJoJACmaFGERADlhAQCoA3UBAMADMDshATABIQQwAegRIRlaDCEoANYCVAlMCy4PLAIuCy1K4RZyIscXALECYRIABpoIAB1hAZoBAAiaFWESADdhAgDnBjA0IQ8wAegQIRpaCiEtANMCVAlMCy4cLUnhF3IixxUAtAJhEAAJmgYAHGEDmgQABJoUYRQAJ2EBAA5hAgDnBjA0IQ8wAegPIRxaBiEwANICVApMCy4cLUjhF3IjxxQAtQJhEgABYQIABZoFABxhA5oHAAGaB2EEmglhFQAlYQIADmECAAJhAgDkBjAzIQ8wAegNISBaAyExANICVApMCy4CTAQuFS1I4RhyI8cTAK0CYQIAB2ETAAm/AQAdYQaaDGEHmgJhHAANYQEAFGEDAA1hAwABYQMA4gZABDAxIRHoCiFWANECVAtMES4VLUbhGXIkxxIArwJhAgAHYRIAAWEBAAFhAQAIYQIAGWEHmgthJgALYQQAEWEDAA5hAgACYQMA3gZACTAzIQ/oBSEB6AIhVgDUAkwBVAFMGS4ULUbhGHIlxxAAsQJhAwAGYRMAAWECAAFhAQAHYQEAGWEImgJhKQABYQUAB2EBAAJhCgAJYQQAD2EBAAJhAwDdBkAOMDEhD+gCIQPoASFWANUCTBsuFC1E4RlyJscPALMCYQIABmEUAAFhAgACYQEAH2EyAA5hGQAPYQEAAWEEAN8GQA4wLCFuANQCTAEAAUwaLhUtROEYcifHDgC1AmEBAAdhFgABYQEAIGEyAA1hGgARYQUA3gZADzApIW8AASECANMCTBouFi1E4RhyJ8cNAL4CYRYAAWECAB9hMQANYQMAEGEHABJhAgABYQMA3QZAEzABQAMwISFuAAIhAQACIQEAwALKAQARTBguFy1E4RdyKMcMAMACYRMAAWEFAB5hMQANYQIAKmECAARhAQCaBkACAD9AGTAgIW0AAiEBAAEhAwDAAsoBAA9MAgABTBcuFi1E4RhyKMcLAMMCYRcAH2EvAA5hAQArYQIAoAZAAQA/QBswAasBMBwhawACIQIABSECAM4CTBouFi1E4RhyKMcKAMQCYRYABmEBABlhLwANYQIAK2ECAAhhAQAEYQUAjQZAAwABQAIAOkAcqwQwGyFqAAIhAQABIQwAyQJMGy4VLUThGHIoxwkAvgJhAQAHYRQAAWEBAAZhAQAYYS8ADWECAChhAQADYQEADmECAAFhAgCMBkABAAFAAQA8QB2rBTAbIWgABSENAMgCTBwuFC1E4RhyKMcJAL0CYQEACWEUAARhAgAaYS8ADWECAAlhAQAeYQMAAmEBABdhBACGBkABAAJAAgA3QB6rBTAbIWYAASECAAIhDQDIAkweLhMtROEYcijHCADJAmETACFhLwANYQEAEWECABdhAQACYQEAFmEHAIIGQAMACEABADJAHqsFMBshaQACIQ0AAiEIALwCTCAuEi1E4RlyKMcHAMoCYRMAIWEvAAthBAALYQcAF2ECABFhAQADYQ8ACGEDAPIFQAIAOkAgqwYwGyFnAAIhDQACIQoAvAJMHy4RLUXhGXIpxwUAwgJhAgAIYRQAIWErAA1hBQAGYQgAAmEBAClhAwABYRAABGEBAAVhAgCtBkAfqwkwGSFkAAEhAgABIQEAASEMAAEhDgC5AkwfLg8tR+EEuQHgFnInxwQAwwJhAgAIYRcAHWEBAAFhKQANYQcABGEIAC5hEwAKYQMA9QVAAQA2QB6rCzAYIWUAASEPAAIhEAAEIQEAswJMHi4OLUjhBLkC4BdyJscDAMMCYQMACGEWACBhJgAPYQcAA2EIAAJhAQABYQIAKWEUALgGQB6rDDAXIWAABCEGAAEhCAADIQEAASERAAEhAQC1AkwdLg0tSLkI4BdyJscBAMUCYQIACGEWACBhJQAQYREAA2EBABlhAwAVYQ8AFGEBAEKuAQDgBUAdqw0wFyFxAAQhFwC0AkwdLg0tR7kJ4BlyJADHAmECAAhhFgAEYQIAAWEBABdhJAARYQ8ACGEBAAVhAgAPYQQAFmEMAAhhBAAHYQUAogZAHKsPMBUhawADIQEAAiEBAAIhGQCzAkwSLgFMCi4MLUi5CeAbciIA0QJhFgAEYQUAFmEkABFhDgAOYQwAE2EEAAlhDAALYQQAAmEJAKAGQBurEDAUIXMAASEbALICTBIuAkwILgwtSbkK4BxyHQDVAmEWAAJhBgAWYSQAEGENABlhAQAXYQEACmEMABFhCwArrgQA7QVAHKsRMAerATAMIY4BALQCTBEuA0wELgFMAi4LLUq5CuAechsAzQJhAQAHYRYABmECABZhJQAPYQ4AGGEBACNhCAACYQEAD2EPAJwGQBirFDAFqwgwBiFyAAEhHAC0AkwMLgFMAi4FTAIuAkwCLgstSLkGEwG5ARMBuQHgIXIZANYCYRYAAWECAANhAwAWYSQAD2EPAEVhAgAMYRYAmAZAAgACQBKrJDAEIY4BAAIhAQACIQYArAJMCS4aLUi5BhMD4CRyFQDZAmEUAAFhBQACYQQABmEBAA1hIwAPYREAP2EDAAFhAwABYQEACWEaADWuAgDgBUABAAFAD6soMAMhjgEAAiELAKoCTAkuGi1JEwK5AxMD4CZyEgDUAmEBAAZhGgABYQQABWEEAAthIwAOYQoAA2EFADphAgACYQoACGEcrgIANq4BAAWuAQDWBUABAAJADKsrMAIhoQEAASEIAJ0CTAguGi1KEwfgKHIQANUCYQEABmEZAANhAgAFYQQAC2EIAAFhGgAOYQgABWEHACFhBQABYQQADGEPAAdhHa4FADWuAQDcBUALqywwAyGsAQCcAkwILhktShMJ4CdyDwDWAmEBAAZhGQAJYQQAFGEHAAFhEQAPYQgABWEHABhhAgAGYQ4ADGENAAVhHq4HADWuAQDaBUALqywwAyGuAQCbAkwHLhktShMJ4CdyDgDeAmEZACFhBgAEYQ8AD2EJAANhCAAVYQYAB2EDAAFhCQAMYQUAAWEHAANhH64KADOuAgDWBUALqy0wBCGvAQCbAkwHLhgtShMI4ChyDQDhAmEWACJhAgAJYQEAAmEBAAFhCQAPYQkAA2EIABVhBwAHYQEABGEBAAJhBQAMYS6uDgAwrgIA0wWrA0AKqywwBSGxAQCaAkwDLgFMAS4YLUsTB+AqcgwA4gJhFQAyYQoAEmEFAANhBwAXYQYABGEDAAphAwAMYQQAAWEprhAAMK4BANEFqwRACqssMAUhsgEAmgJMAS4bLUsTB+ArcgsA4wJhFAAyYQUAA2ECABJhBQAEYQgAF2ECABVhAQALYQQAA2EorhEAMK4BAM8FqwRACqswMAEhtAEAmgIuGi1MEwbgLXIJAOQCYRQAMmEDAAVhAQATYQUABWEIADphAwAGYSWuFQAtrgEAzQWrBEALqzAwASG1AQCaAi4XLU8TBOAwcgcA5QJhEwAyYQEAHGEEAAdhBwABYQEAOWEBAAdhJK4WAC2uAgDLBasEQAqrLSEEqwEhtgEAmgIuDy0BLgUtUBMD4DJyBQDnAmESAE5hBQAGYQgARWEirhcAJa4CAAGuAQADrgIAygWrCkAGqyghwAEAmgIuBQMBLgUtBC4ELVHgNnIEAOkCYRAATmEFAAZhBQADYQEASGEerhkAI64FAAKuAgDKBasLQAOrJyHFAQCYAi4DAwQtAS4DLQQuAy1S4DgAXNEBAI8CYQ8ATmEFAAZhAwAFYQIASmEbrhoAAq4BACCuBAACrgIAywWrCkADqyUhyAEAmAIuAQMDLQouAi1T4DgA7QJhDgBOYQUACGEBAAJhAgABYQEATWEZrhsAIq4EANAFqzAhzAEAlQIDAy1g4DgAA+ABAOsCYQwATmEEAAxhAgABYQEAUWEVrhsAIK4EANEFqy8h1QEAjwIDAi1g4DcABOABAOwCYQsATWEFAAlhAQACYQQAU2ETrhsAGK4BAAWuBgAOrgEAwwWrLiHWAQCOAgMCLWHgNgDnAmEBAAphCgBNYQYACGEBAARhAwA4YQEAG2ERrhsACK4BAA+uAQAFrgcA0gWrLSHWAQCOAgMCLWHgNgDzAmEJAE5hBQAMYQIAQmEBABNhEa4eAAmuAQACrgUAAq4NABCuAgDCBastIdcBAI0CAwItYeA1APUCYQEAAmEBAAJhAgCaAWEBAAZhBAAUYQ+uIAAHrgEAAq4SABKuAwC/BasuIdgBAI4CLQMAAQMILQEDCi1L4DUAAuABAPMCYQEAWWEBAE5hAwAUYQ+uIgAKrg8AE64DAL8Fqy0h2QEAjwIDGC1J4DUAAuABAPoCYQUAAWEDAEphAQBNYQQAFGEPriYACK4KABeuAwDABassIdkBAI0CAxktSeA1AALgAgD5AmEMAEdhAQBNYQMAFWEPriYAC64FABquBADABasqIdkBAI4CAxgtSeA2AALgAQD5AmEPAERhAQBNYQIAF2EOricAKq4EAMEFqych2gEAjgIDGC1K4DYA9wJhAQACYREADGECAIMBYQIAGGEMrigAKq4EAMIFqyQh3AEAjwIDGC1K4DUA+AJhEwALYQcAf2EBABlhDK4kAC+uAwADwgIAvgWrIiHeAQCPAgMXLRMDAi024DYA+wJhJAACYQcABmECAIQBYQ2uIgA4wgIAvAWrIiHeAQCPAgMXLQ8DBi034DUA/QJhKgACYQEAI2EBACxhAQASYQEAJ2EMriMAN8ICAL0FqyIh3QEAjwIDGC0OAwstM+AzAP0CYSUAamEBAClhDK4jADnCAQC8BasgId8BAJACAxgtDQMNLTHgMwCCA2EgAGlhAgAlYRCuJAD2BasgId4BAJACAxgtDAMOLTHgMwCFA2EeAAVhAQBGYQIAGWEDACRhEa4UAAKuDwAzwgEAC8IBALUFqyEh3QEAkQIDGC0LAw4tMuAyAALgAQCOA2EaAEFhBAARYQEACGECACRhBgABYQuuEQAGrg8AM8IBAAvCAgC0BasgId0BAJECAxgtBQMELQEDDy0y4DIAkwNhGABfYQEAJWESrg4AAa4BAAyuDAAzwgEACsIDALMFqx8h3AEAkwIDMC0z4DEAlgNhFwABYQMAC2EBAAFhAgAFYQEAFGECAAhhAwAD2QEADGECABBhAQAmYQcAAmEBAAJhBq4HAAGuBwAOrgwANMICAAnCAgCzBasfIdsBAJMCAzEtLPEG4DEAnwNhAwADYQYAAWEGAANhAwAEYQEAAWEFAAFhAQAGYQUACmEGAAFhAgABYQQACtkBADxhBAABYQIAB2EFrggAAa4BABSuCwA1wgIACsIBAAXCAQCtBasfIdoBAJMCAzEtJ/EM4DAAqANhAwADYQMAA2EEAAFhBAADYQUAAmEBAAJhCAACYQMAAmEDAAFhAgAM2QkAS2EDrgwAAa4BABGuCgAQrgEAIsIBAALCAQALwgEABMIBAGjeAQDEBKsfIdkBAJQCAzEtKPEO4C0AqwNhAQADYQEAAWEBAAJhAwABYQYAAWECAAFhBAABYQEAAmEPAA/ZCgBOYQKuDQASrgwADq4BACbCAQAPwgIAzgK1AQDdAqsgIdgBAJMCAzEtKPEQ4C0AswNhAwABYQcAEWECABXZCQBQYQKuDgASrgsARcICAK0FqyAh1wEAkgIDMi0n8RPgKwC4A2ECACthAtkFAFRhAa4NABSuCgACrgIAE64CACPCAQAFwgEAA8ICAKwFqx8h1wEAkwIDMi0m8RfgKQDhA9kBYQPZAwBgrgIAGK4NAAWuAQA9wgEArQWrHiHWAQCVAgMxLSbxGZkB4CUAxQNhBQAWYQHZAWEE2QEAfK4NAAWuAQABrgEAM8ICAAfCAQCsBasjIQirASHHAQCWAgMxLSfxGZkC4AOZAeAgAMMDYQcAFGEHAH+uDAAGrgIAMsIGAATCAQDRArUCANkCqyIhB6sCIR0gASGoAQCXAgMyLSbxGpkG4B8AxQNhBwARYQcAgQGuDgA4wgYA1QK1AQDaAqsiIQarAyEXIAchpwEAmQIDMi0l8RuZBuAeAMgDYQUAEGEGAIMBrgwABq4BAAGuAQDmBasrIRUgCSGnAQCZAgMyLSXxG5kG4B8AyANhBAARYQQAZBABACGuDAAFrgEA6AWrKiEUIAohpgEAmwIDMi0k8RyZBuAgANoDYQIAkAGuCQA8wgEArQWrKiESIAwhpQEAnAIDMi0k8RyZBuAhAM8DYQEAnwGuAwA/wgIArAWrKSERIA0howEAnwIDMS0k8RyZBuAglQIA1gNhAQCZAa4BAEDCAwCrBasoIQ4gECGiAQCgAgMwLSTxHJkH4B+VAwDUA2ECAG0QAQBvwgIAE8IBAJYFqykhAqsDIAMhBCARIaEBAKICAy8tBwMBLQLxAS0Z8RuZCOAclQUAwwQQAwCaBqsvIBchoAEAowIDOvECLRfxHJkH4BqVBwDDBBADAJsGqy4gFyGfAQCkAgM68QItAvEDLRLxG5kJ4BGVA+AClQoAgAQQAQABEAQAAhAEADcQBACbBqsuIBchngEAowIDO/EHLRHxHJkK4ASVAuAKlQ8AEDEBAO4DEAcABhADADMQBQA7rgIAJMIBALoFqy4gFiGeAQCjAgM68QktCfEBLQfxG5kIlQngApUE4AGVEQAQMQEA7QMQAgABEAQACBADADIQBQBjwgEAuAWrLiAXIZwBAKQCAzrxDC0F8QItB/EbmQeVIgCCBBACAAkQBwAuEAUAnAarLyAXIZsBAKQCAzrxFC0I8RmZB5UBmQGVIQCMBBAKAAEQAQAEEAIAAxABAB8QBgCcBqsuIBkhmAEApQIDOvEVLQjxAy0C8ROZBpUjABYxAQAaigIA0AMQAgAFEBQAARABAAEQAwAcEAgAnQarLiAYIZcBAKUCAzvxGC0H8QEtAvEVmQWVIwAwigMAzwMQHQABEAQAGxAJAJwGqy4gHiGRAQCkAgM88RotCPETmQeVIwAvigQAzQMQIwAdEAgAnQarLCAhIYsBAAEhAgCjAgM+8RotCPESmQiVIwAZSQEAFYoFAMsDECMAHhAJAJ0GqysgIiGJAQACIQEApAIDPvEbLQfxEpkIlSIAGkkBABWKBgDJAxAkAB0QCgCdBqsrICUhhwEApQIDNPEnLQbxEpkJlSIAL4oGAMgDECUAHRAKAJ4GqyogJyGDAQCmAgM18SgtBfERmQqVIgArigEAA4oGAMkDECEAIBALAJ0GqyogKCGDAQCkAgM28T6ZCpUiAC2KCQDHAxAhACAQDAD5Ae4CAKIEqykgLyF8AKUCAzbxPZkNlSAAKooBAAGKCgDFAxAjACAQDACdBqspIDEhegClAgM28T6ZDZUfACmKDQC0AxACAA8QJQACEAIAGhAMAIcB7AEAde4DAJ0EqyogMCF6AKUCAzbxQJkMlR4AKooMALADEAEAAxAEAA0QIwADEAIAGxAMAJ0GqyogMCF6AKQCAzfxPpUCmQ2VHQAqigwAsAMQCQALECQAAxACABwQDACCAgsBAJoEqyggMSF6AKQCAzfxO5UGmQyVHQApig4ArwMQCgAJECQAIRANAAIQAgCaBqsnIDIheQCkAgM38TeVC5kClQOZB5UdACiKDgCsAxACAAEQCwAJECIAIhASAJkGqyYgMyF5AKQCAzfxNJUTmQiVHAAnig8AqgMQEQAIECIAIhATAJoGqyMgNCF5AKMCAzjxMZUXmQeVHAAligEAAYoPAKoDEBEAARADAAQQIQAkEBQAeewCAJ4FqyMgMyF5AKMCAzjxL5UZmQeVGwAmihIAqAMQAQABEDoAIxAUAHrsAQAH7AEAlwWrIiAyIXoAowIDOPEvlRmZB5UbACWKEwCnAxA/ACAQFQB67AMABewBAJgFqyEgMyF5AKMCAzjxMJUXmQiVGwAjihUApQMQAwABED8AHhAWAHnsAwAD7AEAmwWrHyA0IXkAogIDOfEwlReZCJUaACKKEgACigMApQMQQwAeEBYAeuwCAKEFqx0gNCF6AKECAznxKvIGlRaZCZUZACOKEwABigIApgMQRgABEAEAGRAWAIEB7AEAnQWrHCAzIXoAoAIDOvEo8giVFpkJlRkAH4oXAAKKAQCmAxBIABgQFwB87AEAowWrGyA0IXkAoAIDOvEn8g6VEpkHlRkAHIobAKoDEEgAFxAXAHzsAQCmBasaIDIheAChAgM68SfyEZUPmQWVGgAaih4ApAMQAQAEEEwAFBAXAH3sAgAB7AIAQEcCAAFHAQDfBKsXID0hbgChAgM78SbyEpUPmQOVGwAaih8AowMQUQAJEAEAChAXAH3sAwBARwQA4wSrFSA9IW4AoQIDO/Ek8hiVDJkClRkAHIoeAKADEAEAAxBSAAcQAQAKEBkAvQFHBgABRwEAoQG1AQDBA6sSID0hbgCiAgM98SDyG5UMmQKVFgAdih8AnwMQAgAEEFUADhAaAIAB7AEAOUcEAAFHAgDnBKsQID8hbQCiAgM+8R3yHZUNmQGVFQAeih4AnwMQBAAEEFYACxAcAMEBRwEA5wSrDSBAIW0AogIDBZsFAzXxHPIdlSAAIIofAJ4DEAYAARBZAAoQHACrBqsLIEAhbQCiApsMAzTxGvIflRwAIoofAJ4DEAcAARBZAAkQHgC9AUcBAK4BtQEAvgOrCyBBIWsAogKbJgMb8QabAfER8iCVGgAkih8AngMQYwAHEB4AswFHBQC2AbUCALsDqwkpAiBCIWoAogKbJwMamwvxDPIhlRkAJYogAJ0DEGUAAhAhAH7sAgAyRwcA8wSrCCkDIEIhaQCiApssAxCbDiUD8gHxCfIhlRgAJ4ofAJ4DEIgBALIBRwcA9QSrBikEIEEhZwCkAptAJQGbBiUBmwElBPIH8QLyIpUXACiKHwCfAxCHAQCyAUcHAPYEqwQpBSBCIWYApQKbOSUImwMlCfIrlRYAKIofAJ4DEIgBALQBRwMA6QG1AQCQAykHIEEhZgCmApszJQ+bASUK8iuVFQAqih4AnQMQiQEAsQYpByBBIWYApwKbMiUb8imVFQArih0AnQMQiwEAsAYpByBBIWYAqAKbMSUc8iiVFAAtihwAnAMQjAEAgQHsAQCuBSkIID8hZwCpApswJRzyJ5UTAC+KHACcAxCMAQCCAewBAHahAQC2BCkIID8hZwCpApswJR3yJ5UQADGKGwCcAxCOAQC0AUcBAPoEKQkgPiFnAKoCmy8lHfInlQ8AMoobAJwDEJEBAKwGKQsgLLMKIAUhaACqApsvJR7yJpUPADOKGQCcAxCVAQCqBikJICizESADIWgAqwKbLiUf8iWVDQA1ihkAmgMQmAEAe+wBAK0FKQggJ7MVIWcArQKbLiUg8iWVCwA2ihkAmAMQmwEAqAYpCSAmsxUgAiFlAK4Cmy0lIvIjlQoAN4oZAJQDEKEBAKYGKQggJrMWIAEhZQCwApssJSTyIJULADaKGQAymAIA3AIQqAEApAYpCCAmsxYhZgCwApssJSTyIJUKADeKGQAxmAMA2gIQqwEAWJwCAMkFKQggJbMYIWQAsQKbLCUm8h2VCwA2ihkAMpgCANcCELABAFecAwDIBSkJICSzGCFkALICmyslJ/IblQ0ANYoZAIQDEAEAARABAAIQsQEAWZwDAAmcAQC9BSkJICSzGSFhALQCmyslJ/IblQ4AM4oaAPwCEAEABRC5AQBZnAQAC5wBALkFKQogI7MZIWEAtQKbKiUm8hyVDgAzihoAJkkDANcCELwBAFmcBAAKnAEAY9oBANUEKQsgIrMZIWAAtwKbKSUn8hqVEAAxihoAKEkDANUCEL4BAFmcBADDBSkLICGzGiFgALcCmyklKPIZlRAAL4ocAClJAQDVAhC/AQBanAQADJwBALUFKQsgIbMZIWEAuAKbKCUo8hiVEQAvihwA/QIQwgEAWpwFAAqcAQC1BSkLICGzGiFgALgCmyglLfISlRMALoobAPwCEMQBAFycBQC+BSkMIAoJASAUsxohYQC5ApsnJS7yEJUUAC2KHAD6AhDGAQBenAQAvQUpDCAKCQMgCgkHIAGzGiFgALsCmyElNPIOlRUALYocAPYCEAEAAxDHAQBenAQAuwUpDSAHCQwgBAkIsx8hArMDIVQAvgKbICUz8AbyCJUXACyKGwD3AhABAAIQyAEAAhABAF2cAwC6BSkOIAYJDSACCQqzJiFPAMACmyAlM/ANlRgALIobAPYCEAIAARDKAQABEAIAmQYpDiAFCQ4gAQkMsyUhTgDBApsgJTDwEJUYACyKGgD3AhDTAQBenAEAtwUpDiAECR2zJCFHAAEhBgDCApsfJS7wE5UXAC2KGQD3AhDTAQCWBikSCR2zJSFCAAEhAwABIQYAwQKbICUt8BSVFwAtihkA9wIQ0wEAlQYpFAkdsyQhPgACIQEAzQKbICUs8BWVFwAuihgA9wIQ0wEAlAYpFAkfsyMhPgDQApsgJSvwFpUXAC6KFwD4AhDTAQCVBikTCSGzISE8ANICmyAlKfAYlRcAL4oWAPgCENMBAJUGKRMJIrMgIToA1AKbICUo8BqVFQAvihcA9wIQ1QEAlAYpEgkksyAhNQAEIQEA0wKbICUn8ByVFAAvihcA9wIQ1gEAkwYpEgkosxwhArMEIS0A2gKbICUn8ByVFQAuihYA9wIQ2QEAkQYpEAktsx8hKwDcApsgJSfwHJUVAC6KFgD3AhDbAQCPBikNCTKzHSEqAN4Cmx8lJvAelRMAMIoUAPgCENwBAI4GKQwJNLMcISkA3wKbHyUl8B+VEgAxihQA+AIQ3AEAjgYpCwk3sxohJwDiApseJSLwIpUQADSKEwD5AhDcAQCNBikLCTmzFyEnAOMCmx4lIfAjlQ4ANooSAPoCEN0BAIwGKQwJO7MUISUA5QKbHvACJR/wI5ULADqKEAD8AhDdAQCLBikLCT6zEiElAOUCmx7wAiUe8CSVCAA+igsAgQMQ3QEAAhABAIcGKQsJPrMRISMA6AKbHvADJQ3wBCUM8CSVBgBDigYAgwMQ3gEAARABAIYGKQwJPrMRIQIJAiEgAOgCmx3wAyUN8AYlCvAklQUAxwMQAQAGEN4BAIcGKQwJPbMSCQUhHgDpApsd8AQlDPAJJQXwIs8B8AOVBADLAxABAAMQ3QEAiAYpDQk8sxIJBSEeAOkCmx3wBCUL8DDPBPABlQQAyQMQAQACEAEAAxDdAQCHBikNCTuzEwkFIR0A6gKbHfAEJQvwMM8FlQQAzAMQAgACEN0BAIcGKQwJO7MUCQYhHQDpApsd8AQlCfAxzwaVBQDJAxACAAEQAQACEN0BAIcGKQwJO7MUCQUhHQDrApsc8AMlCfAxzweVBQDKAxABAAIQ3wEAhwYpDAk7sxMJBiEdAOsCmxzwAyUI8DLPCJUEAMsDEOEBAIYGKQ4JObMTCQchHQDrApsc8AQlBvA0zweVBADMAxDgAQCGBikOCTizEgkJIR4A6wKbG/A+zwbwBQDMAxDgAQCqBCkBANsBKQsJOrMSCQkhHwDrApsb8D/PBfAFAM0DEN8BAAEQAQCEBikLCT+zCQkCswIJByEhAOsCmxvwSADPAxDeAQCGBikKCVIhIgABIQEA6wKbGvBIAM8DEN8BAIQGKQsJUSEjAO0CmxrwSADPAxDfAQCEBikLCVAhJADuApsZ8EcA0AMQ4AEAggYpCwlPISYA7wKbGPBHANADEOABAIIGKQoJTiEoAPACmwXwApsQ8EcA0QMQ4AEAgQYpCQlOISkA8QKbBPADmw/wRwDSAxDfAQCABikKCU0hKQDzApsB8AWbDPBJANQDEN4BAIAGKQkJTSEpAPUC8AabCvAygQTwEwDVAxDeAQD/BSkKCUwhKAD4AvANmwHwMYEH8BAA1wMQ3gEA/wUpCglMIScA+QLwPoEK8A0A2QMQ3AEAUp4BAK4FKQgJTCEnAPsC8DyBC/AMANsDENoBAIIGKQgJSyEoAPwC8DuBC/ALANwDENoBAIIGKQgJSiEoAP0C8DmBDPALAN0DENoBAIIGKQgJSCEpAP4C8DmBDPALAN0DENoBAIIGKQgJSCEpAP8C8DmBCvALAN4DENoBAIIGKQkJRSED4wIhHwABIQYA/wLwOoEG8A0A3wMQ2QEAgQYpCglG4wYhHwABIQEAASECAIAD8DqBBfAOAN8DENkBAIEGKQkJRuMIIR0ABCECAIED8DqBA/AOAOEDENgBAIEGKQgJR+MKIRsABCEBAIID8EsA4QMQ2AEAgQYpCAlH4wohGwADIQEAhAPwSQDiAxDYAQCBBikICUfjCiEC4wIhFgADIQEAhgPwRwDkAxDXAQCBBikHCUjjDyEUAAMhAgCGA/BGAOYDENUBAIMGKQYJR+MSIRAABSEBAIgD8EQA5wMQ1QEAgwYpBQlI4xQhDgADIQEAiwPwQgDpAxBXAAMQegCDBikGCUfjFSEMAAMhAQCNA/A/AOsDEEsAERB3AIQGKQcJReMXIQsAASEBAI8D8D4A7AMQSQAUEHYAhAYpBwlF4xkhCQCRA/A9AO0DEEYAHRBvAIUGKQcJReMaIQgAkQPwPADuAxBCACUQawCGBikGCUXjGiEHAJID8DsA7wMQOQAvEGkAhgYpCAlE4xwhBQCSA/A6APADEDcAMxBmAIcGKQgJROMcIQQAkQPwOgDyAxA1ADQQFQABEFAAiAYpCQlDAAHjGyEEAJED8DkA8wMQMgA3EBQAAhBOAIkGKQkJQwAB4xshBACSA/A4APQDEDAAOhASAAMQTgCJBikLCUAAAeMbIQUAkwPwNQD2AxAwAD0QDwACEE4AigYpCwlAAAHjGyEDAJYD8DIA9wMQMAA+EA4ABBBNAIoGKQoJQQAB4xshAgCYA/AvAPYDEDIAQBAMAAQQTQCKBikLCUEAAeMcAJkD8CkA/AMQJAABEAwAQhAJAAUQTgCKBikMCUHjGwCZA/AYAAHwBQAC8AYAA/ABAPwDEBsAWBAHAAcQTQCKBikNCUEAAeMaAJkD8AEAAvATAJAEEBoAWhAFAAcQTQCLBikLCUIABOMXAJ8D8A8AlQQQFwBaEAUABxADAAEQSQCLBikLCUMAB+MSAKED8AYAngQQEgBdEAUACBADAAIQRwB9pgEAjgUpCglFAAjjDgCkA/ADAKEEEA8AYBADAAkQAgAEEEYAfqYBAIwFKQsJRwAJ4wEABeMCAM4HEAsAYhABAAEQAQAIEAIABBBGAIABpgEAigUpCwlJAOMHEAIAbRAEAAUQRQCAAaYFAIYFKQsJSwDaCBBEAIEBpgYAhQUpCwlMANgIEAQAAhA/AIIBpgYAgwUpDAlLANMIEAEABBADAAIQQACEAaYGAIIFKQ0JSgDPCBAIAAcQPwCFAaYFAIEFKQ0JSwDPCBAGAAoQPQCGAaYFAIEFKQ0JSwDgCBA8AIcBpgUAgAUpDAlNAOAIEDsAiAGmAQABpgIABKYBAPoEKQsJUQDeCBA7AIoBpgIA/wQpCwlSAN4IEDkAiwGmAgAEpgEA+QQpCwlTAN0IEDoAiwGmAgAEpgIA+AQpCwlSAN4IEDoAjgGmAgACpgIA9gQpDAlRAN8IEDoAjAGmBQABpgIA9AQpDglRAOAIEDkAjQGmBwD0BCkOCVAA4ggQOACNAaYIAPMEKQ4JTwDkCBA1AJABpggACKYFAOYEKQ0JTgDmCBArAJgBpgsABaYFAOcEKQ4JTQDoCBAVAAMQDwCbAaYUAOcEKQ4JSwDtCBATAAIQDQCcAaYVAOcEKQ4JSQD2CBAJAAQQAgACEAkAnQGmFADoBCkPCUUA+wgQBgAJEAgAnQGmFQDoBCkOCUIAgQkQAgANEAIAoQGmEwDrBCkLCTMAAgkIAJkJEAEAnwGmFADrBCkLCTMAwAqmFAACpgEA6wQpCwk0AL8KphIA8AQpCgk2AL4KphIA8AQpCQk3AJQJEAEArAGmDwDvBCkKCTcAkwkQAgAVEAEAlwGmDgDuBCkLCTUAlgkQAQAVEAMAmAGmCwDuBCkKCTYArQkQAgCZAaYJAO4EKQwJNQCuCRABAJkBpggA7wQpCwk2AJoJEAEAngGmAgANpgcA8AQpCwk3AJkJEAEAnQGmAgANpgcA8AQpDAknAAMJDACaCRAFAAwQAwCJAaYEAAymBwDwBCkMCSYABwkHAJwJEAcABhAIAIcBpgUABKYBAAGmAgADpgcA8QQpDAkmAKoJEBUAhwGmBgABpgQAAaYBAAKmBwDzBCkLCScAqgkQFACHAaYLAAWmBQD1BCkDAAIpBQknAKoJEBQAhgGmDQAGpgEA9wQpAwADKQQJJwCrCRATAIQBpg8A/AQpAwAEKQYJJgCsCRASAIMBphAA/AQpAwAGKQQJJgCsCRASAIMBpg8A/AQpBAAEKQEAASkCCSsAAwkCAKUJEA8AhQGmDgD9BCkEAAUpAwkwAKQJEAEAARAOAIUBpg0A/gQpAgAGKQQJKQADCQQApQkQDgABEAEAggGmDgD/BCkEAAQpBAkpAAQJAwClCRAOAIMBpg4AgAUpBAAEKQQJLACqCRAKAAMQAQCBAaYOAIAFKQQABCkGCSkArQkQCgABEAIAf6YOAIMFKQIABCkHCScAsgkQBACDAaYQAIkFKQcJJgCyCRAFAIIBphEAigUpBwklALcKphUAgQUpAgAEKQgJJQC1CqYRAASmAgA6pgIAygQpCQklALEKphQAiQUpAQAEKQcJJgCwCqYSAIsFKQMAAikCAAEpBgkkALAKphIAigUpAwABKQEAAikDAAEpCAkgALAKphMAigUpBQABKQMAASkJCR8ArwqmFQCLBSkDAAQpBwkkAK0KphYAjAUpAgACKQsJHQCwCqYXAIsFKQEAASkCAAMpCwkZALQKphUAjAUpAQACKQEAAikLCRkAswqmFwCLBSkRCRkAtAqmFgCPBSkBAAIpCwkZALMKphgAiQUpBgABKQwJGAC0CqYBAAGmEwCNBSkEAAEpDAkYALUKphQAjAUpCAABKQsJGAC7CqYMAIwFKQgAASkMCRgAvgqmCACLBSkCAAIpEwkaANAPKQEABCkBAAIpDQkcANME8AEA4wWmAgCeBSkNCR0AtgqmAwCdBSkNCSMArwqmAQCfBSkNCSQAzw8pCwkmAMoPKQIAASkFAAEpBwklANAPKQMAASkGCSYAyQ8pAQABKQIAAikEAAIpBgkkAMoPKQIAASkCAAEpDQkiAMsPKQIAASkOCSIAzQ8pAgACKQIAASkKCSAA0Q8pAQABKQIAASkKCR8AhgYOAQDJCSkCAAIpAgABKQgJHwCIBg4DAMcJKQEAASkEAAEpBwkfAIgGDgQABA4CAMIJKQUAASkBAAEpBAkgAIkGDgkAwgkpAwABKQEAAykDCSEAiQYOBQDFCSkDAAEpAgABKQUJIQCIBg4CAAQOAgDECSkCAAEpAgACKQQJGwABCQQA2w8pAQABKQMJHAABCQIA1g8pAwACKQYJHQDeDykGCRkA2w8pAgACKQIAASkCAAEpAgkYALoKpgEAoQUpAQABKQsJASkECRIAuQqmAQCkBSkGAAEpCQkRAOAPKQ4JEwDfDykCAAMpCgkSAN0PKQIABikICRMANEgBAAFIAgABSAMAAkgCAKQPKQkJEQA0SAUAAkgGAJ8PKQIAASkBAAMpBwABKQIJEgAxSAQAAkgGAKAPKQMABSkDAAMpBAkSAC5IBAACSAUApA8pAQACKQEABikUCQYALEgDAARIAwCqDykbAAQpAgDgDykZAOcPKQMAAikCAAQpAQACKQcABCkCAAEpAwDdDykBAAUpBAABKQcAAikCAAMpCgkBAN4PKQIAAykJAAQpAgADKQoJAgDhDykBAAMpAwAFKQQAAikLAKgGXAEAvAkpAQABKQIAASkDAAEpBAAEKQMAAikFCQIA4A8pBQAEKQcACSkFCQMA4Q8pBgADKQUAAikBAAMpCAkEAOEPKQEAAikDAAUpAQACKQIAAikJCQYA4Q8pAgACKQUAAykBAAQpCAkHAKkBwAIAuw4pBQABKQMABCkGCQoAqAHABAC8DikCAAEpBgACKQMJDACpAcADALUOKRIJDwCpAcADALoOKQUAASkFCRQABAkEAJ0BwAIAtw4pAQADKQEAAikCAAgpAgAFCQYA5g8pAQACKQgAAikGAPIPKQEAAykDAP8PKQIAgBApAQADKQEA6YECwAEAkL8BDAIAyC8MAQCGEAwBAOY/DAUA+Q8MAgABDAEA+w8MAQDzHwwCAAMMAgCTIAwDAP8PDAQA8g8MBgADDAIA8Q8MBgADDAIABAwBAOQPDAEACAwGAPYPDAgAAgwCAOUPDAIAAQwBAAYMDAACDAYA4g8MAwAGDAsABgwEANwPDAIAAwwCAAYMCgACDAIACQwCANcPDAcABwwHAOwPDAIABgwLAPIPDAwA7w8MDQDzDwwLAKsHDAEAyggMCgCcBwwFAMgIDAIABwwOAJwHDAQAyQgMAQAHDA4A4wcMAwCJCAwDAAEMDQAFDAQAgQUMFACFAgwPACkMDwD8BwwBAAUMGAACDAEA/wQMGgDmAQwEABEMAQAGDBYAIAwTAGcMCgAHDAIAhwcMDAADDAMABAwBAP8EDCAA/gEMHgAZDBUAWQwZAAMMCQADDAMAjQEMAQDuBQwKAAYMAgCCBQwnAJ8BDAEAJQwCAA4MAwAKDAIABQwDAAcMKwASDBoAOgwIABEMMADrBgwCAAcMDgD/BAwCAAkMIgADDAEApwEMAgAXDGQACwweAC0MFAAPDDsAhAEMAQDaBQwCAAMMAQAFDAoAAgwDAIoFDCIApQEMAwAIDHwAAgwiACYMHAANDEkABwwCAMcGDAUAAwwCAAMMCQCFBQwGAAYMIAADDAYAoQEMpAEACgwBAA4MBAAJDCUABgxUAAEMAgDCBgwGAAIMAwABDAEAAQwJAIkFDCcAAQwOAJEBDKkBAAkMFQAHDIkBAMEGDAYAAwwLAPwEDAcACAw6AAQMBQCCAQytAQACDKsBAHQMAQDNBQwEAAkMCAD8BAwEAAkMTQAEDAgAbAzaAgDLBgwCAAIMCAD1BAwTAAIMZQARDAEARAzjAgAEDAkAwgYMCQDyBAwWAAEMeAA9DPoCAMAGDAgAAgwCAOUEDJgBADcMgQMAwAYMCADmBAybAQAzDIMDAMAGDAsABwwFANMEDKEBADEMnQMADwwDAJQGDAwABQwCANQEDKMBADIMngMADwwEAP4FDAMAEQwXAKIEDAgAIwynAQAwDKoDAAIMCQD1BQwLABEMFQCiBAwIACIMqQEALwy5AwDyBQwLABIMFQAEDAIAnAQMDAAcDKoBAC0MwQMA7QUMDQANDBkAAwwDAJsEDAwAGwynAQAsDNIDANoFDAQAAwwNAAUMIgACDAIAnAQMDAAZDKcBACkM3AMA1wUMAgACDA4ABQwiAJ4EDBYADwyqAQAlDOADAMMFDAYADwwPAAUMIgAGDAEAtQMMBABeDB4ABQylAQACDAQAGAwHAAEMAwACDOEDAMIFDAcAEAwPAAQMIwDoAgwCAFMMAQBcDCMAAgykAQAeDPIDAOAFDAcABAwkAOYCDAIALAwBABQMAwAPDAMADQwBACgMBAAbDMwBAB8M9QMA1QUMAQAGDAQAAQwFAAUMIADPAgwEACAMAQAFDAMAEQwCAAUMBgAPDBgACQwFAA0MBAAXDAQADwzaAQAEDAQADgwBAAUM9gMABgwEALwFDAIAEAwOAAQMJAADDAMAtQIMAQAxDAMAFAwWAAkMKAAMDAYACAwEABoM5QEADgwCAAIM+QMABQwHAAUMBgCpBQwCAAEMBQAPDA8ABAwgAL4CDAMADQwEACcMKQACDCoACwwIAAUMBgATDOsBABAM/QMABAwdAJYFDA0AGQwIAAUMIwADDAEAnwIMAQAMDA0ADwwEABsMgAEADAzuAQAQDIEEAAIMIACSBQwEABAMBQADDAkAAQwJAAQMJACjAgwDAAsMCQAPDAEAAgwCABYM/wIAEAylBACoBQwYAAQMJQCfAgwIAAkMCAAcDAEACQyCAwARDKoEAJkFDAMAAQwfAAQMIwCXAgwGAAMMCwAGDCcABQyDAwATDK4EAAUMAQCKBQwEAAEMIwAFDB8AAwwCAJYCDBQABAwpAAIMhAMAEwy2BACDBAwDAIIBDA8ABQwVAAYMIwCdAgy/AwASDLkEAO8DDA0AAQwJAAEMAgADDAUAeAwIABAMDgAIDBsAowIMvwMAEQy3BADzAwwaAAIMAgAEDAMAegwBAAwMEwAJDCQAkAIMAgAHDL8DAAcMAgAGDLkEAIEEDBgAgQEMBQAJDAkACwwkAJgCDMADAA0MuwQAiAQMDwAHDAEAewwVAAwMIQD/AQwBABgMwwMABwy7BAAFDAQArgQMBQAKDAEAeQwlAAEMAgD7AQwBABMMxwMABQzCBADvAwwGAC8MAQAODAQACAwGAEgMBAApDCkAiAIMzQMABgzDBADkAwwCAAkMEAABDAwAJgwDAAMMCwAsDAUAGgwFACEMMQCFAgzLAwAIDLAEAAMMDwDxAwwjABIMCgAJDAsABAwCAAgMAQAeDAcAEgwJAAMMAgAWDC0AAwwEAAEMAgD7AQzWAwAGDLQEAPYCDAkAkgEMVQAXDAQAAQwIABMMBgAODDsAggIMhwgAAQwPAAsMAQDmAgwKAJUBDFUAEgwZAAsMAgAGDEcA/QEMhwgAAwwFABMMAgDrAgwDAAcMAQAHDAwAaAwKAAUMYwAIDBkABgxWAOMBDAIAGgyFCAACDAUAggMMCwAHDA8AAwwEAA4MAgAJDAEARAzoAQACDAIA4wEMAwAZDAQABQz9BwCNAwwJAAUMDAAFDAIADAwFAAoMBwBEDOYBAN8BDAgAIAz/BwCbAwwKACMMBwALDAYANQzhAQAFDAEA4wEMAgAeDIIIAOECDAMAAQwHABAMBQAwDAgADQwKAAkMCQAzDOUBAOQBDAMAEAyFCAACDAkA/gIMAQAuDCAACwwJADoM2AEA/AEMhQgA2gIMCgAKDAQAEgxUAAwMCAA6DNMBAAMMBAD6AQyDCAAHDAEA0wIMfwABDBAAQgzLAQCDAgyFCADNAgwKAAMMjwEAJAwCAAIMDwARDMoBAP4BDIcIAMYCDLgBAAQMAQACDB0ACgwDAAIMxgEAggIM/gcAwgIMAQAIDLcDAPUBDAEABwyICACoAgwDAAcMDgADDLMDAO4BDAIABgyUCAACDAEAqgIMwwMA5wEMrAgAogIMxgMA5AEMswgAlQIMBwACDAIABAy7AwDoAQy4CACRAgwTAAQMsQMA5gEMwwgAnAIMAgACDLQDAOUBDMcIAIgCDAQABAwCAAEMAgAPDIYDAB4MCADlAQzLCACKAgwEAA8MBQADDIcDAIUCDM0IAI0CDAUAFAyKAwD/AQzVCADcAQwZAA4MAwALDAUADQyLAwD1AQzfCAARDAQAxQEMHAADDAYAFAwKAAUMjgMA7AEM5QgAEAwOALoBDCsACwyxAwDaAQznCAAPDA8AuQEMMQACDIcDAAMMKQDbAQzqCAAPDAIAxgEMuAMAEwwXAI4BDBQANwzxCADYAQykAwACDBUAFwwHAI8BDB0AMAzxCAAGDAIAAgwDAAQMAwDYAQyUAwACDBsAowEMIQAtDPQIAAEMBgDbAQyaAwAIDBsANQwHAGEMIwArDIEJANMBDJ8DAAwMFgAvDAoAYgweADIM5QgAAgwNAA0MAwCnAQwKACMMngMASQwMAGUMJgAsDOQIAAQMAwC7AQwRACQMngMAPwwOAGcMKAAxDNoIAAMMAgDBAQwVADAMkgMAOAwNAGoMKgAoDAkABwwIAAoMvQgAygEMGAAvDJADAAQMGAAaDAwABwwGAGEMKQBJDL4IAM4BDBUAMwynAwAZDAwACgwBAGIMKwA8DAEADAy7CADYAQwPADwMnAMAMgwIAFUMLgA+DAMAAwwBABgMpwgA/gEMAQAmDJgDADYMCAAYDAkAMAwvAEIMCgAkDJYIAKMCDIoDAEkMAQAZDAsALAwwAGwMnAgAmAIMpwMANgwCABsMCwAiDDYAUAy0CACfAgyqAwA1DCUAIQwrAFYMuAgAqQIMowMAOwwfAB8MIQBRDNQIAKICDKEDABEMCwAqDBEAIAwaAFAM3AgAnAIMxgMArgEMBgAKDOEIAPkBDPEDAJ8BDPcIAMwBDAQAIQyBBACQAQz9CADOAQwOAB8MgAQAhgEMgwkA/gEMiwQAcgyJCQDfAQwBABkMgQQAegyQCQDeAQwCABQM+AMAVQwUAAMMBAASDJUJAPUBDPQDAEUMLAAPDJoJAPUBDPYDAAUMEAAlDDAACwyWCQD/AQyDBAAnDN0JAAEMDgDlAQyKBAAhDPQJAHAMBAAGDAQALQwGACoMkgQAGgz/CQBxDBEAJQwIAB4MnwQAEgyJCgByDCIAMAyfBAAQDIsKAH4MHAAEDAgAGgynBAAKDJkKAHoMjw8AdQyWDwB/DIsPAHIMng8AZwyiDwACDBYARQzgDwAwDNwPADwM6g8AFgz9DwAGDPq+Aw=="
+}

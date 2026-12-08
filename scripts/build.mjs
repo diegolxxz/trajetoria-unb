@@ -168,7 +168,11 @@ for (const relativo of arquivosFinais) {
   ) {
     const url = `/${relativo}`;
     recursosPorUrl.set(url, { url });
-  } else if (relativo === 'site.webmanifest' || /^[^/]+\.(?:ico|svg|png)$/.test(relativo)) {
+  } else if (
+    relativo === 'site.webmanifest' ||
+    /^[^/]+\.(?:ico|svg|png)$/.test(relativo) ||
+    /^fonts\/[^/]+\.woff2$/.test(relativo)
+  ) {
     const url = `/${relativo}`;
     recursosPorUrl.set(url, { url, rev: await hashArquivo(completo) });
   } else if (

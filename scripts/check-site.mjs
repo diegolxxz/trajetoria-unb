@@ -46,6 +46,8 @@ for (const directory of [
   'data/editais',
   'data/turmas',
   'data/glossario',
+  'data/globo',
+  'fonts',
 ])
   await collect(directory);
 for (const entry of await readdir(root, { withFileTypes: true })) {
