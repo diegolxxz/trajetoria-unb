@@ -124,6 +124,7 @@
 .interface-unb.tema-explorador .cabecalho .topo-site {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: minmax(var(--ex-topo), auto);
     align-items: center;
     max-width: none;
     min-height: var(--ex-topo);
@@ -2027,6 +2028,7 @@
     font-family: var(--ex-sans);
 }
 .interface-unb.tema-explorador .pagina-conteudo {
+    overflow-x: clip;
     max-width: 1280px;
     padding-top: 2.25rem;
     padding-bottom: 3rem;
@@ -2123,6 +2125,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     justify-content: space-between;
     gap: 2.5rem;
     min-height: 232px;
@@ -2319,7 +2322,7 @@
 .intro-globo-canvas {
     position: absolute;
     top: 50%;
-    right: -6%;
+    right: -2%;
     width: min(640px, 58vw);
     aspect-ratio: 1;
     translate: 0 -50%;
@@ -2330,7 +2333,8 @@
 .intro-globo-canvas.pronto {
     opacity: 1;
 }
-.intro-globo-link {
+.tema-explorador .intro-globo-link {
+    align-self: flex-start;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -2345,7 +2349,7 @@
         background-color 0.3s,
         color 0.3s;
 }
-.intro-globo-link:hover {
+.tema-explorador .intro-globo-link:hover {
     background: #fff;
     color: #000;
 }

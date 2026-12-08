@@ -141,8 +141,7 @@ export function gerarDestinos(catalogo, editais) {
     for (const universidade of candidatas) {
       for (const variante of universidade.variantes) {
         // Algumas alocações acrescentam o curso: "Universidad de Sevilla - Direito".
-        const s =
-          aceitaSufixo && compacto(nome).startsWith(compacto(variante)) ? 0.9 : semelhanca(nome, variante);
+        const s = aceitaSufixo && compacto(nome).startsWith(compacto(variante)) ? 0.9 : semelhanca(nome, variante);
         if (s > nota) {
           nota = s;
           melhor = universidade;

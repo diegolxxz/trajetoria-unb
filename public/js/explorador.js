@@ -255,9 +255,7 @@
             }
             select.addEventListener('change', () => {
                 estado.filtros[chave] = select.value;
-                try {
-                    localStorage.setItem(CHAVE_FILTROS, JSON.stringify(estado.filtros));
-                } catch {}
+                AppUnB.salvar(CHAVE_FILTROS, estado.filtros);
                 aplicarFiltros(true);
             });
         }
@@ -266,9 +264,7 @@
                 $(id).value = '';
                 estado.filtros[chave] = '';
             }
-            try {
-                localStorage.removeItem(CHAVE_FILTROS);
-            } catch {}
+            AppUnB.salvar(CHAVE_FILTROS, estado.filtros);
             aplicarFiltros(true);
         });
     }
@@ -505,7 +501,6 @@
         selecionarPais(item.id, { universidade: item.tipo === 'universidade' ? item.nome : null });
     }
 
-    let placeholderTimer = 0;
     function ciclarPlaceholder() {
         if (reduzido) return;
         const exemplos = [
@@ -517,19 +512,19 @@
         let indice = 0;
         const digitar = (texto, i = 0) => {
             el.campo.placeholder = texto.slice(0, i) || ' ';
-            if (i < texto.length) placeholderTimer = setTimeout(() => digitar(texto, i + 1), 38);
-            else placeholderTimer = setTimeout(proximo, 3800);
+            if (i < texto.length) setTimeout(() => digitar(texto, i + 1), 38);
+            else setTimeout(proximo, 3800);
         };
         const proximo = () => {
             if (estado.modo !== 'inicio' || document.activeElement === el.campo || el.campo.value) {
                 el.campo.placeholder = exemplos[0];
-                placeholderTimer = setTimeout(proximo, 3800);
+                setTimeout(proximo, 3800);
                 return;
             }
             indice = (indice + 1) % exemplos.length;
             digitar(exemplos[indice]);
         };
-        placeholderTimer = setTimeout(proximo, 4200);
+        setTimeout(proximo, 4200);
     }
 
     // País e painel --------------------------------------------------------------
@@ -566,7 +561,13 @@
         const densidade = Math.min(3000 / Math.max(1e-5, D.areaRegiao(estado.mapa, regiao)), pxPorRadiano ** 2 / 28);
         if (densidade < (1.5 * quantidadePontos()) / (4 * Math.PI)) return null;
         const area = 2 * Math.PI * (1 - Math.cos((calota * Math.PI) / 180));
-        return D.pontosNaCalota(estado.mapa, regiao.centro, calota, Math.min(110000, Math.round(densidade * area)), semente);
+        return D.pontosNaCalota(
+            estado.mapa,
+            regiao.centro,
+            calota,
+            Math.min(110000, Math.round(densidade * area)),
+            semente,
+        );
     }
 
     function selecionarPorSlug(slug, historico) {
@@ -1026,9 +1027,7 @@
             aviso.hidden = Boolean(vistos[chave]);
             $(botao).addEventListener('click', () => {
                 vistos[chave] = true;
-                try {
-                    localStorage.setItem(CHAVE_AVISOS, JSON.stringify(vistos));
-                } catch {}
+                AppUnB.salvar(CHAVE_AVISOS, vistos);
                 aviso.classList.add('saindo');
                 setTimeout(() => (aviso.hidden = true), reduzido ? 0 : 380);
             });

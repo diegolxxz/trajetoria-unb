@@ -473,27 +473,20 @@ test('alocados ocultam colunas ausentes e mantêm zeros publicados', async () =>
     assert.equal(tr.children[5].hidden, false);
 });
 
-test('home apresenta as ferramentas com acesso direto e mantém conteúdo sem depender de áudio ou WebGL', () => {
+test('home é o explorador de destinos, com busca acessível e conteúdo sem depender de áudio ou WebGL', () => {
     const { document: d } = parseHTML(fs.readFileSync('public/index.html', 'utf8'));
-    const hero = d.querySelector('.jornada-hero');
+    const navegacao = d.querySelector('.cabecalho nav');
     for (const destino of ['/ira/', '/intercambio/', '/turmas/', '/grade/', '/glossario/']) {
-        assert.ok(hero.querySelector(`a[href="${destino}"]`));
-        assert.ok(d.querySelector(`main a[href="${destino}"]`));
+        assert.ok(navegacao.querySelector(`a[href="${destino}"]`));
     }
-    assert.ok(d.querySelector('main h1').textContent.includes('Sua trajetória.'));
-    assert.equal(d.querySelector('button#movimentoInicio'), null);
+    assert.equal(d.querySelector('main h1').textContent.replace(/\s+/g, ' ').trim(), 'Sua graduação, sua trajetória.');
+    const campo = d.getElementById('campoBusca');
+    assert.equal(campo.getAttribute('role'), 'combobox');
+    assert.equal(d.getElementById(campo.getAttribute('aria-controls')).getAttribute('role'), 'listbox');
+    assert.equal(d.querySelector('label[for="campoBusca"]').textContent, 'Pesquisar país ou universidade');
+    assert.equal(d.getElementById('globo').getAttribute('aria-hidden'), 'true');
     assert.equal(d.querySelector('audio, video'), null);
-    assert.match(d.querySelector('.jornada-glossario').textContent, /siglas e termos/);
-    const cenas = [...d.querySelectorAll('main > section[data-cena]')];
-    assert.equal(cenas.length, 5);
-    assert.deepEqual(
-        cenas.slice(1).map((cena) => cena.id),
-        ['planejar', 'mediasInicio', 'intercambioInicio', 'glossarioInicio'],
-    );
-    assert.equal(hero.nextElementSibling.id, 'planejar');
-    assert.equal(d.querySelector('.jornada-base, .jornada-capitulos'), null);
-    assert.ok(d.querySelector('.previa-grade .previa-grade-selo'));
-    assert.ok(d.querySelectorAll('.previa-grade .previa-aula').length >= 6);
+    assert.ok(d.querySelector('noscript a[href="/intercambio/"]'));
     assert.doesNotMatch(d.querySelector('main').textContent, /modo avançado/);
 });
 

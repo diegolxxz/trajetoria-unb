@@ -91,7 +91,7 @@ for (const arquivo of arquivos) {
     await writeFile(arquivo, minificado, 'utf8');
   } else if (temBun && ehCss) {
     const bruto = await readFile(arquivo, 'utf8');
-    const minificado = await minificarComBun(arquivo, ['--minify']);
+    const minificado = await minificarComBun(arquivo, ['--minify', '--external', '/fonts/*']);
     bytesAntes += Buffer.byteLength(bruto);
     bytesDepois += Buffer.byteLength(minificado);
     await writeFile(arquivo, minificado, 'utf8');

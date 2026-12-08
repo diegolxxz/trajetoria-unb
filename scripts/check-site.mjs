@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { parseHTML } from 'linkedom';
 import calculos from '../public/js/calculos.js';
 
@@ -174,6 +175,23 @@ for (const edital of catalog) {
     }
   }
   candidates += data.resultados.length;
+}
+
+const { gerarDestinos, lerEditais } = await import('./gerar-destinos.mjs');
+const editais = await lerEditais(path.join(root, 'data/editais'));
+const destinos = await json('data/editais/destinos.json');
+check(
+  isDeepStrictEqual(destinos, gerarDestinos(editais.catalogo, editais.editais)),
+  'data/editais/destinos.json desatualizado: rode node scripts/gerar-destinos.mjs.',
+);
+const globo = await json('data/globo/mapa.json');
+const paisesGlobo = new Set((globo.paises ?? []).map((pais) => pais.id));
+check(
+  globo.largura > 0 && globo.altura > 0 && typeof globo.mapa === 'string',
+  'data/globo/mapa.json: estrutura inválida.',
+);
+for (const pais of destinos.paises) {
+  check(paisesGlobo.has(pais.id), `data/globo/mapa.json: país ${pais.id} ausente.`);
 }
 const complete = await json('data/turmas/classroom_code_units.json');
 const completeIds = new Set(Object.keys(complete.units));

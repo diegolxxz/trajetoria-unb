@@ -11,8 +11,7 @@ from pathlib import Path
 
 VERSAO = "5.1.2"
 URL = (
-    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/"
-    f"v{VERSAO}/geojson/ne_50m_admin_0_countries.geojson"
+    f"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v{VERSAO}/geojson/ne_50m_admin_0_countries.geojson"
 )
 SHA256 = "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb"
 LARGURA = 2048

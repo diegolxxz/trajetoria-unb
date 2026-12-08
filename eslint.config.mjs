@@ -16,10 +16,21 @@ export default [
     rules: { 'no-unused-vars': ['error', { varsIgnorePattern: '^(adicionarDisciplina|removerDisciplina)$' }] },
   },
   {
-    files: ['public/js/landing-timeline.js'],
-    languageOptions: { globals: { module: 'readonly', LandingTimeline: 'off' } },
+    files: ['public/js/explorador-dados.js'],
+    languageOptions: { globals: { module: 'readonly', ExploradorDados: 'off' } },
   },
-  { files: ['public/js/landing.js'], languageOptions: { globals: { LandingTimeline: 'readonly' } } },
+  { files: ['public/js/globo.js'], rules: { 'no-unused-vars': ['error', { varsIgnorePattern: '^Globo$' }] } },
+  {
+    files: ['public/js/som.js'],
+    rules: {
+      'no-unused-vars': ['error', { varsIgnorePattern: '^SomExplorador$' }],
+      'no-empty': ['error', { allowEmptyCatch: true }],
+    },
+  },
+  {
+    files: ['public/js/explorador.js', 'public/js/intercambio-globo.js'],
+    languageOptions: { globals: { ExploradorDados: 'readonly', Globo: 'readonly', SomExplorador: 'readonly' } },
+  },
   { files: ['public/js/calculos.js'], languageOptions: { globals: { module: 'readonly', CalculosUnB: 'off' } } },
   {
     files: ['public/js/glossario-busca.js'],
