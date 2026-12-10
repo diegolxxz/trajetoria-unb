@@ -84,14 +84,15 @@ const AppUnB = (() => {
         });
         atualizar();
     }
+    const temaFixo = () => document.body?.classList.contains('tema-explorador');
     function aplicarMetaTema(valor) {
         const metaTema = document.querySelector('meta[name="theme-color"]');
-        if (metaTema) metaTema.content = valor === 'escuro' ? '#1b1d21' : '#ffffff';
+        if (metaTema) metaTema.content = temaFixo() ? '#000000' : valor === 'escuro' ? '#1b1d21' : '#ffffff';
     }
     function tema() {
         let valor = 'escuro';
         try {
-            valor = localStorage.getItem('calculadora-ira-tema') || valor;
+            if (!temaFixo()) valor = localStorage.getItem('calculadora-ira-tema') || valor;
         } catch {}
         document.documentElement.dataset.tema = valor;
         aplicarMetaTema(valor);
@@ -175,8 +176,24 @@ const AppUnB = (() => {
         if (texto !== undefined) el.textContent = texto;
         return el;
     }
+    // Luz que segue o ponteiro nos cartões do tema escuro.
+    function holofote() {
+        if (!temaFixo()) return;
+        document.addEventListener(
+            'pointermove',
+            (evento) => {
+                const cartao = evento.target.closest?.('.card-edital');
+                if (!cartao) return;
+                const caixa = cartao.getBoundingClientRect();
+                cartao.style.setProperty('--x', `${evento.clientX - caixa.left}px`);
+                cartao.style.setProperty('--y', `${evento.clientY - caixa.top}px`);
+            },
+            { passive: true },
+        );
+    }
     document.addEventListener('DOMContentLoaded', () => {
         tema();
+        holofote();
         document.getElementById('btnTema')?.addEventListener('click', alternarTema);
         document.getElementById('btnRecarregarOffline')?.addEventListener('click', () => location.reload());
         if (typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports?.('speculationrules')) {

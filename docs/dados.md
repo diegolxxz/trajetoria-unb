@@ -24,7 +24,14 @@ Para incluir um edital:
 2. Gere os dados em `public/data/editais/` e acrescente o edital ao `index.json`.
 3. Crie sua página em `public/intercambio/`, mantendo o slug oficial.
 4. Adicione o link em `public/intercambio/index.html` e a URL ao sitemap.
-5. Execute as verificações do README e confira a calculadora com valores publicados.
+5. Atualize os destinos do globo com `node scripts/gerar-destinos.mjs`. Um país
+   novo precisa entrar em `PAISES` no script, com o código ADM0_A3 do Natural
+   Earth; nomes antigos de universidades vão em `APELIDOS`.
+6. Execute as verificações do README e confira a calculadora com valores publicados.
+
+O mapa do globo (`public/data/globo/mapa.json`) só muda com outra versão do
+Natural Earth: `uv run python scripts/gerar_globo.py` baixa a fonte fixada e
+confere o SHA-256 antes de gerar.
 
 ## Turmas
 

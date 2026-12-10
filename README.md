@@ -102,7 +102,7 @@ uv run python scripts/scrapers/extrair_edital_7_2026.py
 - [docs/dados.md](docs/dados.md) — fontes, fórmulas por edital e coleta de turmas do SIGAA.
 - [docs/privacidade.md](docs/privacidade.md) — chaves salvas no navegador, recursos externos e exclusão de dados.
 - [docs/glossario.md](docs/glossario.md) — formato dos dados e campos de localização do glossário.
-- [docs/landing.md](docs/landing.md) — estrutura da página inicial.
+- [docs/landing.md](docs/landing.md) — explorador de destinos da página inicial.
 
 ## Contribuir e licença
 

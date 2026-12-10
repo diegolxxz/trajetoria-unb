@@ -556,7 +556,7 @@ test('alternarTema atualiza meta theme-color imediatamente', () => {
 
 test('botão Instalar app na home permanece oculto sem suporte e usa beforeinstallprompt ou navigator.install', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    const source = fs.readFileSync(path.join(root, 'js/landing.js'), 'utf8');
+    const source = fs.readFileSync(path.join(root, 'js/instalar.js'), 'utf8');
 
     function montarHome({ standalone = false, webInstall = null } = {}) {
         const { document } = parseHTML(html);

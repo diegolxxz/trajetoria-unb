@@ -6,14 +6,7 @@
             name="viewport"
             content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
         />
-        <meta name="theme-color" content="#1b1d21" />
-        <script>
-            try {
-                const t = localStorage.getItem('calculadora-ira-tema') || 'escuro';
-                document.documentElement.dataset.tema = t;
-                if (t === 'claro') document.querySelector('meta[name="theme-color"]').content = '#ffffff';
-            } catch {}
-        </script>
+        <meta name="theme-color" content="#000000" />
         <meta name="app-root" content="/" />
         <meta name="description" content="Editais e simulações de intercâmbio da UnB — Trajetória UnB." />
         <title>Intercâmbio | Trajetória UnB</title>
@@ -39,11 +32,16 @@
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="stylesheet" href="/css/legal.css" />
+        <link rel="stylesheet" href="/css/explorador.css" />
+        <link rel="preload" href="/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin />
         <script src="/js/calculos.js" defer></script>
         <script src="/js/common.js" defer></script>
         <script src="/js/intercambio.js" defer></script>
+        <script src="/js/explorador-dados.js" defer></script>
+        <script src="/js/globo.js" defer></script>
+        <script src="/js/intercambio-globo.js" defer></script>
     </head>
-    <body class="interface-unb pagina-editais">
+    <body class="interface-unb tema-explorador pagina-editais">
         <header class="cabecalho">
             <div class="container topo-site">
                 <a class="marca-site" href="/">Trajetória<span class="badge-unb">UnB</span></a>
@@ -61,8 +59,11 @@
         </header>
         <main class="container pagina-conteudo">
             <p id="avisoPersistencia" class="aviso" role="status" hidden></p>
-            <div class="intro-pagina">
+            <div class="intro-pagina intro-globo">
                 <h1>Intercâmbio</h1>
+                <p>Editais de pré-seleção da UnB com notas, alocações e destinos de cada seleção.</p>
+                <a class="intro-globo-link" href="/">Ver destinos no globo <span aria-hidden="true">→</span></a>
+                <canvas class="intro-globo-canvas" id="globoIntercambio" aria-hidden="true"></canvas>
             </div>
             <nav class="navegacao-intercambio" aria-label="Navegação do intercâmbio">
                 <a href="/intercambio/" aria-current="page">Editais</a>

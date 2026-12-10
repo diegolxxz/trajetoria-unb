@@ -131,6 +131,16 @@ def serve_glossario(filename):
     return static_file(filename, root=str(ROOT / "data" / "glossario"))
 
 
+@route("/data/globo/<filename>")
+def serve_globo(filename):
+    return static_file(filename, root=str(ROOT / "data" / "globo"))
+
+
+@route("/fonts/<filename>")
+def serve_fontes(filename):
+    return static_file(filename, root=str(ROOT / "fonts"))
+
+
 @route("/save", method="POST")
 def save_data():
     """Salva dados no arquivo JSON (backup local)."""

@@ -91,7 +91,7 @@ for (const arquivo of arquivos) {
     await writeFile(arquivo, minificado, 'utf8');
   } else if (temBun && ehCss) {
     const bruto = await readFile(arquivo, 'utf8');
-    const minificado = await minificarComBun(arquivo, ['--minify']);
+    const minificado = await minificarComBun(arquivo, ['--minify', '--external', '/fonts/*']);
     bytesAntes += Buffer.byteLength(bruto);
     bytesDepois += Buffer.byteLength(minificado);
     await writeFile(arquivo, minificado, 'utf8');
@@ -168,7 +168,11 @@ for (const relativo of arquivosFinais) {
   ) {
     const url = `/${relativo}`;
     recursosPorUrl.set(url, { url });
-  } else if (relativo === 'site.webmanifest' || /^[^/]+\.(?:ico|svg|png)$/.test(relativo)) {
+  } else if (
+    relativo === 'site.webmanifest' ||
+    /^[^/]+\.(?:ico|svg|png)$/.test(relativo) ||
+    /^fonts\/[^/]+\.woff2$/.test(relativo)
+  ) {
     const url = `/${relativo}`;
     recursosPorUrl.set(url, { url, rev: await hashArquivo(completo) });
   } else if (
