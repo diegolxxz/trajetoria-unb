@@ -32,7 +32,6 @@ jobs:
           bun-version: '1.4.3'
       - run: bun install --frozen-lockfile
       - run: bun run build:verified
-      - run: node scripts/ajustar-base.mjs dist /trajetoria-unb/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

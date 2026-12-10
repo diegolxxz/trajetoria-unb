@@ -11,7 +11,7 @@ const CACHE_PRECACHE = `${PREFIXO_CACHE}precache-v3`;
 const CACHE_RUNTIME = `${PREFIXO_CACHE}runtime-${SW_MANIFEST.versao}`;
 const CACHES_ATIVOS = new Set([CACHE_PRECACHE, CACHE_RUNTIME]);
 const PAGINA_OFFLINE = '/offline/';
-const ASSET_IMUTAVEL = /(?:^|\/)(?:css\/bootstrap-[^/]+\.min\.css|(?:css|js)\/[^/]+\.[0-9a-f]{8}\.(?:css|js))$/;
+const ASSET_IMUTAVEL = /^\/(?:css\/bootstrap-[^/]+\.min\.css|(?:css|js)\/[^/]+\.[0-9a-f]{8}\.(?:css|js))$/;
 const LOTE_PRECACHE = 6;
 const LIMITE_RUNTIME = 120;
 
@@ -66,7 +66,7 @@ async function lerDoCache(pathname) {
 
 async function lerPaginaDoCache(request) {
     const { pathname } = new URL(request.url);
-    const candidatos = /\/$/.test(pathname) ? [pathname] : [pathname, `${pathname}/`];
+    const candidatos = pathname.endsWith('/') ? [pathname] : [pathname, `${pathname}/`];
     for (const rota of candidatos) {
         const doPrecache = await lerDe(CACHE_PRECACHE, CHAVE_PRECACHE_POR_CAMINHO.get(rota) || urlAbsoluta(rota));
         if (doPrecache) return doPrecache;
