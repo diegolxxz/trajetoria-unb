@@ -101,7 +101,8 @@ async function pagina(
     });
     for (const script of [
         'common',
-        ...(modo === 'individual' ? ['intercambio'] : ['intercambio-calculos', 'intercambio-geral']),
+        'intercambio-calculos',
+        modo === 'individual' ? 'intercambio' : 'intercambio-geral',
     ])
         vm.runInContext(fs.readFileSync(`public/js/${script}.js`, 'utf8'), context);
     d.dispatchEvent(new Event('DOMContentLoaded'));

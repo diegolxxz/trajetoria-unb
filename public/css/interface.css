@@ -197,7 +197,9 @@ html {
 .interface-unb.pagina-ira main {
     max-width: 1200px;
 }
-.interface-unb.pagina-editais .intro-pagina,
+.interface-unb.pagina-editais .intro-pagina {
+    margin: 0.75rem 0 0.5rem;
+}
 .interface-unb.pagina-ira .intro-pagina {
     margin: 1rem 0 1.25rem;
 }
@@ -2376,8 +2378,21 @@ body.pagina-glossario main.pagina-conteudo {
 .navegacao-intercambio {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-block: 1rem 1.5rem;
+    gap: 0.5rem 1rem;
+    margin-block: 0.35rem 1.25rem;
+}
+.interface-unb .navegacao-intercambio a {
+    white-space: nowrap;
+    font-size: 0.9375rem;
+}
+@media (max-width: 480px) {
+    .interface-unb .navegacao-intercambio {
+        flex-wrap: nowrap;
+        gap: 0.25rem;
+    }
+    .interface-unb .navegacao-intercambio a {
+        padding-inline: 0.4rem;
+    }
 }
 .navegacao-intercambio [aria-current='page'] {
     font-weight: 700;
@@ -2509,6 +2524,365 @@ body.pagina-glossario main.pagina-conteudo {
     #alocadosGerais.edital-unico td:nth-child(3),
     #alocadosGerais.edital-unico td:nth-child(4) {
         grid-row: 3;
+    }
+}
+
+/* Fórmula estruturada em /intercambio/medias/. */
+.formula-bloco {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1.15rem;
+    border: 1px solid var(--pilot-border);
+    border-radius: 10px;
+    background: var(--pilot-surface);
+    max-width: 44rem;
+}
+.formula-rotulo {
+    margin: 0 0 0.55rem;
+    color: var(--pilot-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.formula-expressao {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: clamp(0.75rem, 3.2vw, 0.9375rem);
+    color: var(--pilot-text);
+    white-space: nowrap;
+    overflow-x: auto;
+}
+.formula-var {
+    font-weight: 700;
+    color: var(--pilot-accent);
+}
+.formula-op,
+.formula-termo {
+    font-weight: 600;
+    color: var(--pilot-muted);
+}
+.formula-fracao {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 1.25;
+}
+.formula-num {
+    padding: 0 0.3rem 0.18rem;
+    border-bottom: 1px solid var(--pilot-border);
+    font-weight: 600;
+}
+.formula-den {
+    padding: 0.18rem 0.3rem 0;
+    font-size: 0.85em;
+    color: var(--pilot-muted);
+}
+@media (max-width: 480px) {
+    .formula-bloco {
+        padding: 0.8rem 0.85rem;
+    }
+    .formula-expressao {
+        gap: 0.32rem;
+    }
+}
+
+/* Abas internas dos editais (Candidatos e destinos / Quadro de vagas). */
+.edital-abas {
+    display: flex;
+    gap: 0.25rem;
+    margin: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--pilot-border);
+}
+.edital-aba {
+    position: relative;
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    background: transparent;
+    color: var(--pilot-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+.edital-aba:hover {
+    color: var(--pilot-text);
+}
+.edital-aba[aria-selected='true'] {
+    color: var(--pilot-accent);
+    border-bottom-color: var(--pilot-accent);
+    font-weight: 600;
+}
+.edital-aba:focus-visible {
+    outline: 2px solid var(--pilot-accent);
+    outline-offset: -2px;
+    border-radius: 6px 6px 0 0;
+}
+
+/* Quadro de vagas (nos editais) e painel /intercambio/universidades/. */
+.vagas-edital {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--pilot-border);
+}
+.vagas-edital[role='tabpanel'] {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+.vagas-cursos-link {
+    color: var(--pilot-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    white-space: nowrap;
+}
+.filtros-vagas {
+    display: grid;
+    grid-template-columns: minmax(10rem, 13rem) minmax(10rem, 13rem) minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+.interface-unb .filtros-universidades {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+#buscaUniversidades {
+    margin-bottom: 0.75rem;
+}
+.contagem-vagas,
+#contagemUniversidades {
+    margin: 0 0 0.75rem;
+    color: var(--pilot-muted);
+    font-size: 0.8125rem;
+}
+.tabela-vagas-scroll {
+    max-height: 62vh;
+    overflow: auto;
+    border: 1px solid var(--pilot-border);
+    border-radius: 10px;
+}
+.tabela-vagas,
+.tabela-universidades {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+}
+.tabela-universidades {
+    border: 1px solid var(--pilot-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.interface-unb .tabela-vagas th,
+.interface-unb .tabela-vagas td,
+.interface-unb .tabela-universidades th,
+.interface-unb .tabela-universidades td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--pilot-border);
+    vertical-align: top;
+}
+.tabela-vagas thead th,
+.tabela-universidades thead th {
+    background: var(--pilot-surface);
+    color: var(--pilot-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+.tabela-vagas thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+.vagas-celula-uni {
+    min-width: 12rem;
+}
+.vagas-uni-nome {
+    font-weight: 600;
+    color: var(--pilot-text);
+}
+.vagas-uni-nota,
+.vagas-uni-sub {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--pilot-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.35;
+}
+.vagas-celula-qtd {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.vagas-celula-cursos {
+    color: var(--pilot-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+.badge-bolsa,
+.badge-sem-oferta {
+    display: inline-block;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.35;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.badge-bolsa {
+    background: color-mix(in srgb, var(--pilot-success) 15%, transparent);
+    color: var(--pilot-success);
+    border: 1px solid color-mix(in srgb, var(--pilot-success) 35%, transparent);
+}
+.badge-sem-oferta {
+    background: var(--pilot-field);
+    color: var(--pilot-muted);
+    border: 1px solid var(--pilot-border);
+    font-weight: 500;
+}
+.uni-detalhe-texto {
+    margin: 0 0 0.6rem;
+    font-size: 0.8125rem;
+    color: var(--pilot-muted);
+    line-height: 1.45;
+}
+.uni-detalhe-texto strong {
+    color: var(--pilot-text);
+}
+.uni-detalhe-aviso {
+    margin: 0 0 0.65rem;
+    font-size: 0.78rem;
+    color: var(--pilot-muted);
+}
+.uni-historico-rolagem {
+    overflow-x: auto;
+    max-width: 100%;
+}
+.uni-historico-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+}
+.interface-unb .uni-historico-tabela th,
+.interface-unb .uni-historico-tabela td {
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--pilot-border);
+    background: transparent;
+}
+.interface-unb .uni-historico-tabela th {
+    color: var(--pilot-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+.interface-unb .uni-historico-tabela tr:last-child td {
+    border-bottom: 0;
+}
+@media (max-width: 900px) {
+    .filtros-vagas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+    .filtros-vagas > :last-child {
+        grid-column: 1 / -1;
+    }
+    .interface-unb .filtros-universidades {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+    .interface-unb .filtros-alocados {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+}
+@media (max-width: 768px) {
+    .interface-unb .filtros-universidades select {
+        font-size: 0.875rem;
+        padding-inline: 0.55rem 1.75rem;
+    }
+    .uni-historico-tabela {
+        min-width: 28rem;
+    }
+    .tabela-vagas,
+    .tabela-vagas > tbody,
+    .tabela-universidades,
+    .tabela-universidades > tbody {
+        display: block;
+    }
+    .tabela-vagas > thead,
+    .tabela-universidades > thead {
+        display: none;
+    }
+    .tabela-vagas tr,
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.3rem 0.75rem;
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--pilot-border);
+    }
+    .tabela-universidades > tbody > tr.linha-detalhes:not([hidden]) {
+        display: block;
+        padding: 0 0.75rem 0.75rem;
+        border-bottom: 1px solid var(--pilot-border);
+    }
+    .tabela-universidades > tbody > tr.linha-detalhes > td {
+        display: block;
+    }
+    .interface-unb .tabela-vagas td,
+    .interface-unb .tabela-universidades > tbody > tr > td {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .tabela-vagas td::before,
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td::before {
+        content: attr(data-label) ': ';
+        color: var(--pilot-muted);
+        font-size: 0.75rem;
+        font-weight: 400;
+    }
+    .tabela-vagas td:nth-child(1)::before,
+    .tabela-vagas td:nth-child(2)::before,
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td:nth-child(1)::before,
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td:nth-child(2)::before,
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td:nth-child(6)::before {
+        content: none;
+    }
+    .tabela-vagas td:nth-child(1),
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td:nth-child(1) {
+        grid-column: 1;
+        color: var(--pilot-muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    .tabela-vagas td:nth-child(3),
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td:nth-child(5) {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: right;
+    }
+    .tabela-vagas td:nth-child(2),
+    .tabela-vagas td:nth-child(4),
+    .tabela-vagas td:nth-child(5),
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td:nth-child(2),
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td:nth-child(3),
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td:nth-child(4),
+    .tabela-universidades > tbody > tr:not(.linha-detalhes) > td:nth-child(6) {
+        grid-column: 1 / -1;
     }
 }
 

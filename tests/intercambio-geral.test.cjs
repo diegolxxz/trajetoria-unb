@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const { parseHTML } = require('linkedom');
 const calc = require('../public/js/calculos.js');
-const comparar = (...args) => require('../public/js/intercambio-calculos.js').comparar(...args);
+const geral = require('../public/js/intercambio-calculos.js');
+const comparar = (...args) => geral.comparar(...args);
 const edital = (slug = 'a') => ({
     slug,
     titulo: `Edital ${slug}`,
@@ -156,7 +157,8 @@ test('hub mantém cinco cartões e carrega somente catálogo pelo script origina
             return { ok: true, json: async () => JSON.parse(fs.readFileSync('public/data/editais/index.json')) };
         },
     });
-    for (const f of ['common', 'intercambio']) vm.runInContext(fs.readFileSync(`public/js/${f}.js`, 'utf8'), context);
+    for (const f of ['common', 'intercambio-calculos', 'intercambio'])
+        vm.runInContext(fs.readFileSync(`public/js/${f}.js`, 'utf8'), context);
     d.dispatchEvent(new Event('DOMContentLoaded'));
     await new Promise((resolve) => setImmediate(resolve));
     assert.deepEqual(chamadas, ['https://example.org/data/editais/index.json']);
@@ -164,14 +166,14 @@ test('hub mantém cinco cartões e carrega somente catálogo pelo script origina
     assert.equal(d.querySelectorAll('script[src="/js/intercambio.js"]').length, 1);
 });
 
-test('navegação interna marca a página atual e resolve os três destinos', () => {
-    for (const modo of ['', 'medias/', 'comparacao/']) {
+test('navegação interna marca a página atual e resolve os quatro destinos', () => {
+    for (const modo of ['', 'medias/', 'comparacao/', 'universidades/']) {
         const { document: d } = parseHTML(fs.readFileSync(`public/intercambio/${modo}index.html`, 'utf8'));
         const links = [...d.querySelectorAll('.navegacao-intercambio a')];
-        assert.equal(links.length, 3);
+        assert.equal(links.length, 4);
         assert.deepEqual(
             links.map((a) => new URL(a.getAttribute('href'), `https://example.org/intercambio/${modo}`).pathname),
-            ['/intercambio/', '/intercambio/medias/', '/intercambio/comparacao/'],
+            ['/intercambio/', '/intercambio/medias/', '/intercambio/comparacao/', '/intercambio/universidades/'],
         );
         assert.equal(links.filter((a) => a.getAttribute('aria-current') === 'page').length, 1);
         const ativo = links.find((a) => a.getAttribute('aria-current') === 'page');
@@ -256,7 +258,7 @@ test('notas dos alocados calculáveis conferem com publicação dentro do arredo
             conferidos++;
         }
     }
-    assert.equal(conferidos, 463);
+    assert.equal(conferidos, 462);
 });
 
 test('catálogo e cartões estáticos começam pelo edital mais recente', () => {
@@ -310,7 +312,7 @@ test('médias reúne média e nota sem exigir IPF para consultar histórico', as
     for (const id of ['fontesCriterios', 'criteriosGerais', 'avisoEstimativas'])
         assert.equal(d.getElementById(id), null);
     assert.equal(d.querySelector('.navegacao-intercambio [aria-current]').textContent, 'Médias');
-    assert.match(d.querySelector('.formula').textContent, /Fórmula atual/);
+    assert.match(d.querySelector('.formula-bloco').textContent, /Fórmula atual/);
     assert.doesNotMatch(
         d.querySelector('main').textContent,
         /Diferença para a média|Referências estimadas|Fontes e critérios|Seu IRA − média|As médias e os desvios|Notas simuladas seguem/,
@@ -645,7 +647,7 @@ test('busca de alocação ignora caixa e acentos e combina curso e edital sem al
 
 test('tabelas de intercâmbio usam títulos visíveis sem legendas redundantes', () => {
     const indice = JSON.parse(fs.readFileSync('public/data/editais/index.json'));
-    for (const destino of [...indice.map((e) => e.slug), 'medias', 'comparacao']) {
+    for (const destino of [...indice.map((e) => e.slug), 'medias', 'comparacao', 'universidades']) {
         const { document: d } = parseHTML(fs.readFileSync(`public/intercambio/${destino}/index.html`, 'utf8'));
         assert.equal(d.querySelector('caption'), null, destino);
         const tabela = d.querySelector('table');
@@ -676,4 +678,262 @@ test('edital específico oculta coluna repetida e todos os editais restaura apó
         mudar('cursoAlocados', '');
         assert.equal(tabela.querySelectorAll('tbody tr').length, slug ? 1 : 2);
     }
+});
+
+test('normalização e agregação de universidades unificam variantes, sinalizam bolsas e sem oferta recente', () => {
+    assert.deepEqual(geral.normalizarDestino('Espanha / Universidad de Sevilla - Administração'), {
+        pais: 'Espanha',
+        universidade: 'Universidad de Sevilla',
+    });
+    assert.deepEqual(geral.normalizarDestino('França / Université Franche-Comté'), {
+        pais: 'França',
+        universidade: 'Université Marie & Louis Pasteur',
+    });
+    assert.deepEqual(
+        geral.normalizarDestino('Portugal / Universidade do Porto - Faculdade de Farmácia da Universidade do Porto'),
+        {
+            pais: 'Portugal',
+            universidade: 'Universidade do Porto - Faculdade de Farmácia',
+        },
+    );
+    assert.deepEqual(
+        geral.normalizarDestino(
+            'Portugal / Universidade do Porto - Faculdade de Psicologia e de Ciências da Educação da Universidade do Porto',
+        ),
+        {
+            pais: 'Portugal',
+            universidade: 'Universidade do Porto - Faculdade de Psicologia e de Ciências da Educação',
+        },
+    );
+
+    const indice = JSON.parse(fs.readFileSync('public/data/editais/index.json', 'utf8'));
+    const editaisReais = indice.map((e) => JSON.parse(fs.readFileSync(`public/data/editais/${e.slug}.json`, 'utf8')));
+    for (const e of editaisReais) assert.ok(Array.isArray(e.vagas) && e.vagas.length >= 40, e.slug);
+
+    const lista = geral.agregarUniversidades(editaisReais);
+    assert.ok(lista.length >= 60);
+
+    const udelar = lista.find((u) => u.universidade === 'Universidad de la República');
+    assert.ok(udelar);
+    assert.equal(udelar.semOfertaRecente, false);
+    assert.equal(udelar.ofertaRecente.bolsa, null);
+    assert.equal(udelar.porEdital[1].bolsa, 'Bolsa ESCALA Grado');
+    assert.equal(udelar.porEdital.length, 2);
+
+    const umsa = lista.find((u) => u.universidade === 'Universidad Mayor de San Andrés');
+    assert.ok(umsa);
+    assert.equal(umsa.semOfertaRecente, true);
+    assert.ok(umsa.porEdital.some((r) => r.bolsa === 'Bolsa ESCALA Grado'));
+
+    const bochum = lista.find((u) => u.universidade === 'Ruhr University Bochum');
+    assert.ok(bochum?.porEdital.some((r) => r.observacao === 'Taxa social 360 €'));
+
+    const suse = lista.find((u) => u.universidade === 'Sichuan University of Science and Engineering (SUSE)');
+    assert.ok(suse?.porEdital.some((r) => r.observacao === 'Alojamento no campus isento'));
+
+    const porto = lista.filter((u) => u.universidade.startsWith('Universidade do Porto -'));
+    assert.equal(porto.length, 2);
+});
+
+test('resumo usa apenas notas padronizadas e preserva a fórmula antiga no histórico', () => {
+    const alocacao = 'Universidad de Sevilla';
+    const antigo = {
+        ...edital('antigo'),
+        formula: { tipo: 'ira-direto' },
+        resultados: [{ alocacao, notaFinal: 6 }],
+    };
+    const [uni] = geral.agregarUniversidades([
+        { ...edital('atual'), resultados: [{ alocacao, notaFinal: 2 }] },
+        antigo,
+    ]);
+    assert.deepEqual([uni.notaMinima, uni.notaMediana, uni.notaMaxima], [2, 2, 2]);
+    assert.equal(uni.alocadosTotal, 2);
+    assert.equal(uni.porEdital[1].notaMinima, 6);
+    assert.equal(geral.agregarUniversidades([antigo])[0].notaMinima, null);
+});
+
+test('página /intercambio/universidades/ filtra por país, idioma, edital e busca, e expande histórico', async () => {
+    const indice = JSON.parse(fs.readFileSync('public/data/editais/index.json', 'utf8'));
+    const porSlug = Object.fromEntries(
+        indice.map((e) => [e.slug, JSON.parse(fs.readFileSync(`public/data/editais/${e.slug}.json`, 'utf8'))]),
+    );
+    const {
+        document: d,
+        Event,
+        HTMLSelectElement,
+    } = parseHTML(fs.readFileSync('public/intercambio/universidades/index.html', 'utf8'));
+    Object.defineProperty(HTMLSelectElement.prototype, 'value', {
+        configurable: true,
+        get() {
+            return this.querySelector('option[selected]')?.value ?? this.querySelector('option')?.value ?? '';
+        },
+        set(value) {
+            this.querySelectorAll('option').forEach((o) => o.toggleAttribute('selected', o.value === String(value)));
+        },
+    });
+    const context = vm.createContext({
+        document: d,
+        URL,
+        location: { href: 'https://example.org/intercambio/universidades/' },
+        localStorage: { getItem: () => null, setItem() {} },
+        window: { addEventListener() {} },
+        CalculosUnB: calc,
+        IntercambioCalculos: geral,
+        fetch: async (url) => ({
+            ok: true,
+            json: async () =>
+                String(url).endsWith('index.json')
+                    ? indice
+                    : porSlug[
+                          String(url)
+                              .split('/')
+                              .pop()
+                              .replace(/\.json$/, '')
+                      ],
+        }),
+    });
+    for (const script of ['common', 'intercambio-geral'])
+        vm.runInContext(fs.readFileSync(`public/js/${script}.js`, 'utf8'), context);
+    d.dispatchEvent(new Event('DOMContentLoaded'));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    const linhasPrincipais = () => d.querySelectorAll('#tabelaUniversidades > tbody > tr:not(.linha-detalhes)');
+    assert.ok(linhasPrincipais().length >= 60);
+    assert.ok(d.querySelectorAll('.badge-sem-oferta').length > 0);
+    assert.ok(d.querySelectorAll('.badge-bolsa').length > 0);
+
+    // Filtrar por país Uruguai
+    d.getElementById('paisUniversidades').value = 'Uruguai';
+    d.getElementById('paisUniversidades').dispatchEvent(new Event('change'));
+    assert.equal(linhasPrincipais().length, 1);
+    assert.equal(linhasPrincipais()[0].querySelector('.badge-bolsa'), null);
+    const botao = d.querySelector('#tabelaUniversidades .abrir-detalhes');
+    botao.dispatchEvent(new Event('click'));
+    assert.equal(botao.getAttribute('aria-expanded'), 'true');
+    assert.equal(d.querySelector('#tabelaUniversidades tr.linha-detalhes').hidden, false);
+    assert.equal(d.querySelectorAll('#tabelaUniversidades .uni-historico-tabela tbody tr').length, 2);
+    assert.match(d.querySelector('.uni-historico-tabela .badge-bolsa').title, /ESCALA Grado/);
+    d.getElementById('buscaUniversidades').value = 'ESCALA Grado';
+    d.getElementById('buscaUniversidades').dispatchEvent(new Event('input'));
+    assert.equal(linhasPrincipais().length, 0);
+    d.getElementById('buscaUniversidades').value = '';
+    d.getElementById('paisUniversidades').value = 'Equador';
+    d.getElementById('idiomaUniversidades').value = 'Inglês';
+    d.getElementById('idiomaUniversidades').dispatchEvent(new Event('change'));
+    assert.doesNotMatch(
+        d.querySelector('#tabelaUniversidades tbody').textContent,
+        /Universidad Internacional del Ecuador/,
+    );
+    d.getElementById('idiomaUniversidades').value = '';
+    // Verificar link de oferta de cursos (montado sob demanda ao expandir detalhes)
+    d.getElementById('paisUniversidades').value = 'Bélgica';
+    d.getElementById('paisUniversidades').dispatchEvent(new Event('change'));
+    assert.equal(d.querySelector('#tabelaUniversidades a.vagas-cursos-link'), null);
+    d.querySelector('#tabelaUniversidades .abrir-detalhes').dispatchEvent(new Event('click'));
+    const linkCursos = d.querySelector('#tabelaUniversidades a.vagas-cursos-link');
+    assert.ok(linkCursos);
+    assert.match(linkCursos.getAttribute('href'), /^https?:\/\//);
+
+    // Busca com edital selecionado não deve puxar bolsa de outros editais
+    d.getElementById('paisUniversidades').value = '';
+    d.getElementById('paisUniversidades').dispatchEvent(new Event('change'));
+    d.getElementById('editalUniversidades').value = 'edital-int-n-7-2026';
+    d.getElementById('editalUniversidades').dispatchEvent(new Event('change'));
+    d.getElementById('buscaUniversidades').value = 'ESCALA Grado';
+    d.getElementById('buscaUniversidades').dispatchEvent(new Event('input'));
+    assert.equal(linhasPrincipais().length, 0);
+});
+
+test('página /intercambio/medias/ exibe fórmula simplificada em linha única sem legenda e navegação compacta', () => {
+    const { document: d } = parseHTML(fs.readFileSync('public/intercambio/medias/index.html', 'utf8'));
+    assert.ok(d.querySelector('.formula-bloco'));
+    assert.equal(d.querySelectorAll('.formula-fracao').length, 1);
+    assert.equal(d.querySelector('.formula-legenda'), null);
+    assert.match(d.querySelector('.formula-expressao').textContent, /2 × IPF%/);
+
+    for (const paginaPath of [
+        'public/intercambio/index.html',
+        'public/intercambio/medias/index.html',
+        'public/intercambio/comparacao/index.html',
+        'public/intercambio/universidades/index.html',
+    ]) {
+        const { document: doc } = parseHTML(fs.readFileSync(paginaPath, 'utf8'));
+        const links = [...doc.querySelectorAll('.navegacao-intercambio a')].map((a) => a.textContent.trim());
+        assert.deepEqual(links, ['Editais', 'Médias', 'Comparar', 'Universidades'], paginaPath);
+    }
+});
+
+test('edital organiza Quadro de vagas em aba dedicada e exibe link clicável para cursos', async () => {
+    const edital7 = JSON.parse(fs.readFileSync('public/data/editais/edital-int-n-7-2026.json', 'utf8'));
+    const {
+        document: d,
+        Event,
+        HTMLSelectElement,
+        HTMLInputElement,
+    } = parseHTML(fs.readFileSync('public/intercambio/edital-int-n-7-2026/index.html', 'utf8'));
+    Object.defineProperty(HTMLSelectElement.prototype, 'value', {
+        configurable: true,
+        get() {
+            return this.querySelector('option[selected]')?.value ?? this.querySelector('option')?.value ?? '';
+        },
+        set(value) {
+            this.querySelectorAll('option').forEach((o) => o.toggleAttribute('selected', o.value === String(value)));
+        },
+    });
+    Object.defineProperty(HTMLInputElement.prototype, 'valueAsNumber', {
+        configurable: true,
+        get() {
+            return this.value === '' ? NaN : Number(this.value);
+        },
+    });
+    const tabelaRes = d.querySelector('.tabela-resultados');
+    if (tabelaRes)
+        Object.defineProperty(tabelaRes, 'tHead', {
+            get() {
+                return this.querySelector('thead');
+            },
+        });
+    const context = vm.createContext({
+        document: d,
+        URL,
+        location: { href: 'https://example.org/intercambio/edital-int-n-7-2026/' },
+        localStorage: { getItem: () => null, setItem() {} },
+        window: { addEventListener() {}, matchMedia: () => ({ matches: false }) },
+        CalculosUnB: calc,
+        fetch: async () => ({ ok: true, json: async () => edital7 }),
+    });
+    for (const script of ['common', 'intercambio-calculos', 'intercambio'])
+        vm.runInContext(fs.readFileSync(`public/js/${script}.js`, 'utf8'), context);
+    d.dispatchEvent(new Event('DOMContentLoaded'));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    const abaResultados = d.getElementById('abaResultados');
+    const abaVagas = d.getElementById('abaVagas');
+    const secaoResultados = d.getElementById('secaoResultados');
+    const secaoVagas = d.getElementById('secaoVagasEdital');
+    assert.ok(abaResultados && abaVagas && secaoResultados && secaoVagas);
+    assert.equal(abaResultados.getAttribute('aria-selected'), 'true');
+    assert.equal(secaoResultados.hidden, false);
+    assert.equal(secaoVagas.hidden, true);
+
+    abaVagas.dispatchEvent(new Event('click'));
+    assert.equal(abaVagas.getAttribute('aria-selected'), 'true');
+    assert.equal(secaoResultados.hidden, true);
+    assert.equal(secaoVagas.hidden, false);
+
+    const links = d.querySelectorAll('#linhasVagasEdital a.vagas-cursos-link');
+    assert.ok(links.length >= 15);
+    assert.match(links[0].getAttribute('href'), /^https?:\/\//);
+});
+
+test('o quadro e o catálogo reconhecem Mandarim como Chinês na mesma oferta', () => {
+    const indice = JSON.parse(fs.readFileSync('public/data/editais/index.json', 'utf8'));
+    const antigo = indice.find((e) => e.slug.startsWith('edital-int-no-3-2024'));
+    const dados = JSON.parse(fs.readFileSync(`public/data/editais/${antigo.slug}.json`, 'utf8'));
+    const oferta = dados.vagas.find((v) => v.universidade === 'National Chengchi University');
+    const registro = geral
+        .agregarUniversidades([dados])
+        .find((u) => u.universidade === oferta.universidade).ofertaRecente;
+    assert.deepEqual(geral.idiomasOfertas([oferta]), ['Chinês', 'Inglês']);
+    assert.deepEqual(geral.idiomasOferta(registro), geral.idiomasOferta(oferta));
 });

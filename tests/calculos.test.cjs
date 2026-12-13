@@ -71,6 +71,7 @@ test('somente alocados exclui n/a e justificativas negativas da fonte', () => {
         'Não alocado por falta de vaga',
         'Não consta na alocação',
         'Inscrição não homologada',
+        'Desistência',
     ])
         assert.equal(calc.alocado(s), false);
     assert.equal(calc.alocado('Portugal / Universidade de Coimbra'), true);

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+        />
+        <meta name="theme-color" content="#1b1d21" />
+        <script>
+            try {
+                const t = localStorage.getItem('calculadora-ira-tema') || 'escuro';
+                document.documentElement.dataset.tema = t;
+                if (t === 'claro') document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+            } catch {}
+        </script>
+        <meta name="app-root" content="/" />
+        <meta
+            name="description"
+            content="Consulte universidades parceiras, vagas, requisitos de proficiência e notas de corte históricas dos editais de intercâmbio da UnB."
+        />
+        <title>Universidades | Intercâmbio | Trajetória UnB</title>
+        <link rel="stylesheet" href="/css/bootstrap-5.3.3.min.css" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/intercambio.css" />
+        <link rel="stylesheet" href="/css/interface.css" />
+        <link rel="preload" href="/data/editais/index.json" as="fetch" crossorigin />
+        <link rel="canonical" href="https://trajetoriaunb.vercel.app/intercambio/universidades/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Trajetória UnB" />
+        <meta property="og:title" content="Universidades | Intercâmbio | Trajetória UnB" />
+        <meta
+            property="og:description"
+            content="Consulte universidades parceiras, vagas, requisitos de proficiência e notas de corte históricas dos editais de intercâmbio da UnB."
+        />
+        <meta property="og:url" content="https://trajetoriaunb.vercel.app/intercambio/universidades/" />
+        <meta property="og:image" content="https://trajetoriaunb.vercel.app/apple-touch-icon.png" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="180" />
+        <meta property="og:image:height" content="180" />
+        <meta property="og:image:alt" content="Trajetória UnB" />
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+        <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="stylesheet" href="/css/legal.css" />
+        <script src="/js/calculos.js" defer></script>
+        <script src="/js/common.js" defer></script>
+        <script src="/js/intercambio-calculos.js" defer></script>
+        <script src="/js/intercambio-geral.js" defer></script>
+    </head>
+    <body class="interface-unb pagina-editais">
+        <header class="cabecalho">
+            <div class="container topo-site">
+                <a class="marca-site" href="/">Trajetória<span class="badge-unb">UnB</span></a>
+                <nav aria-label="Navegação principal">
+                    <a href="/ira/"
+                        ><span class="nav-ira-completo">Calculadora IRA e MP</span
+                        ><span class="nav-ira-curto">IRA</span></a
+                    >
+                    <a href="/intercambio/" aria-current="page">Intercâmbio</a>
+                    <a href="/turmas/">Turmas</a>
+                    <a href="/grade/">Grade</a>
+                    <a href="/glossario/">Glossário</a>
+                </nav>
+            </div>
+        </header>
+        <main class="container pagina-conteudo">
+            <p id="avisoPersistencia" class="aviso" role="status" hidden></p>
+            <div class="intro-pagina">
+                <h1 id="tituloUniversidades">Intercâmbio</h1>
+            </div>
+            <nav class="navegacao-intercambio" aria-label="Navegação do intercâmbio">
+                <a href="/intercambio/">Editais</a>
+                <a href="/intercambio/medias/">Médias</a>
+                <a href="/intercambio/comparacao/">Comparar</a>
+                <a href="/intercambio/universidades/" aria-current="page">Universidades</a>
+            </nav>
+            <p id="erroCarregamento" class="aviso" role="alert" hidden></p>
+            <section id="comparacaoGeral" class="comparacao-geral" aria-labelledby="tituloUniversidades" hidden>
+                <div class="filtros-gerais filtros-universidades">
+                    <select id="paisUniversidades" class="form-select" aria-label="Filtrar por país">
+                        <option value="">Todos os países</option>
+                    </select>
+                    <select id="idiomaUniversidades" class="form-select" aria-label="Filtrar por idioma">
+                        <option value="">Todos os idiomas</option>
+                    </select>
+                    <select id="editalUniversidades" class="form-select" aria-label="Filtrar por edital">
+                        <option value="">Todos os editais</option>
+                    </select>
+                    <select id="ordemUniversidades" class="form-select" aria-label="Ordenar universidades">
+                        <option value="pais">País e universidade</option>
+                        <option value="corte">Menor nota de corte</option>
+                        <option value="alocados">Mais alocados</option>
+                        <option value="vagas">Mais vagas recentes</option>
+                    </select>
+                </div>
+                <input
+                    id="buscaUniversidades"
+                    class="form-control"
+                    type="search"
+                    placeholder="Buscar universidade, país, curso ou proficiência"
+                    aria-label="Buscar universidade, país, curso ou proficiência"
+                    enterkeyhint="search"
+                />
+                <p id="contagemUniversidades" role="status"></p>
+                <div
+                    class="tabela-geral-rolagem"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Universidades parceiras e histórico de notas"
+                >
+                    <table id="tabelaUniversidades" class="tabela-universidades" aria-labelledby="tituloUniversidades">
+                        <thead>
+                            <tr>
+                                <th scope="col">País</th>
+                                <th scope="col">Universidade</th>
+                                <th scope="col">Vaga(s)</th>
+                                <th scope="col">Proficiência</th>
+                                <th scope="col" class="nota-intercambio">Menor nota</th>
+                                <th scope="col">Detalhes</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <p id="vazioUniversidades" hidden>Nenhuma universidade encontrada para os filtros selecionados.</p>
+            </section>
+        </main>
+        <footer class="text-center py-4">
+            <div class="container">
+                Projeto independente, sem vínculo oficial com a UnB. Confira seus dados no SIGAA e as regras do edital
+                na INT.
+            </div>
+            <nav class="rodape-legal" aria-label="Informações legais">
+                <a href="/privacidade/">Política de Privacidade</a><a href="/termos/">Termos de Uso</a>
+            </nav>
+        </footer>
+    </body>
+</html>

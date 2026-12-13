@@ -124,6 +124,7 @@ const CalculosUnB = (() => {
             !valor.startsWith('inscricao nao homologada') &&
             !valor.startsWith('nao consta na alocacao') &&
             !valor.startsWith('desistente') &&
+            !valor.startsWith('desistencia') &&
             !valor.startsWith('vide '),
         );
     }

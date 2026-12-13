@@ -74,7 +74,8 @@
             <nav class="navegacao-intercambio" aria-label="Navegação do intercâmbio">
                 <a href="/intercambio/">Editais</a>
                 <a href="/intercambio/medias/" aria-current="page">Médias</a>
-                <a href="/intercambio/comparacao/">Comparar editais</a>
+                <a href="/intercambio/comparacao/">Comparar</a>
+                <a href="/intercambio/universidades/">Universidades</a>
             </nav>
             <p id="erroCarregamento" class="aviso" role="alert" hidden></p>
             <section id="comparacaoGeral" class="comparacao-geral" aria-labelledby="tituloComparacao" hidden>
@@ -130,7 +131,19 @@
                         <tbody></tbody>
                     </table>
                 </div>
-                <p class="formula">Fórmula atual: Nota = (IRA − média do curso) / desvio padrão + 2 × (IPF / 100).</p>
+                <aside class="formula-bloco" aria-label="Fórmula da nota final de intercâmbio">
+                    <p class="formula-rotulo">Fórmula atual da nota final</p>
+                    <div class="formula-expressao">
+                        <span class="formula-var">Nota</span>
+                        <span class="formula-op">=</span>
+                        <span class="formula-fracao">
+                            <span class="formula-num">IRA − média do curso</span>
+                            <span class="formula-den">desvio padrão</span>
+                        </span>
+                        <span class="formula-op">+</span>
+                        <span class="formula-termo">2 × IPF%</span>
+                    </div>
+                </aside>
                 <p id="vazioReferencias" role="status" hidden></p>
             </section>
         </main>

@@ -1,3 +1,4 @@
+/* global IntercambioCalculos */
 (() => {
     const $ = (id) => document.getElementById(id);
     const el = AppUnB.elemento;
@@ -338,6 +339,242 @@
             `${linhas.length} ${linhas.length === 1 ? 'resultado' : 'resultados'} · ${alocados} ${alocados === 1 ? 'alocado' : 'alocados'}`;
     }
 
+    function renderizarQuadroVagas() {
+        const vagas = Array.isArray(dados?.vagas) ? dados.vagas : [];
+        if (!vagas.length || !$('conteudoEdital')) return;
+        let secao = $('secaoVagasEdital');
+        if (!secao) {
+            secao = el('section', 'vagas-edital');
+            secao.id = 'secaoVagasEdital';
+            secao.setAttribute('aria-labelledby', 'tituloVagasEdital');
+
+            const cab = el('div', 'cabecalho-secao');
+            const titulo = el('h2', '', 'Quadro de vagas');
+            titulo.id = 'tituloVagasEdital';
+            cab.append(titulo);
+
+            const filtrosBox = el('div', 'filtros-vagas');
+            const wrapPais = el('div');
+            const lblPais = el('label', 'form-label', 'País');
+            lblPais.htmlFor = 'filtroVagasPais';
+            const selPais = el('select', 'form-select');
+            selPais.id = 'filtroVagasPais';
+            const optTodosPaises = el('option', '', 'Todos os países');
+            optTodosPaises.value = '';
+            selPais.append(optTodosPaises);
+            const paises = [...new Set(vagas.map((v) => v.pais).filter(Boolean))].sort((a, b) =>
+                a.localeCompare(b, 'pt-BR'),
+            );
+            for (const pais of paises) {
+                const o = el('option', '', pais);
+                o.value = pais;
+                selPais.append(o);
+            }
+            wrapPais.append(lblPais, selPais);
+
+            const wrapIdioma = el('div');
+            const lblIdioma = el('label', 'form-label', 'Idioma');
+            lblIdioma.htmlFor = 'filtroVagasIdioma';
+            const selIdioma = el('select', 'form-select');
+            selIdioma.id = 'filtroVagasIdioma';
+            const optTodosIdiomas = el('option', '', 'Todos os idiomas');
+            optTodosIdiomas.value = '';
+            selIdioma.append(optTodosIdiomas);
+            for (const idm of IntercambioCalculos.idiomasOfertas(vagas)) {
+                const o = el('option', '', idm);
+                o.value = idm;
+                selIdioma.append(o);
+            }
+            wrapIdioma.append(lblIdioma, selIdioma);
+
+            const wrapBusca = el('div');
+            const lblBusca = el('label', 'form-label', 'Buscar no quadro');
+            lblBusca.htmlFor = 'buscaVagasEdital';
+            const inpBusca = el('input', 'form-control');
+            inpBusca.id = 'buscaVagasEdital';
+            inpBusca.type = 'search';
+            inpBusca.enterKeyHint = 'search';
+            inpBusca.placeholder = 'Universidade, curso ou proficiência';
+            wrapBusca.append(lblBusca, inpBusca);
+
+            filtrosBox.append(wrapPais, wrapIdioma, wrapBusca);
+
+            const contagemVagas = el('p', 'texto-apoio contagem-vagas');
+            contagemVagas.id = 'contagemVagasEdital';
+            contagemVagas.setAttribute('role', 'status');
+
+            const scroll = el('div', 'tabela-geral-rolagem tabela-vagas-scroll');
+            scroll.tabIndex = 0;
+            scroll.setAttribute('role', 'region');
+            scroll.setAttribute('aria-label', 'Quadro de vagas do edital');
+
+            const tabela = el('table', 'tabela-vagas');
+            tabela.setAttribute('aria-labelledby', 'tituloVagasEdital');
+            const thead = el('thead');
+            const trHead = el('tr');
+            for (const col of ['País', 'Universidade', 'Vaga(s)', 'Proficiência', 'Cursos']) {
+                const th = el('th', '', col);
+                th.scope = 'col';
+                trHead.append(th);
+            }
+            thead.append(trHead);
+            const tbody = el('tbody');
+            tbody.id = 'linhasVagasEdital';
+            tabela.append(thead, tbody);
+            scroll.append(tabela);
+
+            secao.append(cab, filtrosBox, contagemVagas, scroll);
+            $('conteudoEdital').append(secao);
+
+            const secaoResultados = document.querySelector(
+                '#conteudoEdital > section[aria-labelledby="tituloResultados"]',
+            );
+            if (secaoResultados && !$('abasEdital')) {
+                secaoResultados.id = 'secaoResultados';
+                secaoResultados.setAttribute('role', 'tabpanel');
+                secaoResultados.setAttribute('aria-labelledby', 'abaResultados');
+                secao.setAttribute('role', 'tabpanel');
+                secao.setAttribute('aria-labelledby', 'abaVagas');
+                secao.hidden = true;
+
+                const abas = el('div', 'edital-abas');
+                abas.id = 'abasEdital';
+                abas.setAttribute('role', 'tablist');
+                abas.setAttribute('aria-label', 'Seções do edital');
+
+                const abaResultados = el('button', 'edital-aba', 'Candidatos e destinos');
+                abaResultados.id = 'abaResultados';
+                abaResultados.type = 'button';
+                abaResultados.setAttribute('role', 'tab');
+                abaResultados.setAttribute('aria-selected', 'true');
+                abaResultados.setAttribute('aria-controls', 'secaoResultados');
+                abaResultados.tabIndex = 0;
+
+                const abaVagas = el('button', 'edital-aba', 'Quadro de vagas');
+                abaVagas.id = 'abaVagas';
+                abaVagas.type = 'button';
+                abaVagas.setAttribute('role', 'tab');
+                abaVagas.setAttribute('aria-selected', 'false');
+                abaVagas.setAttribute('aria-controls', 'secaoVagasEdital');
+                abaVagas.tabIndex = -1;
+
+                const botoesAba = [abaResultados, abaVagas];
+                const ativarAba = (alvo) => {
+                    const mostrarVagas = alvo === abaVagas;
+                    abaResultados.setAttribute('aria-selected', String(!mostrarVagas));
+                    abaResultados.tabIndex = mostrarVagas ? -1 : 0;
+                    abaVagas.setAttribute('aria-selected', String(mostrarVagas));
+                    abaVagas.tabIndex = mostrarVagas ? 0 : -1;
+                    secaoResultados.hidden = mostrarVagas;
+                    secao.hidden = !mostrarVagas;
+                };
+                botoesAba.forEach((btn, idx) => {
+                    btn.addEventListener('click', () => ativarAba(btn));
+                    btn.addEventListener('keydown', (e) => {
+                        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                            e.preventDefault();
+                            const proximo =
+                                botoesAba[
+                                    (idx + (e.key === 'ArrowRight' ? 1 : -1) + botoesAba.length) % botoesAba.length
+                                ];
+                            ativarAba(proximo);
+                            proximo.focus();
+                        } else if (e.key === 'Home') {
+                            e.preventDefault();
+                            ativarAba(botoesAba[0]);
+                            botoesAba[0].focus();
+                        } else if (e.key === 'End') {
+                            e.preventDefault();
+                            ativarAba(botoesAba[botoesAba.length - 1]);
+                            botoesAba[botoesAba.length - 1].focus();
+                        }
+                    });
+                });
+
+                abas.append(abaResultados, abaVagas);
+                secaoResultados.before(abas);
+            }
+
+            selPais.addEventListener('change', renderizarQuadroVagas);
+            selIdioma.addEventListener('change', renderizarQuadroVagas);
+            inpBusca.addEventListener('input', renderizarQuadroVagas);
+        }
+
+        const paisFiltro = $('filtroVagasPais')?.value || '';
+        const idiomaFiltro = $('filtroVagasIdioma')?.value || '';
+        const termo = CalculosUnB.normalizar($('buscaVagasEdital')?.value.trim() || '');
+        const filtradas = vagas.filter((v) => {
+            if (paisFiltro && v.pais !== paisFiltro) return false;
+            if (idiomaFiltro && !IntercambioCalculos.idiomasOferta(v).includes(idiomaFiltro)) return false;
+            if (termo) {
+                const blob = CalculosUnB.normalizar(
+                    [v.pais, v.universidade, v.proficiencia, v.cursos, v.idioma, v.bolsa, v.observacao].join(' '),
+                );
+                if (!blob.includes(termo)) return false;
+            }
+            return true;
+        });
+
+        const fragmento = document.createDocumentFragment();
+        const rotulos = ['País', 'Universidade', 'Vaga(s)', 'Proficiência', 'Cursos'];
+        for (const v of filtradas) {
+            const tr = el('tr');
+            const tdPais = el('td', '', v.pais || '—');
+            tdPais.dataset.label = rotulos[0];
+
+            const tdUni = el('td', 'vagas-celula-uni');
+            tdUni.dataset.label = rotulos[1];
+            const linhaNome = el('span', 'vagas-uni-nome', v.universidade);
+            tdUni.append(linhaNome);
+            if (v.bolsa) {
+                const selo = el('span', 'badge-bolsa', 'Bolsa');
+                selo.title = v.bolsa;
+                tdUni.append(' ', selo);
+            }
+            const notas = [v.bolsa, v.observacao].filter(Boolean).join(' · ');
+            if (notas) tdUni.append(el('small', 'vagas-uni-nota', notas));
+
+            const tdVagas = el('td', 'vagas-celula-qtd', v.vagasTexto || (v.vagas != null ? String(v.vagas) : '—'));
+            tdVagas.dataset.label = rotulos[2];
+
+            const tdProf = el('td', '', v.proficiencia || '—');
+            tdProf.dataset.label = rotulos[3];
+
+            const tdCursos = el('td', 'vagas-celula-cursos');
+            tdCursos.dataset.label = rotulos[4];
+            const urlValida = typeof v.cursosUrl === 'string' && /^https?:\/\/\S+$/i.test(v.cursosUrl);
+            if (v.cursos && urlValida) {
+                const aCursos = el('a', 'vagas-cursos-link', 'Ver cursos ↗');
+                aCursos.href = v.cursosUrl;
+                aCursos.target = '_blank';
+                aCursos.rel = 'noopener noreferrer';
+                tdCursos.append(v.cursos, ' ', aCursos);
+            } else if (urlValida) {
+                const aCursos = el('a', 'vagas-cursos-link', 'Ver oferta de cursos ↗');
+                aCursos.href = v.cursosUrl;
+                aCursos.target = '_blank';
+                aCursos.rel = 'noopener noreferrer';
+                tdCursos.append(aCursos);
+            } else {
+                tdCursos.textContent = v.cursos || '—';
+            }
+
+            tr.append(tdPais, tdUni, tdVagas, tdProf, tdCursos);
+            fragmento.append(tr);
+        }
+        if (!filtradas.length) {
+            const tr = el('tr');
+            const td = el('td', 'estado-vazio', 'Nenhuma universidade encontrada para os filtros selecionados.');
+            td.colSpan = 5;
+            tr.append(td);
+            fragmento.append(tr);
+        }
+        $('linhasVagasEdital').replaceChildren(fragmento);
+        const totalVagas = filtradas.reduce((acc, v) => acc + (Number.isFinite(v.vagas) ? v.vagas : 0), 0);
+        $('contagemVagasEdital').textContent =
+            `${filtradas.length} ${filtradas.length === 1 ? 'universidade' : 'universidades'} · ${totalVagas} ${totalVagas === 1 ? 'vaga' : 'vagas'}`;
+    }
+
     function mudarFiltros() {
         AppUnB.salvar(chaveFiltros, filtros());
         renderizarTabela();
@@ -523,6 +760,7 @@
                     `${dados.resultados.length} registros · ${dados.cursos.length} cursos · ${dados.resultados.filter((r) => indiceResultados.get(r).alocado).length} alocados.${descricao ? ` ${descricao}` : ''}`;
             simular();
             renderizarTabela();
+            renderizarQuadroVagas();
             configurarRolagemTabela();
             $('carregando').hidden = true;
             $('conteudoEdital').hidden = false;
