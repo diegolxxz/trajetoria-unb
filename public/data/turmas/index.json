@@ -5,18 +5,18 @@
     {
       "semestre": "2027.1",
       "arquivo": "2027-1.json",
-      "atualizadoEm": "2026-12-08T04:46:04+00:00",
+      "atualizadoEm": "2026-12-13T05:36:43+00:00",
       "fonte": "https://sigaa.unb.br/sigaa/public/turmas/listar.jsf",
-      "disciplinas": 3330,
-      "turmas": 6042
+      "disciplinas": 3339,
+      "turmas": 6054
     },
     {
       "semestre": "2026.4",
       "arquivo": "2026-4.json",
-      "atualizadoEm": "2026-12-08T04:47:42+00:00",
+      "atualizadoEm": "2026-12-13T05:31:32+00:00",
       "fonte": "https://sigaa.unb.br/sigaa/public/turmas/listar.jsf",
-      "disciplinas": 169,
-      "turmas": 176
+      "disciplinas": 203,
+      "turmas": 220
     },
     {
       "semestre": "2026.2",

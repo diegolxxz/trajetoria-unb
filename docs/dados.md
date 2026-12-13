@@ -106,6 +106,11 @@ Quando o SIGAA publica faixas de datas nos horários, a turma também guarda o c
 opcional `horariosPeriodos` (lista de blocos com `horarios`, `inicio` e `fim` em
 `YYYY-MM-DD`); a interface exibe as datas por bloco, diferencia visualmente os
 horários restritos a datas específicas e considera as datas ao checar conflitos.
+A coleta omite o bloco único que repete todos os horários e cobre exatamente o período
+regular de 2026.4 (11/01 a 17/02/2027) ou 2027.1 (15/03 a 16/07/2027). As exceções,
+os blocos múltiplos e as observações em `local` são preservados, exceto a anotação de
+12/09/2026 na turma 04 de FCE0272 em 2027.1, que mantém apenas a sala UAC 01. A leitura de planos antigos
+em `grade-arquivos.js` aplica a mesma regra às escolhas e aos identificadores salvos.
 Os nomes das unidades ficam no cadastro completo; fonte, data e contagens ficam
 no índice. Cargas horárias dos professores e hashes internos não são exportados.
 `null` representa informação ausente; zero representa um valor publicado.

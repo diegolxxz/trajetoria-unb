@@ -180,6 +180,13 @@ def parse_results(soup, semester):
                 "vagas": int(text(cells[5])) if text(cells[5]).isdigit() else None,
                 "matriculados": int(text(cells[6])) if text(cells[6]).isdigit() else None,
             }
+            if (
+                semester == "2027.1"
+                and subject[0] == "FCE0272"
+                and number == "04"
+                and classroom["local"] == "Sala UAC 01 - Etapa 3 = 12/09/2026; 8hs"
+            ):
+                classroom["local"] = "Sala UAC 01"
             if horarios_periodos:
                 classroom["horariosPeriodos"] = horarios_periodos
             result.append((subject, classroom))
@@ -369,9 +376,25 @@ def update_units(semester, catalog, preserved_unit_ids=None, previous_units=None
     }
 
 
+def omit_standard_dates(subjects, semester):
+    standard = {"2026.4": ("2027-01-11", "2027-02-17"), "2027.1": ("2027-03-15", "2027-07-16")}.get(semester)
+    if not standard:
+        return
+    for subject in subjects:
+        for classroom in subject["turmas"]:
+            periods = classroom.get("horariosPeriodos", [])
+            if len(periods) == 1 and periods[0] == {
+                "horarios": classroom["horarios"],
+                "inicio": standard[0],
+                "fim": standard[1],
+            }:
+                del classroom["horariosPeriodos"]
+
+
 def collect(semester, units, client=None):
     groups = query_units(semester, units, client)
     subjects = merge_subjects(groups)
+    omit_standard_dates(subjects, semester)
     if not subjects:
         raise ValueError("Nenhuma turma encontrada; arquivo anterior preservado.")
     return {

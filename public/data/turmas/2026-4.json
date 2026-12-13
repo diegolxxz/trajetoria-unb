@@ -99,15 +99,6 @@
           "local": "A definir",
           "vagas": 5,
           "matriculados": 0,
-          "horariosPeriodos": [
-            {
-              "horarios": [
-                "23456M12"
-              ],
-              "inicio": "2027-01-11",
-              "fim": "2027-02-17"
-            }
-          ],
           "unidades": [
             "464"
           ],
@@ -261,15 +252,6 @@
           "local": "CEN-BSS-59",
           "vagas": 26,
           "matriculados": 0,
-          "horariosPeriodos": [
-            {
-              "horarios": [
-                "23456N1234"
-              ],
-              "inicio": "2027-01-11",
-              "fim": "2027-02-17"
-            }
-          ],
           "unidades": [
             "492"
           ],
@@ -296,20 +278,6 @@
           "local": "CER - Centro UnB Cerrado",
           "vagas": 22,
           "matriculados": 0,
-          "horariosPeriodos": [
-            {
-              "horarios": [
-                "3M45",
-                "4M2345",
-                "567M12345",
-                "2T1345",
-                "3456T2345",
-                "7T234"
-              ],
-              "inicio": "2027-01-11",
-              "fim": "2027-02-17"
-            }
-          ],
           "unidades": [
             "677"
           ],
@@ -696,7 +664,7 @@
           "horarios": [
             "246M12345"
           ],
-          "local": "A definir",
+          "local": "BSAS BT – 19/13",
           "vagas": 20,
           "matriculados": 0,
           "unidades": [
@@ -719,7 +687,7 @@
             "246M234",
             "24T234"
           ],
-          "local": "A definir",
+          "local": "BSAS BT - 26/13",
           "vagas": 30,
           "matriculados": 0,
           "horariosPeriodos": [
@@ -879,6 +847,28 @@
       ]
     },
     {
+      "codigo": "FAR0048",
+      "nome": "BIOPROSPECÇÃO FARMACÊUTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2345M5",
+            "2345T12345"
+          ],
+          "local": "A definir",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "678"
+          ],
+          "professores": [
+            "LAILA SALMEN ESPINDOLA"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FAR0049",
       "nome": "PRÁTICAS EM FARMÁCIA CLÍNICA",
       "turmas": [
@@ -889,6 +879,27 @@
           ],
           "local": "Laboratório de Evidências e Estudos Farmacêuticos",
           "vagas": 2,
+          "matriculados": 0,
+          "unidades": [
+            "678"
+          ],
+          "professores": [
+            "RODRIGO FONSECA LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAR0121",
+      "nome": "ESTÁGIO EM PESQUISA E POLÍTICA DE MEDICAMENTOS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M2345"
+          ],
+          "local": "Laboratório de Evidências e Estudos Farmacêuticos",
+          "vagas": 1,
           "matriculados": 0,
           "unidades": [
             "678"
@@ -917,6 +928,28 @@
           ],
           "professores": [
             "PAULA MARIA QUAGLIO BELLOZI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FAR0130",
+      "nome": "ESTAGIO EM BIOTECNOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2345T1234",
+            "6T12"
+          ],
+          "local": "A definir (BSAS)",
+          "vagas": 3,
+          "matriculados": 0,
+          "unidades": [
+            "678"
+          ],
+          "professores": [
+            "NAIRA DA SILVA CAMPOS"
           ]
         }
       ]
@@ -1070,6 +1103,44 @@
       ]
     },
     {
+      "codigo": "FAV0335",
+      "nome": "TERAPIA GÊNICA 1 - FUNDAMENTOS E TÉCNICAS DE RNAI",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234M1234"
+          ],
+          "local": "Laboratório de Terapia Gênica (ASS 128)",
+          "vagas": 12,
+          "matriculados": 0,
+          "unidades": [
+            "363"
+          ],
+          "professores": [
+            "RICARDO TITZE DE ALMEIDA",
+            "RAPHAEL SEVERINO BONADIO"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "234T2345"
+          ],
+          "local": "Laboratório de Terapia Gênica (ASS 128)",
+          "vagas": 8,
+          "matriculados": 0,
+          "unidades": [
+            "363"
+          ],
+          "professores": [
+            "RICARDO TITZE DE ALMEIDA",
+            "RAPHAEL SEVERINO BONADIO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FCE0002",
       "nome": "INTRODUÇÃO AOS CUIDADOS PALIATIVOS",
       "turmas": [
@@ -1086,6 +1157,58 @@
           ],
           "professores": [
             "MARIANA SODARIO CRUZ"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0009",
+      "nome": "PRÁTICA DA FISIOTERAPIA BASEADA EM PROBLEMAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "Sala de aula UAC 12 - FCTS",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JULIANA DE FARIA FRACON E ROMAO"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "23456M5",
+            "23456T123456"
+          ],
+          "local": "Sala de aula UAC 12 e Laboratório UAC - FCTS",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "CLARISSA CARDOSO DOS SANTOS COUTO PAZ"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "Sala de aula UAC 04 - FCTS",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "FERNANDA PASINATO"
           ]
         }
       ]
@@ -1108,6 +1231,28 @@
           ],
           "professores": [
             "YAGO BONFIM VIANA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0026",
+      "nome": "TEORIAS DO DESENVOLVIMENTO MOTOR: REPERCUSSÕES NA INTERVENÇÃO PRECOCE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234567M5",
+            "234567T123456"
+          ],
+          "local": "Sala de aula UAC 12 e Laboratório UAC - FCTS",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "CLARISSA CARDOSO DOS SANTOS COUTO PAZ"
           ]
         }
       ]
@@ -1157,6 +1302,16 @@
           "local": "UAC 2",
           "vagas": 40,
           "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M1234",
+                "2345T2345"
+              ],
+              "inicio": "2027-01-25",
+              "fim": "2027-01-29"
+            }
+          ],
           "unidades": [
             "672"
           ],
@@ -1179,20 +1334,53 @@
           "local": "UAC 06",
           "vagas": 10,
           "matriculados": 0,
-          "horariosPeriodos": [
-            {
-              "horarios": [
-                "245M1234"
-              ],
-              "inicio": "2027-01-11",
-              "fim": "2027-02-17"
-            }
-          ],
           "unidades": [
             "672"
           ],
           "professores": [
             "BRUNA RODRIGUES GONTIJO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0072",
+      "nome": "TÓPICOS AVANÇADOS EM TERAPIA MANUAL 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345"
+          ],
+          "local": "Laboratório UAC - FCTS",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "SERGIO RICARDO THOMAZ"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0074",
+      "nome": "TÓPICOS AVANÇADOS EM TERAPIA MANUAL 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345"
+          ],
+          "local": "Laboratório UAC - FCTS",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "SERGIO RICARDO THOMAZ"
           ]
         }
       ]
@@ -1204,12 +1392,58 @@
         {
           "numero": "01",
           "horarios": [
-            "2356M1234",
-            "6T23"
+            "2M1234",
+            "3M1234",
+            "3T2345",
+            "5M1234",
+            "5T2345",
+            "6M1234",
+            "6T2345"
           ],
           "local": "UAC 2",
           "vagas": 40,
           "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "2M1234"
+              ],
+              "inicio": "2027-02-01",
+              "fim": "2027-02-01"
+            },
+            {
+              "horarios": [
+                "3M1234",
+                "3T2345"
+              ],
+              "inicio": "2027-02-02",
+              "fim": "2027-02-02"
+            },
+            {
+              "horarios": [
+                "5M1234",
+                "5T2345"
+              ],
+              "inicio": "2027-02-04",
+              "fim": "2027-02-04"
+            },
+            {
+              "horarios": [
+                "5M1234",
+                "5T2345"
+              ],
+              "inicio": "2027-02-11",
+              "fim": "2027-02-11"
+            },
+            {
+              "horarios": [
+                "6M1234",
+                "6T2345"
+              ],
+              "inicio": "2027-02-12",
+              "fim": "2027-02-12"
+            }
+          ],
           "unidades": [
             "672"
           ],
@@ -1237,6 +1471,28 @@
           "professores": [
             "SERGIO RICARDO SCHIERHOLT",
             "PEDRO DE ANDRADE CALIL JABUR"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0134",
+      "nome": "TERAPIA OCUPACIONAL APLICADA A NEONATOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3456M4",
+            "3456T5"
+          ],
+          "local": "UAC 05",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "CAROLINE DE OLIVEIRA ALVES"
           ]
         }
       ]
@@ -1322,6 +1578,16 @@
           "local": "UAC 2",
           "vagas": 40,
           "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M1234",
+                "7M12345"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-01-19"
+            }
+          ],
           "unidades": [
             "672"
           ],
@@ -1338,11 +1604,22 @@
         {
           "numero": "01",
           "horarios": [
-            "23456M1234"
+            "2M12345",
+            "3456M1234"
           ],
           "local": "UAC 1",
           "vagas": 40,
           "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "2M12345",
+                "3456M1234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-01-20"
+            }
+          ],
           "unidades": [
             "672"
           ],
@@ -1374,6 +1651,27 @@
       ]
     },
     {
+      "codigo": "FCE0197",
+      "nome": "FISIOLOGIA CLÍNICA DO EXERCÍCIO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "Sala de aula UAC 07 e Laboratório de Fisiologia",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "GERSON CIPRIANO JUNIOR"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FCE0206",
       "nome": "EPIDEMIOLOGIA ANALÍTICA",
       "turmas": [
@@ -1397,6 +1695,28 @@
       ]
     },
     {
+      "codigo": "FCE0210",
+      "nome": "PESQUISA EM NOVOS COMPOSTOS APLICADOS A SAÚDE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T56",
+            "23456N12"
+          ],
+          "local": "A definir",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "LUIZ ANTONIO SOARES ROMEIRO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FCE0229",
       "nome": "LEITURA E PRODUÇÃO DE TEXTOS ACADÊMICOS",
       "turmas": [
@@ -1406,7 +1726,7 @@
             "34567M1234",
             "3456T1234"
           ],
-          "local": "A definir",
+          "local": "UAC 2 (exceto em 19/01 que será na UAC 8)",
           "vagas": 40,
           "matriculados": 0,
           "horariosPeriodos": [
@@ -1518,6 +1838,86 @@
       ]
     },
     {
+      "codigo": "FCE0316",
+      "nome": "PALPAÇÃO OSTEOMIOARTICULAR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "Laboratório UAC - FCTS",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "YAN DA GAMA HUGUENEY"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "Laboratório UAC - FCTS",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "YAN DA GAMA HUGUENEY"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0317",
+      "nome": "LEITURA E ANÁLISE CRÍTICA DE ARTIGOS CIENTÍFICOS EM FISIOTERAPIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345"
+          ],
+          "local": "Sala de aula UAC 13 - FCTS",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JOSEVAN CERQUEIRA LEAL"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0361",
+      "nome": "TERAPIA OCUPACIONAL NA GESTÃO DE SAÚDE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "34N34",
+            "567N4"
+          ],
+          "local": "UAC 05",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JULIANA VALERIA DE MELO",
+            "ANA CAROLINE LAURENTINO ARAUJO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FCE0366",
       "nome": "INTERPRETAÇÃO DOS SINAS E SINTOMAS NA PRÁTICA CLÍNICA",
       "turmas": [
@@ -1535,6 +1935,38 @@
           "professores": [
             "PAULO HENRIQUE SOARES OLIVEIRA",
             "PRISCILLA ROBERTA SILVA ROCHA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0369",
+      "nome": "FARMACOTÉCNICA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "23456T2345"
+          ],
+          "local": "UAC 07",
+          "vagas": 20,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M1234",
+                "23456T2345"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-01-21"
+            }
+          ],
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "MAC KEDSON MEDEIROS SALVIANO SANTOS"
           ]
         }
       ]
@@ -1578,6 +2010,28 @@
           ],
           "professores": [
             "ISABELA DINIZ GUSMAO DE OLIVEIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0383",
+      "nome": "TÓPICOS AVANÇADOS EM FISIOTERAPIA NA SAÚDE DA MULHER: BASES CIENTÍFICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T456",
+            "23456N1"
+          ],
+          "local": "Sala de aula UAC 13 - FCTS",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "DIANA RODRIGUES DA LUZ"
           ]
         }
       ]
@@ -1674,6 +2128,27 @@
           ],
           "professores": [
             "FAYDA DA CRUZ PROTASIO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCE0605",
+      "nome": "FISIOTERAPIA EM TERAPIA INTENSIVA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "67M1234"
+          ],
+          "local": "Sala de aula UAC 08 - FCTS",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "TAIS MILENE SANTOS DE PAIVA"
           ]
         }
       ]
@@ -1802,6 +2277,31 @@
       ]
     },
     {
+      "codigo": "FCE0841",
+      "nome": "TERAPIA OCUPACIONAL SOCIAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "34567M3",
+            "34567T3",
+            "3456N3"
+          ],
+          "local": "UAC 05",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JULIANA VALERIA DE MELO",
+            "MELINA SOARES RODRIGUES",
+            "TAMARA ARAUJO ROCHA NUNES"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FCE0937",
       "nome": "EPIDEMIOLOGIA DOS MEDICAMENTOS",
       "turmas": [
@@ -1843,15 +2343,6 @@
           "local": "Laboratório Multiuso 1 - FCE",
           "vagas": 25,
           "matriculados": 0,
-          "horariosPeriodos": [
-            {
-              "horarios": [
-                "246T45"
-              ],
-              "inicio": "2027-01-11",
-              "fim": "2027-02-17"
-            }
-          ],
           "unidades": [
             "672"
           ],
@@ -1884,40 +2375,6 @@
       ]
     },
     {
-      "codigo": "FCI0130",
-      "nome": "TRABALHO DE CONCLUSÃO DE CURSO",
-      "turmas": [
-        {
-          "numero": "01",
-          "horarios": [
-            "6M1234",
-            "7M12345",
-            "7T123456"
-          ],
-          "local": "FCI",
-          "vagas": 1,
-          "matriculados": 0,
-          "horariosPeriodos": [
-            {
-              "horarios": [
-                "6M1234",
-                "7M12345",
-                "7T123456"
-              ],
-              "inicio": "2027-01-11",
-              "fim": "2027-02-17"
-            }
-          ],
-          "unidades": [
-            "674"
-          ],
-          "professores": [
-            "ANA LUCIA DE ABREU GOMES"
-          ]
-        }
-      ]
-    },
-    {
       "codigo": "FCS0004",
       "nome": "TÉCNICAS INTRUMENTAIS DE ANÁLISE",
       "turmas": [
@@ -1934,6 +2391,124 @@
           ],
           "professores": [
             "JOSE FELICIANO BRANGO VANEGAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCTS0049",
+      "nome": "TÓPICOS ESPECIAIS EM TERAPIA OCUPACIONAL 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2M12345",
+            "2T23456",
+            "2N1"
+          ],
+          "local": "UAC 05",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "MICHELLE DE MENEZES CARLOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCTS0050",
+      "nome": "TÓPICOS ESPECIAIS EM TERAPIA OCUPACIONAL 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "34567M1",
+            "3456T16",
+            "7T1"
+          ],
+          "local": "UAC 05",
+          "vagas": 100,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JULIANA VALERIA DE MELO",
+            "MELINA SOARES RODRIGUES",
+            "TAMARA ARAUJO ROCHA NUNES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FCTS0051",
+      "nome": "TÓPICOS ESPECIAIS EM TERAPIA OCUPACIONAL 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "34567M2",
+            "34567T2",
+            "3456N1"
+          ],
+          "local": "UAC 05",
+          "vagas": 85,
+          "matriculados": 0,
+          "unidades": [
+            "672"
+          ],
+          "professores": [
+            "JULIANA VALERIA DE MELO",
+            "MELINA SOARES RODRIGUES",
+            "TAMARA ARAUJO ROCHA NUNES",
+            "ANA CAROLINE LAURENTINO ARAUJO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FED0044",
+      "nome": "PROJETOS DE ENSINO, PESQUISA E EXTENSÃO - PEPEX",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7M45",
+            "456N1234"
+          ],
+          "local": "a definir",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "SHIRLEIDE PEREIRA DA SILVA CRUZ"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FED0050",
+      "nome": "ESTÁGIO SUPERVISIONADO IV: ESPAÇOS EDUCATIVOS NÃO-ESCOLARES",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2467M1234",
+            "7T2345"
+          ],
+          "local": "a definir",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "NATALIA MARIA SERTORI WALTENBERG"
           ]
         }
       ]
@@ -2134,6 +2709,28 @@
       ]
     },
     {
+      "codigo": "FGA0083",
+      "nome": "APRENDIZADO DE MÁQUINA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4M12345",
+            "4T123456"
+          ],
+          "local": "FCTE - MOCAP",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "673"
+          ],
+          "professores": [
+            "FABRICIO ATAIDES BRAZ"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FGA0085",
       "nome": "MATEMÁTICA DISCRETA 1",
       "turmas": [
@@ -2286,6 +2883,76 @@
       ]
     },
     {
+      "codigo": "FMD0054",
+      "nome": "INTERNATO - ESTÁGIO ELETIVO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "23456T23"
+          ],
+          "local": "HUB",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "402"
+          ],
+          "professores": [
+            "ALBERTO CARLOS MORENO ZACONETA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "23456M1234",
+            "23456T23"
+          ],
+          "local": "HUB",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "402"
+          ],
+          "professores": [
+            "RENATA VASQUES PALHETA AVANCINI"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "23456M1234",
+            "23456T23"
+          ],
+          "local": "HUB",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "402"
+          ],
+          "professores": [
+            "LUIS KLAUS ALVES DA ROCHA"
+          ]
+        },
+        {
+          "numero": "04",
+          "horarios": [
+            "23456M1234",
+            "23456T23"
+          ],
+          "local": "HUB",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "402"
+          ],
+          "professores": [
+            "OLIMPIA ALVES TEIXEIRA LIMA"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FMD0068",
       "nome": "PRINCÍPIOS DE VIROLOGIA HUMANA",
       "turmas": [
@@ -2316,7 +2983,7 @@
             "23456M1234",
             "23456T2345"
           ],
-          "local": "A definir",
+          "local": "FUP",
           "vagas": 10,
           "matriculados": 0,
           "unidades": [
@@ -2347,6 +3014,27 @@
           ],
           "professores": [
             "ANDREIA DE ALMEIDA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0552",
+      "nome": "TÓPICOS ESPECIAIS EM GESTÃO AMBIENTAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "FUP",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ELAINE NOLASCO RIBEIRO"
           ]
         }
       ]
@@ -2878,6 +3566,25 @@
       ]
     },
     {
+      "codigo": "ILD0037",
+      "nome": "ESPANHOL INSTRUMENTAL 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 90,
+          "matriculados": 0,
+          "unidades": [
+            "567"
+          ],
+          "professores": [
+            "RODOLPHO PINHEIRO D AZEVEDO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "ILD0085",
       "nome": "LABORATÓRIO DE LEITURA E CRIAÇÃO LITERÁRIA PARA O ENSINO FUNDAMENTAL E MÉDIO",
       "turmas": [
@@ -2981,6 +3688,49 @@
       ]
     },
     {
+      "codigo": "LET0077",
+      "nome": "LINGUA FRANCESA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345M1234"
+          ],
+          "local": "BSA",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "574"
+          ],
+          "professores": [
+            "CAMILA GEOVANNA ALVES DA SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "LET0122",
+      "nome": "LÍNGUA ESPANHOLA 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "256T23",
+            "34T234"
+          ],
+          "local": "BSA",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "574"
+          ],
+          "professores": [
+            "QUEFREN RAMSES CORREA LOPES"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "LET0479",
       "nome": "INGLÊS: PROJETO FINAL DE CURSO",
       "turmas": [
@@ -2993,16 +3743,6 @@
           "local": "A definir",
           "vagas": 1,
           "matriculados": 0,
-          "horariosPeriodos": [
-            {
-              "horarios": [
-                "2345T6",
-                "2345N123"
-              ],
-              "inicio": "2027-01-11",
-              "fim": "2027-02-17"
-            }
-          ],
           "unidades": [
             "574"
           ],
@@ -3024,20 +3764,62 @@
           "local": "A DEFINIR",
           "vagas": 20,
           "matriculados": 0,
-          "horariosPeriodos": [
-            {
-              "horarios": [
-                "345M1234"
-              ],
-              "inicio": "2027-01-11",
-              "fim": "2027-02-17"
-            }
-          ],
           "unidades": [
             "574"
           ],
           "professores": [
             "ANNE LOUISE DIAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MTC0012",
+      "nome": "DIDÁTICA FUNDAMENTAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2345M1234"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "MARIA APARECIDA CAMARANO MONTEIRO"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "2345T2345"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "GUSTAVO MACHADO TOMAZI"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "2345N1234"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "LUCIMARA GOMES OLIVEIRA DE MORAIS"
           ]
         }
       ]
@@ -3510,6 +4292,64 @@
       ]
     },
     {
+      "codigo": "PAD0022",
+      "nome": "PLANEJAMENTO EDUCACIONAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7M1",
+            "246N1234"
+          ],
+          "local": "A definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "MARDEM RIBEIRO ROCHA BARBOSA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PAD0028",
+      "nome": "ORGANIZAÇÃO DA EDUCAÇÃO BRASILEIRA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345M1234"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "ARACY ROZA SAMPAIO PEREIRA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "345T2345"
+          ],
+          "local": "A definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "SHIRLEIDE PEREIRA DA SILVA CRUZ"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "PCL0002",
       "nome": "INTERVENÇÕES PSICOSSOCIAIS COM CRIANÇAS E ADOLESCENTES",
       "turmas": [
@@ -3588,7 +4428,7 @@
         {
           "numero": "01",
           "horarios": [
-            "234T2345"
+            "246T2345"
           ],
           "local": "IP 3",
           "vagas": 50,
@@ -3633,6 +4473,7 @@
             "583"
           ],
           "professores": [
+            "ADRIANA MANSO MELCHIADES",
             "ADERSON LUIZ COSTA JUNIOR"
           ]
         }
@@ -3844,6 +4685,71 @@
           ],
           "professores": [
             "LUCAS TENORIO SOARES CARVALHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TEF0001",
+      "nome": "ESCOLARIZAÇÃO DE SURDOS E LIBRAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7M2",
+            "356T2345"
+          ],
+          "local": "A definir",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "ELAINE CHRISTINA FURTADO SOARES DE SOUZA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TEF0011",
+      "nome": "PSICOLOGIA DA EDUCAÇÃO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T2345"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "ROBERTA ASSUNCAO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TEF0147",
+      "nome": "EDUCAÇÃO DAS RELAÇÕES ÉTNICO-RACIAIS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7M3",
+            "245N1234"
+          ],
+          "local": "a definir",
+          "vagas": 35,
+          "matriculados": 0,
+          "unidades": [
+            "381"
+          ],
+          "professores": [
+            "POLIANA REZENDE SOARES RODRIGUES"
           ]
         }
       ]

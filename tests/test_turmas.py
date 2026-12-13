@@ -9,6 +9,7 @@ from scripts.scrapers.coletar_turmas import (
     atomic_json,
     collect,
     merge_subjects,
+    omit_standard_dates,
     parse_results,
     parse_units,
     payload,
@@ -308,3 +309,27 @@ def test_json_output_is_readable(tmp_path):
     atomic_json(path, {"units": {"1": "Computação"}})
     assert '\n  "units": {' in path.read_text(encoding="utf-8")
     assert json.loads(path.read_text(encoding="utf-8")) == {"units": {"1": "Computação"}}
+
+
+@pytest.mark.parametrize(
+    ("semester", "start", "end"), [("2026.4", "2027-01-11", "2027-02-17"), ("2027.1", "2027-03-15", "2027-07-16")]
+)
+def test_omit_only_standard_dates(semester, start, end):
+    regular = {"inicio": start, "fim": end, "horarios": ["2M1"]}
+    short = {**regular, "fim": "2027-01-20" if semester == "2026.4" else "2027-05-14"}
+    rows = [{"horarios": ["2M1"], "horariosPeriodos": periods} for periods in [[regular], [short], [regular, short]]]
+    omit_standard_dates([{"turmas": rows}], semester)
+    assert rows[0] == {"horarios": ["2M1"]}
+    assert rows[1]["horariosPeriodos"] == [short]
+    assert rows[2]["horariosPeriodos"] == [regular, short]
+
+
+def test_correct_only_stale_fce0272_location():
+    html = result_html("2027.1")
+    html.select_one(".tituloDisciplina").string = "FCE0272 - EXEMPLO"
+    cells = html.select(".linhaPar td")
+    cells[0].string = "04"
+    cells[7].string = "Sala UAC 01 - Etapa 3 = 12/09/2026; 8hs"
+    assert parse_results(html, "2027.1")[0][1]["local"] == "Sala UAC 01"
+    cells[7].string = "Sala UAC 01 - Etapa 3 = 12/05/2027; 8hs"
+    assert parse_results(html, "2027.1")[0][1]["local"] == cells[7].string
