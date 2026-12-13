@@ -9,11 +9,17 @@
 
 const HORAS_POR_CREDITO = CalculosUnB.horasPorCredito;
 const OPCOES_CREDITOS = [
-    { texto: 'Créditos', valor: -1 },
-    ...[1, 2, 3, 4, 6, 8, 10, 12].map((creditos) => ({
-        texto: `${creditos} (${creditos * HORAS_POR_CREDITO}h)`,
-        valor: creditos,
-    })),
+    { texto: 'Créditos', valor: -1, codigo: 0 },
+    ...CalculosUnB.creditos
+        .map((creditos, codigo) => ({ creditos, codigo }))
+        .filter((item) => item.creditos != null)
+        .sort((a, b) => a.creditos - b.creditos)
+        .map(({ creditos, codigo }) => ({
+            texto: `${creditos} (${creditos * HORAS_POR_CREDITO}h)`,
+            valor: creditos,
+            codigo,
+        })),
+    { texto: 'Outro', valor: 'outro', codigo: 'outro' },
 ];
 
 const OPCOES_MENCOES = [
@@ -92,12 +98,52 @@ async function inicializar() {
             if (!periodo.querySelector('.disciplina-row')) adicionarDisciplina(periodo);
         });
     if (!document.querySelector('.periodo')) criarPeriodo();
-    document.getElementById('periodos').addEventListener('change', () => {
+    document.getElementById('periodos').addEventListener('change', (evento) => {
+        if (evento.target?.classList?.contains('sel-creditos')) {
+            const discRow = evento.target.closest('.disciplina-row');
+            atualizarCampoOutro(discRow, { focar: true });
+        }
         calcularIra();
         salvarDados();
     });
-    document.getElementById('periodos').addEventListener('input', salvarDados);
+    document.getElementById('periodos').addEventListener('input', (evento) => {
+        if (evento.target?.classList?.contains('input-creditos-outro')) {
+            atualizarCampoOutro(evento.target.closest('.disciplina-row'));
+            calcularIra();
+        }
+        salvarDados();
+    });
     calcularIra();
+}
+
+function codigoCreditoSelecionado(disc) {
+    const sel = disc.querySelector('.sel-creditos');
+    const opcao = OPCOES_CREDITOS[sel.selectedIndex] || OPCOES_CREDITOS[0];
+    if (opcao.codigo === 'outro') {
+        const valor = disc.querySelector('.input-creditos-outro')?.value ?? '';
+        return { outro: valor };
+    }
+    return opcao.codigo;
+}
+
+function atualizarCampoOutro(discRow, { focar = false } = {}) {
+    if (!discRow) return;
+    const sel = discRow.querySelector('.sel-creditos');
+    const input = discRow.querySelector('.input-creditos-outro');
+    const erro = discRow.querySelector('.ira-creditos-erro');
+    if (!sel || !input) return;
+    const ehOutro = OPCOES_CREDITOS[sel.selectedIndex]?.codigo === 'outro';
+    input.hidden = !ehOutro;
+    if (!ehOutro) {
+        input.removeAttribute('aria-invalid');
+        if (erro) erro.hidden = true;
+        return;
+    }
+    const texto = input.value.trim();
+    const invalido = texto !== '' && CalculosUnB.parseCreditosPersonalizados(texto) === null;
+    input.setAttribute('aria-invalid', String(invalido));
+    if (erro) erro.hidden = !invalido;
+    if (focar) input.focus();
 }
 
 function coletarDados() {
@@ -108,7 +154,7 @@ function coletarDados() {
         periodo.querySelectorAll('.disciplina-row').forEach((disc, j) => {
             dados[i + 1][j + 1] = [
                 disc.querySelector('.input-nome').value,
-                disc.querySelector('.sel-creditos').selectedIndex,
+                codigoCreditoSelecionado(disc),
                 disc.querySelector('.sel-mencao').selectedIndex,
                 disc.querySelector('.chk-modulo-livre').checked,
             ];
@@ -246,25 +292,37 @@ function adicionarDisciplina(periodoEl, dados = null) {
 
     // Extrair dados (compatível com formato antigo de 2 ou 3 elementos)
     let nome = '';
-    let indiceCred = 0;
+    let campoCred = 0;
     let indiceMenc = 0;
     let moduloLivre = false;
 
     if (dados) {
         if (dados.length >= 4) {
             nome = dados[0] || '';
-            indiceCred = dados[1] || 0;
+            campoCred = dados[1] ?? 0;
             indiceMenc = dados[2] || 0;
             moduloLivre = dados[3] || false;
         } else if (dados.length === 3) {
             nome = dados[0] || '';
-            indiceCred = dados[1] || 0;
+            campoCred = dados[1] ?? 0;
             indiceMenc = dados[2] || 0;
         } else if (dados.length === 2) {
-            indiceCred = dados[0] || 0;
+            campoCred = dados[0] ?? 0;
             indiceMenc = dados[1] || 0;
         }
     }
+
+    const ehOutro = Boolean(campoCred && typeof campoCred === 'object');
+    const valorOutro =
+        ehOutro && (typeof campoCred.outro === 'string' || Number.isFinite(campoCred.outro))
+            ? String(campoCred.outro)
+            : '';
+    const indiceCred = ehOutro
+        ? OPCOES_CREDITOS.findIndex((op) => op.codigo === 'outro')
+        : Math.max(
+              0,
+              OPCOES_CREDITOS.findIndex((op) => op.codigo === Number(campoCred)),
+          );
 
     const div = document.createElement('div');
     div.className = 'disciplina-row';
@@ -279,10 +337,15 @@ function adicionarDisciplina(periodoEl, dados = null) {
                        role="combobox" aria-autocomplete="list" aria-expanded="false"
                        aria-controls="sugestoesDisciplinas" autocomplete="off" >
             </div>
-            <div class="col-lg-2 col-md-2 col-4">
+            <div class="col-lg-2 col-md-2 col-4 ira-creditos-campo">
                 <select class="form-select form-select-sm sel-creditos" aria-label="Créditos da disciplina" required>
                     ${gerarOpcoesHtml(OPCOES_CREDITOS, indiceCred)}
                 </select>
+                <input type="text" class="input-creditos-outro"
+                       placeholder="Ex. 7" aria-label="Créditos personalizados ou horas múltiplas de 15"
+                       title="Digite os créditos ou as horas. Por exemplo, 7 ou 105h."
+                       aria-describedby="erro-cred-${id}" autocomplete="off" ${ehOutro ? '' : 'hidden'}>
+                <span id="erro-cred-${id}" class="ira-creditos-erro" hidden>Use créditos ou múltiplo de 15h.</span>
             </div>
             <div class="col-lg-2 col-md-2 col-4">
                 <select class="form-select form-select-sm sel-mencao" aria-label="Menção da disciplina" required>
@@ -303,6 +366,8 @@ function adicionarDisciplina(periodoEl, dados = null) {
     `;
 
     div.querySelector('.input-nome').value = nome;
+    if (ehOutro) div.querySelector('.input-creditos-outro').value = valorOutro;
+    atualizarCampoOutro(div);
     containerDisc.appendChild(div);
     if (!dados) salvarDados();
 }

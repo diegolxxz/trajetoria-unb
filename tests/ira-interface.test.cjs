@@ -300,3 +300,57 @@ test('sugestoes-disciplinas exibe resultado parcial e tenta novamente apos falha
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(requisicoes.length, totalAposRecuperacao);
 });
+
+test('seletor de créditos inclui 5 (75h) e opção Outro com validação de créditos ou múltiplo de 15h', async () => {
+    const app = await interfaceIra({ 1: { 1: ['A', 9, 1, false] } });
+    const { document, Event } = app;
+    const sel = document.querySelector('.sel-creditos');
+    const opcoes = [...sel.querySelectorAll('option')].map((o) => o.textContent);
+    assert.ok(opcoes.includes('5 (75h)'));
+    assert.equal(opcoes.at(-1), 'Outro');
+    assert.equal(document.getElementById('horasAprovadas').textContent, 'Horas aprovadas: 75h');
+
+    // Selecionar Outro exibe campo personalizado e valida múltiplos de 15h
+    sel.selectedIndex = opcoes.length - 1;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    const outro = document.querySelector('.input-creditos-outro');
+    const erro = document.querySelector('.ira-creditos-erro');
+    assert.equal(outro.hidden, false);
+
+    outro.value = '50h';
+    outro.dispatchEvent(new Event('input', { bubbles: true }));
+    assert.equal(outro.getAttribute('aria-invalid'), 'true');
+    assert.equal(erro.hidden, false);
+    assert.equal(document.getElementById('horasAprovadas').textContent, 'Horas aprovadas: 0h');
+
+    outro.value = '105h';
+    outro.dispatchEvent(new Event('input', { bubbles: true }));
+    assert.equal(outro.getAttribute('aria-invalid'), 'false');
+    assert.equal(erro.hidden, true);
+    assert.equal(document.getElementById('horasAprovadas').textContent, 'Horas aprovadas: 105h');
+    assert.equal(app.storage.get('calculadora-ira-unb')[1][1][1]?.outro, '105h');
+
+    // Recarregar preserva o valor salvo de Outro e aceita créditos inteiros diretos
+    const recarregado = await interfaceIra(app.storage.get('calculadora-ira-unb'));
+    assert.equal(recarregado.document.querySelector('.input-creditos-outro').hidden, false);
+    assert.equal(recarregado.document.querySelector('.input-creditos-outro').value, '105h');
+    assert.equal(recarregado.document.getElementById('horasAprovadas').textContent, 'Horas aprovadas: 105h');
+});
+
+test('Outro numérico preserva os créditos ao editar o nome e permite voltar à lista', async () => {
+    const { document, storage, Event } = await interfaceIra({ 1: { 1: ['A', { outro: 7 }, 1, false] } });
+    const campo = document.querySelector('.input-creditos-outro');
+    const sel = document.querySelector('.sel-creditos');
+    const dados = () => storage.get('calculadora-ira-unb')[1][1];
+    assert.equal(campo.value, '7');
+    const nome = document.querySelector('.input-nome');
+    nome.value = 'B';
+    nome.dispatchEvent(new Event('input', { bubbles: true }));
+    assert.equal(dados()[1].outro, '7');
+    assert.equal(document.getElementById('horasAprovadas').textContent, 'Horas aprovadas: 105h');
+    sel.selectedIndex = 4;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    assert.equal(campo.hidden, true);
+    assert.equal(dados()[1], 4);
+    assert.equal(document.getElementById('horasAprovadas').textContent, 'Horas aprovadas: 60h');
+});

@@ -415,6 +415,7 @@ html {
     --pilot-muted: #adb2bd;
     --pilot-accent: #81b4ff;
     --pilot-success: #87d6a6;
+    --pilot-danger: #f07b7b;
     background: var(--pilot-bg);
     color: var(--pilot-text);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -429,6 +430,7 @@ html {
     --pilot-muted: #606570;
     --pilot-accent: #075bc7;
     --pilot-success: #197047;
+    --pilot-danger: #b42323;
 }
 .interface-unb .container {
     max-width: 1600px;
@@ -1769,6 +1771,41 @@ body.pagina-glossario main.pagina-conteudo {
 .ira-nome-campo {
     position: relative;
     min-width: 0;
+}
+.ira-creditos-campo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.3rem;
+}
+.ira-creditos-campo .sel-creditos,
+.input-creditos-outro {
+    grid-area: 1 / 1;
+}
+.input-creditos-outro {
+    min-width: 0;
+    margin: 1px 2.25rem 1px 1px;
+    padding-inline: 0.5rem 0;
+    border: 0;
+    border-radius: 7px 0 0 7px;
+    background: var(--pilot-field);
+    color: var(--pilot-text);
+    font-size: 16px;
+}
+.ira-creditos-campo .input-creditos-outro:focus {
+    outline: none;
+}
+.ira-creditos-campo .sel-creditos:has(+ .input-creditos-outro:focus) {
+    border-color: var(--pilot-accent);
+    outline: 2px solid var(--pilot-accent);
+    outline-offset: 2px;
+}
+.ira-creditos-campo .sel-creditos:has(+ .input-creditos-outro[aria-invalid='true']) {
+    border-color: var(--pilot-danger);
+}
+.ira-creditos-erro {
+    color: var(--pilot-danger);
+    font-size: 0.72rem;
+    line-height: 1.25;
 }
 .ira-sugestoes {
     position: absolute;

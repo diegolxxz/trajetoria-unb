@@ -128,6 +128,28 @@ test('perfil de intercâmbio não puxa automaticamente o histórico salvo da cal
     assert.deepEqual({ ...app(storage).perfil() }, { ira: '', ipf: '', curso: '' });
 });
 
+test('crédito 5 (75h) e opção Outro (créditos ou XXh múltiplo de 15) funcionam preservando índices antigos', () => {
+    assert.equal(calc.parseCreditosPersonalizados('7'), 7);
+    assert.equal(calc.parseCreditosPersonalizados('75h'), 5);
+    assert.equal(calc.parseCreditosPersonalizados('105H'), 7);
+    assert.equal(calc.parseCreditosPersonalizados('50h'), null);
+    assert.equal(calc.parseCreditosPersonalizados('0'), null);
+    assert.equal(calc.parseCreditosPersonalizados('2.5'), null);
+    assert.equal(calc.parseCreditosPersonalizados('abc'), null);
+
+    // Índice 5 continua sendo 6 créditos (90h), índice 9 é 5 créditos (75h) e { outro } aceita créditos ou XXh
+    const res = calc.historico({
+        1: {
+            1: ['Antigo 6 cred', 5, 1, false],
+            2: ['Novo 5 cred', 9, 2, false],
+            3: ['Outro horas', { outro: '105h' }, 3, false],
+            4: ['Outro invalido', { outro: '50h' }, 1, false],
+        },
+    });
+    assert.equal(res.horas, (6 + 5 + 7) * 15);
+    assert.equal(res.ira, (6 * 5 + 5 * 4 + 7 * 3) / (6 + 5 + 7));
+});
+
 test('MP usa créditos sem peso temporal, inclui SR e exclui módulo livre', () => {
     const resultado = calc.historico({
         1: { 1: ['A', 4, 1, false] },

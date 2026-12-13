@@ -1,8 +1,36 @@
 /* Funções compartilhadas, sem dependência da interface. */
 const CalculosUnB = (() => {
-    const creditos = [null, 1, 2, 3, 4, 6, 8, 10, 12];
+    const creditos = [null, 1, 2, 3, 4, 6, 8, 10, 12, 5];
     const mencoes = [null, 5, 4, 3, 2, 1, 0];
     const horasPorCredito = 15;
+
+    function parseCreditosPersonalizados(entrada) {
+        if (typeof entrada === 'number') {
+            return Number.isSafeInteger(entrada) && entrada >= 1 && entrada <= 100 ? entrada : null;
+        }
+        if (typeof entrada !== 'string') return null;
+        const limpo = entrada.trim();
+        if (!limpo) return null;
+        const apenasCreditos = /^(\d+)$/.exec(limpo);
+        if (apenasCreditos) {
+            const valor = Number(apenasCreditos[1]);
+            return Number.isSafeInteger(valor) && valor >= 1 && valor <= 100 ? valor : null;
+        }
+        const horasMatch = /^(\d+)\s*h$/i.exec(limpo);
+        if (horasMatch) {
+            const horas = Number(horasMatch[1]);
+            if (
+                !Number.isSafeInteger(horas) ||
+                horas < horasPorCredito ||
+                horas % horasPorCredito !== 0 ||
+                horas > 100 * horasPorCredito
+            ) {
+                return null;
+            }
+            return horas / horasPorCredito;
+        }
+        return null;
+    }
 
     function historico(dados = {}) {
         let pontosIra = 0,
@@ -19,7 +47,11 @@ const CalculosUnB = (() => {
                 Object.values(dados[k] || {}).forEach((d) => {
                     if (!Array.isArray(d)) return;
                     const antigo = d.length === 2;
-                    const credito = creditos[d[antigo ? 0 : 1]];
+                    const campoCredito = d[antigo ? 0 : 1];
+                    const credito =
+                        campoCredito && typeof campoCredito === 'object'
+                            ? parseCreditosPersonalizados(campoCredito.outro)
+                            : creditos[campoCredito];
                     const mencao = mencoes[d[antigo ? 1 : 2]];
                     if (!Number.isFinite(credito) || !Number.isFinite(mencao)) return;
                     pontosIra += credito * mencao * pesoPeriodo;
@@ -95,6 +127,16 @@ const CalculosUnB = (() => {
             !valor.startsWith('vide '),
         );
     }
-    return { creditos, mencoes, horasPorCredito, historico, nota, cursoBase, normalizar, alocado };
+    return {
+        creditos,
+        mencoes,
+        horasPorCredito,
+        parseCreditosPersonalizados,
+        historico,
+        nota,
+        cursoBase,
+        normalizar,
+        alocado,
+    };
 })();
 if (typeof module !== 'undefined') module.exports = CalculosUnB;
