@@ -112,27 +112,20 @@ test('perfil persiste entre editais e filtros permanecem independentes', () => {
     assert.equal(b.raiz.href, 'https://exemplo.test/');
 });
 
-test('migra valores manuais e automáticos do painel antigo sem perder zero', () => {
+test('perfil de intercâmbio não puxa automaticamente o histórico salvo da calculadora de IRA', () => {
     const storage = new Map([
         [
             'calculadora-ira-unb',
             JSON.stringify({
-                intercambio: { modoManual: true, iraManual: '0', ipfManual: '55', cursoSelecionado: 'DIREITO' },
+                1: { 1: ['A', 4, 1, false] },
+                horasCurso: 120,
+                intercambio: { modoManual: true, iraManual: '4.5', ipfManual: '55', cursoSelecionado: 'DIREITO' },
             }),
         ],
     ]);
-    assert.equal(app(storage).perfil().ira, '0');
-    assert.equal(app(storage).perfil().ipf, '55');
-    storage.set(
-        'calculadora-ira-unb',
-        JSON.stringify({ 1: { 1: ['A', 4, 1, false] }, intercambio: { horasCurso: 120 } }),
-    );
-    assert.equal(app(storage).perfil().ira, '5');
-    assert.equal(app(storage).perfil().ipf, '50');
-    storage.set('calculadora-ira-unb', JSON.stringify({ 1: { 1: ['A', 4, 1, false] }, horasCurso: 240 }));
-    assert.equal(app(storage).perfil().ipf, '25');
+    assert.deepEqual({ ...app(storage).perfil() }, { ira: '', ipf: '', curso: '' });
     storage.set('calculadora-unb:perfil-intercambio:v1', '{quebrado');
-    assert.equal(app(storage).perfil().ira, '5');
+    assert.deepEqual({ ...app(storage).perfil() }, { ira: '', ipf: '', curso: '' });
 });
 
 test('MP usa créditos sem peso temporal, inclui SR e exclui módulo livre', () => {

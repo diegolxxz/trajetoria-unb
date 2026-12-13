@@ -26,24 +26,7 @@ const AppUnB = (() => {
     function perfil() {
         const atual = ler(chavePerfil);
         if (atual && typeof atual === 'object') return atual;
-        const legado = ler('calculadora-ira-unb', {});
-        const inter = legado.intercambio || {};
-        const calculado = CalculosUnB.historico(legado);
-        const horasCurso = Number(legado.horasCurso ?? inter.horasCurso);
-        return {
-            ira: inter.modoManual ? (inter.iraManual ?? '') : calculado.temDisciplinas ? String(calculado.ira) : '',
-            ipf: inter.modoManual
-                ? (inter.ipfManual ?? '')
-                : horasCurso > 0 && calculado.temDisciplinas
-                  ? String((100 * calculado.horas) / horasCurso)
-                  : '',
-            curso:
-                typeof inter.cursoSelecionado === 'string' &&
-                !/^\d+$/.test(inter.cursoSelecionado) &&
-                inter.cursoSelecionado !== 'manual'
-                    ? CalculosUnB.cursoBase(inter.cursoSelecionado)
-                    : '',
-        };
+        return { ira: '', ipf: '', curso: '' };
     }
     function salvarPerfil(campos) {
         const salvo = salvar(chavePerfil, { ...perfil(), ...campos });

@@ -197,19 +197,19 @@ test('IRA fora do intervalo não arredonda para válido; notação científica r
     }
 });
 
-test('perfil automático legado mantém IRA e IPF calculados exatos sem gravar versão arredondada', async () => {
+test('perfil de intercâmbio inicia vazio mesmo quando há histórico salvo na calculadora de IRA', async () => {
     const legado = {
         1: { 1: ['A', 4, 1, false] },
         2: { 1: ['B', 2, 3, false] },
         horasCurso: 137,
         intercambio: { cursoSelecionado: 'DIREITO' },
     };
-    const a = await pagina('individual', undefined, legado);
-    const esperado = calc.historico(legado);
-    assert.equal(a.ira.value, String(Number(esperado.ira.toFixed(4))));
-    assert.equal(a.ipf.value, String(Number(((100 * esperado.horas) / 137).toFixed(2))));
-    assert.equal(a.storage.has(chave), false);
-    assert.ok(a.notas.some(([ira, ipf]) => ira === esperado.ira && ipf === (100 * esperado.horas) / 137));
+    for (const modo of ['individual', 'medias']) {
+        const a = await pagina(modo, undefined, legado);
+        assert.equal(a.ira.value, '');
+        assert.equal(a.ipf.value, '');
+        assert.equal(a.storage.has(chave), false);
+    }
 });
 
 test('inputs usam quatro casas para IRA e duas para IPF até cem', () => {
@@ -285,7 +285,7 @@ test('reabrir e navegar entre páginas conserva apresentação curta e perfil br
     }
 });
 
-test('perfil automático legado reabre com IPF de duas casas sem persistir arredondamento', async () => {
+test('perfil salvo no intercâmbio mantém independência do histórico da calculadora ao navegar', async () => {
     const legado = {
         1: { 1: ['A', 4, 1, false] },
         2: { 1: ['B', 2, 3, false] },
@@ -293,13 +293,10 @@ test('perfil automático legado reabre com IPF de duas casas sem persistir arred
         intercambio: { cursoSelecionado: 'DIREITO' },
     };
     const storage = new Map([['calculadora-ira-unb', JSON.stringify(legado)]]);
-    for (const modo of ['individual', 'medias', 'individual', 'medias']) {
+    for (const modo of ['individual', 'medias']) {
         const a = await pagina(modo, undefined, undefined, 'edital-int-n-7-2026', storage);
-        assert.equal(a.ira.value, '4');
-        if (a.ipf) {
-            assert.equal(a.ipf.value, '65.69');
-            assert.equal(Number(a.app.valorNumero(a.ipf)), (100 * 90) / 137);
-        }
+        assert.equal(a.ira.value, '');
+        assert.equal(a.ipf.value, '');
         assert.equal(storage.has(chave), false);
     }
 });
