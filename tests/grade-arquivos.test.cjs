@@ -331,3 +331,62 @@ test('backup valida preferenciasGerador, devolve cópia independente e rejeita v
         assert.throws(() => api.validarBackup(origem), Error, JSON.stringify(prefs));
     }
 });
+
+test('backup preserva fixação e disponibilidade e rejeita marcações inválidas', () => {
+    const b = backup();
+    const d = b.planos[0].disciplinas[0];
+    d.fixada = 'turma-B';
+    d.permitidas = ['turma-A'];
+    const prefs = { ordenar: 'menos-dias', disponibilidade: { '2M1': 'bloquear', '7N4': 'preferir', '4T6': 'evitar' } };
+    b.planos[0].preferenciasGerador = prefs;
+    assert.deepEqual(api.validarBackup(b), b);
+    prefs.disponibilidade = Object.fromEntries([2, 3, 4, 5, 6, 7].map((dia) => [dia + 'M1', 'bloquear']));
+    assert.deepEqual(api.validarBackup(b).planos[0].preferenciasGerador.disponibilidade, { M1: 'bloquear' });
+    for (const mapa of [
+        { M1: 'bloquear', '2M1': 'preferir' },
+        { N5: 'preferir' },
+        { '2M6': 'evitar' },
+        { '8T1': 'preferir' },
+        { '2N4': 'qualquer' },
+        null,
+        [],
+    ]) {
+        prefs.disponibilidade = mapa;
+        assert.throws(() => api.validarBackup(b));
+    }
+});
+
+test('planos antigos mantêm cadeados, permitidas e escolhas sem as datas regulares', () => {
+    const horarios = require('../public/js/grade-horarios.js');
+    const b = backup();
+    const p = b.planos[0];
+    p.semestre = '2027.1';
+    const t = p.selecionadas[0].turma;
+    const base = horarios.idTurma('CIC1', t);
+    t.horariosPeriodos = [{ inicio: '2027-03-15', fim: '2027-07-16', horarios: t.horarios }];
+    const antigo = horarios.idTurma('CIC1', t);
+    Object.assign(p.disciplinas[0], { fixada: antigo, permitidas: [antigo] });
+    const salvo = api.validarBackup(b).planos[0];
+    assert.equal(salvo.disciplinas[0].fixada, base);
+    assert.deepEqual(salvo.disciplinas[0].permitidas, [base]);
+    assert.equal(salvo.selecionadas[0].turma.horariosPeriodos, undefined);
+    t.horariosPeriodos[0].fim = '2027-05-14';
+    p.disciplinas[0].fixada = horarios.idTurma('CIC1', t);
+    p.disciplinas[0].permitidas = [p.disciplinas[0].fixada];
+    assert.deepEqual(api.validarBackup(b), b);
+});
+
+test('correção do local de FCE0272 mantém o cadeado de planos antigos de 2027.1', () => {
+    const { idTurma } = require('../public/js/grade-horarios.js');
+    const b = backup();
+    const p = b.planos[0];
+    p.semestre = '2027.1';
+    const codigo = 'FCE0272';
+    p.selecionadas[0].codigo = codigo;
+    const t = p.selecionadas[0].turma;
+    Object.assign(t, { numero: '04', local: 'Sala UAC 01 - Etapa 3 = 12/09/2026; 8hs' });
+    Object.assign(p.disciplinas[0], { codigo, fixada: idTurma(codigo, t) });
+    const salvo = api.validarBackup(b).planos[0];
+    assert.equal(salvo.selecionadas[0].turma.local, 'Sala UAC 01');
+    assert.equal(salvo.disciplinas[0].fixada, idTurma(codigo, { ...t, local: 'Sala UAC 01' }));
+});

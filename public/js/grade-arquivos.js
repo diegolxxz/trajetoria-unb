@@ -63,11 +63,60 @@ const GradeArquivos = (() => {
         }
         return resultado;
     }
+    function validarDisponibilidade(mapa) {
+        if (!objeto(mapa)) falhar();
+        const horarios = {};
+        for (const [slot, valor] of Object.entries(mapa)) {
+            if (!/^[2-7]?(M[1-5]|T[1-6]|N[1-4])$/.test(slot) || !['bloquear', 'evitar', 'preferir'].includes(valor))
+                falhar();
+            if (slot.length === 3 && Object.hasOwn(mapa, slot.slice(1))) falhar();
+            horarios[slot] = valor;
+        }
+        // Planos anteriores guardavam seis chaves por faixa. Preserva exceções por dia.
+        for (const slot of Object.keys(horarios)) {
+            if (!slot.startsWith('2')) continue;
+            const periodo = slot.slice(1);
+            const semana = [2, 3, 4, 5, 6, 7].map((dia) => dia + periodo);
+            if (semana.every((chave) => horarios[chave] === horarios[slot])) {
+                horarios[periodo] = horarios[slot];
+                for (const chave of semana) delete horarios[chave];
+            }
+        }
+        return horarios;
+    }
+
+    // IDs salvos antes da remoção das datas regulares incluíam o bloco do semestre.
+    const periodosRegulares = {
+        2026.4: ['2027-01-11', '2027-02-17'],
+        2027.1: ['2027-03-15', '2027-07-16'],
+    };
+    const localAntigo = 'Sala UAC 01 - Etapa 3 = 12/09/2026; 8hs';
+    function localAtual(semestre, codigo, numero, local) {
+        return semestre === '2027.1' && codigo === 'FCE0272' && numero === '04' && local === localAntigo
+            ? 'Sala UAC 01'
+            : local;
+    }
+    function atualizarId(id, semestre) {
+        const regular = periodosRegulares[semestre];
+        if (!regular || !id.startsWith('[') || (!id.includes(regular[0]) && !id.includes(localAntigo))) return id;
+        let campos;
+        try {
+            campos = JSON.parse(id);
+        } catch {
+            return id;
+        }
+        if (![5, 6].includes(campos.length) || !Array.isArray(campos[2])) return id;
+        campos[4] = localAtual(semestre, campos[0], campos[1], campos[4]);
+        if (JSON.stringify(campos[5]) === JSON.stringify([[...regular, campos[2]]])) campos.pop();
+        return JSON.stringify(campos);
+    }
+
     function normalizarPlano(p) {
         if (!objeto(p)) falhar();
         const id = texto(p.id, 100);
         const nome = texto(p.nome);
         if (typeof p.semestre !== 'string' || !/^\d{4}\.[1-4]$/.test(p.semestre)) falhar();
+        const regular = periodosRegulares[p.semestre];
         const codigos = new Set();
         const disciplinas = lista(p.disciplinas, 20).map((d) => {
             if (!objeto(d) || typeof d.obrigatoria !== 'boolean') falhar();
@@ -75,6 +124,7 @@ const GradeArquivos = (() => {
             if (codigos.has(codigo)) falhar();
             codigos.add(codigo);
             const disciplina = { codigo, obrigatoria: d.obrigatoria };
+            if (d.fixada !== undefined) disciplina.fixada = atualizarId(texto(d.fixada, 4000), p.semestre);
             if (d.ativa !== undefined) {
                 if (typeof d.ativa !== 'boolean') falhar();
                 disciplina.ativa = d.ativa;
@@ -84,7 +134,7 @@ const GradeArquivos = (() => {
                 else {
                     const permitidas = lista(d.permitidas, 500).map((id) => texto(id, 4000));
                     if (!permitidas.length || new Set(permitidas).size !== permitidas.length) falhar();
-                    disciplina.permitidas = permitidas;
+                    disciplina.permitidas = [...new Set(permitidas.map((id) => atualizarId(id, p.semestre)))];
                 }
             }
             return disciplina;
@@ -95,7 +145,18 @@ const GradeArquivos = (() => {
             const codigo = texto(s.codigo, 40);
             if (!codigos.has(codigo) || escolhidas.has(codigo)) falhar();
             escolhidas.add(codigo);
-            return { codigo, nome: texto(s.nome, 500), turma: turma(s.turma) };
+            const salva = turma(s.turma);
+            salva.local = localAtual(p.semestre, codigo, salva.numero, salva.local);
+            const blocos = salva.horariosPeriodos;
+            if (
+                regular &&
+                blocos?.length === 1 &&
+                blocos[0].inicio === regular[0] &&
+                blocos[0].fim === regular[1] &&
+                JSON.stringify(blocos[0].horarios) === JSON.stringify(salva.horarios)
+            )
+                delete salva.horariosPeriodos;
+            return { codigo, nome: texto(s.nome, 500), turma: salva };
         });
         for (const campo of ['inicio', 'fim']) if (p[campo] !== '') data(p[campo]);
         const plano = { id, nome, semestre: p.semestre, disciplinas, selecionadas, inicio: p.inicio, fim: p.fim };
@@ -112,6 +173,8 @@ const GradeArquivos = (() => {
             if (!objeto(prefs) || !['menos-janelas', 'variedade', 'menos-dias', 'mais-cedo'].includes(prefs.ordenar))
                 falhar();
             plano.preferenciasGerador = { ordenar: prefs.ordenar };
+            if (prefs.disponibilidade !== undefined)
+                plano.preferenciasGerador.disponibilidade = validarDisponibilidade(prefs.disponibilidade);
             for (const [campo, aceitos] of [
                 ['turnos', ['M', 'T', 'N']],
                 ['diasBloqueados', [2, 3, 4, 5, 6, 7]],
@@ -144,6 +207,25 @@ const GradeArquivos = (() => {
         if (ids.size !== planos.length || (planos.length ? !ids.has(b.ativo) : b.ativo !== '')) falhar();
         return { versao: 1, ativo: b.ativo, planos };
     }
+    const chave = 'trajetoria-unb:grade:v1';
+    function textoLocal() {
+        try {
+            return localStorage.getItem(chave);
+        } catch {
+            return undefined;
+        }
+    }
+    function lerLocal(texto = textoLocal()) {
+        if (texto === null) return { versao: 1, ativo: '', planos: [] };
+        try {
+            return validarBackup(JSON.parse(texto));
+        } catch {
+            return null;
+        }
+    }
+    function salvarLocal(dados) {
+        return AppUnB.salvar(chave, dados);
+    }
     function criarHistorico(inicial) {
         return { passado: [], atual: copiar(inicial), futuro: [] };
     }
@@ -163,6 +245,6 @@ const GradeArquivos = (() => {
         if (!h.futuro.length) return copiar(h);
         return copiar({ passado: [...h.passado, h.atual].slice(-50), atual: h.futuro[0], futuro: h.futuro.slice(1) });
     }
-    return { validarBackup, criarHistorico, registrar, desfazer, refazer };
+    return { chave, textoLocal, lerLocal, salvarLocal, validarBackup, criarHistorico, registrar, desfazer, refazer };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = GradeArquivos;
