@@ -138,6 +138,22 @@ sendo escolhido em `config/coleta.json`, com uma entrada por semestre no índice
 O fluxo e o parser foram adaptados do Followw UnB, do mesmo autor. Não é
 necessário instalar o projeto de referência.
 
+### Ideias futuras para a consulta de turmas
+
+Além do bloco `avancado` acima (reservas por curso e demanda de matrícula/rematrícula),
+ficam registradas como evolução futura da página `/turmas/`:
+
+- **Histórico de oferta por semestre:** gerar no build ou scraper um resumo compacto
+  separado (turmas e vagas por disciplina em cada semestre publicado), evitando baixar
+  todos os JSONs completos de semestres antigos na consulta normal; opcionalmente
+  registrar alterações de horário ou docente entre coletas do mesmo semestre.
+- **Filtros amigáveis de horário e encaixe:** complementar o campo de código SIGAA com
+  seletores de turno (`Manhã`, `Tarde`, `Noite`), dias da semana e a opção de filtrar
+  turmas compatíveis com a grade salva no navegador.
+- **Localização e mapas:** planejamento de longo prazo; preencher endereços e coordenadas
+  verificadas em `public/data/glossario/termos.json` e cruzar siglas do campo `local`
+  das turmas com os links de mapa do Glossário.
+
 ### Carga curricular para a grade
 
 `componentes.json` é um cadastro separado da oferta. Contém `fonte`,

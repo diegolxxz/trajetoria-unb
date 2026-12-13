@@ -1,3 +1,4 @@
+/* global GradeHorarios, GradeArquivos */
 (() => {
     const semestreSelect = document.getElementById('semestreTurmas');
     const busca = document.getElementById('buscaTurmas');
@@ -13,6 +14,11 @@
     const sentinela = document.getElementById('sentinelaTurmas');
     const passo = 24;
     const chaveSemestre = 'trajetoria-unb:turmas:semestre';
+    const iconeAdicionar =
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5" /></svg>';
+    const iconeRemover =
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>';
+    const refsBotaoGrade = new WeakMap();
     const conectores = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'em', 'para', 'a', 'o', 'ao']);
     const expansoes = {
         depto: ['departamento'],
@@ -66,11 +72,6 @@
         /^\d{4}\.[1-4]$/.test(item.semestre) &&
         typeof item.arquivo === 'string' &&
         /^[A-Za-z0-9_-]+\.json$/.test(item.arquivo);
-    const rotuloSemestre = (semestre) => {
-        if (semestre.endsWith('.4')) return `Verão ${semestre}`;
-        if (semestre.endsWith('.3')) return `Férias ${semestre}`;
-        return `Semestre ${semestre}`;
-    };
 
     let gruposFiltrados = [];
     let gruposExibidos = 0;
@@ -301,10 +302,158 @@
         return turma.matriculados >= turma.vagas ? 'lotada' : 'vagas';
     }
 
-    function criarCampoTurma(valor, classe = '') {
-        const campo = AppUnB.elemento('div', `turma-oferta-campo ${classe}`.trim());
-        campo.append(AppUnB.elemento('span', 'turma-oferta-valor', valor));
-        return campo;
+    function semestreSelecionado() {
+        return semestresPorArquivo.get(arquivoSelecionado)?.semestre || '';
+    }
+
+    function idTurmaSeguro(codigo, turma) {
+        if (typeof GradeHorarios !== 'undefined') return GradeHorarios.idTurma(codigo, turma);
+        return JSON.stringify([codigo, turma.numero, turma.horarios || [], turma.professores || [], turma.local ?? '']);
+    }
+
+    function turmaCorresponde(codigo, selecionadaTurma, ofertaTurma) {
+        if (idTurmaSeguro(codigo, selecionadaTurma) === idTurmaSeguro(codigo, ofertaTurma)) return true;
+        if (
+            typeof GradeHorarios !== 'undefined' &&
+            !Array.isArray(selecionadaTurma?.horariosPeriodos) &&
+            Array.isArray(ofertaTurma?.horariosPeriodos) &&
+            ofertaTurma.horariosPeriodos.length
+        ) {
+            return (
+                GradeHorarios.idTurmaBase(codigo, selecionadaTurma) === GradeHorarios.idTurmaBase(codigo, ofertaTurma)
+            );
+        }
+        return false;
+    }
+
+    function planoDoSemestre(dados, semestre) {
+        if (!dados || !semestre) return null;
+        const ativo = dados.planos.find((p) => p.id === dados.ativo);
+        if (ativo?.semestre === semestre) return ativo;
+        return dados.planos.find((p) => p.semestre === semestre) || null;
+    }
+
+    function mapaSelecionadasPlano(plano) {
+        const mapa = new Map();
+        for (const item of plano?.selecionadas || []) mapa.set(item.codigo, item.turma);
+        return mapa;
+    }
+
+    function mapaSelecionadasAtual() {
+        const dados = GradeArquivos.lerLocal();
+        return dados ? mapaSelecionadasPlano(planoDoSemestre(dados, semestreSelecionado())) : new Map();
+    }
+
+    function turmaSelecionadaNoMapa(mapa, disciplina, turma) {
+        const salva = mapa.get(disciplina.codigo);
+        return Boolean(salva && turmaCorresponde(disciplina.codigo, salva, turma));
+    }
+
+    function criarIdPlano() {
+        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+        return `plano-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    }
+
+    function criarPlanoSemestre(dados, semestre) {
+        const base = `Grade ${semestre}`;
+        let nome = base;
+        for (let n = 2; dados.planos.some((p) => p.nome === nome); n++) nome = `${base} (${n})`;
+        return {
+            id: criarIdPlano(),
+            nome,
+            semestre,
+            disciplinas: [],
+            selecionadas: [],
+            inicio: '',
+            fim: '',
+        };
+    }
+
+    function copiarTurmaParaGrade(turma) {
+        const copia = {
+            numero: turma.numero,
+            horarios: [...(turma.horarios || [])],
+            professores: [...(turma.professores || [])],
+            local: turma.local ?? null,
+            vagas: turma.vagas ?? null,
+            matriculados: turma.matriculados ?? null,
+            unidades: [...(turma.unidades || [])],
+        };
+        if (Array.isArray(turma.horariosPeriodos) && turma.horariosPeriodos.length) {
+            copia.horariosPeriodos = turma.horariosPeriodos.map((bloco) => ({
+                horarios: [...(bloco.horarios || [])],
+                inicio: bloco.inicio ?? null,
+                fim: bloco.fim ?? null,
+            }));
+        }
+        return copia;
+    }
+
+    function atualizarBotaoGrade(botao, disciplina, turma, adicionada) {
+        botao.classList.toggle('turma-oferta-adicionada', adicionada);
+        botao.innerHTML = adicionada ? iconeRemover : iconeAdicionar;
+        botao.title = adicionada ? 'Remover da grade' : 'Adicionar à grade';
+        botao.setAttribute(
+            'aria-label',
+            adicionada
+                ? `Remover turma ${turma.numero} de ${disciplina.codigo} da grade`
+                : `Adicionar turma ${turma.numero} de ${disciplina.codigo} à grade`,
+        );
+    }
+
+    function atualizarBotoesGrade(codigoFiltro = '', mapaFornecido = null) {
+        const mapa = mapaFornecido || mapaSelecionadasAtual();
+        for (const botao of lista.querySelectorAll('.turma-oferta-botao')) {
+            const ref = refsBotaoGrade.get(botao);
+            if (!ref || (codigoFiltro && ref.disciplina.codigo !== codigoFiltro)) continue;
+            atualizarBotaoGrade(
+                botao,
+                ref.disciplina,
+                ref.turma,
+                turmaSelecionadaNoMapa(mapa, ref.disciplina, ref.turma),
+            );
+        }
+    }
+
+    function alternarTurmaNaGrade(disciplina, turma) {
+        const semestre = semestreSelecionado();
+        const dados = GradeArquivos.lerLocal();
+        if (!semestre || !dados) return;
+        let plano = planoDoSemestre(dados, semestre);
+        const selecionada = plano?.selecionadas.find((s) => s.codigo === disciplina.codigo);
+        const jaAdicionada = Boolean(selecionada && turmaCorresponde(disciplina.codigo, selecionada.turma, turma));
+        if (jaAdicionada) {
+            plano.selecionadas = plano.selecionadas.filter((s) => s.codigo !== disciplina.codigo);
+            const disc = plano.disciplinas.find((d) => d.codigo === disciplina.codigo);
+            if (disc && disc.obrigatoria !== false && disc.ativa !== false && !disc.fixada && !disc.permitidas) {
+                plano.disciplinas = plano.disciplinas.filter((d) => d.codigo !== disciplina.codigo);
+            }
+        } else {
+            if (!plano) {
+                if (dados.planos.length >= 20) return;
+                plano = criarPlanoSemestre(dados, semestre);
+                dados.planos.push(plano);
+                if (!dados.ativo) dados.ativo = plano.id;
+            }
+            if (!plano.disciplinas.some((d) => d.codigo === disciplina.codigo)) {
+                if (plano.disciplinas.length >= 20) return;
+                plano.disciplinas.push({ codigo: disciplina.codigo, obrigatoria: true });
+            }
+            plano.selecionadas = plano.selecionadas.filter((s) => s.codigo !== disciplina.codigo);
+            plano.selecionadas.push({
+                codigo: disciplina.codigo,
+                nome: disciplina.nome,
+                turma: copiarTurmaParaGrade(turma),
+            });
+        }
+        let validado;
+        try {
+            validado = GradeArquivos.validarBackup(dados);
+        } catch {
+            return;
+        }
+        if (!GradeArquivos.salvarLocal(validado)) return;
+        atualizarBotoesGrade(disciplina.codigo, mapaSelecionadasPlano(planoDoSemestre(validado, semestre)));
     }
 
     function dataBr(iso) {
@@ -329,31 +478,56 @@
                 return periodos.length > 1 ? `Varia por semana: ${texto}` : texto;
             }
         }
-        return (turma.horarios || []).join(' · ') || 'Não informado';
+        return (turma.horarios || []).join(' · ') || 'Horário não informado';
     }
 
-    function criarLinhaTurma(turma) {
+    function criarSeparadorMeta() {
+        const sep = AppUnB.elemento('span', 'turma-oferta-sep', '·');
+        sep.setAttribute('aria-hidden', 'true');
+        return sep;
+    }
+
+    function criarLinhaTurma(disciplina, turma, mapaSelecionadas) {
         const linha = AppUnB.elemento('article', 'turma-oferta');
-        const numero = criarCampoTurma(turma.numero, 'turma-oferta-numero');
-        numero.querySelector('.turma-oferta-valor').classList.add('turma-oferta-numero-valor');
-        linha.append(numero);
-        linha.append(
-            criarCampoTurma((turma.professores || []).join(' · ') || 'Não informado', 'turma-oferta-professores'),
+        const info = AppUnB.elemento('div', 'turma-oferta-info');
+        const meta = AppUnB.elemento('div', 'turma-oferta-meta');
+        meta.append(
+            AppUnB.elemento('span', 'turma-oferta-horario', formatarHorarios(turma)),
+            criarSeparadorMeta(),
+            AppUnB.elemento('span', 'turma-oferta-local', turma.local || 'Local não informado'),
+            criarSeparadorMeta(),
+            AppUnB.elemento('span', 'turma-oferta-numero', `T${turma.numero}`),
         );
-        linha.append(criarCampoTurma(formatarHorarios(turma), 'turma-oferta-horario'));
-        linha.append(criarCampoTurma(turma.local || 'Não informado', 'turma-oferta-local'));
+        info.append(
+            meta,
+            AppUnB.elemento(
+                'div',
+                'turma-oferta-professores',
+                (turma.professores || []).join(' · ') || 'Professor(a) não informado(a)',
+            ),
+        );
 
-        const vagas = criarCampoTurma(`${turma.matriculados ?? '—'} / ${turma.vagas ?? '—'}`, 'turma-oferta-vagas');
-        linha.append(vagas);
+        const acoes = AppUnB.elemento('div', 'turma-oferta-acoes');
+        const situacao = disponibilidade(turma);
+        const vagas = AppUnB.elemento(
+            'span',
+            `turma-oferta-vagas turma-situacao-${situacao}`,
+            `${turma.matriculados ?? '—'} / ${turma.vagas ?? '—'}`,
+        );
+        vagas.title =
+            turma.matriculados != null && turma.vagas != null
+                ? `${turma.matriculados} matriculados de ${turma.vagas} vagas (SIGAA)`
+                : 'Vagas não informadas no SIGAA';
+
+        const botao = AppUnB.elemento('button', 'turma-oferta-botao');
+        botao.type = 'button';
+        refsBotaoGrade.set(botao, { disciplina, turma });
+        atualizarBotaoGrade(botao, disciplina, turma, turmaSelecionadaNoMapa(mapaSelecionadas, disciplina, turma));
+        botao.addEventListener('click', () => alternarTurmaNaGrade(disciplina, turma));
+
+        acoes.append(vagas, botao);
+        linha.append(info, acoes);
         return linha;
-    }
-
-    function criarCabecalhoTurmas() {
-        const cabecalho = AppUnB.elemento('div', 'turmas-ofertas-cabecalho');
-        for (const rotulo of ['Turma', 'Professor(a)', 'Horário', 'Local', 'Vagas (SIGAA)']) {
-            cabecalho.append(AppUnB.elemento('span', '', rotulo));
-        }
-        return cabecalho;
     }
 
     function textoCargaHoraria(codigo) {
@@ -371,7 +545,7 @@
         }
     }
 
-    function criarGrupo(grupo) {
+    function criarGrupo(grupo, mapaSelecionadas) {
         const detalhe = document.createElement('details');
         detalhe.className = 'turma-materia';
         detalhe.open = grupo.aberto;
@@ -379,8 +553,11 @@
         const resumo = document.createElement('summary');
         resumo.className = 'turma-materia-resumo';
         const identificacao = AppUnB.elemento('span', 'turma-materia-identificacao');
-        identificacao.append(AppUnB.elemento('small', 'turma-materia-codigo', grupo.disciplina.codigo));
-        identificacao.append(AppUnB.elemento('strong', '', grupo.disciplina.nome));
+        identificacao.append(
+            AppUnB.elemento('small', 'turma-materia-codigo', grupo.disciplina.codigo),
+            AppUnB.elemento('strong', '', grupo.disciplina.nome),
+            AppUnB.elemento('span', 'turma-materia-carga', textoCargaHoraria(grupo.disciplina.codigo)),
+        );
         resumo.append(identificacao);
         const finalResumo = AppUnB.elemento('span', 'turma-materia-final');
         finalResumo.append(
@@ -390,17 +567,15 @@
                 `${grupo.turmas.length} ${grupo.turmas.length === 1 ? 'turma' : 'turmas'}`,
             ),
         );
-        finalResumo.append(AppUnB.elemento('span', 'turma-materia-seta', '⌄'));
+        const seta = AppUnB.elemento('span', 'turma-materia-seta', '⌄');
+        seta.setAttribute('aria-hidden', 'true');
+        finalResumo.append(seta);
         resumo.append(finalResumo);
         detalhe.append(resumo);
 
-        const ofertas = AppUnB.elemento('div', 'turma-ofertas-scroll');
-        ofertas.append(AppUnB.elemento('p', 'turma-materia-carga', textoCargaHoraria(grupo.disciplina.codigo)));
-        ofertas.append(criarCabecalhoTurmas());
         const linhas = AppUnB.elemento('div', 'turma-ofertas');
-        for (const turma of grupo.turmas) linhas.append(criarLinhaTurma(turma));
-        ofertas.append(linhas);
-        detalhe.append(ofertas);
+        for (const turma of grupo.turmas) linhas.append(criarLinhaTurma(grupo.disciplina, turma, mapaSelecionadas));
+        detalhe.append(linhas);
         return detalhe;
     }
 
@@ -411,8 +586,9 @@
             observador?.disconnect();
             return;
         }
+        const mapaSelecionadas = mapaSelecionadasAtual();
         const fragmento = document.createDocumentFragment();
-        for (const grupo of proximos) fragmento.append(criarGrupo(grupo));
+        for (const grupo of proximos) fragmento.append(criarGrupo(grupo, mapaSelecionadas));
         lista.append(fragmento);
         gruposExibidos += proximos.length;
         sentinela.hidden = gruposExibidos >= gruposFiltrados.length;
@@ -580,7 +756,7 @@
 
             const opcoesSemestre = document.createDocumentFragment();
             for (const item of semestres) {
-                const option = AppUnB.elemento('option', '', rotuloSemestre(item.semestre));
+                const option = AppUnB.elemento('option', '', item.semestre);
                 option.value = item.arquivo;
                 opcoesSemestre.append(option);
             }
@@ -691,6 +867,11 @@
             )
                 fecharSugestoesDepartamento();
         });
+        if (typeof window !== 'undefined') {
+            window.addEventListener('storage', (evento) => {
+                if (evento.key === GradeArquivos.chave || evento.key === null) atualizarBotoesGrade();
+            });
+        }
         iniciar();
     });
 })();

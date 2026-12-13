@@ -43,7 +43,7 @@ test('consulta mostra carga curricular por disciplina sem usar horas do professo
         },
         fetch: async (url) => ({ ok: true, json: async () => dados[url.pathname.split('/').at(-1)] }),
     });
-    for (const file of ['common.js', 'turmas.js'])
+    for (const file of ['common.js', 'grade-arquivos.js', 'turmas.js'])
         vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
     document.dispatchEvent(new Event('DOMContentLoaded'));
     await new Promise((resolve) => setImmediate(resolve));
@@ -97,7 +97,7 @@ async function seletorTurmas(semestres, storage = new Map(), semestrePrincipal) 
             };
         },
     });
-    for (const file of ['common.js', 'turmas.js'])
+    for (const file of ['common.js', 'grade-arquivos.js', 'turmas.js'])
         vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
     document.dispatchEvent(new Event('DOMContentLoaded'));
     await new Promise((resolve) => setImmediate(resolve));
@@ -123,7 +123,7 @@ test('Turmas filters catalog and rejects invalid changes', async () => {
     );
     assert.deepEqual(
         [...select.options].map((o) => o.textContent),
-        ['Verão 2026.4', 'Semestre 2026.2', 'Semestre 2027.1'],
+        ['2026.4', '2026.2', '2027.1'],
     );
     const total = requisicoes.length;
     for (const valor of ['', 'null', 'missing.json']) {
@@ -379,7 +379,7 @@ test('filtro de departamentos ignora acentos, aceita siglas/abreviações e perm
         },
         fetch: async (url) => ({ ok: true, json: async () => dados[url.pathname.split('/').at(-1)] }),
     });
-    for (const file of ['common.js', 'turmas.js'])
+    for (const file of ['common.js', 'grade-arquivos.js', 'turmas.js'])
         vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
     document.dispatchEvent(new Event('DOMContentLoaded'));
     await new Promise((resolve) => setImmediate(resolve));
@@ -486,7 +486,7 @@ test('consulta exibe datas por bloco e sinaliza horarios que variam por semana',
         },
         fetch: async (url) => ({ ok: true, json: async () => dados[url.pathname.split('/').at(-1)] }),
     });
-    for (const file of ['common.js', 'turmas.js'])
+    for (const file of ['common.js', 'grade-arquivos.js', 'turmas.js'])
         vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
     document.dispatchEvent(new Event('DOMContentLoaded'));
     await new Promise((resolve) => setImmediate(resolve));
@@ -495,4 +495,168 @@ test('consulta exibe datas por bloco e sinaliza horarios que variam por semana',
     assert.match(textoHorario, /^Varia por semana:/);
     assert.match(textoHorario, /11\/01\/2027–12\/02\/2027/);
     assert.match(textoHorario, /13\/02\/2027–17\/02\/2027/);
+});
+
+test('botão +/× adiciona e remove turma na grade do semestre selecionado em Turmas', async () => {
+    const root = path.join(__dirname, '../public');
+    const { document, Event } = parseHTML(fs.readFileSync(path.join(root, 'turmas/index.html'), 'utf8'));
+    const storage = new Map();
+    const planoOutroSemestre = {
+        id: 'plano-verao',
+        nome: 'Verão',
+        semestre: '2026.4',
+        disciplinas: [{ codigo: 'CIC0004', obrigatoria: true }],
+        selecionadas: [],
+        inicio: '',
+        fim: '',
+    };
+    storage.set(
+        'trajetoria-unb:grade:v1',
+        JSON.stringify({ versao: 1, ativo: 'plano-verao', planos: [planoOutroSemestre] }),
+    );
+    const dados = {
+        'index.json': {
+            semestres: [
+                { semestre: '2027.1', arquivo: '2027-1.json', atualizadoEm: '2026-12-08T00:00:00Z' },
+                { semestre: '2026.4', arquivo: '2026-4.json', atualizadoEm: '2026-12-08T00:00:00Z' },
+            ],
+        },
+        'unidades.json': { unidades: { 508: 'DEPTO ADMINISTRAÇÃO' } },
+        'componentes.json': { componentes: { ADM0021: { nome: 'SOCIOLOGIA', cargaHoraria: 60 } } },
+        '2027-1.json': {
+            disciplinas: [
+                {
+                    codigo: 'ADM0021',
+                    nome: 'SOCIOLOGIA APLICADA À ADMINISTRAÇÃO',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['PEDRO ROBSON PEREIRA NEIVA'],
+                            horarios: ['35N34'],
+                            local: 'A definir',
+                            vagas: 50,
+                            matriculados: 0,
+                            unidades: ['508'],
+                        },
+                        {
+                            numero: '02',
+                            professores: ['PEDRO ROBSON PEREIRA NEIVA'],
+                            horarios: ['35N12'],
+                            local: 'PAT AT 100',
+                            vagas: 50,
+                            matriculados: 50,
+                            unidades: ['508'],
+                        },
+                    ],
+                },
+            ],
+        },
+    };
+    const context = vm.createContext({
+        document,
+        URL,
+        location: { href: 'https://exemplo.test/turmas/' },
+        localStorage: {
+            getItem: (key) => storage.get(key) ?? null,
+            setItem: (key, value) => storage.set(key, value),
+        },
+        IntersectionObserver: class {
+            observe() {}
+            disconnect() {}
+        },
+        fetch: async (url) => ({ ok: true, json: async () => dados[url.pathname.split('/').at(-1)] }),
+    });
+    for (const file of ['common.js', 'grade-horarios.js', 'grade-arquivos.js', 'turmas.js'])
+        vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    assert.equal(document.querySelector('.turmas-ofertas-cabecalho'), null);
+    const horarios = [...document.querySelectorAll('.turma-oferta-horario')].map((el) => el.textContent);
+    assert.deepEqual(horarios, ['35N34', '35N12']);
+    const vagas = [...document.querySelectorAll('.turma-oferta-vagas')].map((el) => el.textContent);
+    assert.deepEqual(vagas, ['0 / 50', '50 / 50']);
+
+    const [btn1, btn2] = document.querySelectorAll('.turma-oferta-botao');
+    assert.equal(btn1.classList.contains('turma-oferta-adicionada'), false);
+    assert.equal(btn1.getAttribute('aria-label'), 'Adicionar turma 01 de ADM0021 à grade');
+
+    // Adicionar turma 01 cria plano para 2027.1 sem alterar o plano ativo de 2026.4
+    btn1.dispatchEvent(new Event('click', { bubbles: true }));
+    assert.equal(btn1.classList.contains('turma-oferta-adicionada'), true);
+    assert.equal(btn1.getAttribute('aria-label'), 'Remover turma 01 de ADM0021 da grade');
+    let salvo = JSON.parse(storage.get('trajetoria-unb:grade:v1'));
+    assert.equal(salvo.ativo, 'plano-verao');
+    assert.equal(salvo.planos.length, 2);
+    const plano2027 = salvo.planos.find((p) => p.semestre === '2027.1');
+    assert.equal(plano2027.disciplinas.length, 1);
+    assert.equal(plano2027.selecionadas[0].turma.numero, '01');
+    assert.equal(salvo.planos.find((p) => p.id === 'plano-verao').selecionadas.length, 0);
+
+    // Clicar em + na turma 02 substitui a turma selecionada da mesma disciplina
+    btn2.dispatchEvent(new Event('click', { bubbles: true }));
+    assert.equal(btn1.classList.contains('turma-oferta-adicionada'), false);
+    assert.equal(btn2.classList.contains('turma-oferta-adicionada'), true);
+    salvo = JSON.parse(storage.get('trajetoria-unb:grade:v1'));
+    assert.equal(salvo.planos.find((p) => p.semestre === '2027.1').selecionadas[0].turma.numero, '02');
+
+    // Clicar em × na turma 02 remove a seleção e a disciplina sem restrições customizadas
+    btn2.dispatchEvent(new Event('click', { bubbles: true }));
+    assert.equal(btn2.classList.contains('turma-oferta-adicionada'), false);
+    salvo = JSON.parse(storage.get('trajetoria-unb:grade:v1'));
+    assert.equal(salvo.planos.find((p) => p.semestre === '2027.1').selecionadas.length, 0);
+    assert.equal(salvo.planos.find((p) => p.semestre === '2027.1').disciplinas.length, 0);
+});
+
+test('Turmas preserva dados corrompidos de grade sem sobrescrever localStorage', async () => {
+    const root = path.join(__dirname, '../public');
+    const { document, Event } = parseHTML(fs.readFileSync(path.join(root, 'turmas/index.html'), 'utf8'));
+    const storage = new Map([['trajetoria-unb:grade:v1', '{corrompido']]);
+    const dados = {
+        'index.json': { semestres: [{ semestre: '2027.1', arquivo: '2027-1.json' }] },
+        'unidades.json': { unidades: { 508: 'DEPTO ADMINISTRAÇÃO' } },
+        'componentes.json': { componentes: {} },
+        '2027-1.json': {
+            disciplinas: [
+                {
+                    codigo: 'ADM0021',
+                    nome: 'SOCIOLOGIA',
+                    turmas: [
+                        {
+                            numero: '01',
+                            professores: ['ANA'],
+                            horarios: ['35N34'],
+                            local: 'ICC',
+                            vagas: 50,
+                            matriculados: 10,
+                            unidades: ['508'],
+                        },
+                    ],
+                },
+            ],
+        },
+    };
+    const context = vm.createContext({
+        document,
+        URL,
+        location: { href: 'https://exemplo.test/turmas/' },
+        localStorage: {
+            getItem: (key) => storage.get(key) ?? null,
+            setItem: (key, value) => storage.set(key, value),
+        },
+        IntersectionObserver: class {
+            observe() {}
+            disconnect() {}
+        },
+        fetch: async (url) => ({ ok: true, json: async () => dados[url.pathname.split('/').at(-1)] }),
+    });
+    for (const file of ['common.js', 'grade-horarios.js', 'grade-arquivos.js', 'turmas.js'])
+        vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    const btn = document.querySelector('.turma-oferta-botao');
+    btn.dispatchEvent(new Event('click', { bubbles: true }));
+    assert.equal(btn.classList.contains('turma-oferta-adicionada'), false);
+    assert.equal(storage.get('trajetoria-unb:grade:v1'), '{corrompido');
 });

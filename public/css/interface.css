@@ -1482,28 +1482,28 @@ body.pagina-glossario main.pagina-conteudo {
 }
 .turmas-materias {
     display: grid;
-    gap: 0.4rem;
+    gap: 0.6rem;
 }
 .turma-materia {
     min-width: 0;
-    border-top: 1px solid var(--pilot-border);
+    border: 1px solid var(--pilot-border);
+    border-radius: 10px;
+    background: var(--pilot-surface);
+    overflow: hidden;
 }
 .turma-materia:nth-child(n + 14) {
     content-visibility: auto;
-    contain-intrinsic-size: auto none auto 3.6rem;
+    contain-intrinsic-size: auto none auto 4.5rem;
     overflow-clip-margin: 6px;
-}
-.turma-materia:last-child {
-    border-bottom: 1px solid var(--pilot-border);
 }
 .turma-materia-resumo {
     display: flex !important;
     width: 100% !important;
-    min-height: 52px !important;
+    min-height: 56px !important;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 0.65rem 0 !important;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem !important;
     color: var(--pilot-text) !important;
     list-style: none;
     cursor: pointer;
@@ -1511,27 +1511,37 @@ body.pagina-glossario main.pagina-conteudo {
 .turma-materia-resumo::-webkit-details-marker {
     display: none;
 }
+.turma-materia-resumo:focus-visible {
+    outline: 2px solid var(--pilot-accent);
+    outline-offset: -2px;
+}
 .turma-materia-identificacao {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     min-width: 0;
-    gap: 0.15rem 0.55rem;
+    gap: 0.2rem;
 }
 .turma-materia-identificacao strong {
-    grid-column: 1 / -1;
     overflow-wrap: anywhere;
-    font-size: 0.875rem;
-    font-weight: 550;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
 }
 .turma-materia-identificacao small {
-    justify-self: start;
     padding: 0.1rem 0.45rem;
     border-radius: 6px;
     background: color-mix(in srgb, var(--pilot-accent) 16%, transparent);
     color: var(--pilot-accent);
     font-weight: 650;
     font-size: 0.75rem;
+    line-height: 1.3;
+}
+.turma-materia-carga {
+    margin: 0;
+    color: var(--pilot-muted);
+    font-size: 0.75rem;
+    line-height: 1.3;
 }
 .turma-materia-contagem {
     flex: 0 0 auto;
@@ -1558,54 +1568,76 @@ body.pagina-glossario main.pagina-conteudo {
 .turma-materia[open] .turma-materia-seta {
     transform: rotate(180deg);
 }
-.turma-ofertas-scroll {
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: thin;
-}
-.turmas-ofertas-cabecalho,
 .turma-ofertas {
-    min-width: 760px;
+    border-top: 1px solid var(--pilot-border);
 }
-.turmas-ofertas-cabecalho,
 .turma-oferta {
     display: grid;
-    grid-template-columns: minmax(3rem, 0.5fr) minmax(10rem, 2fr) minmax(5rem, 0.8fr) minmax(7rem, 1.2fr) minmax(
-            9rem,
-            1.2fr
-        );
-    gap: 0.5rem 1rem;
-}
-.turmas-ofertas-cabecalho {
-    padding: 0.5rem 0;
-    border-top: 1px solid var(--pilot-border);
-    color: var(--pilot-muted);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.035em;
-    text-transform: uppercase;
-}
-.turma-oferta {
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    padding: 0.6rem 0;
+    gap: 0.5rem 0.85rem;
+    padding: 0.7rem 0.9rem;
     border-top: 1px solid var(--pilot-border);
-    font-size: 0.8125rem;
 }
-.turma-oferta > div {
+.turma-oferta:first-child {
+    border-top: 0;
+}
+@media (hover: hover) {
+    .turma-oferta:hover {
+        background: color-mix(in srgb, var(--pilot-field) 50%, transparent);
+    }
+}
+.turma-oferta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
     min-width: 0;
+}
+.turma-oferta-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.4rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--pilot-muted);
+}
+.turma-oferta-horario {
+    color: var(--pilot-accent);
+    font-weight: 600;
     overflow-wrap: anywhere;
 }
-.turma-oferta-numero-valor,
-.turma-oferta-vagas .turma-oferta-valor,
-.turma-oferta-professores > span:last-child,
-.turma-oferta-campo > span:last-child {
-    display: block;
+.turma-oferta-local {
+    color: var(--pilot-muted);
+    overflow-wrap: anywhere;
 }
-.turma-situacao {
-    display: inline-block;
-    margin-top: 0.25rem;
-    font-size: 0.7rem;
+.turma-oferta-numero {
+    color: var(--pilot-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.turma-oferta-sep {
+    color: var(--pilot-border);
+    user-select: none;
+}
+.turma-oferta-professores {
+    color: var(--pilot-text);
+    font-size: 0.875rem;
+    font-weight: 550;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.turma-oferta-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+}
+.turma-oferta-vagas {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 .turma-situacao-vagas {
     color: var(--pilot-success);
@@ -1613,6 +1645,53 @@ body.pagina-glossario main.pagina-conteudo {
 .turma-situacao-lotada,
 .turma-situacao-indisponivel {
     color: var(--pilot-muted);
+}
+.turma-oferta-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-inline-size: 32px;
+    min-block-size: 32px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--pilot-success) 38%, transparent);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--pilot-success) 14%, transparent);
+    color: var(--pilot-success);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 140ms ease,
+        border-color 140ms ease,
+        color 140ms ease;
+}
+.turma-oferta-botao.turma-oferta-adicionada {
+    border-color: color-mix(in srgb, var(--pilot-danger) 42%, transparent);
+    background: color-mix(in srgb, var(--pilot-danger) 14%, transparent);
+    color: var(--pilot-danger);
+}
+.turma-oferta-botao:focus-visible {
+    outline: 2px solid var(--pilot-accent);
+    outline-offset: 2px;
+}
+@media (hover: hover) {
+    .turma-oferta-botao:hover {
+        background: color-mix(in srgb, var(--pilot-success) 24%, transparent);
+        border-color: color-mix(in srgb, var(--pilot-success) 55%, transparent);
+    }
+    .turma-oferta-botao.turma-oferta-adicionada:hover {
+        background: color-mix(in srgb, var(--pilot-danger) 24%, transparent);
+        border-color: color-mix(in srgb, var(--pilot-danger) 58%, transparent);
+    }
+}
+@media (pointer: coarse) {
+    .turma-oferta-botao {
+        min-inline-size: 36px;
+        min-block-size: 36px;
+    }
 }
 .turmas-sentinela {
     height: 1px;
@@ -1642,47 +1721,18 @@ body.pagina-glossario main.pagina-conteudo {
     .turmas-filtros-painel {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .turma-ofertas {
-        min-width: 0;
-    }
-    .turmas-ofertas-cabecalho,
-    .turma-oferta {
-        min-width: 0;
-        grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1fr) 3.5rem;
-        gap: 0.35rem 0.5rem;
-    }
-    .turmas-ofertas-cabecalho {
-        font-size: 0.75rem;
+}
+@media (max-width: 575px) {
+    .turma-materia-resumo {
+        padding: 0.65rem 0.75rem !important;
+        gap: 0.55rem;
     }
     .turma-oferta {
-        align-items: start;
-        font-size: 0.875rem;
+        padding: 0.65rem 0.75rem;
+        gap: 0.4rem 0.6rem;
     }
-    .turmas-ofertas-cabecalho > :first-child,
-    .turma-oferta-numero {
-        grid-column: 1;
-        grid-row: 1 / 3;
-    }
-    .turmas-ofertas-cabecalho > :nth-child(2),
-    .turma-oferta-professores {
-        grid-column: 2 / 4;
-        grid-row: 1;
-    }
-    .turmas-ofertas-cabecalho > :nth-child(3),
-    .turma-oferta-horario {
-        grid-column: 2;
-        grid-row: 2;
-    }
-    .turmas-ofertas-cabecalho > :nth-child(4),
-    .turma-oferta-local {
-        grid-column: 3;
-        grid-row: 2;
-    }
-    .turmas-ofertas-cabecalho > :last-child,
-    .turma-oferta-vagas {
-        grid-column: 4;
-        grid-row: 1 / 3;
-        text-align: right;
+    .turma-oferta-acoes {
+        gap: 0.45rem;
     }
 }
 @media (pointer: coarse), (max-width: 575px) {
