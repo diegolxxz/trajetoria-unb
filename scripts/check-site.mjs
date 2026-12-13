@@ -158,6 +158,27 @@ for (const edital of catalog) {
   check(pages.has(`intercambio/${edital.slug}/index.html`), `${file}: página ausente.`);
   check(Number.isFinite(data.formula?.pesoIra) && Number.isFinite(data.formula?.pesoIpf), `${file}: pesos inválidos.`);
   assert(Array.isArray(data.cursos) && Array.isArray(data.resultados), `${file}: estrutura inválida.`);
+  if (data.vagas !== undefined) {
+    check(
+      Array.isArray(data.vagas) &&
+        data.vagas.length > 0 &&
+        data.vagas.every(
+          (v) =>
+            v &&
+            typeof v.pais === 'string' &&
+            v.pais.trim() &&
+            typeof v.universidade === 'string' &&
+            v.universidade.trim() &&
+            (v.vagas === null || (Number.isInteger(v.vagas) && v.vagas >= 0)) &&
+            typeof v.proficiencia === 'string' &&
+            typeof v.cursos === 'string' &&
+            (v.cursosUrl === undefined ||
+              v.cursosUrl === null ||
+              (typeof v.cursosUrl === 'string' && /^https?:\/\/\S+$/.test(v.cursosUrl))),
+        ),
+      `${file}: quadro de vagas inválido.`,
+    );
+  }
   const courses = new Set(data.cursos.map((course) => course.nome));
   check(courses.size === data.cursos.length, `${file}: cursos duplicados.`);
   const registrations = new Set();

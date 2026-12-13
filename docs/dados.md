@@ -4,7 +4,10 @@
 
 Os editais disponíveis são 3/2024, 10/2024, 1/2025, 1/2026 e 7/2026. Cada um tem
 um extrator em `scripts/scrapers/`, pois os documentos da INT não seguem um
-formato único. Os scripts gravam JSON e CSV em `public/data/editais/`.
+formato único. Os scripts gravam JSON e CSV em `public/data/editais/`. O script
+`scripts/scrapers/extrair_vagas_editais.py` complementa cada JSON com o quadro de
+vagas oficial (Anexo I e suas retificações), incluindo país, universidade
+normalizada, vagas, proficiência, cursos simplificados, bolsas e observações.
 
 Nos editais 1/2025 e 1/2026, homologação e alocação são cruzadas pela matrícula.
 Médias e desvios pertencem à seleção correspondente; cursos com mais de uma
