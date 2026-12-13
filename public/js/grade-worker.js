@@ -2,14 +2,15 @@
 importScripts('grade-horarios.js', 'grade-classificacao.js', 'grade-calculos.js');
 self.onmessage = (evento) => {
     try {
-        const { pedidos, turnos, diasBloqueados, ordenar, diversificar, maxHoras } = evento.data;
+        const { pedidos, turnos, diasBloqueados, disponibilidade, ordenar, diversificar, maxHoras } = evento.data;
         self.postMessage({
             resultado: GradeCalculos.gerarGrades(pedidos, {
                 maxResultados: 20,
                 maxNos: 3000000,
-                maxTempoMs: 1000,
+                maxTempoMs: 2000,
                 turnos,
                 diasBloqueados,
+                disponibilidade,
                 ordenar,
                 diversificar,
                 maxHoras,

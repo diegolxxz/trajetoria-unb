@@ -30,13 +30,30 @@ marcar ou desmarcar salva direto no plano (com suporte a Desfazer/Refazer), sem
 modo de rascunho travado. O gerador oferece filtros rápidos de turnos (`Manhã`,
 `Tarde`, `Noite`), dias da semana e critério de ordenação (`Menos janelas` por
 padrão, `Variedade`, `Menos dias`, `Mais cedo`), salvos por plano. As sugestões
-respeitam os filtros escolhidos e
-priorizam o maior número de obrigatórias, seguido das extras; quando nem todas as
-disciplinas marcadas couberem, gera automaticamente as melhores grades parciais e
+priorizam o maior número de obrigatórias. Em seguida vale o critério escolhido
+(janelas, dias ou horário médio de início). Em caso de empate, vence a grade com mais extras.
+Uma extra que cabe no horário pode ficar de fora se piorar o critério escolhido.
+Em Variedade, a busca mantém a preferência por mais extras e diversifica turmas e horários.
+Quando nem todas as disciplinas marcadas cabem, o gerador mostra grades parciais e
 exibe nas opções parciais as extras incluídas em verde e as obrigatórias de fora
 em vermelho. A ausência de extras não gera um aviso. As sugestões aparecem em
 um explorador paginado (`Opção 1 de N`) com prévia ao
 vivo na grade semanal; aplicar uma opção não apaga as demais alternativas geradas.
+Ao navegar pelas opções, as marcas ao lado das disciplinas destacam as mudanças.
+Verde indica outra turma com o mesmo professor, amarelo indica outra turma da
+mesma disciplina e vermelho indica uma disciplina que entrou. O botão
+`Mudanças` mostra os detalhes da troca, incluindo as disciplinas que saíram.
+
+Em **Disponibilidade**, cada horário vale de segunda a sábado. T6 e os horários noturnos só aparecem
+quando usados por turmas elegíveis nos dias e turnos selecionados. As marcações ocultas ficam salvas.
+**Limpar tudo** também apaga as marcações ocultas. **Não quero** bloqueia o horário para as turmas
+sem cadeado. **Prioridade** favorece a faixa no desempate entre grades. Toque de novo para desmarcar e
+confirme em **Aplicar**. As marcações antigas por dia são preservadas até editar ou limpar a faixa.
+
+Toque no cadeado aberto para fixar uma turma em todas as sugestões, inclusive nas parciais.
+O cadeado fechado libera a turma e restaura **Incluir** e as permissões anteriores. Uma extra fixada permanece
+visível e obrigatória na busca mesmo com **Ocultar extras**. Se a oferta mudar, as fixações conflitarem ou uma turma fixada violar os limites de dias, turnos, vagas ou carga horária, o gerador
+avisa e aguarda a revisão da escolha.
 
 O seletor de planos permite criar novas grades. No menu `⋯`, use
 `Copiar para outro semestre` para criar um plano com as disciplinas ofertadas
@@ -52,9 +69,9 @@ oferta só aparece após nova coleta e publicação do site.
 
 O formato de backup continua na versão 1 e aceita campos opcionais nas matérias:
 `ativa` (ausente equivale a true) e `permitidas` (ausente ou null equivale a todas;
-uma lista não vazia guarda as identidades estáveis das turmas aceitas). Os filtros
+uma lista não vazia guarda as identidades estáveis das turmas aceitas). O campo opcional `fixada` guarda a identidade da turma exigida. Os filtros
 podem ser guardados no plano em `filtros`, as preferências do gerador ficam em
-`preferenciasGerador` (`ordenar` obrigatório, com `turnos` e `diasBloqueados`
+`preferenciasGerador` (`ordenar` obrigatório, com `turnos`, `diasBloqueados` e `disponibilidade` (por exemplo, `{"M1":"bloquear"}`)
 opcionais), e o teto opcional de carga horária fica em `limiteHoras` (múltiplo de
 `15` entre `330` e `960` horas; ausente ou `null` significa sem limite). Backups
 antigos sem `preferenciasGerador` ou `limiteHoras` mantêm todos os campos e
@@ -70,10 +87,12 @@ escolhas manuais.
   prazo e orçamento, reexportando a API pública de horários e métricas.
 - `grade-arquivos.js`: valida backups (preservando campos e datas de planos
   antigos) e mantém até 50 passos de histórico.
-- `grade.js`: busca disciplinas, controla os planos, gerencia os cartões
-  recolhíveis, o explorador paginado e desenha a semana e o PNG.
+- `grade-filtros.js` guarda os filtros de busca e restaura os filtros das turmas no histórico.
+- `grade-disponibilidade.js` controla a edição dos períodos da semana.
+- `grade-png.js` desenha a imagem de exportação.
+- `grade.js` coordena os planos, a busca, os cartões, o explorador e a semana.
 - `grade-worker.js`: executa a busca fora da interface, exibindo até 20 opções
-  com orçamento híbrido de até 3 milhões de nós e teto de 1 segundo (incluindo
+  com orçamento híbrido de até 3 milhões de nós e teto de 2 segundos (incluindo
   preparo, análise de conflitos, busca e classificação). Cancelar encerra o
   Worker e descarta respostas atrasadas.
 
@@ -100,7 +119,8 @@ e vagas desconhecidas quando marcado.
 
 Backups JSON são validados antes de substituir os planos. Há limite de 1 MB,
 20 planos e 20 disciplinas por plano. A importação também entra no histórico
-para permitir desfazer. Não há sincronização entre dispositivos.
+para permitir desfazer. Alterações salvas em outra aba do mesmo navegador atualizam os planos e reiniciam
+o histórico de desfazer para evitar restaurar versões antigas. Não há sincronização entre dispositivos.
 
 ## Horas e horários
 
@@ -126,7 +146,18 @@ e [salas da Prefeitura](https://prefeitura.unb.br/images/phocadownload/Contempla
 
 A interface exporta a semana em imagem PNG e os planos em backup JSON.
 
+## Ideia de longo prazo
+
+Avaliar avisos de deslocamento entre campi quando houver dados confiáveis dos locais de aula. A unidade
+de oferta sozinha não confirma o campus. Manter locais desconhecidos neutros e evitar bloqueios automáticos.
+
 ## Verificação
+
+Execute `node scripts/benchmark-grade.mjs` para comparar o motor com ofertas reais e listas fixas de
+disciplinas. Cada cenário tem um aquecimento e cinco buscas medidas, sem leitura de arquivos ou interface
+no tempo medido. A tabela mostra medianas de tempo e nós, buscas com classificação confirmada e cortes
+por tempo ou nós. Compare na mesma máquina, versão do Node e oferta. Os casos de estresse misturam
+disciplinas de vários cursos para exercitar a busca.
 
 `bun run test` inclui os testes puros da grade, arquivos e histórico. Os testes
 Python verificam a rota e o scraper de componentes. `bun run build:verified`

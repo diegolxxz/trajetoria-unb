@@ -84,6 +84,9 @@ async function interfaceGrade(
         'grade-classificacao.js',
         'grade-calculos.js',
         'grade-arquivos.js',
+        'grade-filtros.js',
+        'grade-disponibilidade.js',
+        'grade-png.js',
         'grade.js',
     ]) {
         vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
@@ -638,6 +641,94 @@ test('explorador paginado pré-visualiza na semana e preserva opções ao aplica
     assert.equal(document.getElementById('previaBannerGrade').hidden, true);
 });
 
+test('alternar opções distingue professor igual, turma diferente e matéria que entrou ou saiu', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            trabalhos.push(this);
+        }
+        postMessage() {}
+        terminate() {}
+    }
+    const turma = (numero, horario, professores) => ({
+        ...disciplina.turmas[0],
+        numero,
+        horarios: [horario],
+        professores,
+    });
+    const oferta = [
+        { ...disciplina, turmas: [turma('01', '24M12', ['ANA']), turma('02', '35M12', [{ nome: 'Ana' }])] },
+        {
+            codigo: 'CIC0004',
+            nome: 'ALGORITMOS',
+            turmas: [turma('01', '24T12', ['BIA']), { ...turma('03', '35T12', ['LEO', 'LIA']), local: 'Sala omitida' }],
+        },
+        { codigo: 'EST0023', nome: 'ESTATÍSTICA', turmas: [turma('01', '6M12', ['ANA'])] },
+        { codigo: 'ECO0001', nome: 'ECONOMIA', turmas: [turma('01', '6M34', ['BIA'])] },
+        { codigo: 'FIS0001', nome: 'FÍSICA', turmas: [turma('01', '6T12', ['LEO'])] },
+        { codigo: 'FIL0001', nome: 'FILOSOFIA', turmas: [turma('01', '2N12', []), turma('02', '3N12', [])] },
+    ];
+    const plano = {
+        id: 'comparacao',
+        nome: 'Comparação',
+        semestre: '2026.2',
+        disciplinas: oferta.map(({ codigo }) => ({ codigo, obrigatoria: false })),
+        selecionadas: [],
+        inicio: '',
+        fim: '',
+    };
+    const { document } = await interfaceGrade({ versao: 1, ativo: plano.id, planos: [plano] }, Worker, oferta);
+    const combinar = (indices) =>
+        indices.flatMap((indice, i) =>
+            indice === null ? [] : [{ codigo: oferta[i].codigo, turmas: [oferta[i].turmas[indice]] }],
+        );
+    const grupos = [combinar([0, 0, 0, null, 0, 0]), combinar([1, 1, null, 0, 0, 1])];
+    const gerar = () => {
+        document.getElementById('gerarGrade').onclick();
+        trabalhos.at(-1).onmessage({ data: { resultado: { grupos, truncado: false, diagnostico: '' } } });
+    };
+    const cartao = (nome) =>
+        [...document.querySelectorAll('.grade-explorador-item')].find(
+            (item) => item.querySelector('strong').textContent === nome,
+        );
+
+    gerar();
+    assert.equal(document.querySelector('.grade-comparacao'), null);
+    const botaoMudancas = () => document.querySelector('[popovertarget="mudancasCombinacaoGrade"]');
+    assert.equal(botaoMudancas()?.disabled, true);
+    document.getElementById('proximaCombinacaoGrade').onclick();
+    assert.equal(botaoMudancas().disabled, false);
+    assert.ok(botaoMudancas().classList.contains('grade-mudanca-materia'));
+    const painel = () => document.getElementById('mudancasCombinacaoGrade');
+    assert.equal(painel().getAttribute('popover'), 'auto');
+    assert.match(painel().textContent, /Opção 1 → Opção 2/);
+    assert.match(painel().textContent, /Saiu · ESTATÍSTICA/);
+    const colunas = painel().querySelectorAll('.grade-mudanca-professor .grade-comparacao-colunas > div');
+    assert.match(colunas[0].textContent, /Antes.*Turma 01.*24M12/);
+    assert.match(colunas[1].textContent, /Agora.*Turma 02.*35M12/);
+    assert.match(painel().textContent, /Mesmo professor · Ana/);
+    assert.doesNotMatch(painel().textContent, /Sala omitida|Mudou a turma/);
+    assert.deepEqual(
+        [...painel().querySelectorAll('.grade-mudanca-turma .grade-comparacao-docente')].map((n) => n.textContent),
+        ['BIA', 'LEO', 'LIA', 'A definir', 'A definir'],
+    );
+    assert.match(painel().textContent, /Entrou · ECONOMIA/);
+    assert.ok(cartao('CÁLCULO 2').classList.contains('grade-mudanca-professor'));
+    assert.ok(cartao('ALGORITMOS').classList.contains('grade-mudanca-turma'));
+    assert.ok(cartao('ECONOMIA').classList.contains('grade-mudanca-materia'));
+    assert.ok(cartao('FILOSOFIA').classList.contains('grade-mudanca-turma'));
+    assert.ok(!cartao('FÍSICA').className.includes('grade-mudanca'));
+    assert.ok(!document.querySelector('.grade-explorador-lista').textContent.includes('→'));
+
+    document.getElementById('anteriorCombinacaoGrade').onclick();
+    assert.match(painel().textContent, /Opção 2 → Opção 1/);
+    assert.match(painel().textContent, /Saiu · ECONOMIA/);
+    assert.ok(cartao('ESTATÍSTICA').classList.contains('grade-mudanca-materia'));
+    gerar();
+    assert.equal(painel(), null);
+    assert.equal(botaoMudancas().disabled, true);
+});
+
 test('Sem conflitos fica oculto no gerador sem criar Worker extra e volta no modo manual', async () => {
     const trabalhos = [];
     class Worker {
@@ -811,8 +902,14 @@ test('remover disciplina exige confirmação e cancelar preserva escolhas e hist
         document.querySelector('dialog button').onclick();
         assert.equal(document.querySelector('dialog'), null);
         assert.equal(storage.get('trajetoria-unb:grade:v1'), antes);
+        document.getElementById('buscaGrade').focus = () => assert.fail('A remoção não deve focar a busca');
+        let semRolagem;
+        document.getElementById('desfazerGrade').focus = (opcoes) => {
+            semRolagem = opcoes?.preventScroll;
+        };
         document.getElementById('removerGrade-MAT0026').onclick();
         document.querySelector('dialog .grade-principal').onclick();
+        assert.equal(semRolagem, true);
         assert.equal(document.querySelector('dialog'), null);
         assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas.length, 0);
         document.getElementById('desfazerGrade').onclick();
@@ -840,7 +937,7 @@ test('Grade validates catalog and changes without losing plans', async () => {
     );
     assert.deepEqual(
         [...select.options].map((o) => o.textContent),
-        ['2027.1', '2026.4 (Verão)', '2026.2'],
+        ['2027.1', '2026.4', '2026.2'],
     );
     buscar().onclick();
     const antes = storage.get('trajetoria-unb:grade:v1');
@@ -1853,6 +1950,9 @@ test('trocar de semestre enquanto unidades.json carrega mantém o filtro de unid
         'grade-classificacao.js',
         'grade-calculos.js',
         'grade-arquivos.js',
+        'grade-filtros.js',
+        'grade-disponibilidade.js',
+        'grade-png.js',
         'grade.js',
     ]) {
         vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
@@ -1935,6 +2035,9 @@ test('plano histórico sem oferta no catálogo recebe a carga horária quando co
         'grade-classificacao.js',
         'grade-calculos.js',
         'grade-arquivos.js',
+        'grade-filtros.js',
+        'grade-disponibilidade.js',
+        'grade-png.js',
         'grade.js',
     ]) {
         vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
@@ -2397,6 +2500,9 @@ test('falha em componentes.json bloqueia geração com limite de horas e tenta n
         'grade-classificacao.js',
         'grade-calculos.js',
         'grade-arquivos.js',
+        'grade-filtros.js',
+        'grade-disponibilidade.js',
+        'grade-png.js',
         'grade.js',
     ]) {
         vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
@@ -2501,6 +2607,9 @@ test('exibe avisos de confirmação ou corte no gerador e descarta resposta atra
         'grade-classificacao.js',
         'grade-calculos.js',
         'grade-arquivos.js',
+        'grade-filtros.js',
+        'grade-disponibilidade.js',
+        'grade-png.js',
         'grade.js',
     ]) {
         vm.runInContext(fs.readFileSync(path.join(publicRoot, 'js', file), 'utf8'), context, { filename: file });
@@ -2666,7 +2775,7 @@ test('exibe avisos de confirmação ou corte no gerador e descarta resposta atra
     assert.match(estado(), /Sem turmas compatíveis/);
 });
 
-test('grade-worker aplica orçamento híbrido de 3 milhões de nós e teto de 1 segundo', () => {
+test('grade-worker aplica orçamento híbrido de 3 milhões de nós e teto de 2 segundos', () => {
     const mensagens = [];
     let opcoesCapturadas = null;
     const selfObj = {
@@ -2703,9 +2812,219 @@ test('grade-worker aplica orçamento híbrido de 3 milhões de nós e teto de 1 
     });
     assert.equal(opcoesCapturadas.maxResultados, 20);
     assert.equal(opcoesCapturadas.maxNos, 3000000);
-    assert.equal(opcoesCapturadas.maxTempoMs, 1000);
+    assert.equal(opcoesCapturadas.maxTempoMs, 2000);
     assert.equal(mensagens.length, 1);
     assert.equal(mensagens[0].resultado.confirmado, true);
     assert.equal(mensagens[0].resultado.cortadoPorTempo, false);
     assert.equal(mensagens[0].resultado.cortadoPorNos, false);
+});
+
+test('fixar outra turma e desafixar restaura exatamente as permitidas', async () => {
+    const oferta = [
+        { ...disciplina, turmas: [disciplina.turmas[0], { ...disciplina.turmas[0], numero: '02', horarios: ['3T1'] }] },
+    ];
+    const { document, buscar, storage } = await interfaceGrade(undefined, undefined, oferta);
+    const ler = () => JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas[0];
+    buscar().onclick();
+    document.querySelector('.grade-escolher').onclick();
+    const segunda = document.getElementById('candidataGrade-MAT0026-1');
+    segunda.checked = false;
+    segunda.onchange();
+    const incluir = document.getElementById('usarGrade0');
+    incluir.checked = false;
+    incluir.onchange();
+    const antes = ler();
+    document.querySelector('[aria-label="Fixar turma 02 de MAT0026"]').onclick();
+    assert.ok(ler().fixada);
+    assert.equal(document.getElementById('usarGrade0').checked, true);
+    assert.deepEqual(ler().permitidas, antes.permitidas);
+    assert.equal(document.getElementById('candidataGrade-MAT0026-1').checked, true);
+    const trava = document.querySelector('.grade-turma-acao .grade-cadeado[aria-pressed="true"]');
+    assert.ok(trava.querySelector('svg'));
+    trava.onclick();
+    assert.deepEqual(ler(), antes);
+});
+
+test('disponibilidade só grava ao aplicar e sobrevive à troca de ordenação e à recarga', async (t) => {
+    const oferta = [
+        {
+            ...disciplina,
+            turmas: [...disciplina.turmas, { ...disciplina.turmas[0], numero: '02', horarios: ['3T6', '3N4'] }],
+        },
+    ];
+    const { document, storage, buscar } = await interfaceGrade(undefined, undefined, oferta);
+    const abrir = () => {
+        document.getElementById('disponibilidadeGrade').onclick();
+        const dialog = document.querySelector('dialog');
+        assert.equal(dialog.querySelectorAll('tbody tr').length, 12);
+        assert.equal(dialog.querySelector('[data-periodo="N1"]'), null);
+        const bloquear = dialog.querySelector('[data-periodo="T6"] [data-modo="bloquear"]');
+        const preferir = dialog.querySelector('[data-periodo="T6"] [data-modo="preferir"]');
+        bloquear.onclick();
+        bloquear.onclick();
+        assert.equal(bloquear.getAttribute('aria-pressed'), 'false');
+        preferir.onclick();
+        bloquear.onclick();
+        assert.equal(preferir.getAttribute('aria-pressed'), 'false');
+        dialog.querySelector('[data-periodo="N4"] [data-modo="preferir"]').onclick();
+        return dialog;
+    };
+    const criar = document.createElement.bind(document);
+    t.mock.method(document, 'createElement', (tag, ...args) => {
+        const elemento = criar(tag, ...args);
+        if (tag === 'dialog') {
+            elemento.showModal = () => elemento.setAttribute('open', '');
+            elemento.close = () => elemento.remove();
+        }
+        return elemento;
+    });
+    document.getElementById('disponibilidadeGrade').onclick();
+    assert.equal(document.querySelectorAll('dialog tbody tr').length, 10);
+    assert.equal(document.querySelector('dialog [data-periodo="T6"]'), null);
+    const dialog = document.querySelector('dialog');
+    assert.equal(dialog.getAttribute('closedby'), 'any');
+    let foco = dialog.querySelector('[data-modo]');
+    assert.equal(foco.autofocus, true);
+    for (const botao of dialog.querySelectorAll('[data-modo]')) {
+        botao.focus = () => {
+            foco = botao;
+            botao.dispatchEvent(new document.defaultView.Event('focusin', { bubbles: true }));
+        };
+    }
+    for (const key of ['ArrowUp', 'ArrowRight', 'ArrowDown']) {
+        const evento = new document.defaultView.Event('keydown', { bubbles: true, cancelable: true });
+        evento.key = key;
+        foco.dispatchEvent(evento);
+        assert.equal(evento.defaultPrevented, true);
+    }
+    assert.equal(foco, dialog.querySelector('[data-periodo="M2"] [data-modo="preferir"]'));
+    assert.equal(foco.getAttribute('tabindex'), '0');
+    assert.equal(dialog.querySelector('[data-modo]').getAttribute('tabindex'), '-1');
+    document.querySelector('dialog .grade-botao').onclick();
+    buscar().onclick();
+    abrir().querySelector('.grade-botao').onclick();
+    assert.equal(document.getElementById('disponibilidadeGrade').textContent, 'Disponibilidade');
+    abrir().querySelector('.grade-principal').onclick();
+    const ordem = document.getElementById('ordenarGrade');
+    ordem.value = 'menos-dias';
+    ordem.dispatchEvent(new document.defaultView.Event('change'));
+    const backup = JSON.parse(storage.get('trajetoria-unb:grade:v1'));
+    const prefs = backup.planos[0].preferenciasGerador;
+    assert.deepEqual(prefs.disponibilidade, { T6: 'bloquear', N4: 'preferir' });
+    assert.equal(prefs.ordenar, 'menos-dias');
+    const recarga = await interfaceGrade(backup, undefined, oferta);
+    assert.equal(recarga.document.getElementById('disponibilidadeGrade').textContent, 'Disponibilidade · 2');
+    const noite = document.querySelector('[name="turnoGrade"][value="N"]');
+    noite.checked = false;
+    noite.dispatchEvent(new document.defaultView.Event('change'));
+    const botao = document.getElementById('disponibilidadeGrade');
+    assert.equal(botao.textContent, 'Disponibilidade');
+    botao.onclick();
+    assert.equal(document.querySelector('dialog [data-periodo="T6"]'), null);
+    assert.equal(document.querySelector('dialog [data-periodo="N4"]'), null);
+    document.querySelector('dialog .grade-principal').onclick();
+    noite.checked = true;
+    noite.dispatchEvent(new document.defaultView.Event('change'));
+    botao.onclick();
+    assert.equal(
+        document.querySelector('dialog [data-periodo="T6"] [data-modo="bloquear"]').getAttribute('aria-pressed'),
+        'true',
+    );
+    assert.equal(
+        document.querySelector('dialog [data-periodo="N4"] [data-modo="preferir"]').getAttribute('aria-pressed'),
+        'true',
+    );
+    document.querySelector('dialog .grade-botao').onclick();
+    noite.checked = false;
+    noite.dispatchEvent(new document.defaultView.Event('change'));
+    botao.onclick();
+    document.querySelector('dialog .grade-link-acao').onclick();
+    document.querySelector('dialog .grade-principal').onclick();
+    assert.equal(
+        JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].preferenciasGerador.disponibilidade,
+        undefined,
+    );
+});
+
+test('desfazer não sobrescreve uma alteração de outra aba antes do evento storage', async () => {
+    const { document, storage, buscar } = await interfaceGrade();
+    buscar().onclick();
+    const chave = 'trajetoria-unb:grade:v1';
+    const externo = JSON.parse(storage.get(chave));
+    externo.planos[0].nome = 'Outra aba';
+    storage.set(chave, JSON.stringify(externo));
+    document.getElementById('desfazerGrade').onclick();
+    assert.deepEqual(JSON.parse(storage.get(chave)), externo);
+    assert.equal(document.getElementById('desfazerGrade').disabled, true);
+    assert.equal(document.getElementById('refazerGrade').disabled, true);
+});
+
+test('aplicar uma grade não confirma uma gravação interrompida ou recusada', async () => {
+    let worker;
+    class Worker {
+        constructor() {
+            worker = this;
+        }
+        postMessage() {}
+        terminate() {}
+    }
+    for (const externo of [true, false]) {
+        const { document, buscar, storage } = await interfaceGrade(
+            undefined,
+            Worker,
+            [disciplina],
+            undefined,
+            'gerador',
+        );
+        buscar().onclick();
+        document.getElementById('gerarGrade').onclick();
+        worker.onmessage({
+            data: { resultado: { grupos: [[{ codigo: disciplina.codigo, turmas: [disciplina.turmas[0]] }]] } },
+        });
+        const chave = 'trajetoria-unb:grade:v1';
+        const dados = JSON.parse(storage.get(chave));
+        if (externo) {
+            dados.planos[0].nome = 'Outra aba';
+            storage.set(chave, JSON.stringify(dados));
+        } else {
+            storage.set = () => {
+                throw new Error('Sem espaço');
+            };
+        }
+        document.getElementById('usarCombinacaoGrade').onclick();
+        assert.deepEqual(JSON.parse(storage.get(chave)), dados);
+        assert.match(
+            document.getElementById(externo ? 'mensagemGrade' : 'avisoPersistencia').textContent,
+            externo ? /outra aba/ : /apenas nesta aba/,
+        );
+        assert.equal(document.querySelector('.grade-aplicada-selo'), null);
+    }
+});
+
+test('falha de gravação permite tentar novamente sem perder o rascunho nem sobrescrever outra aba', async () => {
+    for (const conflito of [false, true]) {
+        const { document, buscar, storage } = await interfaceGrade();
+        const chave = 'trajetoria-unb:grade:v1';
+        const salvar = storage.set;
+        storage.set = () => {
+            throw new Error('Sem espaço');
+        };
+        buscar().onclick();
+        storage.set = salvar;
+        const aviso = document.getElementById('avisoPersistencia');
+        const acao = () => document.getElementById('acaoPlanosPendentes');
+        assert.equal(acao().textContent, 'Tentar salvar');
+        const externo = JSON.stringify({ versao: 1, ativo: '', planos: [] });
+        if (conflito) storage.set(chave, externo);
+        acao().onclick();
+        assert.equal(document.querySelectorAll('.grade-materia').length, 1);
+        assert.equal(document.getElementById('desfazerGrade').disabled, false);
+        if (conflito) {
+            assert.equal(acao().textContent, 'Exportar backup');
+            assert.equal(storage.get(chave), externo);
+        } else {
+            assert.equal(aviso.hidden, true);
+            assert.equal(JSON.parse(storage.get(chave)).planos[0].disciplinas.length, 1);
+        }
+    }
 });

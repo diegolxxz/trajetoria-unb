@@ -51,6 +51,9 @@
         <script src="/js/grade-classificacao.js" defer></script>
         <script src="/js/grade-calculos.js" defer></script>
         <script src="/js/grade-arquivos.js" defer></script>
+        <script src="/js/grade-filtros.js" defer></script>
+        <script src="/js/grade-disponibilidade.js" defer></script>
+        <script src="/js/grade-png.js" defer></script>
         <script src="/js/grade.js" defer></script>
     </head>
     <body class="interface-unb pagina-grade" data-modo-inicial="manual">
@@ -350,6 +353,14 @@
                                     <option value="menos-dias">Menos dias</option>
                                     <option value="mais-cedo">Mais cedo</option>
                                 </select>
+                                <button
+                                    id="disponibilidadeGrade"
+                                    class="grade-botao"
+                                    type="button"
+                                    aria-haspopup="dialog"
+                                >
+                                    Disponibilidade
+                                </button>
                             </div>
                         </div>
                         <div class="grade-montar-acoes">
@@ -363,14 +374,18 @@
                         <details class="grade-ajuda">
                             <summary>Como funciona?</summary>
                             <p class="grade-muted">
-                                Tenta encaixar todas as disciplinas marcadas em Incluir, priorizando as obrigatórias e
-                                depois as extras dentro dos turnos e dias escolhidos. Quando alguma não couber, mostra
-                                as melhores grades parciais, com as extras incluídas e as obrigatórias que ficaram de
-                                fora. São até 20 sugestões. Turmas sem horário informado ficam fora da busca.
+                                Até 20 opções com o máximo de obrigatórias. Depois vale o critério escolhido. Em caso de
+                                empate, ganha a grade com mais extras. <strong>Variedade</strong> prioriza mais extras e
+                                combinações diferentes de turmas e horários.
                             </p>
-                            <p class="grade-muted">
-                                “Obrigatória” e “extra” definem a prioridade neste plano, não o currículo do curso.
-                            </p>
+                            <p>O que mudou desde a última opção vista?</p>
+                            <ul class="grade-legenda-mudancas">
+                                <li class="grade-mudanca-professor">Mesmo professor</li>
+                                <li class="grade-mudanca-turma">Professor diferente ou a definir</li>
+                                <li class="grade-mudanca-materia">
+                                    Na lista, disciplina entrou. No botão “Mudanças”, saiu.
+                                </li>
+                            </ul>
                         </details>
                     </section>
                 </section>
