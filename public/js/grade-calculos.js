@@ -45,13 +45,13 @@ const GradeCalculos = (() => {
                 cargaHoraria = pedido.cargaHoraria;
             }
             codigos.add(codigo);
-            return { ...pedido, codigo, obrigatoria: pedido.obrigatoria !== false, cargaHoraria };
+            return { ...pedido, codigo, obrigatoria: !!pedido.fixada || pedido.obrigatoria !== false, cargaHoraria };
         });
     }
 
     const PADRAO_MAX_NOS = 3000000;
     const LIMITE_MAX_NOS = 5000000;
-    const PADRAO_MAX_TEMPO_MS = 1000;
+    const PADRAO_MAX_TEMPO_MS = 2000;
     const LIMITE_MAX_TEMPO_MS = 10000;
     const EPS = 1e-9;
 
@@ -214,9 +214,19 @@ const GradeCalculos = (() => {
         }
     }
 
+    function horarioPermitido(horario, { turnos, diasBloqueados }) {
+        return (
+            horario.valido &&
+            !horario.blocos.some(
+                (b) =>
+                    (Array.isArray(turnos) && !turnos.includes(b.periodo[0])) ||
+                    (Array.isArray(diasBloqueados) && diasBloqueados.includes(b.dia)),
+            )
+        );
+    }
+
     function prepararPedidos(pedidos, opcoes, controle) {
-        const turnosPermitidos = Array.isArray(opcoes.turnos) ? new Set(opcoes.turnos) : null;
-        const diasBloqueados = Array.isArray(opcoes.diasBloqueados) ? new Set(opcoes.diasBloqueados) : null;
+        let bloqueadoPorDisponibilidade = false;
         const maxHoras = opcoes.maxHoras ?? null;
         const ordenar = typeof opcoes.ordenar === 'string' ? opcoes.ordenar : '';
 
@@ -230,17 +240,26 @@ const GradeCalculos = (() => {
             // shortcut: retemos até 500 turmas por disciplina; ampliar só com paginação das variantes.
             const quantidade = Math.min(pedido.turmas.length, 500);
             if (pedido.turmas.length > quantidade) truncadoTurmas = true;
-            for (let i = 0; i < quantidade; i++) {
+            turmas: for (let i = 0; i < quantidade; i++) {
                 const turma = pedido.turmas[i];
                 const comDatas = Array.isArray(turma?.horariosPeriodos) && turma.horariosPeriodos.length > 0;
                 if (!controle.consumirPreparo(comDatas)) break;
+                if (pedido.fixada && idTurma(pedido.codigo, turma) !== pedido.fixada) continue;
                 const horario = horariosTurma(turma);
-                if (!horario.valido) {
-                    horarioDesconhecido = true;
-                    continue;
+                if (!horario.valido) horarioDesconhecido = true;
+                if (!horarioPermitido(horario, opcoes)) continue;
+                let preferencia = 0;
+                if (opcoes.disponibilidade && !pedido.fixada) {
+                    for (const b of horario.blocos) {
+                        const valor = opcoes.disponibilidade[b.periodo] ?? opcoes.disponibilidade[b.dia + b.periodo];
+                        if (valor === 'bloquear') {
+                            bloqueadoPorDisponibilidade = true;
+                            continue turmas;
+                        }
+                        if (valor === 'preferir') preferencia++;
+                        if (valor === 'evitar') preferencia--;
+                    }
                 }
-                if (turnosPermitidos && horario.blocos.some((b) => !turnosPermitidos.has(b.periodo[0]))) continue;
-                if (diasBloqueados && horario.blocos.some((b) => diasBloqueados.has(b.dia))) continue;
                 if (horario.temDatas) usaDatas = true;
                 const chave = horario.temDatas
                     ? horario.faixas
@@ -270,6 +289,7 @@ const GradeCalculos = (() => {
                     const totalBlocos = horario.blocos.length;
                     horarios.set(chave, {
                         id: proximoHorarioId++,
+                        preferencia,
                         mascaras,
                         slotIds,
                         qtdDias,
@@ -297,6 +317,7 @@ const GradeCalculos = (() => {
                 if (h.totalBlocos > maxBlocos) maxBlocos = h.totalBlocos;
             }
             obterClassificacao().ordenarHorariosPorCriterio(listaHorarios, ordenar);
+            if (opcoes.disponibilidade) listaHorarios.sort((a, b) => b.preferencia - a.preferencia);
             return {
                 ...pedido,
                 ordem,
@@ -329,8 +350,7 @@ const GradeCalculos = (() => {
             usaDatas,
             truncadoTurmas,
             horarioDesconhecido,
-            turnosPermitidos,
-            diasBloqueados,
+            bloqueadoPorDisponibilidade,
             estouraIndividual,
         };
     }
@@ -367,6 +387,25 @@ const GradeCalculos = (() => {
                     if (controle.tickPesado()) return true;
                 }
                 return false;
+            },
+            pioraCriterio(h, ordenar, parcial = false) {
+                if (ordenar === 'mais-cedo')
+                    return (
+                        parcial ||
+                        (somaInicioAtual + h.somaInicio) / (totalBlocosAtual + h.totalBlocos) > this.mediaInicio + EPS
+                    );
+                if (ordenar !== 'menos-dias' && ordenar !== 'menos-janelas') return false;
+                // Uma faixa que abre um dia pode criar janelas com as próximas escolhas.
+                if (parcial && usaDatas && ordenar === 'menos-janelas') return true;
+                let delta = 0;
+                for (let d = 0; d < ocupadoDia.length; d++) {
+                    const atual = ocupadoDia[d];
+                    const novos = h.mascaras[d];
+                    if (!novos) continue;
+                    if (!atual && (parcial || ordenar === 'menos-dias')) return true;
+                    delta += JANELAS_POR_MASCARA[atual | novos] - JANELAS_POR_MASCARA[atual];
+                }
+                return ordenar === 'menos-janelas' && delta > 0;
             },
             ocupar(h, carga = 0) {
                 if (usaDatas) {
@@ -417,7 +456,15 @@ const GradeCalculos = (() => {
 
     function diagnosticarSemResultado(
         preparados,
-        { truncado, horarioDesconhecido, turnosPermitidos, diasBloqueados, maxHoras, estouraIndividual },
+        {
+            truncado,
+            horarioDesconhecido,
+            bloqueadoPorDisponibilidade,
+            turnos,
+            diasBloqueados,
+            maxHoras,
+            estouraIndividual,
+        },
     ) {
         const semTurmas = preparados.filter((p) => !p.horarios.length);
         const comHorarios = preparados.filter((p) => p.horarios.length > 0);
@@ -428,7 +475,9 @@ const GradeCalculos = (() => {
         if (truncado) return 'Busca inconclusiva: o limite foi atingido antes de verificar todas as alternativas.';
         if (horarioDesconhecido)
             return 'Não foi possível verificar todas as alternativas: há turmas sem horário válido.';
-        if (semTurmas.length && (turnosPermitidos || diasBloqueados)) {
+        if (bloqueadoPorDisponibilidade && !comHorarios.length)
+            return 'Nenhuma turma passou pelos filtros. Revise os horários marcados em “Não quero”.';
+        if (semTurmas.length && (turnos || diasBloqueados)) {
             return (
                 'Sem turmas compatíveis com os turnos/dias selecionados para: ' +
                 semTurmas.map((p) => p.codigo).join(', ') +
@@ -442,10 +491,13 @@ const GradeCalculos = (() => {
         return 'Nenhuma grade não vazia foi encontrada.';
     }
 
+    const fixadasPrimeiro = (a, b) => Number(!!b.fixada) - Number(!!a.fixada);
+
     function encontrarGradeInicial(ativos, estado, controle) {
         if (controle.parou() || controle.orcamento.maxNos < 100 || ativos.length < 2) return null;
         const ordemInicial = [...ativos].sort(
             (a, b) =>
+                fixadasPrimeiro(a, b) ||
                 (b.obrigatoria ? 1 : 0) - (a.obrigatoria ? 1 : 0) ||
                 a.horarios.length - b.horarios.length ||
                 a.ordem - b.ordem,
@@ -483,6 +535,25 @@ const GradeCalculos = (() => {
         const controle = criarControleBusca(orcamento, opcoes);
         const prep = prepararPedidos(pedidos, opcoes, controle);
         const { preparados, ativos, usaDatas, truncadoTurmas } = prep;
+        const fixadas = preparados.filter((p) => p.fixada);
+        if (fixadas.length && !controle.parou()) {
+            for (const [i, p] of fixadas.entries()) {
+                if (!p.horarios.length)
+                    throw new Error(
+                        `Turma fixada de ${p.codigo} indisponível. Confira a oferta e os filtros ou desafixe a turma.`,
+                    );
+                for (const outra of fixadas.slice(0, i)) {
+                    if (turmasConflitam(p.horarios[0].turmas[0], outra.horarios[0].turmas[0]))
+                        throw new Error(
+                            `Conflito entre turmas fixadas de ${p.codigo} e ${outra.codigo}. Desafixe uma delas.`,
+                        );
+                }
+            }
+            if (maxHoras !== null && fixadas.reduce((s, p) => s + pesoPedido(p), 0) > maxHoras + EPS)
+                throw new Error(
+                    'As turmas fixadas ultrapassam o limite de horas. Ajuste o limite ou desafixe uma turma.',
+                );
+        }
         const estado = criarEstadoSemana(usaDatas, maxHoras, controle);
 
         // Guarda uma grade viável cedo (dentro do mesmo prazo) antes da análise de conflitos e da busca completa
@@ -490,6 +561,7 @@ const GradeCalculos = (() => {
         analisarConflitos(ativos, usaDatas, controle);
 
         const ordenarBusca = (a, b) =>
+            fixadasPrimeiro(a, b) ||
             b.conflitosTotais - a.conflitosTotais ||
             (b.conflitosParciais > 0 ? 1 : 0) - (a.conflitosParciais > 0 ? 1 : 0) ||
             a.horarios.length - b.horarios.length ||
@@ -570,7 +642,10 @@ const GradeCalculos = (() => {
             for (let k = 0; k < faltam; k++) soma += pesos[k];
             return soma <= saldo + EPS ? soma : null;
         };
-        const itemPodeSerBloqueadoDepois = (item, compativeisItem, lista, aPartirDe, qtdFuturas, saldo) => {
+        const extraMelhoraGrade = (item) =>
+            estado.cabeHoras(item) &&
+            item.horarios.some((h) => !controle.parou() && !estado.conflita(h) && !estado.pioraCriterio(h, ordenar));
+        const podeOmitirExtra = (item, compativeisItem, lista, aPartirDe, qtdFuturas, saldo) => {
             if (qtdFuturas <= 0) return false;
             if (maxHoras !== null) {
                 const pesos = [];
@@ -582,6 +657,7 @@ const GradeCalculos = (() => {
             }
             for (let i = 0; i < compativeisItem.length; i++) {
                 const h = compativeisItem[i];
+                if (estado.pioraCriterio(h, ordenar, true)) continue;
                 let conflitaComFuturo = false;
                 for (let k = aPartirDe; k < lista.length && !conflitaComFuturo; k++) {
                     const outro = lista[k];
@@ -652,7 +728,7 @@ const GradeCalculos = (() => {
                         if (controle.parou()) return;
                         if (
                             compOmitida.length &&
-                            !itemPodeSerBloqueadoDepois(omitida, compOmitida, lista, indice, faltam, saldo)
+                            !podeOmitirExtra(omitida, compOmitida, lista, indice, faltam, saldo)
                         ) {
                             return;
                         }
@@ -661,7 +737,7 @@ const GradeCalculos = (() => {
                 }
 
                 const item = lista[indice];
-                let podePular = restantes - 1 >= faltam;
+                let podePular = !item.fixada && restantes - 1 >= faltam;
                 const carga = pesoPedido(item);
                 const compativeis = horariosCompativeis(item);
                 if (controle.parou()) return;
@@ -676,7 +752,7 @@ const GradeCalculos = (() => {
                 if (
                     podePular &&
                     opts.puladas &&
-                    !itemPodeSerBloqueadoDepois(item, compativeis, lista, indice + 1, faltam, saldo)
+                    !podeOmitirExtra(item, compativeis, lista, indice + 1, faltam, saldo)
                 ) {
                     podePular = false;
                 }
@@ -773,7 +849,7 @@ const GradeCalculos = (() => {
                     }
                     if (viaveis.length < alvoExtra) return;
                     if (alvoExtra === 0) {
-                        if (!viaveis.length) coletor.registrar(escolhas, estado);
+                        if (!viaveis.some(extraMelhoraGrade) && !controle.parou()) coletor.registrar(escolhas, estado);
                         return;
                     }
                     const puladas = [];
@@ -783,11 +859,11 @@ const GradeCalculos = (() => {
                         puladas,
                         aoCompletar: (indice) => {
                             for (let k = indice; k < viaveis.length; k++) {
-                                if (estado.cabeHoras(viaveis[k]) && temHorarioCompativel(viaveis[k])) return;
+                                if (extraMelhoraGrade(viaveis[k])) return;
                                 if (controle.parou()) return;
                             }
                             for (const omitida of puladas) {
-                                if (estado.cabeHoras(omitida) && temHorarioCompativel(omitida)) return;
+                                if (extraMelhoraGrade(omitida)) return;
                                 if (controle.parou()) return;
                             }
                             coletor.registrar(escolhas, estado);
@@ -814,18 +890,29 @@ const GradeCalculos = (() => {
             if (orcamento.explorados >= orcamento.maxNos) {
                 controle.consumirNo();
             } else {
-                for (let alvoObrig = obrigLista.length; alvoObrig >= 1 && !coletor.temSolucao(); alvoObrig--) {
+                for (
+                    let alvoObrig = obrigLista.length;
+                    alvoObrig >= Math.max(1, fixadas.length) && !coletor.temSolucao();
+                    alvoObrig--
+                ) {
                     if (controle.parou() || controle.tempoEsgotado()) break;
                     buscarParaAlvoObrig(alvoObrig);
                 }
-                if (!coletor.temSolucao() && extraLista.length > 0 && !controle.parou() && !controle.tempoEsgotado()) {
+                if (
+                    !fixadas.length &&
+                    !coletor.temSolucao() &&
+                    extraLista.length > 0 &&
+                    !controle.parou() &&
+                    !controle.tempoEsgotado()
+                ) {
                     buscarParaAlvoObrig(0);
                 }
             }
         }
 
         let finais = coletor.finalizar();
-        if (!finais.length && gradeInicial) finais = [gradeInicial];
+        if (!finais.length && gradeInicial && fixadas.every((p) => gradeInicial.some((e) => e.codigo === p.codigo)))
+            finais = [gradeInicial];
         const cortadoPorTempo = controle.cortadoPorTempo;
         const cortadoPorNos = controle.cortadoPorNos;
         const truncado =
@@ -836,8 +923,9 @@ const GradeCalculos = (() => {
             : diagnosticarSemResultado(preparados, {
                   truncado,
                   horarioDesconhecido: prep.horarioDesconhecido,
-                  turnosPermitidos: prep.turnosPermitidos,
-                  diasBloqueados: prep.diasBloqueados,
+                  bloqueadoPorDisponibilidade: prep.bloqueadoPorDisponibilidade,
+                  turnos: opcoes.turnos,
+                  diasBloqueados: opcoes.diasBloqueados,
                   maxHoras,
                   estouraIndividual: prep.estouraIndividual,
               });
@@ -887,6 +975,7 @@ const GradeCalculos = (() => {
         idTurma,
         idTurmaBase,
         gerarGrades,
+        horarioPermitido,
         avaliarGrade,
         periodos,
     };

@@ -101,7 +101,9 @@ const GradeClassificacao = (() => {
             const ordensDisc = [];
             const horarioIds = [];
             const slotIds = [];
+            let preferencia = 0;
             for (const e of ordenadas) {
+                preferencia += e.horario.preferencia;
                 if (e.obrigatoria) obrigOrdem.push(e.ordem);
                 else extrasOrdem.push(e.ordem);
                 ordemTurmas.push(e.horario.idxOriginal);
@@ -117,6 +119,7 @@ const GradeClassificacao = (() => {
                 total: ordenadas.length,
                 dias: estado.dias(),
                 janelas: estado.janelas(),
+                preferencia,
                 mediaInicio: estado.mediaInicio,
                 horas: maxHoras !== null ? estado.horas : 0,
                 obrigOrdem,
@@ -255,19 +258,18 @@ const GradeClassificacao = (() => {
         compararDesempateBase,
     }) {
         const compararOtimizacao = (a, b) => {
-            const diffQtd = b.obrig - a.obrig || b.total - a.total;
-            if (diffQtd) return diffQtd;
+            if (a.obrig !== b.obrig) return b.obrig - a.obrig;
             if (ordenar === 'menos-dias') {
-                return a.dias - b.dias || a.janelas - b.janelas || compararDesempateBase(a, b);
+                return a.dias - b.dias || b.total - a.total || a.janelas - b.janelas || compararDesempateBase(a, b);
             }
             if (ordenar === 'menos-janelas') {
-                return a.janelas - b.janelas || a.dias - b.dias || compararDesempateBase(a, b);
+                return a.janelas - b.janelas || b.total - a.total || a.dias - b.dias || compararDesempateBase(a, b);
             }
             if (ordenar === 'mais-cedo') {
                 const diffMedia = a.mediaInicio - b.mediaInicio;
                 if (Math.abs(diffMedia) > EPS) return diffMedia;
             }
-            return compararDesempateBase(a, b);
+            return b.total - a.total || compararDesempateBase(a, b);
         };
 
         const top = [];
@@ -275,10 +277,12 @@ const GradeClassificacao = (() => {
 
         return {
             temSolucao: () => top.length > 0,
-            nivelCheio: (alvoObrig, alvoExtra) =>
+            // Um nível com menos extras ainda pode melhorar o critério escolhido.
+            nivelCheio: () =>
                 top.length >= maxResultados &&
-                top[maxResultados - 1].obrig === alvoObrig &&
-                top[maxResultados - 1].total === alvoObrig + alvoExtra,
+                (!ehOtimizacao ||
+                    (ordenar === 'menos-janelas' && top[maxResultados - 1].janelas === 0) ||
+                    (ordenar === 'menos-dias' && top[maxResultados - 1].dias === 1)),
             atingiuLimitePadrao: () => !ehOtimizacao && top.length >= maxResultados,
             marcarExcedeu: () => {
                 excedeuMaxResultados = true;
@@ -286,11 +290,12 @@ const GradeClassificacao = (() => {
             podeContinuar(estado, lista, indice, faltamLista, extraAlvo, alvoObrig, alvoTotal) {
                 if (!ehOtimizacao || top.length < maxResultados) return true;
                 const pior = top[maxResultados - 1];
-                if (pior.obrig !== alvoObrig || pior.total !== alvoTotal) return true;
+                if (pior.obrig !== alvoObrig || alvoTotal > pior.total) return true;
                 if (ordenar === 'menos-dias') {
                     const d = estado.dias();
                     if (d > pior.dias) return false;
                     if (d === pior.dias) {
+                        if (alvoTotal < pior.total) return false;
                         const j = estado.janelas();
                         const bMax =
                             somarExtremos(lista, indice, faltamLista, 'maxBlocos', true) +
@@ -306,9 +311,12 @@ const GradeClassificacao = (() => {
                             somarExtremos(lista, indice, faltamLista, 'maxBlocos', true) +
                             somarExtremos(extraLista, 0, extraAlvo, 'maxBlocos', true);
                         const minJ = Math.max(0, j - bMax);
-                        return minJ < pior.janelas || (minJ === pior.janelas && estado.dias() <= pior.dias);
+                        return (
+                            minJ < pior.janelas ||
+                            (minJ === pior.janelas && alvoTotal === pior.total && estado.dias() <= pior.dias)
+                        );
                     }
-                    return pior.janelas > 0 || estado.dias() <= pior.dias;
+                    return pior.janelas > 0 || (alvoTotal === pior.total && estado.dias() <= pior.dias);
                 }
                 if (ordenar === 'mais-cedo' && estado.totalBlocos > 0) {
                     return (
@@ -335,7 +343,7 @@ const GradeClassificacao = (() => {
                     const pior = top[maxResultados - 1];
                     let obrig = 0;
                     for (const e of escolhas) if (e.obrigatoria) obrig++;
-                    if (obrig < pior.obrig || (obrig === pior.obrig && escolhas.length < pior.total)) {
+                    if (obrig < pior.obrig) {
                         excedeuMaxResultados = true;
                         return;
                     }
@@ -381,6 +389,7 @@ const GradeClassificacao = (() => {
     function criarColetorResultados(opcoes) {
         const { maxHoras, modoVariedade } = opcoes;
         const compararDesempateBase = (a, b) =>
+            b.preferencia - a.preferencia ||
             (maxHoras !== null ? b.horas - a.horas : 0) ||
             compararListas(a.obrigOrdem, b.obrigOrdem) ||
             compararListas(a.extrasOrdem, b.extrasOrdem) ||

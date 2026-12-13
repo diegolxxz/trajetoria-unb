@@ -691,15 +691,21 @@ test('compara gerarGrades com busca completa em casos pequenos para todos os cri
             if (idx === extras.length) {
                 if (!escolhas.length) return;
                 const hAtual = horasAtuais();
-                // Descarta subconjuntos não maximais de extras
-                for (const ex of extras) {
-                    if (escolhas.some((e) => e.pedido.codigo === ex.codigo)) continue;
-                    if (maxHoras !== null && hAtual + peso(ex) > maxHoras + eps) continue;
-                    if (ex.horarios.some((h) => !conflitaLista(escolhas, h))) return;
-                }
                 const ordenadas = [...escolhas].sort((a, b) => a.pedido.ordem - b.pedido.ordem);
                 const grupo = ordenadas.map((e) => ({ codigo: e.pedido.codigo, turmas: e.horario.turmas }));
                 const av = calc.avaliarGrade(grupo);
+                const metrica = { 'menos-dias': 'dias', 'menos-janelas': 'janelas', 'mais-cedo': 'mediaInicio' }[
+                    ordenar
+                ];
+                for (const ex of extras) {
+                    if (escolhas.some((e) => e.pedido.codigo === ex.codigo)) continue;
+                    if (maxHoras !== null && hAtual + peso(ex) > maxHoras + eps) continue;
+                    for (const h of ex.horarios) {
+                        if (conflitaLista(escolhas, h)) continue;
+                        const ampliada = calc.avaliarGrade([...grupo, { codigo: ex.codigo, turmas: h.turmas }]);
+                        if (ampliada[metrica] <= av[metrica] + eps) return;
+                    }
+                }
                 validas.push({
                     obrig: ordenadas.filter((e) => e.pedido.obrigatoria).length,
                     total: ordenadas.length,
@@ -751,19 +757,20 @@ test('compara gerarGrades com busca completa em casos pequenos para todos os cri
             return a.length - b.length;
         };
         filtradas.sort((a, b) => {
-            const dQ = b.obrig - a.obrig || b.total - a.total;
+            const dQ = b.obrig - a.obrig;
             if (dQ) return dQ;
             if (ordenar === 'menos-dias') {
-                const d = a.dias - b.dias || a.janelas - b.janelas;
+                const d = a.dias - b.dias || b.total - a.total || a.janelas - b.janelas;
                 if (d) return d;
             } else if (ordenar === 'menos-janelas') {
-                const d = a.janelas - b.janelas || a.dias - b.dias;
+                const d = a.janelas - b.janelas || b.total - a.total || a.dias - b.dias;
                 if (d) return d;
             } else if (ordenar === 'mais-cedo') {
                 const dM = a.mediaInicio - b.mediaInicio;
                 if (Math.abs(dM) > eps) return dM;
             }
             return (
+                b.total - a.total ||
                 (maxHoras !== null ? b.horas - a.horas : 0) ||
                 cmpList(a.obrigOrdem, b.obrigOrdem) ||
                 cmpList(a.extrasOrdem, b.extrasOrdem) ||
@@ -1117,7 +1124,7 @@ test('preparo e análise de conflitos com faixas de datas obedecem ao mesmo praz
 
 test('preenche vagas restantes abaixo de 20 após completas sem explodir em extras sem conflito', () => {
     // 1 obrigatória com duas turmas + 1 extra que só encaixa na 2ª turma:
-    // devolve a completa em 1º lugar e a alternativa válida sem a extra logo depois.
+    // Apenas Menos dias favorece a alternativa de um dia. Nos empates, a extra vence.
     const pedidos = [
         { codigo: 'O1', obrigatoria: true, turmas: [turma('1', ['2M12']), turma('2', ['3M12'])] },
         { codigo: 'E1', obrigatoria: false, turmas: [turma('1', ['2M12'])] },
@@ -1132,7 +1139,7 @@ test('preenche vagas restantes abaixo de 20 após completas sem explodir em extr
         assert.equal(res.confirmado, opcoes.esperaConfirmado, opcoes.ordenar);
         assert.deepEqual(
             res.grupos.map((g) => g.map((item) => `${item.codigo}:${item.turmas[0].numero}`)),
-            [['O1:2', 'E1:1'], ['O1:1']],
+            opcoes.ordenar === 'menos-dias' ? [['O1:1'], ['O1:2'], ['O1:2', 'E1:1']] : [['O1:2', 'E1:1'], ['O1:1']],
             opcoes.ordenar,
         );
     }
@@ -1151,9 +1158,141 @@ test('preenche vagas restantes abaixo de 20 após completas sem explodir em extr
         })),
     ];
     const resSemConflito = calc.gerarGrades(semConflito, { ordenar: 'menos-dias' });
-    assert.equal(resSemConflito.grupos.length, 1);
-    assert.equal(resSemConflito.grupos[0].length, 20);
+    assert.deepEqual(
+        resSemConflito.grupos.map((g) => [calc.avaliarGrade(g).dias, g.length]),
+        [
+            [1, 7],
+            [2, 14],
+            [2, 13],
+            [3, 20],
+        ],
+    );
     assert.equal(resSemConflito.confirmado, true);
     assert.equal(resSemConflito.cortadoPorNos, false);
     assert.ok(resSemConflito.explorados < 500);
+});
+
+test('disponibilidade bloqueia qualquer período da turma e desempata sem mudar a prioridade principal', () => {
+    const pedidos = [
+        {
+            codigo: 'A',
+            turmas: [turma('01', ['2M12']), turma('02', ['3M12']), turma('03', ['4M12']), turma('04', ['5M13'])],
+        },
+    ];
+    const opcoes = {
+        ordenar: 'menos-janelas',
+        disponibilidade: {
+            '2M1': 'evitar',
+            '3M2': 'bloquear',
+            '4M1': 'preferir',
+            '5M1': 'preferir',
+            '5M3': 'preferir',
+        },
+    };
+    const { grupos } = calc.gerarGrades(pedidos, opcoes);
+    assert.deepEqual(
+        grupos.map((g) => g[0].turmas[0].numero),
+        ['03', '01', '04'],
+    );
+    assert.equal(calc.gerarGrades(pedidos, { ...opcoes, maxResultados: 1 }).grupos[0][0].turmas[0].numero, '03');
+});
+
+test('turma fixada permanece em grades parciais mesmo como extra ou com orçamento curto', () => {
+    const fixa = turma('02', ['2M12']);
+    const pedidos = [
+        { codigo: 'B', turmas: [turma('01', ['2M1'])] },
+        { codigo: 'C', turmas: [turma('01', ['3M1']), turma('02', ['4M1'])] },
+        { codigo: 'A', turmas: [turma('01', ['5M1']), fixa], obrigatoria: false, fixada: calc.idTurma('A', fixa) },
+    ];
+    for (const ordenar of ['menos-janelas', 'menos-dias', 'mais-cedo', 'variedade']) {
+        for (const maxNos of [3, 3000000]) {
+            const { grupos } = calc.gerarGrades(pedidos, { ordenar, maxNos });
+            if (maxNos > 3) assert.ok(grupos.length);
+            for (const grupo of grupos) {
+                assert.deepEqual(grupo.find((d) => d.codigo === 'A')?.turmas, [fixa]);
+                assert.ok(!grupo.some((d) => d.codigo === 'B'));
+            }
+        }
+    }
+});
+
+test('fixações incompatíveis, indisponíveis ou acima do limite não geram grades sem o cadeado', () => {
+    const fixar = (codigo) => {
+        const t = turma('01', ['2M1']);
+        return { codigo, turmas: [t], cargaHoraria: 60, fixada: calc.idTurma(codigo, t) };
+    };
+    assert.throws(() => calc.gerarGrades([fixar('A'), fixar('B')]), /Conflito.*A.*B|Conflito.*B.*A/);
+    assert.throws(() => calc.gerarGrades([fixar('A')], { diasBloqueados: [2] }), /indisponível/);
+    for (const disponibilidade of [{ M1: 'bloquear' }, { '2M1': 'bloquear', '3M1': 'bloquear' }]) {
+        const outra = { codigo: 'B', turmas: [turma('01', ['3M1'])] };
+        const livre = { codigo: 'C', turmas: [turma('01', ['2M2'])] };
+        const { grupos } = calc.gerarGrades([fixar('A'), outra, livre], { disponibilidade });
+        assert.deepEqual(grupos[0].map((d) => d.codigo).sort(), ['A', 'C']);
+        assert.match(calc.gerarGrades([outra], { disponibilidade }).diagnostico, /Não quero/);
+    }
+    assert.throws(() => calc.gerarGrades([fixar('A')], { maxHoras: 30 }), /limite de horas/);
+    assert.throws(() => calc.gerarGrades([{ ...fixar('A'), turmas: [] }]), /indisponível/);
+});
+
+test('menos janelas vence mais extras mesmo com uma única vaga nos resultados', () => {
+    const pedidos = [
+        { codigo: 'FGA0313', turmas: [turma('02', ['35M34']), turma('01', ['35M12'])] },
+        { codigo: 'FGA0170', turmas: [turma('02', ['46M5', '46T1'])] },
+        { codigo: 'FGA0003', turmas: [turma('02', ['24T45'])] },
+        { codigo: 'FGA0030', turmas: [turma('02', ['26M12']), turma('01', ['35M12'])] },
+        { codigo: 'FGA0173', turmas: [turma('02', ['35T45'])] },
+        { codigo: 'FGA0265', obrigatoria: false, turmas: [turma('01', ['35M12'])] },
+        { codigo: 'FGA0060', turmas: [turma('03', ['24T23'])] },
+    ];
+    for (const maxResultados of [1, 2, 20]) {
+        const { grupos, confirmado } = calc.gerarGrades(pedidos, { ordenar: 'menos-janelas', maxResultados });
+        assert.equal(confirmado, true);
+        assert.deepEqual(
+            grupos.map((g) => [g.length, calc.avaliarGrade(g).janelas]),
+            [
+                [6, 8],
+                [7, 14],
+                [6, 18],
+            ].slice(0, maxResultados),
+        );
+    }
+});
+
+test('mais cedo prefere a média menor antes das extras e preserva obrigatórias', () => {
+    const pedidos = [
+        { codigo: 'A', turmas: [turma('01', ['2M1']), turma('02', ['2T1'])] },
+        { codigo: 'B', turmas: [turma('01', ['3N4'])] },
+        { codigo: 'E', obrigatoria: false, turmas: [turma('01', ['2M1', '3N3'])] },
+    ];
+    const { grupos } = calc.gerarGrades(pedidos, { ordenar: 'mais-cedo', maxResultados: 1 });
+    assert.deepEqual(
+        grupos[0].map((d) => d.codigo),
+        ['A', 'B'],
+    );
+    assert.equal(grupos[0][0].turmas[0].numero, '01');
+});
+
+test('uma extra viável só é dispensável se piorar o critério escolhido', () => {
+    for (const [ordenar, horario] of [
+        ['menos-janelas', '2M5'],
+        ['menos-dias', '3M1'],
+        ['mais-cedo', '2N4'],
+    ]) {
+        const pedidos = [
+            { codigo: 'O', turmas: [turma('01', ['2M1'])] },
+            { codigo: 'E', obrigatoria: false, turmas: [turma('01', [horario])] },
+        ];
+        for (const maxResultados of [1, 20]) {
+            const { grupos } = calc.gerarGrades(pedidos, { ordenar, maxResultados });
+            assert.deepEqual(
+                grupos.map((g) => g.length),
+                [1, 2].slice(0, maxResultados),
+                ordenar,
+            );
+        }
+        assert.deepEqual(
+            calc.gerarGrades(pedidos, { ordenar: 'variedade' }).grupos.map((g) => g.length),
+            [2],
+        );
+    }
 });
