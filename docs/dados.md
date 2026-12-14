@@ -9,6 +9,13 @@ formato único. Os scripts gravam JSON e CSV em `public/data/editais/`. O script
 vagas oficial (Anexo I e suas retificações), incluindo país, universidade
 normalizada, vagas, proficiência, cursos simplificados, bolsas e observações.
 
+O catálogo de universidades usa `proficienciaResumo` quando disponível. O extrator
+consulta `scripts/scrapers/proficiencias.json` pelo texto exato da proficiência.
+Se o requisito mudar, o catálogo exibe o texto original até a revisão. Mantenha
+um idioma por linha no arquivo, seguido do nível ou exame, sem inferir equivalências.
+O catálogo usa a mesma versão com barras para exibição e busca.
+O quadro de vagas de cada edital mantém o texto completo.
+
 Nos editais 1/2025 e 1/2026, homologação e alocação são cruzadas pela matrícula.
 Médias e desvios pertencem à seleção correspondente; cursos com mais de uma
 referência devem manter todas as alternativas, sem inventar nomes de turnos.

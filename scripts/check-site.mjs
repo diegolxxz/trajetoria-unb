@@ -146,6 +146,7 @@ for (const file of pages.keys()) {
   if (!nonIndexablePages.has(file)) check(locations.includes(urlFor(file).href), `Sitemap: falta ${urlFor(file)}`);
 }
 const catalog = await json('data/editais/index.json');
+const resumos = JSON.parse(await readFile(path.join(project, 'scripts/scrapers/proficiencias.json'), 'utf8'));
 const slugs = new Set();
 let candidates = 0;
 for (const edital of catalog) {
@@ -171,6 +172,7 @@ for (const edital of catalog) {
             v.universidade.trim() &&
             (v.vagas === null || (Number.isInteger(v.vagas) && v.vagas >= 0)) &&
             typeof v.proficiencia === 'string' &&
+            v.proficienciaResumo === resumos[v.proficiencia] &&
             typeof v.cursos === 'string' &&
             (v.cursosUrl === undefined ||
               v.cursosUrl === null ||

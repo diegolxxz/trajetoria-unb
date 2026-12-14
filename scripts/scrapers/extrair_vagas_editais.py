@@ -15,6 +15,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
 DESTINO_PADRAO = ROOT / "public" / "data" / "editais"
+RESUMOS = json.loads(Path(__file__).with_name("proficiencias.json").read_text(encoding="utf-8"))
 
 FONTES_VAGAS = {
     "edital-int-n-7-2026": {
@@ -603,6 +604,9 @@ def main():
         for orig, uni in sorted(sem_correspondencia):
             print(f"  [AVISO SEM VAGA]: {orig!r} -> {uni!r}")
         for it in itens:
+            # Um requisito alterado precisa de nova revisão antes de receber um resumo.
+            if resumo := RESUMOS.get(it["proficiencia"]):
+                it["proficienciaResumo"] = resumo
             flags = []
             if it["bolsa"]:
                 flags.append(f"BOLSA={it['bolsa']}")
