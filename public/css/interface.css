@@ -2437,11 +2437,16 @@ body.pagina-glossario main.pagina-conteudo {
 }
 @media (max-width: 480px) {
     .interface-unb .navegacao-intercambio {
-        flex-wrap: nowrap;
         gap: 0.25rem;
     }
     .interface-unb .navegacao-intercambio a {
         padding-inline: 0.4rem;
+    }
+}
+@media (max-width: 360px) {
+    .interface-unb .navegacao-intercambio a {
+        padding-inline: 0.2rem;
+        font-size: 0.8125rem;
     }
 }
 .navegacao-intercambio [aria-current='page'] {
@@ -2650,7 +2655,7 @@ body.pagina-glossario main.pagina-conteudo {
 }
 .edital-aba {
     position: relative;
-    padding: 0.65rem 1rem;
+    padding: 0.65rem clamp(0.25rem, 5vw - 0.75rem, 1rem);
     border: 0;
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
@@ -2659,7 +2664,7 @@ body.pagina-glossario main.pagina-conteudo {
     font-size: 0.9375rem;
     font-weight: 500;
     cursor: pointer;
-    white-space: nowrap;
+    text-wrap: balance;
     transition:
         color 0.15s ease,
         border-color 0.15s ease;
@@ -2703,7 +2708,7 @@ body.pagina-glossario main.pagina-conteudo {
 }
 .interface-unb .filtros-universidades {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr 1.25fr;
     gap: 0.75rem;
     margin-bottom: 0.75rem;
 }
@@ -2773,7 +2778,7 @@ body.pagina-glossario main.pagina-conteudo {
     line-height: 1.35;
 }
 .vagas-celula-qtd {
-    white-space: nowrap;
+    white-space: normal;
     font-variant-numeric: tabular-nums;
 }
 .vagas-celula-cursos {
@@ -2799,6 +2804,7 @@ body.pagina-glossario main.pagina-conteudo {
 }
 .badge-sem-oferta {
     background: var(--pilot-field);
+    white-space: normal;
     color: var(--pilot-muted);
     border: 1px solid var(--pilot-border);
     font-weight: 500;
@@ -2812,10 +2818,12 @@ body.pagina-glossario main.pagina-conteudo {
 .uni-detalhe-texto strong {
     color: var(--pilot-text);
 }
-.uni-detalhe-aviso {
-    margin: 0 0 0.65rem;
-    font-size: 0.78rem;
-    color: var(--pilot-muted);
+.tabela-universidades .abrir-detalhes {
+    width: 8.5em;
+}
+/* O histórico ocupa a largura disponível sem redimensionar as colunas da tabela principal. */
+.tabela-universidades .conteudo-detalhes > * {
+    contain: inline-size;
 }
 .uni-historico-rolagem {
     overflow-x: auto;
@@ -2848,22 +2856,63 @@ body.pagina-glossario main.pagina-conteudo {
     .filtros-vagas > :last-child {
         grid-column: 1 / -1;
     }
-    .interface-unb .filtros-universidades {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.65rem;
-    }
     .interface-unb .filtros-alocados {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.65rem;
     }
 }
-@media (max-width: 768px) {
+@media (max-width: 980px) {
+    .interface-unb .filtros-universidades {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+}
+@media (max-width: 460px) {
+    .interface-unb .filtros-universidades select:nth-child(n + 3) {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 350px) {
+    .filtros-vagas,
+    .interface-unb .filtros-universidades {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 640px) {
+    .uni-historico-tabela thead {
+        display: none;
+    }
+    .uni-historico-tabela tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        padding-block: 0.6rem;
+        border-top: 1px solid var(--pilot-border);
+    }
+    .interface-unb .uni-historico-tabela td {
+        padding: 0;
+        border: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .uni-historico-tabela td:first-child,
+    .uni-historico-tabela td:nth-child(n + 4) {
+        flex-basis: 100%;
+    }
+    .uni-historico-tabela td:not(:first-child)::before {
+        content: attr(data-label) ': ';
+        color: var(--pilot-muted);
+    }
+    .uni-historico-tabela .nota-intercambio::before {
+        display: block;
+        font-weight: 400;
+    }
+}
+@media (max-width: 840px) {
+    .filtros-vagas select,
     .interface-unb .filtros-universidades select {
         font-size: 0.875rem;
         padding-inline: 0.55rem 1.75rem;
-    }
-    .uni-historico-tabela {
-        min-width: 28rem;
     }
     .tabela-vagas,
     .tabela-vagas > tbody,
@@ -2926,6 +2975,9 @@ body.pagina-glossario main.pagina-conteudo {
         grid-column: 2;
         grid-row: 1;
         text-align: right;
+    }
+    .tabela-vagas td:nth-child(3) {
+        max-width: 12rem;
     }
     .tabela-vagas td:nth-child(2),
     .tabela-vagas td:nth-child(4),

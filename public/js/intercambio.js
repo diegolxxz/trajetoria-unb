@@ -394,7 +394,7 @@
             inpBusca.id = 'buscaVagasEdital';
             inpBusca.type = 'search';
             inpBusca.enterKeyHint = 'search';
-            inpBusca.placeholder = 'Universidade, curso ou proficiência';
+            inpBusca.placeholder = 'Universidade, curso ou idioma';
             wrapBusca.append(lblBusca, inpBusca);
 
             filtrosBox.append(wrapPais, wrapIdioma, wrapBusca);
@@ -412,7 +412,7 @@
             tabela.setAttribute('aria-labelledby', 'tituloVagasEdital');
             const thead = el('thead');
             const trHead = el('tr');
-            for (const col of ['País', 'Universidade', 'Vaga(s)', 'Proficiência', 'Cursos']) {
+            for (const col of ['País', 'Universidade', 'Vagas', 'Proficiência', 'Cursos']) {
                 const th = el('th', '', col);
                 th.scope = 'col';
                 trHead.append(th);
@@ -516,7 +516,7 @@
         });
 
         const fragmento = document.createDocumentFragment();
-        const rotulos = ['País', 'Universidade', 'Vaga(s)', 'Proficiência', 'Cursos'];
+        const rotulos = ['País', 'Universidade', 'Vagas', 'Proficiência', 'Cursos'];
         for (const v of filtradas) {
             const tr = el('tr');
             const tdPais = el('td', '', v.pais || '—');
