@@ -17,7 +17,7 @@
         <meta name="app-root" content="/" />
         <meta
             name="description"
-            content="Consulte universidades parceiras, vagas, requisitos de proficiência e notas de corte históricas dos editais de intercâmbio da UnB."
+            content="Consulte universidades parceiras, vagas, requisitos de proficiência e notas históricas dos editais de intercâmbio da UnB."
         />
         <title>Universidades | Intercâmbio | Trajetória UnB</title>
         <link rel="stylesheet" href="/css/bootstrap-5.3.3.min.css" />
@@ -31,7 +31,7 @@
         <meta property="og:title" content="Universidades | Intercâmbio | Trajetória UnB" />
         <meta
             property="og:description"
-            content="Consulte universidades parceiras, vagas, requisitos de proficiência e notas de corte históricas dos editais de intercâmbio da UnB."
+            content="Consulte universidades parceiras, vagas, requisitos de proficiência e notas históricas dos editais de intercâmbio da UnB."
         />
         <meta property="og:url" content="https://trajetoriaunb.vercel.app/intercambio/universidades/" />
         <meta property="og:image" content="https://trajetoriaunb.vercel.app/apple-touch-icon.png" />
@@ -91,19 +91,23 @@
                     </select>
                     <select id="ordemUniversidades" class="form-select" aria-label="Ordenar universidades">
                         <option value="pais">País e universidade</option>
-                        <option value="corte">Menor nota de corte</option>
-                        <option value="alocados">Mais alocados</option>
-                        <option value="vagas">Mais vagas recentes</option>
+                        <option value="corte">Menor nota histórica</option>
+                        <option value="alocados">Mais estudantes alocados</option>
+                        <option value="vagas">Mais vagas</option>
                     </select>
                 </div>
                 <input
                     id="buscaUniversidades"
                     class="form-control"
                     type="search"
-                    placeholder="Buscar universidade, país, curso ou proficiência"
+                    placeholder="Universidade, curso ou idioma"
                     aria-label="Buscar universidade, país, curso ou proficiência"
                     enterkeyhint="search"
                 />
+                <p id="criteriosUniversidades" class="uni-detalhe-texto">
+                    Vagas e proficiência refletem a última oferta de cada universidade. As notas consideram apenas
+                    editais com fórmula padronizada.
+                </p>
                 <p id="contagemUniversidades" role="status"></p>
                 <div
                     class="tabela-geral-rolagem"
@@ -116,7 +120,7 @@
                             <tr>
                                 <th scope="col">País</th>
                                 <th scope="col">Universidade</th>
-                                <th scope="col">Vaga(s)</th>
+                                <th scope="col">Vagas</th>
                                 <th scope="col">Proficiência</th>
                                 <th scope="col" class="nota-intercambio">Menor nota</th>
                                 <th scope="col">Detalhes</th>

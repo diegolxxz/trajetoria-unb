@@ -107,6 +107,12 @@
         return edital ? u.porEdital.find((r) => r.slug === edital) : u.ofertaRecente;
     }
 
+    function celulaProficiencia(linha, texto) {
+        const td = celula(linha, texto || '—');
+        td.className = 'uni-proficiencia';
+        return td;
+    }
+
     function renderizarUniversidades() {
         const tabela = $('tabelaUniversidades');
         const corpo = tabela?.querySelector('tbody');
@@ -114,6 +120,7 @@
         const paisFiltro = $('paisUniversidades')?.value || '';
         const idiomaFiltro = $('idiomaUniversidades')?.value || '';
         const editalFiltro = $('editalUniversidades')?.value || '';
+        $('criteriosUniversidades').hidden = Boolean(editalFiltro);
         const ordem = $('ordemUniversidades')?.value || 'pais';
         const termo = CalculosUnB.normalizar($('buscaUniversidades')?.value.trim() || '');
         const titulos = [...tabela.querySelectorAll('th')].map((th) => th.textContent.trim());
@@ -133,6 +140,7 @@
                         oferta.bolsa,
                         oferta.observacao,
                         oferta.proficiencia,
+                        oferta.proficienciaResumo,
                         oferta.cursos,
                         oferta.idioma,
                     ].join(' '),
@@ -147,7 +155,7 @@
                 registroEdital,
                 vagasNum: oferta.vagas,
                 vagasTexto: oferta.vagasTexto,
-                proficiencia: oferta.proficiencia,
+                proficiencia: oferta.proficienciaResumo,
                 cursos: oferta.cursos,
                 cursosUrl: oferta.cursosUrl,
                 notaMinima,
@@ -226,7 +234,7 @@
             }
             tr.append(tdVagas);
 
-            const tdProf = celula(tr, item.proficiencia || '—');
+            const tdProf = celulaProficiencia(tr, item.proficiencia);
             tdProf.dataset.label = titulos[3];
 
             const tdNota = el('td', 'nota-intercambio');
@@ -325,7 +333,8 @@
         const subTabela = el('table', 'uni-historico-tabela');
         const subHead = el('thead');
         const subTrH = el('tr');
-        for (const col of ['Edital', 'Vaga(s)', 'Proficiência', 'Alocados', 'Mín. / Med. / Máx.']) {
+        const colunas = ['Edital', 'Vagas', 'Alocados', 'Proficiência', 'Mín. / Mediana / Máx.'];
+        for (const col of colunas) {
             const th = el('th', '', col);
             th.scope = 'col';
             subTrH.append(th);
@@ -348,13 +357,14 @@
             }
             str.append(tdEd);
             celula(str, h.vagasTexto || '—');
-            celula(str, h.proficiencia || '—');
             celula(str, String(h.alocados));
+            celulaProficiencia(str, h.proficienciaResumo);
             const resumoNotas =
                 h.notaMinima != null
                     ? `${AppUnB.numero(h.notaMinima)} / ${AppUnB.numero(h.notaMediana)} / ${AppUnB.numero(h.notaMaxima)}`
                     : '—';
             celula(str, resumoNotas).classList.add('nota-intercambio');
+            [...str.children].forEach((td, i) => (td.dataset.label = colunas[i]));
             subBody.append(str);
         }
         subTabela.append(subHead, subBody);

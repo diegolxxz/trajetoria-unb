@@ -802,6 +802,30 @@ test('página /intercambio/universidades/ filtra por país, idioma, edital e bus
     assert.ok(d.querySelectorAll('.badge-sem-oferta').length > 0);
     assert.ok(d.querySelectorAll('.badge-bolsa').length > 0);
 
+    const busca = d.getElementById('buscaUniversidades');
+    assert.equal(d.getElementById('criteriosUniversidades').hidden, false);
+    busca.value = 'Alemão B1 / Inglês B1';
+    busca.dispatchEvent(new Event('input'));
+    assert.equal(d.querySelector('.uni-proficiencia').textContent, busca.value);
+    busca.value = 'Espanhol B2';
+    busca.dispatchEvent(new Event('input'));
+    const sevilla = [...linhasPrincipais()].find((tr) => tr.textContent.includes('Universidad de Sevilla'));
+    assert.equal(sevilla.querySelector('.uni-proficiencia').textContent, 'Espanhol B2');
+    sevilla.querySelector('.abrir-detalhes').dispatchEvent(new Event('click'));
+    const historico = d.querySelectorAll('.uni-historico-tabela .uni-proficiencia');
+    assert.ok(historico.length > 0);
+    for (const campo of historico) assert.equal(campo.textContent, 'Espanhol B2');
+    busca.value = 'KLAT';
+    busca.dispatchEvent(new Event('input'));
+    assert.match(d.querySelector('.uni-proficiencia').textContent, /Coreano TOPIK 3 ou superior.* \/ Inglês IELTS 6,0/);
+    busca.value = 'Antioquia';
+    busca.dispatchEvent(new Event('input'));
+    d.querySelector('.abrir-detalhes').click();
+    const requisitos = d.querySelectorAll('.uni-historico-tabela .uni-proficiencia');
+    assert.ok(requisitos.length > 1);
+    for (const campo of requisitos) assert.equal(campo.textContent, 'Espanhol B1');
+    busca.value = '';
+
     // Filtrar por país Uruguai
     d.getElementById('paisUniversidades').value = 'Uruguai';
     d.getElementById('paisUniversidades').dispatchEvent(new Event('change'));
@@ -839,6 +863,7 @@ test('página /intercambio/universidades/ filtra por país, idioma, edital e bus
     d.getElementById('paisUniversidades').dispatchEvent(new Event('change'));
     d.getElementById('editalUniversidades').value = 'edital-int-n-7-2026';
     d.getElementById('editalUniversidades').dispatchEvent(new Event('change'));
+    assert.equal(d.getElementById('criteriosUniversidades').hidden, true);
     d.getElementById('buscaUniversidades').value = 'ESCALA Grado';
     d.getElementById('buscaUniversidades').dispatchEvent(new Event('input'));
     assert.equal(linhasPrincipais().length, 0);

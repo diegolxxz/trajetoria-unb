@@ -248,6 +248,7 @@ const IntercambioCalculos = (() => {
             vagasTexto: '—',
             idioma: '',
             proficiencia: '',
+            proficienciaResumo: '',
             cursos: '',
             cursosUrl: null,
             bolsa: null,
@@ -265,6 +266,7 @@ const IntercambioCalculos = (() => {
                 reg.vagasTexto = v.vagasTexto || (v.vagas != null ? String(v.vagas) : '—');
                 reg.idioma = v.idioma || '';
                 reg.proficiencia = v.proficiencia || '';
+                reg.proficienciaResumo = (v.proficienciaResumo || reg.proficiencia).replaceAll('\n', ' / ');
                 reg.cursos = v.cursos || '';
                 reg.cursosUrl = v.cursosUrl || null;
                 reg.bolsa = v.bolsa || null;
