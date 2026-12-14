@@ -312,7 +312,7 @@ test('médias reúne média e nota sem exigir IPF para consultar histórico', as
     for (const id of ['fontesCriterios', 'criteriosGerais', 'avisoEstimativas'])
         assert.equal(d.getElementById(id), null);
     assert.equal(d.querySelector('.navegacao-intercambio [aria-current]').textContent, 'Médias');
-    assert.match(d.querySelector('.formula-bloco').textContent, /Fórmula atual/);
+    assert.match(d.querySelector('.formula-bloco').textContent, /Cálculo da nota final/);
     assert.doesNotMatch(
         d.querySelector('main').textContent,
         /Diferença para a média|Referências estimadas|Fontes e critérios|Seu IRA − média|As médias e os desvios|Notas simuladas seguem/,

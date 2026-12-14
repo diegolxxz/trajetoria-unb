@@ -2584,7 +2584,8 @@ body.pagina-glossario main.pagina-conteudo {
     border: 1px solid var(--pilot-border);
     border-radius: 10px;
     background: var(--pilot-surface);
-    max-width: 44rem;
+    width: fit-content;
+    max-width: 100%;
 }
 .formula-rotulo {
     margin: 0 0 0.55rem;
@@ -2596,13 +2597,13 @@ body.pagina-glossario main.pagina-conteudo {
 }
 .formula-expressao {
     display: flex;
-    flex-wrap: nowrap;
     align-items: center;
+    justify-content: center;
     gap: 0.45rem;
-    font-size: clamp(0.75rem, 3.2vw, 0.9375rem);
+    font-size: clamp(0.75rem, 3.5vw, 1rem);
+    line-height: 1.4;
     color: var(--pilot-text);
     white-space: nowrap;
-    overflow-x: auto;
 }
 .formula-var {
     font-weight: 700;
@@ -2617,18 +2618,19 @@ body.pagina-glossario main.pagina-conteudo {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
+    white-space: normal;
+    text-wrap: balance;
     text-align: center;
     line-height: 1.25;
 }
 .formula-num {
     padding: 0 0.3rem 0.18rem;
-    border-bottom: 1px solid var(--pilot-border);
+    border-bottom: 1px solid var(--pilot-muted);
     font-weight: 600;
 }
 .formula-den {
     padding: 0.18rem 0.3rem 0;
-    font-size: 0.85em;
-    color: var(--pilot-muted);
+    font-size: 0.95em;
 }
 @media (max-width: 480px) {
     .formula-bloco {
