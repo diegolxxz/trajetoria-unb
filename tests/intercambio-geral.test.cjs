@@ -735,6 +735,22 @@ test('normalização e agregação de universidades unificam variantes, sinaliza
     assert.equal(porto.length, 2);
 });
 
+test('aviso de ausência de oferta exige os dois editais mais recentes do catálogo', () => {
+    const indice = JSON.parse(fs.readFileSync('public/data/editais/index.json', 'utf8'));
+    const editais = indice.map(({ slug }) => JSON.parse(fs.readFileSync(`public/data/editais/${slug}.json`, 'utf8')));
+    const semEdital = (i) =>
+        geral.agregarUniversidades(
+            editais.filter((_, j) => j !== i),
+            indice,
+        );
+    for (const [i, nome] of ['Nanzan University', 'Sciences Po'].entries()) {
+        const lista = semEdital(i);
+        assert.ok(lista.some((u) => u.universidade === nome));
+        assert.ok(lista.every((u) => !u.semOfertaRecente));
+    }
+    assert.ok(semEdital(2).some((u) => u.semOfertaRecente));
+});
+
 test('resumo usa apenas notas padronizadas e preserva a fórmula antiga no histórico', () => {
     const alocacao = 'Universidad de Sevilla';
     const antigo = {

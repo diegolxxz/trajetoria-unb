@@ -209,8 +209,11 @@ const IntercambioCalculos = (() => {
         });
     }
 
-    function agregarUniversidades(editais) {
-        const ultimosDois = new Set(editais.slice(0, 2).map((e) => e.slug));
+    function agregarUniversidades(editais, indice = editais) {
+        const ultimosDois = new Set(indice.slice(0, 2).map((e) => e.slug));
+        const recentesCompletos =
+            ultimosDois.size === 2 &&
+            [...ultimosDois].every((slug) => editais.some((e) => e.slug === slug && e.vagas?.length));
         const paisPorUni = new Map();
         for (const edital of editais) {
             for (const v of edital.vagas || []) {
@@ -303,7 +306,7 @@ const IntercambioCalculos = (() => {
                 });
             const recente = porEdital.find((r) => r.temOferta) || porEdital[0];
             const teveOfertaNosUltimosDois = porEdital.some((r) => ultimosDois.has(r.slug) && r.temOferta);
-            const semOfertaRecente = ultimosDois.size >= 2 && !teveOfertaNosUltimosDois;
+            const semOfertaRecente = recentesCompletos && !teveOfertaNosUltimosDois;
             const notas = item.notasPadronizadas;
             lista.push({
                 pais: item.pais || 'Não informado',

@@ -211,10 +211,7 @@
                 tdUni.append(' ', badgeBolsa);
             }
             if (u.semOfertaRecente) {
-                const badgeInativa = el('span', 'badge-sem-oferta', 'Sem oferta recente');
-                badgeInativa.title =
-                    'Sem vagas nos últimos 2 editais; a parceria pode estar temporariamente suspensa ou descontinuada.';
-                tdUni.append(' ', badgeInativa);
+                tdUni.append(' ', el('span', 'badge-sem-oferta', 'Sem oferta nos últimos 2 editais'));
             }
             const subNotas = [item.bolsaAtiva, item.obsAtiva].filter(Boolean).join(' · ');
             if (subNotas) tdUni.append(el('small', 'vagas-uni-nota', subNotas));
@@ -317,15 +314,6 @@
                 pCursos.append(item.cursos);
             }
             celDet.append(pCursos);
-        }
-        if (u.semOfertaRecente) {
-            celDet.append(
-                el(
-                    'p',
-                    'uni-detalhe-aviso',
-                    'Sem vagas nos últimos 2 editais — a parceria pode ter sido suspensa ou descontinuada.',
-                ),
-            );
         }
 
         const rolagem = el('div', 'uni-historico-rolagem');
@@ -451,7 +439,7 @@
                 );
             }
             if (mostrarUniversidades) {
-                universidadesCatalogo = IntercambioCalculos.agregarUniversidades(editais);
+                universidadesCatalogo = IntercambioCalculos.agregarUniversidades(editais, indice);
                 const paises = [...new Set(universidadesCatalogo.map((u) => u.pais).filter(Boolean))].sort((a, b) =>
                     a.localeCompare(b, 'pt-BR'),
                 );
