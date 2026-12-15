@@ -115,10 +115,10 @@ jobs:
         env:
           VERCEL_ORG_ID: team_0NO9hWkhPJRIYJPZHuExbGki
           VERCEL_PROJECT_ID: prj_ehVFTTOHiBfBwSGunPk8CnXvux1a
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN || secrets.VERCEL }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::error::Configure VERCEL_TOKEN no ambiente vercel-rattata."
+            echo "::error::Configure VERCEL_TOKEN ou VERCEL no ambiente vercel-rattata."
             exit 1
           fi
           vercel deploy --prod --yes --scope ratatta-na-nite --meta "gitCommitSha=$GITHUB_SHA"
