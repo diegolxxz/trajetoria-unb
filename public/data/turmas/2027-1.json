@@ -221,27 +221,6 @@
       ]
     },
     {
-      "codigo": "ADM0018",
-      "nome": "AVALIAÇÃO E MONITORAMENTO DA ESTRATÉGIA ORGANIZACIONAL",
-      "turmas": [
-        {
-          "numero": "01",
-          "horarios": [
-            "35M34"
-          ],
-          "local": "PAT AT 100",
-          "vagas": 50,
-          "matriculados": 0,
-          "unidades": [
-            "327"
-          ],
-          "professores": [
-            "A DEFINIR DOCENTE"
-          ]
-        }
-      ]
-    },
-    {
       "codigo": "ADM0019",
       "nome": "TÓPICOS EM PRODUÇÃO E OPERAÇÕES",
       "turmas": [
@@ -299,7 +278,7 @@
             "327"
           ],
           "professores": [
-            "PEDRO ROBSON PEREIRA NEIVA"
+            "A DEFINIR DOCENTE"
           ]
         },
         {
@@ -314,7 +293,7 @@
             "327"
           ],
           "professores": [
-            "PEDRO ROBSON PEREIRA NEIVA"
+            "A DEFINIR DOCENTE"
           ]
         }
       ]
@@ -572,7 +551,7 @@
             "327"
           ],
           "professores": [
-            "OLINDA MARIA GOMES LESSES"
+            "A DEFINIR DOCENTE"
           ]
         },
         {
@@ -1333,21 +1312,6 @@
       "nome": "ESTRATÉGIA ORGANIZACIONAL",
       "turmas": [
         {
-          "numero": "01",
-          "horarios": [
-            "35T23"
-          ],
-          "local": "PJC BT 021",
-          "vagas": 50,
-          "matriculados": 0,
-          "unidades": [
-            "327"
-          ],
-          "professores": [
-            "A DEFINIR DOCENTE"
-          ]
-        },
-        {
           "numero": "02",
           "horarios": [
             "24M12"
@@ -1705,27 +1669,6 @@
             "35M12"
           ],
           "local": "5M12(PJC BT 124) 3M12(PJC BT 116)",
-          "vagas": 50,
-          "matriculados": 0,
-          "unidades": [
-            "327"
-          ],
-          "professores": [
-            "A DEFINIR DOCENTE"
-          ]
-        }
-      ]
-    },
-    {
-      "codigo": "ADM0228",
-      "nome": "ANALISE INSTITUCIONAL",
-      "turmas": [
-        {
-          "numero": "01",
-          "horarios": [
-            "35M12"
-          ],
-          "local": "PAT AT 156",
           "vagas": 50,
           "matriculados": 0,
           "unidades": [
@@ -3559,6 +3502,27 @@
       ]
     },
     {
+      "codigo": "ADM0366",
+      "nome": "GESTÃO DE TELETRABALHO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "35M12"
+          ],
+          "local": "A definir",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "TATIANE PASCHOAL"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "ADM0367",
       "nome": "LGBT NAS ORGANIZAÇÕES",
       "turmas": [
@@ -4116,28 +4080,6 @@
       ]
     },
     {
-      "codigo": "CBH0002",
-      "nome": "BIOÉTICA E BIOTECNOCIÊNCIAS",
-      "turmas": [
-        {
-          "numero": "01",
-          "horarios": [
-            "35M34"
-          ],
-          "local": "Sala Guabiroba - CIBH/CDS",
-          "vagas": 30,
-          "matriculados": 0,
-          "unidades": [
-            "1448"
-          ],
-          "professores": [
-            "NATAN MONSORES DE SA",
-            "LUCIANA STOIMENOFF BRITO"
-          ]
-        }
-      ]
-    },
-    {
       "codigo": "CBH0004",
       "nome": "BIOÉTICA E SAÚDE PÚBLICA",
       "turmas": [
@@ -4159,8 +4101,8 @@
       ]
     },
     {
-      "codigo": "CBH0005",
-      "nome": "INTRODUÇÃO À BIOÉTICA",
+      "codigo": "CBH0012",
+      "nome": "DIVERSIDADE E COEXISTÊNCIA",
       "turmas": [
         {
           "numero": "01",
@@ -4174,7 +4116,7 @@
             "1448"
           ],
           "professores": [
-            "SWEDENBERGER DO NASCIMENTO BARBOSA"
+            "MARIANNA ASSUNCAO FIGUEIREDO HOLANDA"
           ]
         }
       ]
@@ -15605,21 +15547,6 @@
           ],
           "professores": [
             "MUNA MUHAMMAD ODEH"
-          ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "4T456"
-          ],
-          "local": "LADESC",
-          "vagas": 43,
-          "matriculados": 0,
-          "unidades": [
-            "420"
-          ],
-          "professores": [
-            "PRISCILA ALMEIDA ANDRADE"
           ]
         }
       ]
@@ -47519,6 +47446,21 @@
           ]
         },
         {
+          "numero": "08",
+          "horarios": [
+            "7M1234"
+          ],
+          "local": "FCI",
+          "vagas": 3,
+          "matriculados": 0,
+          "unidades": [
+            "674"
+          ],
+          "professores": [
+            "MARCIO BEZERRA DA SILVA"
+          ]
+        },
+        {
           "numero": "11",
           "horarios": [
             "7M1234"
@@ -47622,7 +47564,7 @@
           "horarios": [
             "4T2345"
           ],
-          "local": "A definir",
+          "local": "FCI 214",
           "vagas": 40,
           "matriculados": 0,
           "unidades": [
@@ -47685,7 +47627,7 @@
           "horarios": [
             "3T2345"
           ],
-          "local": "A definir",
+          "local": "FCI/LICI 2",
           "vagas": 30,
           "matriculados": 0,
           "unidades": [
@@ -47994,7 +47936,7 @@
           "horarios": [
             "6T2345"
           ],
-          "local": "FCI/LEV",
+          "local": "FCI/LICI 3",
           "vagas": 32,
           "matriculados": 0,
           "unidades": [
@@ -48132,7 +48074,7 @@
           "horarios": [
             "4T2345"
           ],
-          "local": "FCI/LEV",
+          "local": "FCI/LICI 3",
           "vagas": 20,
           "matriculados": 0,
           "unidades": [
@@ -48540,7 +48482,7 @@
           "horarios": [
             "5T2345"
           ],
-          "local": "FCI/LEV",
+          "local": "FCI/LICI 3",
           "vagas": 20,
           "matriculados": 0,
           "unidades": [
@@ -50546,6 +50488,21 @@
           "professores": [
             "JESSICA AMANDA FACHIN"
           ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "24M34"
+          ],
+          "local": "A definir",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "370"
+          ],
+          "professores": [
+            "JANAINA LIMA PENALVA DA SILVA"
+          ]
         }
       ]
     },
@@ -51293,7 +51250,7 @@
         {
           "numero": "03",
           "horarios": [
-            "6M1234"
+            "2N1234"
           ],
           "local": "A definir",
           "vagas": 10,
@@ -51602,9 +51559,9 @@
         {
           "numero": "07",
           "horarios": [
-            "2T2345"
+            "5T2345"
           ],
-          "local": "FD A1 08",
+          "local": "FD AT 04",
           "vagas": 25,
           "matriculados": 0,
           "unidades": [
@@ -63651,6 +63608,31 @@
       ]
     },
     {
+      "codigo": "FUP0189",
+      "nome": "ESTÁGIO C. S. 3 - GESTÃO DE DOCÊNCIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4N1234",
+            "7N123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "PRISCILLA COPPOLA DE SOUZA RODRIGUES",
+            "SIMONE VASCONCELOS DA SILVA",
+            "KELCI ANNE PEREIRA",
+            "ANA AGUIAR COTRIM"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FUP0199",
       "nome": "GENÉTICA E EVOLUÇÃO",
       "turmas": [
@@ -63726,6 +63708,32 @@
           ],
           "professores": [
             "ISMAEL VICTOR DE LUCENA COSTA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0225",
+      "nome": "ESTÁGIO CURRICULAR SUPERVISIONADO 1 - COMUNIDADE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2N1234",
+            "7N123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "PAULO HENRIQUE VIEIRA DE SOUZA",
+            "JOAO BATISTA PEREIRA DE QUEIROZ",
+            "JULIANA ROCHET WIRTH CHAIBUB PAULINO",
+            "CAROLINE SIQUEIRA GOMIDE",
+            "HELIO RODRIGUES DOS SANTOS"
           ]
         }
       ]
@@ -65504,6 +65512,42 @@
           ],
           "professores": [
             "JAIR RECK"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0403",
+      "nome": "PRÁTICAS PEDAGÓGICAS 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ELIENE NOVAES ROCHA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "6M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ELIENE NOVAES ROCHA"
           ]
         }
       ]
@@ -80223,7 +80267,7 @@
             "24T45"
           ],
           "local": "A DEFINIR",
-          "vagas": 50,
+          "vagas": 35,
           "matriculados": 0,
           "unidades": [
             "669"
@@ -104815,7 +104859,7 @@
             "583"
           ],
           "professores": [
-            "A DEFINIR DOCENTE"
+            "KATIA ELIZABETH PUENTE PALACIOS"
           ]
         }
       ]
@@ -110753,7 +110797,7 @@
             "35M34"
           ],
           "local": "a definir",
-          "vagas": 22,
+          "vagas": 26,
           "matriculados": 0,
           "unidades": [
             "580"
@@ -111376,8 +111420,8 @@
           "horarios": [
             "35M12"
           ],
-          "local": "BSA S B2 33/9",
-          "vagas": 22,
+          "local": "A definir",
+          "vagas": 26,
           "matriculados": 0,
           "unidades": [
             "580"

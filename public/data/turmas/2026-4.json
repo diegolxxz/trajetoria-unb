@@ -1,6 +1,657 @@
 {
   "disciplinas": [
     {
+      "codigo": "ADM0273",
+      "nome": "PROJETO DE PESQUISA EM ADMINISTRAÇÃO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "OLINDA MARIA GOMES LESSES"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "BRUNO EDUARDO FREITAS HONORATO"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "23456N1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "JOSE MARCIO CARVALHO"
+          ]
+        },
+        {
+          "numero": "04",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "BRUNO DIAS MAGALHAES"
+          ]
+        },
+        {
+          "numero": "05",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "DAMARIS CHIEREGATO VICENTIN"
+          ]
+        },
+        {
+          "numero": "06",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "NATHALIA DE MELO SANTOS"
+          ]
+        },
+        {
+          "numero": "07",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "JENIFER QUEILA DE SANTANA"
+          ]
+        },
+        {
+          "numero": "08",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "CAROLINE CORDOVA BICUDO DA COSTA"
+          ]
+        },
+        {
+          "numero": "09",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "ARTUR GUERRA ROSA"
+          ]
+        },
+        {
+          "numero": "10",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "KAROLL HAUSSLER CARNEIRO RAMOS"
+          ]
+        },
+        {
+          "numero": "11",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "WESLY JEAN"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "ADM0297",
+      "nome": "ELABORAÇÃO DE TRABALHO DE CURSO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "OLINDA MARIA GOMES LESSES"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "BRUNO EDUARDO FREITAS HONORATO"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "JOSE MARCIO CARVALHO"
+          ]
+        },
+        {
+          "numero": "04",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "BRUNO DIAS MAGALHAES"
+          ]
+        },
+        {
+          "numero": "05",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "DAMARIS CHIEREGATO VICENTIN"
+          ]
+        },
+        {
+          "numero": "06",
+          "horarios": [
+            "23456M1234"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "NATHALIA DE MELO SANTOS"
+          ]
+        },
+        {
+          "numero": "07",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "JENIFER QUEILA DE SANTANA"
+          ]
+        },
+        {
+          "numero": "08",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "ARTUR GUERRA ROSA"
+          ]
+        },
+        {
+          "numero": "09",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "A definir",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "327"
+          ],
+          "professores": [
+            "WESLY JEAN"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CCA0127",
+      "nome": "PERÍCIA CONTÁBIL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234N12"
+          ],
+          "local": "A definir",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "EDMILSON SOARES CAMPOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CCA0167",
+      "nome": "TÓPICOS EM CONTABILIDADE 4",
+      "turmas": [
+        {
+          "numero": "02",
+          "horarios": [
+            "23N12",
+            "456N1"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "CLAUDIO MOREIRA SANTANA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CCA0168",
+      "nome": "TÓPICOS EM CONTABILIDADE 5",
+      "turmas": [
+        {
+          "numero": "02",
+          "horarios": [
+            "23N34",
+            "456N3"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "CLAUDIO MOREIRA SANTANA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CCA0172",
+      "nome": "PESQUISA EM CONTABILIDADE 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234M12"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 2,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "ALEX LAQUIS RESENDE"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "234M12"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 4,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "CESAR AUGUSTO TIBURCIO SILVA"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "234M12"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 3,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "EDMILSON SOARES CAMPOS"
+          ]
+        },
+        {
+          "numero": "04",
+          "horarios": [
+            "234M12"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 3,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "JOSE ALVES DANTAS"
+          ]
+        },
+        {
+          "numero": "05",
+          "horarios": [
+            "234M12"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 3,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "CLAUDIO MOREIRA SANTANA"
+          ]
+        },
+        {
+          "numero": "06",
+          "horarios": [
+            "234M12"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "CAIO LEBOUTTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CCA0173",
+      "nome": "PESQUISA EM CONTABILIDADE 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234M34"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 2,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "ALEX LAQUIS RESENDE"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "234M12"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "ANDREA DE OLIVEIRA GONCALVES"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "234M34"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "CESAR AUGUSTO TIBURCIO SILVA"
+          ]
+        },
+        {
+          "numero": "04",
+          "horarios": [
+            "234M34"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 5,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "CLAUDIO MOREIRA SANTANA"
+          ]
+        },
+        {
+          "numero": "05",
+          "horarios": [
+            "234M34"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 2,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "EDMILSON SOARES CAMPOS"
+          ]
+        },
+        {
+          "numero": "06",
+          "horarios": [
+            "234M12"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "FERNANDA FERNANDES RODRIGUES"
+          ]
+        },
+        {
+          "numero": "07",
+          "horarios": [
+            "234M34"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "JOSE ALVES DANTAS"
+          ]
+        },
+        {
+          "numero": "08",
+          "horarios": [
+            "234M12"
+          ],
+          "local": "A DEFINIR",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "333"
+          ],
+          "professores": [
+            "LORENA ALMEIDA CAMPOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CDS0010",
+      "nome": "TRABALHO INTERDISCIPLINAR INTEGRADO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234567N1234"
+          ],
+          "local": "Centro de Desenvolvimento Sustentável - CDS",
+          "vagas": 30,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "234567N1234"
+              ],
+              "inicio": "2027-01-20",
+              "fim": "2027-01-29"
+            }
+          ],
+          "unidades": [
+            "640"
+          ],
+          "professores": [
+            "AMANDA FREDERICO MORTATI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CDS0012",
+      "nome": "POLÍTICAS PÚBLICAS E MEIO AMBIENTE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M12345",
+            "23456T23"
+          ],
+          "local": "Centro de Desenvolvimento Sustentável - CDS",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "640"
+          ],
+          "professores": [
+            "ANA KARINE PEREIRA"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "CEL0004",
       "nome": "EMPREENDEDORISMO E ANÁLISE DE MERCADO EM BIOTECNOLOGIA",
       "turmas": [
@@ -479,6 +1130,74 @@
           ],
           "professores": [
             "VINICIUS RUELA PEREIRA BORGES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "COM0002",
+      "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO ORGANIZACIONAL 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234N123",
+            "56N12"
+          ],
+          "local": "FAC",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "345"
+          ],
+          "professores": [
+            "MILENA DOS SANTOS MARRA",
+            "ELIANE MUNIZ LACERDA",
+            "ALICE ROBERTE DE OLIVEIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "COM0157",
+      "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO ORGANIZACIONAL 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23T234",
+            "456T23"
+          ],
+          "local": "FAC",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "345"
+          ],
+          "professores": [
+            "GUILHERME MARCONDES TOSETTO",
+            "DANIEL PAIVA DE MACEDO JUNIOR"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "DAN0022",
+      "nome": "INTRODUÇÃO À ANTROPOLOGIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2345M234"
+          ],
+          "local": "A definir",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "481"
+          ],
+          "professores": [
+            "EDUARDO CEZAR CANDIDO XAVIER FERREIRA"
           ]
         }
       ]
@@ -1828,6 +2547,15 @@
           "local": "UAC 16",
           "vagas": 25,
           "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-01-25"
+            }
+          ],
           "unidades": [
             "672"
           ],
@@ -1984,6 +2712,16 @@
           "local": "UAC 06",
           "vagas": 25,
           "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M234",
+                "23456T234"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-01-25"
+            }
+          ],
           "unidades": [
             "672"
           ],
@@ -2005,6 +2743,15 @@
           "local": "UAC 07",
           "vagas": 50,
           "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "23456M12345"
+              ],
+              "inicio": "2027-01-27",
+              "fim": "2027-02-04"
+            }
+          ],
           "unidades": [
             "672"
           ],
@@ -2102,6 +2849,15 @@
           "local": "UAC 09",
           "vagas": 20,
           "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "246M234"
+              ],
+              "inicio": "2027-01-18",
+              "fim": "2027-02-10"
+            }
+          ],
           "unidades": [
             "672"
           ],
@@ -3774,6 +4530,78 @@
       ]
     },
     {
+      "codigo": "MAT0022",
+      "nome": "MATEMATICA 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M234"
+          ],
+          "local": "A definir",
+          "vagas": 65,
+          "matriculados": 0,
+          "unidades": [
+            "518"
+          ],
+          "professores": [
+            "GEOVANE MATHEUS LEMES ANDRADE"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "23456M234"
+          ],
+          "local": "A definir",
+          "vagas": 65,
+          "matriculados": 0,
+          "unidades": [
+            "518"
+          ],
+          "professores": [
+            "MELISSA DE SOUSA LUIZ"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MAT0031",
+      "nome": "INTRODUCAO A ALGEBRA LINEAR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T234"
+          ],
+          "local": "A definir",
+          "vagas": 65,
+          "matriculados": 0,
+          "unidades": [
+            "518"
+          ],
+          "professores": [
+            "HENRIQUE COSTA DOS REIS"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "23456M234"
+          ],
+          "local": "A definir",
+          "vagas": 65,
+          "matriculados": 0,
+          "unidades": [
+            "518"
+          ],
+          "professores": [
+            "JULIA MITSUNO KATO AIZA ALVAREZ"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "MTC0012",
       "nome": "DIDÁTICA FUNDAMENTAL",
       "turmas": [
@@ -4606,6 +5434,49 @@
       ]
     },
     {
+      "codigo": "PRO0026",
+      "nome": "DESENHO E PLASTICA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246T23",
+            "35T234"
+          ],
+          "local": "Térreo - Ateliê 1",
+          "vagas": 24,
+          "matriculados": 0,
+          "unidades": [
+            "360"
+          ],
+          "professores": [
+            "CARLA FREITAS PACHECO PEREIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PRO0060",
+      "nome": "PROJETO DE PAISAGISMO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "Mezanino Norte",
+          "vagas": 24,
+          "matriculados": 0,
+          "unidades": [
+            "360"
+          ],
+          "professores": [
+            "MATHEUS MARAMALDO ANDRADE SILVA"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "PST0047",
       "nome": "TOPICOS EM PSICOLOGIA ORGANIZACIONAL",
       "turmas": [
@@ -4690,6 +5561,157 @@
       ]
     },
     {
+      "codigo": "SOL0129",
+      "nome": "PRÁTICA DE PESQUISA 2 LICENCIATURA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7M1234",
+            "7T1234",
+            "2N34",
+            "3N234",
+            "4567N1234"
+          ],
+          "local": "Trabalho de Conclusão de Curso",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "483"
+          ],
+          "professores": [
+            "STEFAN FORNOS KLEIN"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TAU0011",
+      "nome": "ARQUITETURA E URBANISMO DA ATUALIDADE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345M1234"
+          ],
+          "local": "Térreo - Sala 01",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "362"
+          ],
+          "professores": [
+            "BRUNA DA CUNHA KRONENBERGER"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TAU0013",
+      "nome": "PLANEJAMENTO URBANO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345M1234"
+          ],
+          "local": "Térreo - Ateliê 1",
+          "vagas": 36,
+          "matriculados": 0,
+          "unidades": [
+            "362"
+          ],
+          "professores": [
+            "MATIAS ENRIQUE OCARANZA PACHECO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TAU0025",
+      "nome": "ESTÉTICA E HISTÓRIA DA ARTE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345T2345"
+          ],
+          "local": "Mezanino - Sala 01",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "362"
+          ],
+          "professores": [
+            "CAROLINA DA ROCHA LIMA BORGES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TEC0007",
+      "nome": "INSTALAÇÕES E EQUIPAMENTOS 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "Mezanino - Sala 02",
+          "vagas": 36,
+          "matriculados": 0,
+          "unidades": [
+            "361"
+          ],
+          "professores": [
+            "IBERE PINHEIRO DE OLIVEIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TEC0023",
+      "nome": "SISTEMAS ESTRUTURAIS EM MADEIRA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "345M1234"
+          ],
+          "local": "Térreo - Sala 02",
+          "vagas": 44,
+          "matriculados": 0,
+          "unidades": [
+            "361"
+          ],
+          "professores": [
+            "ANDREA NATALY PENA PENA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TEC0029",
+      "nome": "CONFORTO AMBIENTAL LUMINOSO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "35M234"
+          ],
+          "local": "Térreo - Sala 03",
+          "vagas": 36,
+          "matriculados": 0,
+          "unidades": [
+            "361"
+          ],
+          "professores": [
+            "ADRIANA ALICE SEKEFF CASTRO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "TEF0001",
       "nome": "ESCOLARIZAÇÃO DE SURDOS E LIBRAS",
       "turmas": [
@@ -4750,6 +5772,88 @@
           ],
           "professores": [
             "POLIANA REZENDE SOARES RODRIGUES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TEL0116",
+      "nome": "LITERATURA JAPONESA 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2N1234",
+            "345N123",
+            "2345N123"
+          ],
+          "local": "a definir",
+          "vagas": 28,
+          "matriculados": 0,
+          "horariosPeriodos": [
+            {
+              "horarios": [
+                "2N1234",
+                "345N123"
+              ],
+              "inicio": "2027-01-11",
+              "fim": "2027-01-29"
+            },
+            {
+              "horarios": [
+                "2345N123"
+              ],
+              "inicio": "2027-01-30",
+              "fim": "2027-02-17"
+            }
+          ],
+          "unidades": [
+            "580"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "VIS0188",
+      "nome": "INTRODUCAO A GRAVURA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456T2345"
+          ],
+          "local": "Ateliê 8",
+          "vagas": 15,
+          "matriculados": 0,
+          "unidades": [
+            "498"
+          ],
+          "professores": [
+            "ANDREA CAMPOS DE SA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "VIS0231",
+      "nome": "SEMINARIO EM TEORIA,CRITICA E HISTORIA DA ARTE 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "235T2345"
+          ],
+          "local": "Sala A02-Prédio Novo",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "498"
+          ],
+          "professores": [
+            "EMERSON DIONISIO GOMES DE OLIVEIRA"
           ]
         }
       ]
