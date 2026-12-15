@@ -641,6 +641,163 @@ test('explorador paginado pré-visualiza na semana e preserva opções ao aplica
     assert.equal(document.getElementById('previaBannerGrade').hidden, true);
 });
 
+test('setas esquerda e direita alternam combinações geradas sem interferir em controles e sobreposições', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            trabalhos.push(this);
+        }
+        postMessage() {}
+        terminate() {}
+    }
+    const tres = {
+        ...disciplina,
+        turmas: [
+            disciplina.turmas[0],
+            { ...disciplina.turmas[0], numero: '02', horarios: ['35M12'], professores: ['CARLOS'] },
+            { ...disciplina.turmas[0], numero: '03', horarios: ['24T12'], professores: ['BIA'] },
+        ],
+    };
+    const { document, buscar, tecla } = await interfaceGrade(undefined, Worker, [tres], undefined, 'gerador');
+    const seta = (target, key, modificadores = {}) => tecla(target, key, { ctrlKey: false, ...modificadores });
+    const contador = () => document.querySelector('.grade-explorador-contador')?.textContent;
+    const gerarCom = (turmas) => {
+        document.getElementById('gerarGrade').onclick();
+        trabalhos.at(-1).onmessage({
+            data: {
+                resultado: {
+                    grupos: turmas.map((t) => [{ codigo: tres.codigo, turmas: [t] }]),
+                    truncado: false,
+                    diagnostico: '',
+                },
+            },
+        });
+    };
+
+    buscar().onclick();
+
+    // Com apenas 1 opção gerada, setas não interceptam
+    gerarCom([tres.turmas[0]]);
+    assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, false);
+    assert.match(contador(), /Opção 1 de 1/);
+
+    // Com 3 opções, ArrowRight e ArrowLeft navegam em ciclo e atualizam prévia e anúncio acessível
+    gerarCom(tres.turmas);
+    assert.equal(document.getElementById('anteriorCombinacaoGrade').getAttribute('aria-keyshortcuts'), 'ArrowLeft');
+    assert.equal(document.getElementById('proximaCombinacaoGrade').getAttribute('aria-keyshortcuts'), 'ArrowRight');
+    assert.equal(document.getElementById('anuncioCombinacaoGrade').textContent, '');
+
+    assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, true);
+    assert.match(contador(), /Opção 2 de 3/);
+    assert.equal(document.getElementById('previaTextoGrade').textContent, 'Prévia: Opção 2 de 3');
+    assert.equal(document.getElementById('anuncioCombinacaoGrade').textContent, 'Opção 2 de 3');
+    assert.match(document.querySelector('.grade-evento').title, /Turma 02/);
+
+    // Funciona com foco em checkbox de turno (após alternar filtro do gerador)
+    const turno = document.querySelector('input[name="turnoGrade"]');
+    assert.equal(seta(turno, 'ArrowRight').defaultPrevented, true);
+    assert.match(contador(), /Opção 3 de 3/);
+
+    // Dá a volta ao passar da última para a primeira e da primeira para a última
+    assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, true);
+    assert.match(contador(), /Opção 1 de 3/);
+    assert.equal(seta(document.body, 'ArrowLeft').defaultPrevented, true);
+    assert.match(contador(), /Opção 3 de 3/);
+
+    // Não intercepta modificadores do navegador/seleção
+    for (const modificadores of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }, { shiftKey: true }]) {
+        assert.equal(seta(document.body, 'ArrowRight', modificadores).defaultPrevented, false);
+        assert.match(contador(), /Opção 3 de 3/);
+    }
+
+    // Não intercepta campos de texto, número, selects ou lista de resultados da busca
+    assert.equal(seta(document.getElementById('buscaGrade'), 'ArrowRight').defaultPrevented, false);
+    assert.equal(seta(document.getElementById('limiteHorasGrade'), 'ArrowLeft').defaultPrevented, false);
+    assert.equal(seta(document.getElementById('ordenarGrade'), 'ArrowRight').defaultPrevented, false);
+    const botaoBusca = buscar();
+    assert.equal(seta(botaoBusca, 'ArrowRight').defaultPrevented, false);
+    assert.match(contador(), /Opção 3 de 3/);
+
+    // Respeita rolagem horizontal na grade semanal e na tabela de turmas quando há overflow, mas permite navegar sem overflow
+    const rolagem = document.getElementById('rolagemGrade');
+    Object.defineProperty(rolagem, 'scrollWidth', { configurable: true, value: 600 });
+    Object.defineProperty(rolagem, 'clientWidth', { configurable: true, value: 400 });
+    assert.equal(seta(rolagem, 'ArrowRight').defaultPrevented, false);
+    assert.match(contador(), /Opção 3 de 3/);
+    Object.defineProperty(rolagem, 'scrollWidth', { configurable: true, value: 400 });
+    assert.equal(seta(rolagem, 'ArrowLeft').defaultPrevented, true);
+    assert.match(contador(), /Opção 2 de 3/);
+
+    document.querySelector('.grade-seta').onclick();
+    const rolagemTurmas = document.querySelector('.grade-turmas-scroll');
+    const checkTurma = rolagemTurmas.querySelector('input[type="checkbox"]');
+    Object.defineProperty(rolagemTurmas, 'scrollWidth', { configurable: true, value: 520 });
+    Object.defineProperty(rolagemTurmas, 'clientWidth', { configurable: true, value: 360 });
+    assert.equal(seta(checkTurma, 'ArrowRight').defaultPrevented, false);
+    assert.match(contador(), /Opção 2 de 3/);
+    Object.defineProperty(rolagemTurmas, 'scrollWidth', { configurable: true, value: 360 });
+    assert.equal(seta(checkTurma, 'ArrowRight').defaultPrevented, true);
+    assert.match(contador(), /Opção 3 de 3/);
+    assert.equal(seta(checkTurma, 'ArrowLeft').defaultPrevented, true);
+    assert.match(contador(), /Opção 2 de 3/);
+    document.querySelector('.grade-seta').onclick();
+
+    // Não intercepta com modal aberto ou popover aberto
+    const modal = document.createElement('dialog');
+    modal.setAttribute('open', '');
+    document.body.append(modal);
+    assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, false);
+    assert.match(contador(), /Opção 2 de 3/);
+    modal.remove();
+
+    const mudancas = document.getElementById('mudancasCombinacaoGrade');
+    mudancas.hidePopover = () => {};
+    mudancas.matches = (sel) => sel === ':popover-open';
+    assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, false);
+    assert.match(contador(), /Opção 2 de 3/);
+    mudancas.matches = () => false;
+
+    // Preserva foco dentro do explorador e cai para a seta quando o botão Aplicar fica desabilitado
+    document.getElementById('usarCombinacaoGrade').onclick();
+    let focado = null;
+    const origFocus = document.defaultView.HTMLElement.prototype.focus;
+    document.defaultView.HTMLElement.prototype.focus = function () {
+        focado = this;
+    };
+    try {
+        assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, true);
+        assert.match(contador(), /Opção 3 de 3/);
+        const usarOp3 = document.getElementById('usarCombinacaoGrade');
+        Object.defineProperty(document, 'activeElement', { configurable: true, get: () => usarOp3 });
+        // Opção 3 -> Opção 1 (não aplicada): foco permanece em #usarCombinacaoGrade
+        assert.equal(seta(usarOp3, 'ArrowRight').defaultPrevented, true);
+        assert.match(contador(), /Opção 1 de 3/);
+        assert.equal(focado?.id, 'usarCombinacaoGrade');
+        // Opção 1 -> Opção 2 (já aplicada, #usarCombinacaoGrade desabilitado): foco vai para #proximaCombinacaoGrade
+        const usarOp1 = document.getElementById('usarCombinacaoGrade');
+        Object.defineProperty(document, 'activeElement', { configurable: true, get: () => usarOp1 });
+        assert.equal(seta(usarOp1, 'ArrowRight').defaultPrevented, true);
+        assert.match(contador(), /Opção 2 de 3/);
+        assert.equal(focado?.id, 'proximaCombinacaoGrade');
+    } finally {
+        document.defaultView.HTMLElement.prototype.focus = origFocus;
+        delete document.activeElement;
+    }
+
+    // No modo manual não navega; ao voltar para o gerador volta a navegar
+    document.getElementById('modoManualGrade').onclick();
+    assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, false);
+    document.getElementById('modoGeradorGrade').onclick();
+    assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, true);
+    assert.match(contador(), /Opção 3 de 3/);
+
+    // Durante nova busca ou após cancelar sem explorador visível, não navega
+    document.getElementById('gerarGrade').onclick();
+    assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, false);
+    document.getElementById('cancelarGrade').onclick();
+    assert.equal(seta(document.body, 'ArrowRight').defaultPrevented, false);
+});
+
 test('alternar opções distingue professor igual, turma diferente e matéria que entrou ou saiu', async () => {
     const trabalhos = [];
     class Worker {

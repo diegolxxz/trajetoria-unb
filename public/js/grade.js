@@ -277,6 +277,7 @@
         geracaoSolicitada = false;
         $('combinacoesGrade').replaceChildren();
         $('estadoGeradorGrade').textContent = '';
+        if ($('anuncioCombinacaoGrade')) $('anuncioCombinacaoGrade').textContent = '';
     }
 
     function avisarPlanosPendentes(conflito) {
@@ -1647,6 +1648,44 @@
         return linha;
     }
 
+    function mudarOpcaoCombinacao(passo, focoId) {
+        if (geracoes.length <= 1 || !atual()) return false;
+        const ativo = document.activeElement;
+        const estavaNoExplorador = Boolean(ativo?.closest?.('#combinacoesGrade'));
+        const estavaNoBannerPrevia = Boolean(ativo?.closest?.('#previaBannerGrade'));
+        const idAnterior = focoId || (estavaNoExplorador ? ativo?.id : '');
+        const eraMudancas =
+            !idAnterior && estavaNoExplorador && ativo?.getAttribute?.('popovertarget') === 'mudancasCombinacaoGrade';
+        geracaoAnterior = geracaoAtiva;
+        geracaoAtiva = (geracaoAtiva + passo + geracoes.length) % geracoes.length;
+        emPrevia = !combinacaoIgualSalva(atual(), geracaoAtiva);
+        renderizarExplorador();
+        renderizarSemana(atual());
+        if ($('anuncioCombinacaoGrade')) {
+            $('anuncioCombinacaoGrade').textContent = `Opção ${geracaoAtiva + 1} de ${geracoes.length}`;
+        }
+        const alvoFoco =
+            (idAnterior && $(idAnterior)) ||
+            (eraMudancas && document.querySelector('[popovertarget="mudancasCombinacaoGrade"]'));
+        if (alvoFoco && !alvoFoco.disabled) alvoFoco.focus({ preventScroll: true });
+        else if (estavaNoExplorador || (estavaNoBannerPrevia && $('previaBannerGrade')?.hidden))
+            $(passo < 0 ? 'anteriorCombinacaoGrade' : 'proximaCombinacaoGrade')?.focus({ preventScroll: true });
+        return true;
+    }
+
+    function alvoUsaSetasHorizontais(alvo) {
+        if (!alvo || typeof alvo.closest !== 'function') return false;
+        if (alvo.closest('textarea, select, [contenteditable]:not([contenteditable="false"]), #resultadosBuscaGrade'))
+            return true;
+        const input = alvo.closest('input');
+        if (input) {
+            const tipo = (input.type || input.getAttribute?.('type') || 'text').toLowerCase();
+            if (!['checkbox', 'button', 'submit', 'reset'].includes(tipo)) return true;
+        }
+        const rolagem = alvo.closest('#rolagemGrade, .grade-turmas-scroll');
+        return Boolean(rolagem && rolagem.scrollWidth > rolagem.clientWidth + 1);
+    }
+
     function renderizarExplorador() {
         const container = $('combinacoesGrade');
         container.replaceChildren();
@@ -1669,27 +1708,23 @@
         const card = el('div', 'grade-explorador');
         const topo = el('div', 'grade-explorador-topo');
         const nav = el('div', 'grade-explorador-nav');
-        function mudarOpcao(passo, botao) {
-            geracaoAnterior = geracaoAtiva;
-            geracaoAtiva = (geracaoAtiva + passo + geracoes.length) % geracoes.length;
-            emPrevia = !combinacaoIgualSalva(atual(), geracaoAtiva);
-            renderizarExplorador();
-            renderizarSemana(atual());
-            $(botao.id)?.focus({ preventScroll: true });
-        }
         const anterior = el('button', 'grade-botao', '←');
         anterior.type = 'button';
         anterior.id = 'anteriorCombinacaoGrade';
+        anterior.title = 'Opção anterior (←)';
         anterior.setAttribute('aria-label', 'Opção anterior');
+        anterior.setAttribute('aria-keyshortcuts', 'ArrowLeft');
         anterior.disabled = geracoes.length <= 1;
-        anterior.onclick = () => mudarOpcao(-1, anterior);
+        anterior.onclick = () => mudarOpcaoCombinacao(-1, anterior.id);
         const contador = el('span', 'grade-explorador-contador', `Opção ${geracaoAtiva + 1} de ${geracoes.length}`);
         const proxima = el('button', 'grade-botao', '→');
         proxima.type = 'button';
         proxima.id = 'proximaCombinacaoGrade';
+        proxima.title = 'Próxima opção (→)';
         proxima.setAttribute('aria-label', 'Próxima opção');
+        proxima.setAttribute('aria-keyshortcuts', 'ArrowRight');
         proxima.disabled = geracoes.length <= 1;
-        proxima.onclick = () => mudarOpcao(1, proxima);
+        proxima.onclick = () => mudarOpcaoCombinacao(1, proxima.id);
         nav.append(anterior, contador, proxima);
 
         const usar = el('button', 'grade-botao grade-principal', jaAplicada ? 'Aplicada' : 'Usar esta grade');
@@ -2207,6 +2242,7 @@
             emPrevia = false;
             $('combinacoesGrade').replaceChildren();
             $('estadoGeradorGrade').textContent = '';
+            if ($('anuncioCombinacaoGrade')) $('anuncioCombinacaoGrade').textContent = '';
             if (atual()) renderizarSemana(atual());
         };
         if (prefs.turnos && !prefs.turnos.length) {
@@ -2232,6 +2268,7 @@
         $('cancelarGrade').hidden = false;
         $('gerarGrade').disabled = true;
         $('combinacoesGrade').replaceChildren();
+        if ($('anuncioCombinacaoGrade')) $('anuncioCombinacaoGrade').textContent = '';
         $('estadoGeradorGrade').textContent = 'Procurando combinações…';
         worker.onmessage = ({ data }) => {
             if (worker !== ativo) return;
@@ -2768,6 +2805,27 @@
             fecharBusca();
             if (dentroResultados) $('buscaGrade')?.focus();
             event.preventDefault();
+            return;
+        }
+        if (
+            (event.key === 'ArrowLeft' || event.key === 'ArrowRight') &&
+            !event.defaultPrevented &&
+            !event.isComposing &&
+            !event.altKey &&
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.shiftKey &&
+            modo === 'gerador' &&
+            !worker &&
+            $('cancelarGrade')?.hidden &&
+            geracoes.length > 1 &&
+            $('combinacoesGrade').childElementCount > 0 &&
+            !document.querySelector('dialog[open]') &&
+            !popoverAberto('ferramentasPlanoGrade') &&
+            !popoverAberto('mudancasCombinacaoGrade') &&
+            !alvoUsaSetasHorizontais(event.target)
+        ) {
+            if (mudarOpcaoCombinacao(event.key === 'ArrowLeft' ? -1 : 1)) event.preventDefault();
             return;
         }
         if (event.defaultPrevented || event.isComposing || event.altKey || !(event.ctrlKey || event.metaKey)) return;

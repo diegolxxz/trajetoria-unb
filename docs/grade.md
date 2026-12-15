@@ -38,7 +38,7 @@ Quando nem todas as disciplinas marcadas cabem, o gerador mostra grades parciais
 exibe nas opções parciais as extras incluídas em verde e as obrigatórias de fora
 em vermelho. A ausência de extras não gera um aviso. As sugestões aparecem em
 um explorador paginado (`Opção 1 de N`) com prévia ao
-vivo na grade semanal; aplicar uma opção não apaga as demais alternativas geradas.
+vivo na grade semanal e navegação pelas setas `←` e `→` do teclado; aplicar uma opção não apaga as demais alternativas geradas.
 Ao navegar pelas opções, as marcas ao lado das disciplinas destacam as mudanças.
 Verde indica outra turma com o mesmo professor, amarelo indica outra turma da
 mesma disciplina e vermelho indica uma disciplina que entrou. O botão
