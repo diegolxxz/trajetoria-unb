@@ -96,29 +96,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: vercel.json
+          sparse-checkout: |
+            /vercel.json
+            /scripts/deploy_vercel.py
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
           name: site-estatico
           path: ${{ runner.temp }}/site/public
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Preparar o site já verificado
-        run: |
-          npm install --global vercel@68.7.0
-          jq '.buildCommand = "" | .installCommand = "" | .outputDirectory = "public"' vercel.json > "$RUNNER_TEMP/site/vercel.json"
-          test -s "$RUNNER_TEMP/site/public/index.html"
       - name: Publicar em produção
-        working-directory: ${{ runner.temp }}/site
         env:
           VERCEL_ORG_ID: team_0NO9hWkhPJRIYJPZHuExbGki
           VERCEL_PROJECT_ID: prj_ehVFTTOHiBfBwSGunPk8CnXvux1a
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN || secrets.VERCEL }}
-        run: |
-          if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::error::Configure VERCEL_TOKEN ou VERCEL no ambiente vercel-rattata."
-            exit 1
-          fi
-          vercel deploy --prod --yes --scope ratatta-na-nite --meta "gitCommitSha=$GITHUB_SHA"
+        run: python3 scripts/deploy_vercel.py
