@@ -3002,6 +3002,71 @@ test('fixar outra turma e desafixar restaura exatamente as permitidas', async ()
     assert.deepEqual(ler(), antes);
 });
 
+test('turma fixada continua gerando grades mesmo com seu turno ou dia desmarcado nos filtros', async () => {
+    const calc = require('../public/js/grade-calculos.js');
+    class Worker {
+        postMessage(dados) {
+            try {
+                const { pedidos, turnos, diasBloqueados, disponibilidade, ordenar, diversificar, maxHoras } = dados;
+                this.onmessage?.({
+                    data: {
+                        resultado: calc.gerarGrades(pedidos, {
+                            turnos,
+                            diasBloqueados,
+                            disponibilidade,
+                            ordenar,
+                            diversificar,
+                            maxHoras,
+                        }),
+                    },
+                });
+            } catch (erro) {
+                this.onmessage?.({ data: { erro: erro.message } });
+            }
+        }
+        terminate() {}
+    }
+    const oferta = [
+        {
+            ...disciplina,
+            turmas: [
+                disciplina.turmas[0],
+                { ...disciplina.turmas[0], numero: '02', horarios: ['7N12'], professores: ['CARLOS'] },
+            ],
+        },
+        {
+            codigo: 'CIC0004',
+            nome: 'ALGORITMOS',
+            turmas: [
+                { ...disciplina.turmas[0], numero: '01', horarios: ['35M12'], professores: ['BIA'] },
+                { ...disciplina.turmas[0], numero: '02', horarios: ['7N12'], professores: ['LEO'] },
+            ],
+        },
+    ];
+    const { document, buscar } = await interfaceGrade(undefined, Worker, oferta, undefined, 'gerador');
+    buscar('MAT0026').onclick();
+    buscar('CIC0004').onclick();
+    document.querySelector('[data-codigo="MAT0026"] .grade-escolher').onclick();
+    document.querySelector('[aria-label="Fixar turma 02 de MAT0026"]').onclick();
+
+    const noite = document.querySelector('input[name="turnoGrade"][value="N"]');
+    noite.checked = false;
+    noite.dispatchEvent(new document.defaultView.Event('change'));
+    const sabado = document.querySelector('input[name="diaAceitoGrade"][value="7"]');
+    sabado.checked = false;
+    sabado.dispatchEvent(new document.defaultView.Event('change'));
+
+    document.getElementById('gerarGrade').onclick();
+    assert.equal(document.getElementById('mensagemGrade').textContent, '');
+    assert.match(document.querySelector('.grade-explorador-contador').textContent, /Opção 1 de 1/);
+    const itens = [...document.querySelectorAll('.grade-explorador-item')].map((item) => item.textContent);
+    assert.equal(itens.length, 2);
+    assert.ok(itens.some((t) => t.includes('MAT0026') && t.includes('Turma 02')));
+    assert.ok(itens.some((t) => t.includes('CIC0004') && t.includes('Turma 01')));
+    assert.ok(document.getElementById('semanaGrade').textContent.includes('Sábado'));
+    assert.ok(document.getElementById('semanaGrade').textContent.includes('N1'));
+});
+
 test('disponibilidade só grava ao aplicar e sobrevive à troca de ordenação e à recarga', async (t) => {
     const oferta = [
         {

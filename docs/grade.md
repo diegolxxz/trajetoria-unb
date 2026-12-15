@@ -50,9 +50,10 @@ quando usados por turmas elegíveis nos dias e turnos selecionados. As marcaçõ
 sem cadeado. **Prioridade** favorece a faixa no desempate entre grades. Toque de novo para desmarcar e
 confirme em **Aplicar**. As marcações antigas por dia são preservadas até editar ou limpar a faixa.
 
-Toque no cadeado aberto para fixar uma turma em todas as sugestões, inclusive nas parciais.
+Toque no cadeado aberto para fixar uma turma em todas as sugestões, inclusive nas parciais,
+mesmo quando o dia, o turno ou o horário dela estiver desmarcado nos filtros de dias, turnos ou **Disponibilidade**.
 O cadeado fechado libera a turma e restaura **Incluir** e as permissões anteriores. Uma extra fixada permanece
-visível e obrigatória na busca mesmo com **Ocultar extras**. Se a oferta mudar, as fixações conflitarem ou uma turma fixada violar os limites de dias, turnos, vagas ou carga horária, o gerador
+visível e obrigatória na busca mesmo com **Ocultar extras**. Se a oferta mudar, as fixações conflitarem ou uma turma fixada violar o filtro de vagas ou o limite de carga horária, o gerador
 avisa e aguarda a revisão da escolha.
 
 O seletor de planos permite criar novas grades. No menu `⋯`, use

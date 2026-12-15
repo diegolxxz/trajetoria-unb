@@ -246,8 +246,11 @@ const GradeCalculos = (() => {
                 if (!controle.consumirPreparo(comDatas)) break;
                 if (pedido.fixada && idTurma(pedido.codigo, turma) !== pedido.fixada) continue;
                 const horario = horariosTurma(turma);
-                if (!horario.valido) horarioDesconhecido = true;
-                if (!horarioPermitido(horario, opcoes)) continue;
+                if (!horario.valido) {
+                    horarioDesconhecido = true;
+                    continue;
+                }
+                if (!pedido.fixada && !horarioPermitido(horario, opcoes)) continue;
                 let preferencia = 0;
                 if (opcoes.disponibilidade && !pedido.fixada) {
                     for (const b of horario.blocos) {

@@ -1217,12 +1217,22 @@ test('turma fixada permanece em grades parciais mesmo como extra ou com orçamen
 });
 
 test('fixações incompatíveis, indisponíveis ou acima do limite não geram grades sem o cadeado', () => {
-    const fixar = (codigo) => {
-        const t = turma('01', ['2M1']);
+    const fixar = (codigo, horarios = ['2M1']) => {
+        const t = turma('01', horarios);
         return { codigo, turmas: [t], cargaHoraria: 60, fixada: calc.idTurma(codigo, t) };
     };
     assert.throws(() => calc.gerarGrades([fixar('A'), fixar('B')]), /Conflito.*A.*B|Conflito.*B.*A/);
-    assert.throws(() => calc.gerarGrades([fixar('A')], { diasBloqueados: [2] }), /indisponível/);
+    for (const opcoes of [{ diasBloqueados: [2] }, { turnos: ['T'] }, { diasBloqueados: [2], turnos: ['N'] }]) {
+        const bloqueada = { codigo: 'B', turmas: [turma('01', ['2M2'])] };
+        const permitida = { codigo: 'C', turmas: [turma('01', opcoes.turnos?.includes('N') ? ['3N1'] : ['3T1'])] };
+        const { grupos } = calc.gerarGrades([fixar('A'), bloqueada, permitida], opcoes);
+        assert.equal(grupos.length, 1);
+        assert.deepEqual(grupos[0].map((d) => d.codigo).sort(), ['A', 'C']);
+        assert.deepEqual(
+            calc.gerarGrades([fixar('A')], opcoes).grupos[0].map((d) => d.codigo),
+            ['A'],
+        );
+    }
     for (const disponibilidade of [{ M1: 'bloquear' }, { '2M1': 'bloquear', '3M1': 'bloquear' }]) {
         const outra = { codigo: 'B', turmas: [turma('01', ['3M1'])] };
         const livre = { codigo: 'C', turmas: [turma('01', ['2M2'])] };
@@ -1232,6 +1242,7 @@ test('fixações incompatíveis, indisponíveis ou acima do limite não geram gr
     }
     assert.throws(() => calc.gerarGrades([fixar('A')], { maxHoras: 30 }), /limite de horas/);
     assert.throws(() => calc.gerarGrades([{ ...fixar('A'), turmas: [] }]), /indisponível/);
+    assert.throws(() => calc.gerarGrades([fixar('A', [])]), /indisponível/);
 });
 
 test('menos janelas vence mais extras mesmo com uma única vaga nos resultados', () => {
