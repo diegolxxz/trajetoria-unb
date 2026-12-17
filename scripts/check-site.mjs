@@ -302,6 +302,34 @@ if (files.has('data/turmas/index.json')) {
     check(semesters.has(catalog.semestrePrincipal), 'O semestre principal não tem oferta publicada.');
   }
 }
+if (files.has('data/turmas/componentes.json')) {
+  const compData = await json('data/turmas/componentes.json');
+  check(
+    compData && typeof compData.componentes === 'object' && !Array.isArray(compData.componentes),
+    'componentes.json: mapa de componentes inválido.',
+  );
+  for (const [code, item] of Object.entries(compData?.componentes || {})) {
+    check(/^[A-Z]+\d+$/.test(code), `componentes.json: código inválido ${code}.`);
+    check(
+      item && typeof item === 'object' && Number.isSafeInteger(item.cargaHoraria) && item.cargaHoraria >= 0,
+      `componentes.json: cargaHoraria inválida em ${code}.`,
+    );
+    if (item?.coRequisitos !== undefined) {
+      check(
+        Array.isArray(item.coRequisitos) &&
+          item.coRequisitos.length > 0 &&
+          item.coRequisitos.every(
+            (clause) =>
+              Array.isArray(clause) &&
+              clause.length > 0 &&
+              new Set(clause).size === clause.length &&
+              clause.every((req) => typeof req === 'string' && /^[A-Z]+\d+$/.test(req) && req !== code),
+          ),
+        `componentes.json: coRequisitos inválido em ${code}.`,
+      );
+    }
+  }
+}
 if (root !== source) {
   for (const privateFile of [
     'dados.json',

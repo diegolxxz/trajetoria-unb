@@ -161,15 +161,23 @@ ficam registradas como evolução futura da página `/turmas/`:
   verificadas em `public/data/glossario/termos.json` e cruzar siglas do campo `local`
   das turmas com os links de mapa do Glossário.
 
-### Carga curricular para a grade
+### Carga curricular e co-requisitos para a grade
 
 `componentes.json` é um cadastro separado da oferta. Contém `fonte`,
-`atualizadoEm` e `componentes`, com os códigos associados a `nome` e
-`cargaHoraria`. O scraper `coletar_componentes.py` consulta a coluna **CH Total**
+`atualizadoEm`, `corequisitosAtualizadoEm` (opcional) e `componentes`, com os códigos
+associados a `nome`, `cargaHoraria` e, quando publicado pelo SIGAA, `coRequisitos` em
+forma normal disjuntiva (lista de alternativas `OU`, cada uma com os códigos que devem
+ser cursados juntos `E`). O scraper `coletar_componentes.py` consulta a coluna **CH Total**
 do catálogo público do SIGAA, usando os prefixos encontrados no semestre de
-`config/coleta.json`. Pode ser atualizado com menos frequência que as turmas;
-`--codigo MAT0026` permite uma consulta pontual e `--nivel L` complementa
-componentes publicados no catálogo de especialização.
+`config/coleta.json`. A execução normal preserva os `coRequisitos` já presentes no cache.
+Em coletas em lote, o scraper também preserva entradas do cache cujo nome já confere com
+a oferta publicada quando outro nível retorna um nome diferente para o mesmo código (como
+disciplinas de especialização `--nivel L`).
+Pode ser atualizado com menos frequência que as turmas; `--codigo MAT0026` permite uma
+consulta pontual, `--nivel L` complementa componentes publicados no catálogo de
+especialização, `--todos` abrange todos os semestres publicados e o cache atual, e
+`--corequisitos` (com `--workers` de 1 a 4 e `--checkpoint` opcional) consulta também a
+ficha de detalhes de cada componente para atualizar `coRequisitos`.
 
 Essa carga não é a carga do professor nem uma estimativa pelos horários. Campos
 sem fonte publicada continuam ausentes. Na consulta de Turmas, a interface
