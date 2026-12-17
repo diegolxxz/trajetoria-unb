@@ -69,14 +69,19 @@ As páginas `/grade/` e `/gerador-grade/` reutilizam o índice de semestres e a 
 oferta só aparece após nova coleta e publicação do site.
 
 O formato de backup continua na versão 1 e aceita campos opcionais nas matérias:
-`ativa` (ausente equivale a true) e `permitidas` (ausente ou null equivale a todas;
-uma lista não vazia guarda as identidades estáveis das turmas aceitas). O campo opcional `fixada` guarda a identidade da turma exigida. Os filtros
-podem ser guardados no plano em `filtros`, as preferências do gerador ficam em
+`ativa` (ausente equivale a true), `permitidas` (ausente ou null equivale a todas;
+uma lista não vazia guarda as identidades estáveis das turmas aceitas) e
+`corequisitoLiberado` (booleano opcional; quando `true`, ignora o co-requisito do
+SIGAA daquela disciplina — útil quando você já cursou a parceira ou reprovou em apenas
+uma das duas). O campo opcional `fixada` guarda a identidade da turma exigida. Os filtros
+podem ser guardados no plano em `filtros`, os vínculos manuais de disciplinas que devem
+entrar juntas ficam em `gruposJuntas` (lista de grupos disjuntos com 2 a 20 códigos
+presentes no plano), as preferências do gerador ficam em
 `preferenciasGerador` (`ordenar` obrigatório, com `turnos`, `diasBloqueados` e `disponibilidade` (por exemplo, `{"M1":"bloquear"}`)
 opcionais), e o teto opcional de carga horária fica em `limiteHoras` (múltiplo de
 `15` entre `330` e `960` horas; ausente ou `null` significa sem limite). Backups
-antigos sem `preferenciasGerador` ou `limiteHoras` mantêm todos os campos e
-escolhas manuais.
+antigos sem `preferenciasGerador`, `limiteHoras`, `corequisitoLiberado` ou `gruposJuntas`
+mantêm todos os campos e escolhas manuais.
 
 - `grade-horarios.js`: interpreta os códigos SIGAA, faixas de datas
   (`horariosPeriodos`), identidades estáveis de turma, conflitos e métricas
@@ -122,6 +127,37 @@ Backups JSON são validados antes de substituir os planos. Há limite de 1 MB,
 20 planos e 20 disciplinas por plano. A importação também entra no histórico
 para permitir desfazer. Alterações salvas em outra aba do mesmo navegador atualizam os planos e reiniciam
 o histórico de desfazer para evitar restaurar versões antigas. Não há sincronização entre dispositivos.
+
+### Co-requisitos e Fazer juntas
+
+A Grade combina os **co-requisitos oficiais do SIGAA** (lidos do campo opcional
+`coRequisitos` em `componentes.json`, suportando regras mútuas, unidirecionais e
+expressões com `E` e `OU`) com **vínculos manuais (`Fazer juntas`)** criados pelo botão
+`Fazer juntas` nos filtros de **Gerar combinações**, ao lado de **Disponibilidade**
+(úteis para pares sem cadastro de co-requisito no SIGAA, como Física 1 e Física 1
+Experimental).
+
+- **Gerar combinações:** nenhuma grade gerada inclui uma disciplina sem que seus
+  co-requisitos ativos (e parceiras vinculadas em `Fazer juntas`) também entrem no mesmo
+  semestre — valendo para obrigatórias em grades parciais, extras, `limiteHoras` e
+  turmas fixadas com cadeado.
+- **Escolher turmas:** não bloqueia a escolha da primeira turma; enquanto o co-requisito
+  estiver pendente, exibe alerta acima da grade semanal e uma faixa no cartão com atalhos
+  para adicionar a disciplina faltante (ou incluí-la no gerador).
+- **Desbloquear por matéria:** cada cartão com co-requisito do SIGAA traz o botão
+  `Desbloquear` (e `Reativar`), permitindo cursar uma disciplina isolada (por exemplo, ao
+  reprovar em apenas uma das duas) sem destravar outros pares do mesmo semestre. Quando um
+  par ou grupo mútuo (como `FGA0071` e `FGA0073`) estiver presente no plano, desbloquear ou
+  reativar um dos cartões sincroniza o(s) parceiro(s) mútuo(s) automaticamente em um único
+  passo de histórico. Em vínculos manuais, `Editar`, `Desvincular` ou a remoção da
+  disciplina atualiza/desfaz o grupo.
+- **Prioridade sincronizada:** alternar `Obrigatória`/`Extra` em uma disciplina ligada por
+  `Fazer juntas` ou por co-requisito mútuo ativo (não desbloqueado) atualiza todas as
+  parceiras do mesmo grupo em um único passo de histórico; ao criar/editar um grupo
+  `Fazer juntas` ou clicar em `Reativar` em um par/grupo mútuo misturando `Obrigatória` e
+  `Extra`, o grupo é igualado para `Obrigatória`.
+  Co-requisitos unidirecionais, regras com `OU` com mais de uma opção no plano e
+  disciplinas desbloqueadas permanecem independentes.
 
 ## Horas e horários
 

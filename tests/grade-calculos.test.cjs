@@ -1307,3 +1307,196 @@ test('uma extra viável só é dispensável se piorar o critério escolhido', ()
         );
     }
 });
+
+test('co-requisitos mútuos e unidirecionais nunca geram metade inválida e permitem desbloqueio', () => {
+    const codigosDe = (res) => res.grupos.map((g) => g.map((d) => d.codigo).sort());
+
+    // Mútuo (FGA0071 <-> FGA0073): em grade parcial, entram as duas ou nenhuma (nunca {A, C} nem {B, C})
+    const mutuo = [
+        { codigo: 'A', turmas: [turma('1', ['2M1']), turma('2', ['4M1'])], coRequisitos: [['B']] },
+        { codigo: 'B', turmas: [turma('1', ['2M1'])], coRequisitos: [['A']] },
+        { codigo: 'C', turmas: [turma('1', ['4M1'])] },
+    ];
+    assert.deepEqual(codigosDe(calc.gerarGrades(mutuo, { ordenar: 'menos-janelas' })), [['A', 'B']]);
+
+    // Unidirecional (LAB -> TEORIA): TEORIA pode entrar sozinha; LAB não entra sem TEORIA
+    const unidirecional = [
+        { codigo: 'TEORIA', turmas: [turma('1', ['2M1'])] },
+        { codigo: 'LAB', turmas: [turma('1', ['4M1'])], coRequisitos: [['TEORIA']] },
+    ];
+    assert.deepEqual(codigosDe(calc.gerarGrades(unidirecional)), [['LAB', 'TEORIA']]);
+    // Só TEORIA (LAB ausente): válido
+    assert.deepEqual(codigosDe(calc.gerarGrades([unidirecional[0]])), [['TEORIA']]);
+    // Só LAB (TEORIA ausente): bloqueado com diagnóstico claro
+    const semTeoria = calc.gerarGrades([unidirecional[1]]);
+    assert.deepEqual(semTeoria.grupos, []);
+    assert.match(semTeoria.diagnostico, /LAB exige TEORIA/);
+    // LAB desbloqueado (sem coRequisitos): entra sozinho
+    assert.deepEqual(codigosDe(calc.gerarGrades([{ ...unidirecional[1], coRequisitos: undefined }])), [['LAB']]);
+});
+
+test('co-requisitos com OU, E, limite de horas, extras acopladas e obrigatória exigindo extra', () => {
+    const codigosDe = (res) => res.grupos.map((g) => g.map((d) => d.codigo).sort());
+
+    // OU: A exige (B OU C); B conflita com A, então {A, C} e {B, C} são válidas (nunca {A, B})
+    const ou = [
+        { codigo: 'A', turmas: [turma('1', ['2M1'])], coRequisitos: [['B'], ['C']] },
+        { codigo: 'B', turmas: [turma('1', ['2M1'])] },
+        { codigo: 'C', turmas: [turma('1', ['3M1'])] },
+    ];
+    assert.deepEqual(codigosDe(calc.gerarGrades(ou)), [
+        ['A', 'C'],
+        ['B', 'C'],
+    ]);
+
+    // maxHoras: A (60h) e B (60h) cabem sozinhas no limite de 90h, mas o par mútuo estoura
+    const horas = [
+        { codigo: 'O', cargaHoraria: 30, turmas: [turma('1', ['2M1'])] },
+        { codigo: 'A', cargaHoraria: 60, turmas: [turma('1', ['3M1'])], coRequisitos: [['B']] },
+        { codigo: 'B', cargaHoraria: 60, turmas: [turma('1', ['4M1'])], coRequisitos: [['A']] },
+    ];
+    assert.deepEqual(codigosDe(calc.gerarGrades(horas, { maxHoras: 90 })), [['O']]);
+
+    // Extras mútuas: E2 conflita com O, então E1 não pode descartar {O} na poda de extras
+    const extrasBloq = [
+        { codigo: 'O', turmas: [turma('1', ['2M1'])] },
+        { codigo: 'E1', obrigatoria: false, turmas: [turma('1', ['2M2'])], coRequisitos: [['E2']] },
+        { codigo: 'E2', obrigatoria: false, turmas: [turma('1', ['2M1'])], coRequisitos: [['E1']] },
+    ];
+    assert.deepEqual(codigosDe(calc.gerarGrades(extrasBloq, { ordenar: 'menos-janelas' })), [['O']]);
+
+    // Extras mútuas viáveis sem piorar janelas: devolve o trio sem emitir {O} dominada
+    const extrasOk = [
+        { codigo: 'O', turmas: [turma('1', ['2M1'])] },
+        { codigo: 'E1', obrigatoria: false, turmas: [turma('1', ['2M2'])], coRequisitos: [['E2']] },
+        { codigo: 'E2', obrigatoria: false, turmas: [turma('1', ['2M3'])], coRequisitos: [['E1']] },
+    ];
+    assert.deepEqual(codigosDe(calc.gerarGrades(extrasOk, { ordenar: 'menos-janelas' })), [['E1', 'E2', 'O']]);
+
+    // Obrigatória A exige Extra B; B conflita com Obrigatória C -> {A, C} é inválido, {A, B} vence
+    const cruzado = [
+        { codigo: 'A', obrigatoria: true, turmas: [turma('1', ['2M1'])], coRequisitos: [['B']] },
+        { codigo: 'B', obrigatoria: false, turmas: [turma('1', ['2M2'])] },
+        { codigo: 'C', obrigatoria: true, turmas: [turma('1', ['2M2'])] },
+    ];
+    const resCruzado = calc.gerarGrades(cruzado, { ordenar: 'menos-janelas' });
+    assert.equal(
+        resCruzado.grupos.some((g) => g.some((d) => d.codigo === 'A') && !g.some((d) => d.codigo === 'B')),
+        false,
+    );
+    assert.deepEqual(codigosDe(resCruzado)[0], ['A', 'B']);
+
+    // gruposJuntas manual: se uma parceira estiver fora de pedidos, a outra também não entra
+    const manual = [{ codigo: 'IFD0171', turmas: [turma('1', ['2M1'])] }];
+    const resManual = calc.gerarGrades(manual, { gruposJuntas: [['IFD0171', 'IFD0173']] });
+    assert.deepEqual(resManual.grupos, []);
+    assert.match(resManual.diagnostico, /IFD0171 exige IFD0173/);
+});
+
+test('turma fixada propaga co-requisito obrigatório e falha com mensagem clara quando inviável', () => {
+    const tA = turma('01', ['2M1']);
+    const idA = calc.idTurma('A', tA);
+    // Fixada A força Extra B a entrar junto
+    const ok = calc.gerarGrades([
+        { codigo: 'A', obrigatoria: true, fixada: idA, turmas: [tA], coRequisitos: [['B']] },
+        { codigo: 'B', obrigatoria: false, turmas: [turma('01', ['5N4'])] },
+    ]);
+    assert.deepEqual(
+        ok.grupos[0].map((d) => d.codigo),
+        ['A', 'B'],
+    );
+    // Fixada A sem co-requisito B presente
+    assert.throws(
+        () => calc.gerarGrades([{ codigo: 'A', fixada: idA, turmas: [tA], coRequisitos: [['B']] }]),
+        /Turma fixada de A exige B/,
+    );
+    // Fixada A + co-requisito B estouram maxHoras
+    assert.throws(
+        () =>
+            calc.gerarGrades(
+                [
+                    { codigo: 'A', fixada: idA, cargaHoraria: 60, turmas: [tA], coRequisitos: [['B']] },
+                    { codigo: 'B', cargaHoraria: 60, turmas: [turma('01', ['3M1'])] },
+                ],
+                { maxHoras: 90 },
+            ),
+        /ultrapassam o limite de horas/,
+    );
+});
+
+test('busca com co-requisitos confere com enumeração completa em cenário misto', () => {
+    const pedidos = [
+        { codigo: 'A', obrigatoria: true, cargaHoraria: 30, turmas: [turma('1', ['2M1']), turma('2', ['3M1'])] },
+        {
+            codigo: 'B',
+            obrigatoria: true,
+            cargaHoraria: 30,
+            turmas: [turma('1', ['2M2'])],
+            coRequisitos: [['A']],
+        },
+        {
+            codigo: 'C',
+            obrigatoria: true,
+            cargaHoraria: 60,
+            turmas: [turma('1', ['2M1'])],
+            coRequisitos: [['D']],
+        },
+        {
+            codigo: 'D',
+            obrigatoria: false,
+            cargaHoraria: 30,
+            turmas: [turma('1', ['2M3'])],
+            coRequisitos: [['C']],
+        },
+        {
+            codigo: 'E',
+            obrigatoria: false,
+            cargaHoraria: 30,
+            turmas: [turma('1', ['3M2'])],
+            coRequisitos: [['A'], ['C']],
+        },
+    ];
+    const valida = (itens) => {
+        const set = new Set(itens.map((x) => x.codigo));
+        const horas = itens.reduce((s, x) => s + x.cargaHoraria, 0);
+        if (horas > 120) return false;
+        if (set.has('B') && !set.has('A')) return false;
+        if (set.has('C') !== set.has('D')) return false;
+        if (set.has('E') && !set.has('A') && !set.has('C')) return false;
+        return true;
+    };
+    for (const ordenar of ['menos-janelas', 'menos-dias', 'mais-cedo', 'variedade']) {
+        const res = calc.gerarGrades(pedidos, { ordenar, maxHoras: 120 });
+        assert.ok(res.grupos.length > 0, ordenar);
+        for (const g of res.grupos) {
+            const itens = g.map((x) => pedidos.find((p) => p.codigo === x.codigo));
+            assert.ok(valida(itens), `${ordenar}: ${g.map((x) => x.codigo).join(',')}`);
+        }
+    }
+    // Verifica que formatarCorequisitos formata E e OU corretamente
+    assert.equal(calc.formatarCorequisitos([['A', 'B'], ['C']]), '(A e B) ou C');
+});
+
+test('diagnóstico de co-requisito mútuo que estoura maxHoras menciona o limite de horas', () => {
+    const res = calc.gerarGrades(
+        [
+            {
+                codigo: 'A',
+                obrigatoria: true,
+                cargaHoraria: 60,
+                turmas: [turma('1', ['2M1'])],
+                coRequisitos: [['B']],
+            },
+            {
+                codigo: 'B',
+                obrigatoria: true,
+                cargaHoraria: 60,
+                turmas: [turma('1', ['3M1'])],
+                coRequisitos: [['A']],
+            },
+        ],
+        { maxHoras: 90 },
+    );
+    assert.equal(res.grupos.length, 0);
+    assert.match(res.diagnostico, /limite de 90 h/i);
+});

@@ -660,3 +660,89 @@ test('Turmas preserva dados corrompidos de grade sem sobrescrever localStorage',
     assert.equal(btn.classList.contains('turma-oferta-adicionada'), false);
     assert.equal(storage.get('trajetoria-unb:grade:v1'), '{corrompido');
 });
+
+test('Turmas preserva gruposJuntas e corequisitoLiberado ao remover turma da grade', async () => {
+    const root = path.join(__dirname, '../public');
+    const { document, Event } = parseHTML(fs.readFileSync(path.join(root, 'turmas/index.html'), 'utf8'));
+    const turma = (numero, horario) => ({
+        numero,
+        professores: ['DOCENTE'],
+        horarios: [horario],
+        local: 'ICC',
+        vagas: 40,
+        matriculados: 10,
+        unidades: ['508'],
+    });
+    const backup = {
+        versao: 1,
+        ativo: 'p1',
+        planos: [
+            {
+                id: 'p1',
+                nome: '2027.1',
+                semestre: '2027.1',
+                inicio: '',
+                fim: '',
+                disciplinas: [
+                    { codigo: 'IFD0171', obrigatoria: true },
+                    { codigo: 'IFD0173', obrigatoria: true },
+                    { codigo: 'FGA0071', obrigatoria: true, corequisitoLiberado: true },
+                ],
+                selecionadas: [
+                    { codigo: 'IFD0171', nome: 'FÍSICA 1', turma: turma('01', '24M12') },
+                    { codigo: 'FGA0071', nome: 'ED1 PRÁTICA', turma: turma('01', '35M12') },
+                ],
+                gruposJuntas: [['IFD0171', 'IFD0173']],
+            },
+        ],
+    };
+    const storage = new Map([['trajetoria-unb:grade:v1', JSON.stringify(backup)]]);
+    const dados = {
+        'index.json': { semestres: [{ semestre: '2027.1', arquivo: '2027-1.json' }] },
+        'unidades.json': { unidades: { 508: 'DEPTO' } },
+        'componentes.json': { componentes: {} },
+        '2027-1.json': {
+            disciplinas: [
+                { codigo: 'FGA0071', nome: 'ED1 PRÁTICA', turmas: [turma('01', '35M12')] },
+                { codigo: 'IFD0171', nome: 'FÍSICA 1', turmas: [turma('01', '24M12')] },
+                { codigo: 'IFD0173', nome: 'FÍSICA 1 EXP', turmas: [turma('01', '6M12')] },
+            ],
+        },
+    };
+    const context = vm.createContext({
+        document,
+        URL,
+        location: { href: 'https://exemplo.test/turmas/' },
+        localStorage: {
+            getItem: (key) => storage.get(key) ?? null,
+            setItem: (key, value) => storage.set(key, value),
+        },
+        IntersectionObserver: class {
+            observe() {}
+            disconnect() {}
+        },
+        fetch: async (url) => ({ ok: true, json: async () => dados[url.pathname.split('/').at(-1)] }),
+    });
+    for (const file of ['common.js', 'grade-horarios.js', 'grade-arquivos.js', 'turmas.js'])
+        vm.runInContext(fs.readFileSync(path.join(root, 'js', file), 'utf8'), context);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    const [btnFga, btnIfd] = document.querySelectorAll('.turma-oferta-botao');
+    assert.equal(btnFga.classList.contains('turma-oferta-adicionada'), true);
+    assert.equal(btnIfd.classList.contains('turma-oferta-adicionada'), true);
+
+    btnIfd.dispatchEvent(new Event('click', { bubbles: true }));
+    btnFga.dispatchEvent(new Event('click', { bubbles: true }));
+    assert.equal(btnIfd.classList.contains('turma-oferta-adicionada'), false);
+    assert.equal(btnFga.classList.contains('turma-oferta-adicionada'), false);
+
+    const plano = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
+    assert.deepEqual(plano.selecionadas, []);
+    assert.deepEqual(
+        plano.disciplinas.map((d) => d.codigo),
+        ['IFD0171', 'IFD0173', 'FGA0071'],
+    );
+    assert.deepEqual(plano.gruposJuntas, [['IFD0171', 'IFD0173']]);
+    assert.equal(plano.disciplinas.find((d) => d.codigo === 'FGA0071').corequisitoLiberado, true);
+});

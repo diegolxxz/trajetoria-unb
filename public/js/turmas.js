@@ -425,7 +425,16 @@
         if (jaAdicionada) {
             plano.selecionadas = plano.selecionadas.filter((s) => s.codigo !== disciplina.codigo);
             const disc = plano.disciplinas.find((d) => d.codigo === disciplina.codigo);
-            if (disc && disc.obrigatoria !== false && disc.ativa !== false && !disc.fixada && !disc.permitidas) {
+            const emGrupo = (plano.gruposJuntas || []).some((g) => g.includes(disciplina.codigo));
+            if (
+                disc &&
+                disc.obrigatoria !== false &&
+                disc.ativa !== false &&
+                !disc.fixada &&
+                !disc.permitidas &&
+                !disc.corequisitoLiberado &&
+                !emGrupo
+            ) {
                 plano.disciplinas = plano.disciplinas.filter((d) => d.codigo !== disciplina.codigo);
             }
         } else {

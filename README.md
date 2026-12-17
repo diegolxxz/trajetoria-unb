@@ -17,8 +17,9 @@ offline, com histórico e grades salvos apenas no seu navegador.
 ## Funcionalidades
 
 - **Grade:** montar a semana escolhendo turmas uma a uma ou gerar combinações sem conflitos a partir da oferta do
-  semestre. Permite marcar disciplinas obrigatórias e extras, priorizar uma unidade de oferta, filtrar turnos e docentes
-  e ver grades parciais com aviso quando nem tudo couber. Também guarda planos por semestre, aceita desfazer e refazer,
+  semestre. Permite marcar disciplinas obrigatórias e extras, aplicar co-requisitos oficiais do SIGAA (com desbloqueio
+  por matéria) ou vínculos manuais (**Fazer juntas**), priorizar uma unidade de oferta, filtrar turnos e docentes e ver
+  grades parciais com aviso quando nem tudo couber. Também guarda planos por semestre, aceita desfazer e refazer,
   importa e exporta planos em JSON e baixa a grade em imagem PNG.
 - **Turmas:** procurar disciplinas por nome, código, docente ou unidade e conferir horários, locais, vagas e carga
   curricular (horas e créditos publicados no SIGAA).
@@ -90,6 +91,8 @@ uv run python scripts/scrapers/coletar_turmas.py turmas
 
 # Carga curricular (opcional: adicione --nivel L para especialização)
 uv run python scripts/scrapers/coletar_componentes.py
+# Co-requisitos do SIGAA em todos os semestres publicados (menos frequente)
+uv run python scripts/scrapers/coletar_componentes.py --corequisitos --todos
 
 # Edital de intercâmbio (exemplo)
 uv run python scripts/scrapers/extrair_edital_7_2026.py

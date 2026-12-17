@@ -129,6 +129,10 @@ const GradeArquivos = (() => {
                 if (typeof d.ativa !== 'boolean') falhar();
                 disciplina.ativa = d.ativa;
             }
+            if (d.corequisitoLiberado !== undefined) {
+                if (typeof d.corequisitoLiberado !== 'boolean') falhar();
+                disciplina.corequisitoLiberado = d.corequisitoLiberado;
+            }
             if (d.permitidas !== undefined) {
                 if (d.permitidas === null) disciplina.permitidas = null;
                 else {
@@ -197,6 +201,20 @@ const GradeArquivos = (() => {
                     falhar();
                 plano.limiteHoras = p.limiteHoras;
             }
+        }
+        if (p.gruposJuntas !== undefined) {
+            const usados = new Set();
+            const grupos = lista(p.gruposJuntas, 20).map((g) => {
+                const itens = lista(g, 20).map((codigo) => texto(codigo, 40));
+                if (itens.length < 2 || new Set(itens).size !== itens.length) falhar();
+                for (const codigo of itens) {
+                    if (!codigos.has(codigo) || usados.has(codigo)) falhar();
+                    usados.add(codigo);
+                }
+                return itens;
+            });
+            if (!grupos.length) falhar();
+            plano.gruposJuntas = grupos;
         }
         return plano;
     }

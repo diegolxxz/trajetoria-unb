@@ -896,6 +896,400 @@
         return Number.isFinite(horas) ? `${AppUnB.numero(horas)} h` : '';
     }
 
+    function corequisitosSigaa(codigo) {
+        const lista = componentes[codigo]?.coRequisitos;
+        return Array.isArray(lista) && lista.length ? lista : null;
+    }
+
+    function grupoManualDe(plano, codigo) {
+        return (plano?.gruposJuntas || []).find((grupo) => grupo.includes(codigo)) || null;
+    }
+
+    function parceirasManuaisDe(plano, codigo) {
+        return (grupoManualDe(plano, codigo) || []).filter((c) => c !== codigo);
+    }
+
+    function clausulasSatisfeitas(clausulas, conjunto) {
+        return clausulas.some((clausula) => clausula.every((codigo) => conjunto.has(codigo)));
+    }
+
+    function rotuloCoreq(clausulas) {
+        return GradeCalculos.formatarCorequisitos(clausulas);
+    }
+
+    function formatarListaCodigos(codigos) {
+        if (codigos.length <= 1) return codigos[0] || '';
+        return `${codigos.slice(0, -1).join(', ')} e ${codigos[codigos.length - 1]}`;
+    }
+
+    function sugestoesCoreq(clausulas, conjunto) {
+        const ordenadas = [...clausulas].sort((a, b) => {
+            const faltA = a.filter((c) => !conjunto.has(c));
+            const faltB = b.filter((c) => !conjunto.has(c));
+            const ofA = faltA.every((c) => disciplinas.has(c)) ? 0 : 1;
+            const ofB = faltB.every((c) => disciplinas.has(c)) ? 0 : 1;
+            return ofA - ofB || faltA.length - faltB.length;
+        });
+        const sugeridos = [];
+        const vistos = new Set();
+        const melhores = ordenadas[0]?.filter((c) => !conjunto.has(c)) || [];
+        for (const c of melhores) {
+            if (!vistos.has(c)) {
+                vistos.add(c);
+                sugeridos.push(c);
+            }
+        }
+        if (sugeridos.length < 2 && clausulas.length > 1) {
+            for (const cl of ordenadas.slice(1)) {
+                if (cl.length === 1 && !conjunto.has(cl[0]) && !vistos.has(cl[0]) && disciplinas.has(cl[0])) {
+                    vistos.add(cl[0]);
+                    sugeridos.push(cl[0]);
+                    if (sugeridos.length >= 2) break;
+                }
+            }
+        }
+        return sugeridos;
+    }
+
+    const iconeVinculoSvg =
+        '<svg class="grade-coreq-icone" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    const iconeLiberadoSvg =
+        '<svg class="grade-coreq-icone" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.46-2"/></svg>';
+
+    function obrigatoriosComunsSigaa(codigo, noPlano = null) {
+        const clausulas = corequisitosSigaa(codigo);
+        if (!clausulas) return new Set();
+        const ativas = noPlano ? clausulas.filter((cl) => cl.every((c) => noPlano.has(c))) : [];
+        const base = ativas.length ? ativas : clausulas;
+        return new Set(base[0].filter((c) => base.every((cl) => cl.includes(c))));
+    }
+
+    function parceirasMutuasSigaa(codigo, noPlano = null) {
+        const meus = obrigatoriosComunsSigaa(codigo, noPlano);
+        if (!meus.size) return [];
+        return [...meus].filter((outro) => obrigatoriosComunsSigaa(outro, noPlano).has(codigo));
+    }
+
+    function parceirasMutuasAtivas(plano, codigo) {
+        const porCodigo = new Map(plano.disciplinas.map((d) => [d.codigo, d]));
+        if (!porCodigo.has(codigo)) return new Set();
+        const noPlano = new Set(porCodigo.keys());
+        const visitados = new Set([codigo]);
+        const fila = [codigo];
+        while (fila.length) {
+            const atualCod = fila.shift();
+            const vizinhos = [...parceirasManuaisDe(plano, atualCod)];
+            if (!porCodigo.get(atualCod).corequisitoLiberado) {
+                for (const outro of parceirasMutuasSigaa(atualCod, noPlano)) {
+                    if (porCodigo.has(outro) && !porCodigo.get(outro).corequisitoLiberado) vizinhos.push(outro);
+                }
+            }
+            for (const outro of vizinhos) {
+                if (porCodigo.has(outro) && !visitados.has(outro)) {
+                    visitados.add(outro);
+                    fila.push(outro);
+                }
+            }
+        }
+        return visitados;
+    }
+
+    function alinharPrioridadeGrupo(plano, codigo) {
+        const alvos = parceirasMutuasAtivas(plano, codigo);
+        if (alvos.size < 2) return;
+        const itens = plano.disciplinas.filter((d) => alvos.has(d.codigo));
+        if (itens.some((d) => d.obrigatoria)) {
+            for (const alvo of itens) alvo.obrigatoria = true;
+        }
+    }
+
+    function alternarPrioridadeDisciplina(codigo) {
+        alterar((plano) => {
+            const origem = plano.disciplinas.find((d) => d.codigo === codigo);
+            if (!origem) return;
+            const novaPrioridade = !origem.obrigatoria;
+            const alvos = parceirasMutuasAtivas(plano, codigo);
+            for (const alvo of plano.disciplinas) {
+                if (alvos.has(alvo.codigo)) alvo.obrigatoria = novaPrioridade;
+            }
+        });
+    }
+
+    function alternarCorequisitoLiberado(codigo, liberar) {
+        alterar((plano) => {
+            const noPlano = new Set(plano.disciplinas.map((d) => d.codigo));
+            const alvos = new Set([codigo, ...parceirasMutuasSigaa(codigo, noPlano)]);
+            for (const alvo of plano.disciplinas) {
+                if (!alvos.has(alvo.codigo)) continue;
+                if (liberar) alvo.corequisitoLiberado = true;
+                else delete alvo.corequisitoLiberado;
+            }
+            if (!liberar) alinharPrioridadeGrupo(plano, codigo);
+        });
+        $(`liberarCoreqGrade-${codigo}`)?.focus({ preventScroll: true });
+    }
+
+    function adicionarDisciplinaRapida(codigo, obrigatoria) {
+        const plano = atual();
+        if (!plano || plano.disciplinas.some((d) => d.codigo === codigo) || !disciplinas.has(codigo)) return;
+        if (plano.disciplinas.length >= 20) {
+            mensagem('Este plano já tem 20 disciplinas. Remova uma para adicionar o co-requisito.');
+            return;
+        }
+        if (modo === 'manual') abertas.add(codigo);
+        alterar((p) => p.disciplinas.push({ codigo, obrigatoria: obrigatoria !== false }));
+        $(`toggleMateriaGrade-${codigo}`)?.focus({ preventScroll: true });
+    }
+
+    function incluirDisciplinaRapida(codigo, focoCodigo) {
+        selecaoLimpa.delete(codigo);
+        alterar((plano) => {
+            const alvo = plano.disciplinas.find((d) => d.codigo === codigo);
+            if (alvo) alvo.ativa = true;
+        });
+        $(`toggleMateriaGrade-${focoCodigo || codigo}`)?.focus({ preventScroll: true });
+    }
+
+    function nomeDisciplina(plano, codigo) {
+        return (
+            disciplinas.get(codigo)?.nome ||
+            plano?.selecionadas.find((s) => s.codigo === codigo)?.nome ||
+            componentes[codigo]?.nome ||
+            codigo
+        );
+    }
+
+    function mesmoGrupo(a, b) {
+        if (!a || !b || a.length !== b.length) return false;
+        const sa = [...a].sort();
+        const sb = [...b].sort();
+        return sa.every((codigo, i) => codigo === sb[i]);
+    }
+
+    function salvarGrupoManual(selecionados, grupoOriginal = null) {
+        const escolhidos = [...new Set(selecionados)].sort();
+        alterar((plano) => {
+            const envolvidos = new Set([...(grupoOriginal || []), ...escolhidos]);
+            const grupos = (plano.gruposJuntas || [])
+                .map((g) => g.filter((c) => !envolvidos.has(c)))
+                .filter((g) => g.length >= 2);
+            if (escolhidos.length >= 2) grupos.push(escolhidos);
+            if (grupos.length) plano.gruposJuntas = grupos;
+            else delete plano.gruposJuntas;
+            if (escolhidos.length >= 2) alinharPrioridadeGrupo(plano, escolhidos[0]);
+        });
+    }
+
+    function removerGrupoManual(grupoAlvo) {
+        alterar((plano) => {
+            if (!plano.gruposJuntas) return;
+            const grupos = plano.gruposJuntas.filter((g) => !mesmoGrupo(g, grupoAlvo));
+            if (grupos.length) plano.gruposJuntas = grupos;
+            else delete plano.gruposJuntas;
+        });
+    }
+
+    function desvincularManual(codigo) {
+        alterar((plano) => {
+            if (!plano.gruposJuntas) return;
+            const grupos = plano.gruposJuntas.map((g) => g.filter((c) => c !== codigo)).filter((g) => g.length >= 2);
+            if (grupos.length) plano.gruposJuntas = grupos;
+            else delete plano.gruposJuntas;
+        });
+        $(`toggleMateriaGrade-${codigo}`)?.focus({ preventScroll: true });
+    }
+
+    function abrirVincularDisciplinas(
+        grupoInicial = null,
+        focoRetornoId = 'vincularGrade',
+        focoFallbackId = 'vincularGrade',
+    ) {
+        const abertoPorCartao = Boolean(grupoInicial);
+        let editando = grupoInicial ? [...grupoInicial].sort() : null;
+
+        const dialog = el('dialog', 'grade-confirmacao grade-vinculo');
+        dialog.setAttribute('closedby', 'any');
+        dialog.setAttribute('aria-labelledby', 'tituloVincularGrade');
+        if (!('closedBy' in dialog)) {
+            dialog.addEventListener('click', (evento) => {
+                if (evento.target !== dialog) return;
+                const r = dialog.getBoundingClientRect();
+                if (
+                    evento.clientX < r.left ||
+                    evento.clientX > r.right ||
+                    evento.clientY < r.top ||
+                    evento.clientY > r.bottom
+                )
+                    dialog.close();
+            });
+        }
+
+        function preencher() {
+            if (!dialog.isConnected) return null;
+            const plano = atual();
+            if (!plano) {
+                if (dialog.hasAttribute('open')) dialog.close();
+                else dialog.remove();
+                return null;
+            }
+            const materias = plano.disciplinas;
+            const grupos = plano.gruposJuntas || [];
+            if (editando && !grupos.some((g) => mesmoGrupo(g, editando))) editando = null;
+
+            const titulo = el('h2', '', editando ? 'Editar vínculo' : 'Fazer juntas');
+            titulo.id = 'tituloVincularGrade';
+            const instrucao = el(
+                'p',
+                '',
+                materias.length >= 2
+                    ? editando
+                        ? 'Ajuste as disciplinas que devem entrar juntas no mesmo semestre.'
+                        : 'Marque 2 ou mais disciplinas para que entrem sempre no mesmo semestre.'
+                    : 'Adicione pelo menos 2 disciplinas ao plano para criar um vínculo.',
+            );
+
+            const conteudo = [titulo, instrucao];
+            if (materias.some((d) => corequisitosSigaa(d.codigo))) {
+                conteudo.push(
+                    el(
+                        'p',
+                        'grade-muted grade-vinculo-nota',
+                        'Co-requisitos oficiais do SIGAA já são aplicados automaticamente; use Desbloquear no cartão quando precisar.',
+                    ),
+                );
+            }
+
+            if (!abertoPorCartao && !editando && grupos.length) {
+                const secGrupos = el('div', 'grade-vinculo-grupos');
+                for (const grupo of grupos) {
+                    const linha = el('div', 'grade-vinculo-grupo');
+                    linha.append(el('span', 'grade-coreq-codigos', grupo.join(' + ')));
+                    const acoesGrupo = el('div', 'grade-coreq-acoes');
+                    const btnEditar = el('button', 'grade-link-acao', 'Editar');
+                    btnEditar.type = 'button';
+                    btnEditar.setAttribute('aria-label', `Editar grupo ${grupo.join(' e ')}`);
+                    btnEditar.onclick = () => {
+                        editando = [...grupo];
+                        preencher()?.focus();
+                    };
+                    const btnRemover = el('button', 'grade-link-acao grade-coreq-remover', 'Remover');
+                    btnRemover.type = 'button';
+                    btnRemover.setAttribute('aria-label', `Remover grupo ${grupo.join(' e ')}`);
+                    btnRemover.onclick = () => {
+                        removerGrupoManual(grupo);
+                        preencher()?.focus();
+                    };
+                    acoesGrupo.append(btnEditar, btnRemover);
+                    linha.append(acoesGrupo);
+                    secGrupos.append(linha);
+                }
+                conteudo.push(secGrupos);
+            }
+
+            const form = el('form');
+            const checks = [];
+            let btnSalvar = null;
+            let btnCancelar = null;
+            const atualizarSalvar = () => {
+                const marcados = checks.filter((c) => c.checked).length;
+                if (btnSalvar) btnSalvar.disabled = marcados < 2;
+                if (btnCancelar && materias.length >= 2) {
+                    btnCancelar.textContent = editando || marcados > 0 ? 'Cancelar' : 'Fechar';
+                }
+            };
+            if (materias.length >= 2) {
+                const lista = el('div', 'grade-vinculo-lista');
+                for (const item of materias) {
+                    const id = `vincularOp-${item.codigo}`;
+                    const linha = el('div', 'grade-vinculo-item');
+                    const check = el('input');
+                    check.type = 'checkbox';
+                    check.id = id;
+                    check.value = item.codigo;
+                    check.checked = Boolean(editando?.includes(item.codigo));
+                    check.onchange = atualizarSalvar;
+                    checks.push(check);
+                    const grupoItem = grupoManualDe(plano, item.codigo);
+                    const outroGrupo = grupoItem && (!editando || !mesmoGrupo(grupoItem, editando)) ? grupoItem : null;
+                    const rotulo = el('label', '');
+                    rotulo.htmlFor = id;
+                    rotulo.append(el('strong', '', item.codigo), ` — ${nomeDisciplina(plano, item.codigo)}`);
+                    if (outroGrupo) {
+                        rotulo.append(
+                            el(
+                                'small',
+                                'grade-muted',
+                                ` (com ${outroGrupo.filter((c) => c !== item.codigo).join(', ')})`,
+                            ),
+                        );
+                    }
+                    linha.append(check, rotulo);
+                    lista.append(linha);
+                }
+                form.append(lista);
+            }
+
+            const acoes = el('div', 'grade-acoes');
+            if (editando) {
+                const btnDesvincular = el('button', 'grade-link-acao grade-coreq-remover', 'Desvincular');
+                btnDesvincular.type = 'button';
+                btnDesvincular.id = 'desvincularDialogGrade';
+                btnDesvincular.onclick = () => {
+                    const alvo = editando;
+                    removerGrupoManual(alvo);
+                    if (!dialog.isConnected) return;
+                    if (abertoPorCartao) {
+                        if (dialog.hasAttribute('open')) dialog.close();
+                    } else {
+                        editando = null;
+                        preencher()?.focus();
+                    }
+                };
+                acoes.append(btnDesvincular);
+            }
+            btnCancelar = el('button', 'grade-botao', editando ? 'Cancelar' : 'Fechar');
+            btnCancelar.type = 'button';
+            btnCancelar.onclick = () => {
+                if (editando && !abertoPorCartao) {
+                    editando = null;
+                    preencher()?.focus();
+                } else {
+                    dialog.close();
+                }
+            };
+            acoes.append(btnCancelar);
+            if (materias.length >= 2) {
+                btnSalvar = el('button', 'grade-botao grade-principal', editando ? 'Salvar' : 'Salvar grupo');
+                btnSalvar.type = 'submit';
+                btnSalvar.id = 'salvarVinculoGrade';
+                atualizarSalvar();
+                acoes.append(btnSalvar);
+            }
+            form.append(acoes);
+            form.onsubmit = (evento) => {
+                evento.preventDefault();
+                const selecionados = checks.filter((c) => c.checked).map((c) => c.value);
+                if (selecionados.length < 2) return;
+                salvarGrupoManual(selecionados, editando);
+                if (dialog.isConnected && dialog.hasAttribute('open')) dialog.close();
+            };
+            conteudo.push(form);
+            dialog.replaceChildren(...conteudo);
+            return checks[0] || btnCancelar;
+        }
+
+        dialog.addEventListener('close', () => {
+            dialog.remove();
+            const destino = $(focoRetornoId) || $(focoFallbackId) || $('vincularGrade');
+            destino?.focus({ preventScroll: true });
+        });
+        document.body.append(dialog);
+        const focoInicial = preencher();
+        if (!focoInicial) return;
+        dialog.showModal();
+        focoInicial.focus();
+    }
+
     function mapaLegadoUnico(codigo) {
         const todas = disciplinas.get(codigo)?.turmas || [];
         const contagem = new Map();
@@ -947,9 +1341,11 @@
             .filter((d) => d.fixada || (d.ativa !== false && (!ignorarExtras || d.obrigatoria)))
             .map((d) => {
                 const carga = componentes[d.codigo]?.cargaHoraria;
+                const coRequisitos = d.corequisitoLiberado ? null : corequisitosSigaa(d.codigo);
                 return {
                     ...d,
                     ...(d.fixada ? { fixada: resolverPermitidas(d.codigo, [d.fixada])[0] } : {}),
+                    ...(coRequisitos ? { coRequisitos } : {}),
                     cargaHoraria: Number.isFinite(carga) ? carga : null,
                     turmas: elegiveis(d.codigo),
                 };
@@ -1338,6 +1734,46 @@
         const lista = $('disciplinasGrade');
         lista.replaceChildren();
         $('planoVazioGrade').hidden = !!p.disciplinas.length;
+        const porCodigo = new Map(p.disciplinas.map((x) => [x.codigo, x]));
+        const noPlano = new Set(porCodigo.keys());
+        const escolhidas = new Set(selecionadasAtuais(p).map((s) => s.codigo));
+        const ignorarExtras = Boolean($('ocultarExtrasGrade')?.checked);
+        const ativasGerador =
+            modo === 'gerador'
+                ? new Set(
+                      p.disciplinas
+                          .filter((x) => x.fixada || (x.ativa !== false && (!ignorarExtras || x.obrigatoria)))
+                          .map((x) => x.codigo),
+                  )
+                : null;
+        const alcancaveisGerador =
+            modo === 'gerador'
+                ? new Set(p.disciplinas.filter((x) => x.fixada || !ignorarExtras || x.obrigatoria).map((x) => x.codigo))
+                : null;
+        const criarLinhaCoreq = (classe, iconeSvg, partesTexto, botoes) => {
+            const linha = el('div', classe ? `grade-coreq ${classe}` : 'grade-coreq');
+            const blocoTexto = el('span', 'grade-coreq-texto');
+            blocoTexto.innerHTML = iconeSvg;
+            const textoSpan = el('span', 'grade-coreq-descricao');
+            textoSpan.append(...partesTexto);
+            blocoTexto.append(textoSpan);
+            const blocoAcoes = el('div', 'grade-coreq-acoes');
+            blocoAcoes.append(...botoes);
+            linha.append(blocoTexto, blocoAcoes);
+            return linha;
+        };
+        const adicionarBotoesIncluir = (codigos, pedidoCodigo, botoes, comId = false) => {
+            for (const c of codigos) {
+                const alvo = porCodigo.get(c);
+                if (!alvo || alvo.ativa !== false || (ignorarExtras && !alvo.obrigatoria)) continue;
+                const btnInc = el('button', 'grade-link-acao', `Incluir ${c}`);
+                btnInc.type = 'button';
+                if (comId) btnInc.id = `incluirCoreqGrade-${pedidoCodigo}-${c}`;
+                btnInc.setAttribute('aria-label', `Incluir ${c} no gerador`);
+                btnInc.onclick = () => incluirDisciplinaRapida(c, pedidoCodigo);
+                botoes.push(btnInc);
+            }
+        };
         let exibidas = 0;
 
         p.disciplinas.forEach((pedido, indice) => {
@@ -1347,7 +1783,7 @@
             const incluida = !!pedido.fixada || pedido.ativa !== false;
             const ocultaPorExtra =
                 !(modo === 'gerador' && pedido.fixada) &&
-                $('ocultarExtrasGrade').checked &&
+                ignorarExtras &&
                 !pedido.obrigatoria &&
                 (modo === 'gerador' || !salva);
             const filtroEncaixeAtivo = modo === 'manual' && $('encaixeGrade').checked;
@@ -1440,22 +1876,30 @@
             );
             prioridade.id = `obrigatoriaGrade${indice}`;
             prioridade.type = 'button';
+            const vinculadasPrioridade = [...parceirasMutuasAtivas(p, pedido.codigo)]
+                .filter((c) => c !== pedido.codigo)
+                .sort();
+            const listaVinculadas = vinculadasPrioridade.length ? formatarListaCodigos(vinculadasPrioridade) : '';
             prioridade.setAttribute(
                 'aria-label',
-                `${rotuloPrioridade} — alternar prioridade de ${d?.nome || pedido.codigo}`,
+                listaVinculadas
+                    ? `${rotuloPrioridade} — alternar prioridade de ${d?.nome || pedido.codigo} e ${listaVinculadas}`
+                    : `${rotuloPrioridade} — alternar prioridade de ${d?.nome || pedido.codigo}`,
             );
-            prioridade.title = 'Alternar obrigatória/extra';
-            prioridade.onclick = () =>
-                alterar((plano) => {
-                    plano.disciplinas.find((x) => x.codigo === pedido.codigo).obrigatoria = !pedido.obrigatoria;
-                });
+            prioridade.title = listaVinculadas
+                ? `Alternar obrigatória/extra (também altera ${listaVinculadas})`
+                : 'Alternar obrigatória/extra';
+            prioridade.onclick = () => alternarPrioridadeDisciplina(pedido.codigo);
+
+            const grupoManual = grupoManualDe(p, pedido.codigo);
+            const nomeDisc = d?.nome || salva?.nome || pedido.codigo;
 
             const seta = el('button', 'grade-botao grade-escolher grade-seta');
             seta.id = `escolherGrade-${pedido.codigo}`;
             seta.type = 'button';
             seta.setAttribute('aria-controls', corpoId);
             seta.setAttribute('aria-expanded', String(aberta));
-            seta.setAttribute('aria-label', `${aberta ? 'Recolher' : 'Ver'} turmas de ${d?.nome || pedido.codigo}`);
+            seta.setAttribute('aria-label', `${aberta ? 'Recolher' : 'Ver'} turmas de ${nomeDisc}`);
             seta.onclick = toggle.onclick;
 
             const remover = el('button', 'grade-botao grade-remover-disciplina', '×');
@@ -1466,7 +1910,7 @@
             remover.onclick = () =>
                 confirmarAcao(
                     'Remover disciplina?',
-                    `Remover ${d?.nome || salva?.nome || pedido.codigo} e suas escolhas deste plano?`,
+                    `Remover ${nomeDisc} e suas escolhas deste plano?`,
                     'Remover disciplina',
                     () => {
                         const vizinha = artigo.nextElementSibling ?? artigo.previousElementSibling;
@@ -1475,6 +1919,13 @@
                         const removida = alterar((plano) => {
                             plano.disciplinas = plano.disciplinas.filter((x) => x.codigo !== pedido.codigo);
                             plano.selecionadas = plano.selecionadas.filter((x) => x.codigo !== pedido.codigo);
+                            if (plano.gruposJuntas) {
+                                const grupos = plano.gruposJuntas
+                                    .map((g) => g.filter((c) => c !== pedido.codigo))
+                                    .filter((g) => g.length >= 2);
+                                if (grupos.length) plano.gruposJuntas = grupos;
+                                else delete plano.gruposJuntas;
+                            }
                         });
                         if (!removida) return;
                         mensagem(`${pedido.codigo} removida. Use Desfazer para restaurar.`);
@@ -1526,6 +1977,121 @@
                         'Nenhuma turma permitida está elegível na oferta atual.',
                     ),
                 );
+            }
+            const sigaa = corequisitosSigaa(pedido.codigo);
+            const parceirasManuais = parceirasManuaisDe(p, pedido.codigo);
+            if (sigaa || parceirasManuais.length) {
+                const faixa = el('div', 'grade-coreq-faixa');
+                if (sigaa) {
+                    const textoRegra = rotuloCoreq(sigaa);
+                    const botoes = [];
+                    if (pedido.corequisitoLiberado) {
+                        const reativar = el('button', 'grade-link-acao', 'Reativar');
+                        reativar.type = 'button';
+                        reativar.id = `liberarCoreqGrade-${pedido.codigo}`;
+                        reativar.setAttribute('aria-label', `Reativar co-requisito de ${pedido.codigo}`);
+                        reativar.onclick = () => alternarCorequisitoLiberado(pedido.codigo, false);
+                        botoes.push(reativar);
+                        faixa.append(
+                            criarLinhaCoreq(
+                                'grade-coreq-liberado',
+                                iconeLiberadoSvg,
+                                ['Co-requisito liberado · ', el('span', 'grade-coreq-codigos', textoRegra)],
+                                botoes,
+                            ),
+                        );
+                    } else {
+                        const temNoPlano = clausulasSatisfeitas(sigaa, noPlano);
+                        const pendenteManual =
+                            modo === 'manual' &&
+                            (!temNoPlano || (Boolean(salva) && !clausulasSatisfeitas(sigaa, escolhidas)));
+                        const pendenteGerador =
+                            modo === 'gerador' &&
+                            incluida &&
+                            (!temNoPlano || !clausulasSatisfeitas(sigaa, ativasGerador));
+                        const bloqueadoPorExtraOculta =
+                            pendenteGerador &&
+                            temNoPlano &&
+                            ignorarExtras &&
+                            !clausulasSatisfeitas(sigaa, alcancaveisGerador);
+                        const pendente = pendenteManual || pendenteGerador;
+                        const codigosEl = el('span', 'grade-coreq-codigos', textoRegra);
+                        let partes = ['Co-requisito: ', codigosEl];
+                        if (!temNoPlano) partes = ['Co-requisito: ', codigosEl, ' (fora do plano)'];
+                        else if (pendenteGerador)
+                            partes = [
+                                'Co-requisito: ',
+                                codigosEl,
+                                bloqueadoPorExtraOculta ? ' (extra oculta)' : ' (fora do gerador)',
+                            ];
+                        else if (modo === 'manual' && salva && !clausulasSatisfeitas(sigaa, escolhidas))
+                            partes = ['Exige ', codigosEl, ' no mesmo semestre'];
+                        if (!temNoPlano) {
+                            for (const c of sugestoesCoreq(sigaa, noPlano)) {
+                                if (!disciplinas.has(c)) continue;
+                                const btnAdd = el('button', 'grade-link-acao', `Adicionar ${c}`);
+                                btnAdd.type = 'button';
+                                btnAdd.id = `adicionarCoreqGrade-${pedido.codigo}-${c}`;
+                                btnAdd.disabled = p.disciplinas.length >= 20;
+                                btnAdd.setAttribute('aria-label', `Adicionar ${c} ao plano`);
+                                btnAdd.onclick = () => adicionarDisciplinaRapida(c, pedido.obrigatoria);
+                                botoes.push(btnAdd);
+                            }
+                        } else if (pendenteGerador) {
+                            adicionarBotoesIncluir(sugestoesCoreq(sigaa, ativasGerador), pedido.codigo, botoes, true);
+                        }
+                        const liberar = el('button', 'grade-link-acao', 'Desbloquear');
+                        liberar.type = 'button';
+                        liberar.id = `liberarCoreqGrade-${pedido.codigo}`;
+                        liberar.title = 'Use se já cursou o co-requisito ou tem dispensa';
+                        liberar.setAttribute('aria-label', `Desbloquear co-requisito de ${pedido.codigo}`);
+                        liberar.onclick = () => alternarCorequisitoLiberado(pedido.codigo, true);
+                        botoes.push(liberar);
+                        faixa.append(
+                            criarLinhaCoreq(pendente ? 'grade-coreq-pendente' : '', iconeVinculoSvg, partes, botoes),
+                        );
+                    }
+                }
+                if (parceirasManuais.length) {
+                    const pendenteManual =
+                        modo === 'manual' && Boolean(salva) && parceirasManuais.some((c) => !escolhidas.has(c));
+                    const faltantesManuais =
+                        modo === 'gerador' && incluida ? parceirasManuais.filter((c) => !ativasGerador.has(c)) : [];
+                    const pendenteGerador = faltantesManuais.length > 0;
+                    const bloqueadoPorExtraOculta =
+                        pendenteGerador && ignorarExtras && faltantesManuais.every((c) => !alcancaveisGerador.has(c));
+                    const pendente = pendenteManual || pendenteGerador;
+                    const botoes = [];
+                    if (pendenteGerador) adicionarBotoesIncluir(faltantesManuais, pedido.codigo, botoes);
+                    const editar = el('button', 'grade-link-acao', 'Editar');
+                    editar.type = 'button';
+                    editar.id = `editarVinculoGrade-${pedido.codigo}`;
+                    editar.setAttribute('aria-label', `Editar vínculo de ${pedido.codigo}`);
+                    editar.onclick = () =>
+                        abrirVincularDisciplinas(
+                            grupoManual,
+                            `editarVinculoGrade-${pedido.codigo}`,
+                            `toggleMateriaGrade-${pedido.codigo}`,
+                        );
+                    const desvincular = el('button', 'grade-link-acao grade-coreq-remover', 'Desvincular');
+                    desvincular.type = 'button';
+                    desvincular.id = `desvincularGrade-${pedido.codigo}`;
+                    desvincular.setAttribute('aria-label', `Desvincular ${pedido.codigo}`);
+                    desvincular.onclick = () => desvincularManual(pedido.codigo);
+                    botoes.push(editar, desvincular);
+                    const listaEl = el('span', 'grade-coreq-codigos', formatarListaCodigos(parceirasManuais));
+                    const partes = pendenteGerador
+                        ? [
+                              'Fazer junto com ',
+                              listaEl,
+                              bloqueadoPorExtraOculta ? ' (extra oculta)' : ' (fora do gerador)',
+                          ]
+                        : ['Fazer junto com ', listaEl];
+                    faixa.append(
+                        criarLinhaCoreq(pendente ? 'grade-coreq-pendente' : '', iconeVinculoSvg, partes, botoes),
+                    );
+                }
+                artigo.append(faixa);
             }
 
             const corpo = el('div', 'grade-materia-corpo');
@@ -1881,9 +2447,35 @@
         container.append(card);
     }
 
-    function conflitos(itens, limiteHoras = null) {
+    function conflitos(itens, limiteHoras = null, plano = null) {
         const conflitantes = new Set();
         const avisos = [];
+        if (plano && itens.length) {
+            const escolhidos = new Set(itens.map((s) => s.codigo));
+            for (const item of itens) {
+                const pedido = plano.disciplinas.find((d) => d.codigo === item.codigo);
+                if (pedido?.corequisitoLiberado) continue;
+                const sigaa = corequisitosSigaa(item.codigo);
+                if (sigaa && !clausulasSatisfeitas(sigaa, escolhidos)) {
+                    const rotulo =
+                        item.nome && item.nome !== item.codigo ? `${item.codigo} (${item.nome})` : item.codigo;
+                    avisos.push({
+                        classe: 'grade-aviso-corequisito',
+                        texto: `Co-requisito pendente: ${rotulo} exige ${rotuloCoreq(sigaa)} no mesmo semestre.`,
+                    });
+                }
+            }
+            for (const grupo of plano.gruposJuntas || []) {
+                const presentes = grupo.filter((c) => escolhidos.has(c));
+                const ausentes = grupo.filter((c) => !escolhidos.has(c));
+                if (presentes.length && ausentes.length) {
+                    avisos.push({
+                        classe: 'grade-aviso-corequisito',
+                        texto: `Fazer juntas pendente: ${formatarListaCodigos(presentes)} precisa estar junto com ${formatarListaCodigos(ausentes)}.`,
+                    });
+                }
+            }
+        }
         if (limiteHoras != null && itens.length) {
             if (componentesEstado === 'erro') {
                 avisos.push({
@@ -2161,7 +2753,7 @@
         $('exportarGradePng').disabled = !temItens;
         if ($('atalhosMoveisGrade')) $('atalhosMoveisGrade').hidden = !temItens;
         if ($('totalSemanaGrade')) $('totalSemanaGrade').textContent = String(itens.length);
-        if (temItens) desenharSemana(p, itens, conflitos(itens, limiteHoras));
+        if (temItens) desenharSemana(p, itens, conflitos(itens, limiteHoras, p));
         else {
             $('conflitosGrade').replaceChildren();
             $('semanaGrade').replaceChildren();
@@ -2188,6 +2780,7 @@
             $('tituloPaginaGrade').textContent = modo === 'gerador' ? 'Gerar combinações' : 'Montar minha grade';
         if ($('filtroEncaixeGrade')) $('filtroEncaixeGrade').hidden = modo === 'gerador';
         $('painelGeradorGrade').hidden = modo !== 'gerador';
+        atualizarVinculos(p);
         if (!p) return;
         renderizarDisciplinas(p);
         const pedidos = pedidosGerador();
@@ -2229,11 +2822,12 @@
         };
     }
 
-    function executarGeracao(tokenGeracao) {
+    function executarGeracao(tokenGeracao, { avisoCoreqIndisponivel = false } = {}) {
         if (tokenGeracao !== geracaoExecucao) return;
         const pedidos = pedidosGerador();
         const prefs = preferenciasGerador();
         const maxHoras = atual()?.limiteHoras ?? null;
+        const gruposJuntas = atual()?.gruposJuntas;
         const limparResultadosAtuais = () => {
             geracoes = [];
             escolhasGeracao = [];
@@ -2303,11 +2897,13 @@
             const avisoSemCarga = semCargaCount
                 ? `(${semCargaCount} ${semCargaCount === 1 ? 'disciplina sem carga informada não entrou' : 'disciplinas sem carga informada não entraram'} na soma do limite.)`
                 : '';
+            const avisoCoreq = avisoCoreqIndisponivel ? '(Não foi possível verificar os co-requisitos do SIGAA.)' : '';
             $('estadoGeradorGrade').textContent = [
                 `${geracoes.length} grade(s) encontrada(s).`,
                 avisoLimite,
                 diagnostico || '',
                 avisoSemCarga,
+                avisoCoreq,
             ]
                 .filter(Boolean)
                 .join(' ');
@@ -2320,7 +2916,12 @@
             mensagem('Não foi possível gerar combinações. Tente novamente.');
             $('estadoGeradorGrade').textContent = '';
         };
-        worker.postMessage({ pedidos, ...prefs, ...(maxHoras != null ? { maxHoras } : {}) });
+        worker.postMessage({
+            pedidos,
+            ...prefs,
+            ...(maxHoras != null ? { maxHoras } : {}),
+            ...(gruposJuntas?.length ? { gruposJuntas } : {}),
+        });
     }
 
     function gerar() {
@@ -2328,14 +2929,18 @@
         geracaoSolicitada = true;
         const tokenGeracao = ++geracaoExecucao;
         const maxHoras = atual()?.limiteHoras ?? null;
-        if (maxHoras != null && componentesEstado !== 'ok') {
+        const precisaCoreq = (atual()?.disciplinas || []).some(
+            (d) => (d.fixada || d.ativa !== false) && !d.corequisitoLiberado,
+        );
+        if ((maxHoras != null || precisaCoreq) && componentesEstado !== 'ok') {
             mensagem('');
             $('cancelarGrade').hidden = false;
             $('gerarGrade').disabled = true;
-            $('estadoGeradorGrade').textContent = 'Carregando cargas horárias…';
+            $('estadoGeradorGrade').textContent =
+                maxHoras != null ? 'Carregando cargas horárias…' : 'Verificando co-requisitos…';
             carregarComponentes().then((ok) => {
                 if (tokenGeracao !== geracaoExecucao || !atual() || semestreCarregado !== atual().semestre) return;
-                if (!ok) {
+                if (!ok && maxHoras != null) {
                     cancelar();
                     $('estadoGeradorGrade').textContent = '';
                     mensagem(
@@ -2343,7 +2948,7 @@
                     );
                     return;
                 }
-                executarGeracao(tokenGeracao);
+                executarGeracao(tokenGeracao, { avisoCoreqIndisponivel: !ok });
             });
             return;
         }
@@ -2356,7 +2961,7 @@
         const periodos = periodosDaGrade(itens);
         const todosEventos = eventos(p, itens);
         const diasImagem = todosEventos.some((e) => e.dia === 7) ? dias : dias.filter((d) => d !== 7);
-        const conflitantes = conflitos(itens, p.limiteHoras ?? null);
+        const conflitantes = conflitos(itens, p.limiteHoras ?? null, p);
         for (const evento of todosEventos) {
             evento.nomeVisivel =
                 evento.nome && normalizar(evento.nome) !== normalizar(evento.codigo)
@@ -2546,6 +3151,18 @@
         botao.onclick = () => abrirDisponibilidade(disponibilidade, periodos, dias, hora, salvarPreferencias);
     }
 
+    function atualizarVinculos(p) {
+        const botao = $('vincularGrade');
+        if (!botao) return;
+        const qtd = (p?.gruposJuntas || []).length;
+        botao.textContent = qtd ? `Fazer juntas · ${qtd}` : 'Fazer juntas';
+        botao.disabled = (p?.disciplinas?.length || 0) < 2;
+        botao.title = botao.disabled
+            ? 'Adicione ao menos 2 disciplinas para vincular'
+            : 'Escolher disciplinas que devem entrar juntas no mesmo semestre';
+        botao.onclick = () => abrirVincularDisciplinas();
+    }
+
     for (const controle of document.querySelectorAll(
         'input[name="turnoGrade"], input[name="diaAceitoGrade"], #ordenarGrade',
     )) {
@@ -2702,11 +3319,22 @@
                     return;
                 }
                 const nome = `${origem.nome.slice(0, 180).trimEnd()} · ${destino.semestre}`;
+                const ofertadasCodigos = new Set(ofertadas.map((d) => d.codigo));
+                const gruposCopiados = (origem.gruposJuntas || [])
+                    .map((g) => g.filter((c) => ofertadasCodigos.has(c)))
+                    .filter((g) => g.length >= 2);
                 const plano = {
                     ...origem,
                     ...novoPlano(destino.semestre, nome),
-                    disciplinas: ofertadas.map(({ codigo, obrigatoria, ativa }) => ({ codigo, obrigatoria, ativa })),
+                    disciplinas: ofertadas.map(({ codigo, obrigatoria, ativa, corequisitoLiberado }) => ({
+                        codigo,
+                        obrigatoria,
+                        ativa,
+                        ...(corequisitoLiberado !== undefined ? { corequisitoLiberado } : {}),
+                    })),
                 };
+                if (gruposCopiados.length) plano.gruposJuntas = gruposCopiados;
+                else delete plano.gruposJuntas;
                 const dados = estadoAtual();
                 ++carregamento;
                 ativarOferta(destino.semestre, preparada);

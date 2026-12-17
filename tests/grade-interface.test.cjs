@@ -3250,3 +3250,610 @@ test('falha de gravação permite tentar novamente sem perder o rascunho nem sob
         }
     }
 });
+
+test('co-requisito do SIGAA exibe alerta, atalho de adicionar e desbloqueio por matéria no cartão', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            trabalhos.push(this);
+        }
+        postMessage(dados) {
+            this.dados = dados;
+        }
+        terminate() {}
+    }
+    const ed1Prat = {
+        codigo: 'FGA0071',
+        nome: 'PRÁTICA DE ELETRÔNICA DIGITAL 1',
+        turmas: [
+            {
+                numero: '01',
+                horarios: ['2M12'],
+                professores: ['ANA'],
+                local: 'S1',
+                vagas: 30,
+                matriculados: 10,
+                unidades: ['1'],
+            },
+        ],
+    };
+    const ed1Teo = {
+        codigo: 'FGA0073',
+        nome: 'TEORIA DE ELETRÔNICA DIGITAL 1',
+        turmas: [
+            {
+                numero: '01',
+                horarios: ['4M12'],
+                professores: ['BIA'],
+                local: 'S2',
+                vagas: 30,
+                matriculados: 10,
+                unidades: ['1'],
+            },
+        ],
+    };
+    const componentes = {
+        FGA0071: { nome: ed1Prat.nome, cargaHoraria: 30, coRequisitos: [['FGA0073']] },
+        FGA0073: { nome: ed1Teo.nome, cargaHoraria: 60, coRequisitos: [['FGA0071']] },
+    };
+    const backup = {
+        versao: 1,
+        ativo: 'p1',
+        planos: [
+            {
+                id: 'p1',
+                nome: 'Semestre',
+                semestre: '2026.2',
+                inicio: '',
+                fim: '',
+                disciplinas: [{ codigo: 'FGA0071', obrigatoria: true }],
+                selecionadas: [{ codigo: 'FGA0071', nome: ed1Prat.nome, turma: ed1Prat.turmas[0] }],
+            },
+        ],
+    };
+    const { document, storage } = await interfaceGrade(
+        backup,
+        Worker,
+        [ed1Prat, ed1Teo],
+        [{ semestre: '2026.2', arquivo: '2026-2.json' }],
+        'manual',
+        componentes,
+    );
+    // Modo manual: faixa pendente no cartão + alerta acima da semana
+    assert.match(document.querySelector('.grade-coreq-pendente')?.textContent, /FGA0073/);
+    assert.match(
+        document.querySelector('#conflitosGrade .grade-aviso-corequisito')?.textContent,
+        /Co-requisito pendente/,
+    );
+    assert.ok(document.getElementById('adicionarCoreqGrade-FGA0071-FGA0073'));
+
+    // Desbloquear por matéria (ex.: reprovou só no lab) remove alerta e persiste corequisitoLiberado
+    document.getElementById('liberarCoreqGrade-FGA0071').onclick();
+    assert.equal(document.querySelector('#conflitosGrade .grade-aviso-corequisito'), null);
+    assert.match(document.querySelector('.grade-coreq-liberado')?.textContent, /liberado/);
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas[0].corequisitoLiberado, true);
+
+    // No gerador, matéria desbloqueada vai sem coRequisitos; ao reativar, envia coRequisitos
+    document.getElementById('modoGeradorGrade').onclick();
+    document.getElementById('gerarGrade').onclick();
+    assert.equal(trabalhos.at(-1).dados.pedidos[0].coRequisitos, undefined);
+
+    document.getElementById('liberarCoreqGrade-FGA0071').onclick();
+    document.getElementById('gerarGrade').onclick();
+    assert.deepEqual(trabalhos.at(-1).dados.pedidos[0].coRequisitos, [['FGA0073']]);
+
+    // Atalho Adicionar FGA0073 inclui a parceira no plano
+    document.getElementById('adicionarCoreqGrade-FGA0071-FGA0073').onclick();
+    const salvo = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0];
+    assert.deepEqual(
+        salvo.disciplinas.map((d) => d.codigo),
+        ['FGA0071', 'FGA0073'],
+    );
+    assert.equal(document.querySelector('.grade-coreq-pendente'), null);
+
+    // Desativar FGA0073 no gerador oferece atalho Incluir FGA0073
+    const checkUsar = document.getElementById('usarGrade1');
+    checkUsar.checked = false;
+    checkUsar.onchange();
+    assert.match(document.querySelector('.grade-coreq-pendente')?.textContent, /fora do gerador/);
+    document.getElementById('incluirCoreqGrade-FGA0071-FGA0073').onclick();
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas[1].ativa, true);
+
+    // Par mútuo: desbloquear FGA0073 libera também FGA0071 (e reativar ou desfazer sincroniza ambos)
+    document.getElementById('liberarCoreqGrade-FGA0073').onclick();
+    const liberadas = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas;
+    assert.equal(liberadas[0].corequisitoLiberado, true);
+    assert.equal(liberadas[1].corequisitoLiberado, true);
+    assert.equal(document.querySelectorAll('.grade-coreq-liberado').length, 2);
+    assert.equal(document.getElementById('liberarCoreqGrade-FGA0071').textContent, 'Reativar');
+
+    document.getElementById('desfazerGrade').onclick();
+    const desfeitas = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas;
+    assert.equal(desfeitas[0].corequisitoLiberado, undefined);
+    assert.equal(desfeitas[1].corequisitoLiberado, undefined);
+    assert.equal(document.querySelectorAll('.grade-coreq-liberado').length, 0);
+
+    document.getElementById('liberarCoreqGrade-FGA0073').onclick();
+    document.getElementById('liberarCoreqGrade-FGA0071').onclick();
+    const reativadas = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas;
+    assert.equal(reativadas[0].corequisitoLiberado, undefined);
+    assert.equal(reativadas[1].corequisitoLiberado, undefined);
+
+    // Nenhum cartão exibe o botão de corrente no cabeçalho
+    assert.equal(document.querySelector('.grade-vincular'), null);
+});
+
+test('vínculo manual Fazer juntas alerta na semana, envia gruposJuntas ao Worker e limpa ao remover', async () => {
+    const trabalhos = [];
+    class Worker {
+        constructor() {
+            trabalhos.push(this);
+        }
+        postMessage(dados) {
+            this.dados = dados;
+        }
+        terminate() {}
+    }
+    const fis1 = {
+        codigo: 'IFD0171',
+        nome: 'FISICA 1',
+        turmas: [
+            {
+                numero: '01',
+                horarios: ['24M12'],
+                professores: ['ANA'],
+                local: 'ICC',
+                vagas: 40,
+                matriculados: 20,
+                unidades: ['1'],
+            },
+        ],
+    };
+    const fis1Exp = {
+        codigo: 'IFD0173',
+        nome: 'FISICA 1 EXPERIMENTAL',
+        turmas: [
+            {
+                numero: '01',
+                horarios: ['6M12'],
+                professores: ['BIA'],
+                local: 'LAB',
+                vagas: 20,
+                matriculados: 10,
+                unidades: ['1'],
+            },
+        ],
+    };
+    const backup = {
+        versao: 1,
+        ativo: 'p1',
+        planos: [
+            {
+                id: 'p1',
+                nome: 'Física',
+                semestre: '2026.2',
+                inicio: '',
+                fim: '',
+                disciplinas: [
+                    { codigo: 'IFD0171', obrigatoria: true },
+                    { codigo: 'IFD0173', obrigatoria: true },
+                ],
+                selecionadas: [{ codigo: 'IFD0171', nome: fis1.nome, turma: fis1.turmas[0] }],
+            },
+        ],
+    };
+    const { document, storage } = await interfaceGrade(
+        backup,
+        Worker,
+        [fis1, fis1Exp],
+        [{ semestre: '2026.2', arquivo: '2026-2.json' }],
+        'manual',
+    );
+    const appendOriginal = document.body.append.bind(document.body);
+    document.body.append = (...nodes) => {
+        for (const node of nodes) {
+            if (node?.tagName === 'DIALOG') {
+                node.showModal = () => node.setAttribute('open', '');
+                node.close = () => {
+                    node.removeAttribute('open');
+                    node.dispatchEvent(new document.defaultView.Event('close'));
+                };
+            }
+        }
+        return appendOriginal(...nodes);
+    };
+    // No gerador, abre Fazer juntas nos filtros abaixo, marca as duas e salva
+    document.getElementById('modoGeradorGrade').onclick();
+    const btnFazerJuntas = document.getElementById('vincularGrade');
+    assert.equal(btnFazerJuntas.textContent, 'Fazer juntas');
+    assert.equal(btnFazerJuntas.disabled, false);
+    btnFazerJuntas.onclick();
+    const dialog = document.querySelector('dialog.grade-vinculo');
+    assert.ok(dialog);
+    assert.equal(dialog.getAttribute('closedby'), 'any');
+    assert.equal(dialog.querySelector('#salvarVinculoGrade').disabled, true);
+    const check1 = dialog.querySelector('#vincularOp-IFD0171');
+    const check2 = dialog.querySelector('#vincularOp-IFD0173');
+    check1.checked = true;
+    check1.onchange();
+    assert.equal(dialog.querySelector('#salvarVinculoGrade').disabled, true);
+    check2.checked = true;
+    check2.onchange();
+    assert.equal(dialog.querySelector('#salvarVinculoGrade').disabled, false);
+    dialog.querySelector('form').onsubmit({ preventDefault() {} });
+
+    assert.deepEqual(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].gruposJuntas, [
+        ['IFD0171', 'IFD0173'],
+    ]);
+    assert.equal(document.getElementById('vincularGrade').textContent, 'Fazer juntas · 1');
+    assert.match(
+        document.querySelector('#conflitosGrade .grade-aviso-corequisito')?.textContent,
+        /Fazer juntas pendente/,
+    );
+
+    // No gerador, gruposJuntas é enviado ao Worker
+    document.getElementById('gerarGrade').onclick();
+    assert.deepEqual(JSON.parse(JSON.stringify(trabalhos.at(-1).dados.gruposJuntas)), [['IFD0171', 'IFD0173']]);
+
+    // Reabrir pelo botão global lista o grupo existente; editar pelo cartão abre já marcado
+    document.getElementById('vincularGrade').onclick();
+    assert.match(document.querySelector('.grade-vinculo-grupo')?.textContent, /IFD0171 \+ IFD0173/);
+    document.querySelector('dialog.grade-vinculo').close();
+    document.getElementById('editarVinculoGrade-IFD0171').onclick();
+    const dialogEdit = document.querySelector('dialog.grade-vinculo');
+    assert.equal(dialogEdit.querySelector('#vincularOp-IFD0171').checked, true);
+    assert.equal(dialogEdit.querySelector('#vincularOp-IFD0173').checked, true);
+    dialogEdit.close();
+
+    // Remover IFD0173 limpa gruposJuntas automaticamente e desabilita Fazer juntas (< 2 matérias)
+    document.getElementById('removerGrade-IFD0173').onclick();
+    document.querySelector('dialog.grade-confirmacao .grade-principal').onclick();
+    assert.equal(JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].gruposJuntas, undefined);
+    assert.equal(document.getElementById('vincularGrade').textContent, 'Fazer juntas');
+    assert.equal(document.getElementById('vincularGrade').disabled, true);
+});
+
+test('copiar para outro semestre preserva corequisitoLiberado e filtra gruposJuntas às ofertadas', async () => {
+    const a = {
+        codigo: 'FGA0071',
+        nome: 'ED1 PRÁTICA',
+        turmas: [
+            {
+                numero: '01',
+                horarios: ['2M1'],
+                professores: ['A'],
+                local: 'S1',
+                vagas: 20,
+                matriculados: 5,
+                unidades: ['1'],
+            },
+        ],
+    };
+    const b = {
+        codigo: 'IFD0171',
+        nome: 'FISICA 1',
+        turmas: [
+            {
+                numero: '01',
+                horarios: ['3M1'],
+                professores: ['B'],
+                local: 'S2',
+                vagas: 20,
+                matriculados: 5,
+                unidades: ['1'],
+            },
+        ],
+    };
+    const c = {
+        codigo: 'IFD0173',
+        nome: 'FISICA 1 EXP',
+        turmas: [
+            {
+                numero: '01',
+                horarios: ['4M1'],
+                professores: ['C'],
+                local: 'S3',
+                vagas: 20,
+                matriculados: 5,
+                unidades: ['1'],
+            },
+        ],
+    };
+    const backup = {
+        versao: 1,
+        ativo: 'p1',
+        planos: [
+            {
+                id: 'p1',
+                nome: 'Origem',
+                semestre: '2026.2',
+                inicio: '',
+                fim: '',
+                disciplinas: [
+                    { codigo: 'FGA0071', obrigatoria: true, corequisitoLiberado: true },
+                    { codigo: 'IFD0171', obrigatoria: true },
+                    { codigo: 'IFD0173', obrigatoria: true },
+                ],
+                selecionadas: [],
+                gruposJuntas: [['IFD0171', 'IFD0173']],
+            },
+        ],
+    };
+    const { document, storage } = await interfaceGrade(
+        backup,
+        undefined,
+        { '2026-2.json': [a, b, c], '2027-1.json': [a, b] },
+        [
+            { semestre: '2027.1', arquivo: '2027-1.json' },
+            { semestre: '2026.2', arquivo: '2026-2.json' },
+        ],
+        'manual',
+    );
+    const appendOriginal = document.body.append.bind(document.body);
+    document.body.append = (...nodes) => {
+        for (const node of nodes) {
+            if (node?.tagName === 'DIALOG') {
+                node.showModal = () => node.setAttribute('open', '');
+                node.close = () => {
+                    node.removeAttribute('open');
+                    node.dispatchEvent(new document.defaultView.Event('close'));
+                };
+            }
+        }
+        return appendOriginal(...nodes);
+    };
+    document.getElementById('copiarPlanoGrade').onclick();
+    const dialog = document.querySelector('dialog.grade-confirmacao');
+    dialog.querySelector('option[value="2027.1"]').setAttribute('selected', '');
+    await dialog.querySelector('form').onsubmit({ preventDefault() {} });
+    const dados = JSON.parse(storage.get('trajetoria-unb:grade:v1'));
+    const copia = dados.planos.find((p) => p.id === dados.ativo);
+    assert.equal(copia.semestre, '2027.1');
+    assert.equal(copia.disciplinas.find((d) => d.codigo === 'FGA0071')?.corequisitoLiberado, true);
+    assert.equal(copia.gruposJuntas, undefined);
+});
+
+test('co-requisito mútuo com OU ausente sincroniza, sinaliza extra oculta e ordena faixa após fixada', async () => {
+    class Worker {
+        postMessage() {}
+        terminate() {}
+    }
+    const oferta = (codigo, nome, horario) => ({
+        codigo,
+        nome,
+        turmas: [
+            {
+                numero: '01',
+                professores: ['DOC'],
+                horarios: [horario],
+                local: 'ICC',
+                vagas: 30,
+                matriculados: 10,
+                unidades: ['1'],
+            },
+        ],
+    });
+    const componentes = {
+        CIC0208: { nome: 'DISC A', cargaHoraria: 60, coRequisitos: [['CIC0209'], ['CIC0279']] },
+        CIC0209: { nome: 'DISC B', cargaHoraria: 30, coRequisitos: [['CIC0208']] },
+        IFD0171: { nome: 'FIS 1', cargaHoraria: 60 },
+        IFD0173: { nome: 'FIS 1 EXP', cargaHoraria: 30 },
+    };
+    const backup = {
+        versao: 1,
+        ativo: 'p1',
+        planos: [
+            {
+                id: 'p1',
+                nome: 'Semestre',
+                semestre: '2026.2',
+                inicio: '',
+                fim: '',
+                disciplinas: [
+                    { codigo: 'CIC0208', obrigatoria: true, fixada: 'CIC0208|01|24M12' },
+                    { codigo: 'CIC0209', obrigatoria: false },
+                    { codigo: 'IFD0171', obrigatoria: true },
+                    { codigo: 'IFD0173', obrigatoria: false },
+                ],
+                selecionadas: [],
+                gruposJuntas: [['IFD0171', 'IFD0173']],
+            },
+        ],
+    };
+    const { document, storage } = await interfaceGrade(
+        backup,
+        Worker,
+        [
+            oferta('CIC0208', 'DISC A', '24M12'),
+            oferta('CIC0209', 'DISC B', '35M12'),
+            oferta('IFD0171', 'FIS 1', '24T23'),
+            oferta('IFD0173', 'FIS 1 EXP', '6M12'),
+        ],
+        [{ semestre: '2026.2', arquivo: '2026-2.json' }],
+        'gerador',
+        componentes,
+    );
+    const appendOriginal = document.body.append.bind(document.body);
+    document.body.append = (...nodes) => {
+        for (const node of nodes) {
+            if (node?.tagName === 'DIALOG') {
+                node.showModal = () => node.setAttribute('open', '');
+                node.close = () => {
+                    node.removeAttribute('open');
+                    node.dispatchEvent(new document.defaultView.Event('close'));
+                };
+            }
+        }
+        return appendOriginal(...nodes);
+    };
+
+    // Faixa de co-requisito fica abaixo do aviso de turma fixada
+    const cardA = document.querySelector('article[data-codigo="CIC0208"]');
+    const filhos = [...cardA.children];
+    const idxFixada = filhos.findIndex((el) => el.classList.contains('grade-turmas-links'));
+    const idxFaixa = filhos.findIndex((el) => el.classList.contains('grade-coreq-faixa'));
+    assert.ok(idxFixada >= 0 && idxFaixa > idxFixada);
+
+    // Ocultar extras exibe "(extra oculta)" para SIGAA e para Fazer juntas quando o parceiro é extra (ex.: backup misto)
+    document.getElementById('ocultarExtrasGrade').checked = true;
+    document.getElementById('ocultarExtrasGrade').onchange();
+    assert.match(
+        document.querySelector('article[data-codigo="CIC0208"] .grade-coreq-pendente')?.textContent,
+        /\(extra oculta\)/,
+    );
+    assert.match(
+        document.querySelector('article[data-codigo="IFD0171"] .grade-coreq-pendente')?.textContent,
+        /\(extra oculta\)/,
+    );
+    document.getElementById('ocultarExtrasGrade').checked = false;
+    document.getElementById('ocultarExtrasGrade').onchange();
+
+    // Sem CIC0279 no plano, CIC0208 <-> CIC0209 sincronizam ao desbloquear e reativar (e igualam prioridade mista para obrigatória)
+    document.getElementById('liberarCoreqGrade-CIC0208').onclick();
+    let discs = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas;
+    assert.equal(discs[0].corequisitoLiberado, true);
+    assert.equal(discs[1].corequisitoLiberado, true);
+
+    document.getElementById('liberarCoreqGrade-CIC0209').onclick();
+    discs = JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas;
+    assert.equal(discs[0].corequisitoLiberado, undefined);
+    assert.equal(discs[1].corequisitoLiberado, undefined);
+    assert.equal(discs[1].obrigatoria, true);
+
+    // Diálogo Fazer juntas usa "Fechar" sem seleção e "Cancelar" ao marcar uma disciplina
+    document.getElementById('vincularGrade').onclick();
+    const dialog = document.querySelector('dialog.grade-vinculo');
+    const btnSecundario = dialog.querySelector('.grade-acoes .grade-botao:not(.grade-principal)');
+    assert.equal(btnSecundario.textContent, 'Fechar');
+    const op = dialog.querySelector('#vincularOp-CIC0208');
+    op.checked = true;
+    op.onchange();
+    assert.equal(btnSecundario.textContent, 'Cancelar');
+    dialog.close();
+});
+
+test('alternar Obrigatória/Extra sincroniza em mútuos ativos e Fazer juntas, mas não em unidirecionais ou desbloqueados', async () => {
+    class Worker {
+        postMessage() {}
+        terminate() {}
+    }
+    const oferta = (codigo, horario) => ({
+        codigo,
+        nome: codigo,
+        turmas: [
+            {
+                numero: '01',
+                professores: ['DOC'],
+                horarios: [horario],
+                local: 'ICC',
+                vagas: 30,
+                matriculados: 10,
+                unidades: ['1'],
+            },
+        ],
+    });
+    const componentes = {
+        FGA0071: { nome: 'FGA0071', cargaHoraria: 30, coRequisitos: [['FGA0073']] },
+        FGA0073: { nome: 'FGA0073', cargaHoraria: 60, coRequisitos: [['FGA0071']] },
+        ENE0040: { nome: 'ENE0040', cargaHoraria: 30, coRequisitos: [['ENE0039']] },
+        ENE0039: { nome: 'ENE0039', cargaHoraria: 60 },
+        IFD0171: { nome: 'IFD0171', cargaHoraria: 60 },
+        IFD0173: { nome: 'IFD0173', cargaHoraria: 30 },
+        IFD0175: { nome: 'IFD0175', cargaHoraria: 60 },
+    };
+    const backup = {
+        versao: 1,
+        ativo: 'p1',
+        planos: [
+            {
+                id: 'p1',
+                nome: 'Semestre',
+                semestre: '2026.2',
+                inicio: '',
+                fim: '',
+                disciplinas: [
+                    { codigo: 'FGA0071', obrigatoria: true },
+                    { codigo: 'FGA0073', obrigatoria: true },
+                    { codigo: 'ENE0040', obrigatoria: true },
+                    { codigo: 'ENE0039', obrigatoria: true },
+                    { codigo: 'IFD0171', obrigatoria: true },
+                    { codigo: 'IFD0173', obrigatoria: false },
+                    { codigo: 'IFD0175', obrigatoria: false },
+                ],
+                selecionadas: [],
+            },
+        ],
+    };
+    const { document, storage } = await interfaceGrade(
+        backup,
+        Worker,
+        [
+            oferta('FGA0071', '2M1'),
+            oferta('FGA0073', '3M1'),
+            oferta('ENE0040', '4M1'),
+            oferta('ENE0039', '5M1'),
+            oferta('IFD0171', '2T1'),
+            oferta('IFD0173', '3T1'),
+            oferta('IFD0175', '4T1'),
+        ],
+        [{ semestre: '2026.2', arquivo: '2026-2.json' }],
+        'gerador',
+        componentes,
+    );
+    const appendOriginal = document.body.append.bind(document.body);
+    document.body.append = (...nodes) => {
+        for (const node of nodes) {
+            if (node?.tagName === 'DIALOG') {
+                node.showModal = () => node.setAttribute('open', '');
+                node.close = () => {
+                    node.removeAttribute('open');
+                    node.dispatchEvent(new document.defaultView.Event('close'));
+                };
+            }
+        }
+        return appendOriginal(...nodes);
+    };
+    const obrig = (codigo) =>
+        JSON.parse(storage.get('trajetoria-unb:grade:v1')).planos[0].disciplinas.find((d) => d.codigo === codigo)
+            .obrigatoria;
+
+    // Par mútuo bloqueado: tooltip indica parceira; alternar FGA0071 muda FGA0073 junto e Ctrl+Z desfaz ambos
+    assert.match(document.getElementById('obrigatoriaGrade0').title, /FGA0073/);
+    document.getElementById('obrigatoriaGrade0').onclick();
+    assert.equal(obrig('FGA0071'), false);
+    assert.equal(obrig('FGA0073'), false);
+    document.getElementById('desfazerGrade').onclick();
+    assert.equal(obrig('FGA0071'), true);
+    assert.equal(obrig('FGA0073'), true);
+
+    // Após desbloquear, alternar FGA0071 não afeta FGA0073; ao reativar, iguala para obrigatória
+    document.getElementById('liberarCoreqGrade-FGA0071').onclick();
+    assert.equal(document.getElementById('obrigatoriaGrade0').title, 'Alternar obrigatória/extra');
+    document.getElementById('obrigatoriaGrade0').onclick();
+    assert.equal(obrig('FGA0071'), false);
+    assert.equal(obrig('FGA0073'), true);
+    document.getElementById('liberarCoreqGrade-FGA0071').onclick();
+    assert.equal(obrig('FGA0071'), true);
+    assert.equal(obrig('FGA0073'), true);
+
+    // Unidirecional (ENE0040 -> ENE0039): permanecem independentes
+    document.getElementById('obrigatoriaGrade2').onclick();
+    assert.equal(obrig('ENE0040'), false);
+    assert.equal(obrig('ENE0039'), true);
+
+    // Fazer juntas com 3 matérias (1 obrigatória + 2 extras): iguala para obrigatória e sincroniza ao alternar
+    document.getElementById('vincularGrade').onclick();
+    const dialog = document.querySelector('dialog.grade-vinculo');
+    for (const codigo of ['IFD0171', 'IFD0173', 'IFD0175']) {
+        const op = dialog.querySelector(`#vincularOp-${codigo}`);
+        op.checked = true;
+        op.onchange();
+    }
+    dialog.querySelector('form').onsubmit({ preventDefault() {} });
+    assert.deepEqual([obrig('IFD0171'), obrig('IFD0173'), obrig('IFD0175')], [true, true, true]);
+
+    document.getElementById('obrigatoriaGrade5').onclick();
+    assert.deepEqual([obrig('IFD0171'), obrig('IFD0173'), obrig('IFD0175')], [false, false, false]);
+    document.getElementById('desfazerGrade').onclick();
+    assert.deepEqual([obrig('IFD0171'), obrig('IFD0173'), obrig('IFD0175')], [true, true, true]);
+});

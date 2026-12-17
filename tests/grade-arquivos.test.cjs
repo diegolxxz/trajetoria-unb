@@ -390,3 +390,41 @@ test('correção do local de FCE0272 mantém o cadeado de planos antigos de 2027
     assert.equal(salvo.selecionadas[0].turma.local, 'Sala UAC 01');
     assert.equal(salvo.disciplinas[0].fixada, idTurma(codigo, { ...t, local: 'Sala UAC 01' }));
 });
+
+test('backup v1 preserva corequisitoLiberado e gruposJuntas independentes e rejeita valores inválidos', () => {
+    const b = backup();
+    b.planos[0].disciplinas.push({ codigo: 'IFD0171', obrigatoria: true, corequisitoLiberado: true });
+    b.planos[0].disciplinas.push({ codigo: 'IFD0173', obrigatoria: false });
+    b.planos[0].gruposJuntas = [['IFD0171', 'IFD0173']];
+    const copia = api.validarBackup(b);
+    assert.deepEqual(copia, b);
+    copia.planos[0].gruposJuntas[0].push('CIC1');
+    assert.deepEqual(b.planos[0].gruposJuntas, [['IFD0171', 'IFD0173']]);
+
+    for (const invalido of [null, 'true', 1, []]) {
+        const x = backup();
+        x.planos[0].disciplinas[0].corequisitoLiberado = invalido;
+        assert.throws(() => api.validarBackup(x), Error, JSON.stringify(invalido));
+    }
+    for (const grupos of [
+        null,
+        [],
+        'IFD0171',
+        [['IFD0171']],
+        [['IFD0171', 'IFD0171']],
+        [['IFD0171', 'NAO_EXISTE']],
+        [
+            ['IFD0171', 'IFD0173'],
+            ['IFD0173', 'CIC1'],
+        ],
+        Array.from({ length: 21 }, () => ['IFD0171', 'IFD0173']),
+    ]) {
+        const x = backup();
+        x.planos[0].disciplinas.push(
+            { codigo: 'IFD0171', obrigatoria: true },
+            { codigo: 'IFD0173', obrigatoria: true },
+        );
+        x.planos[0].gruposJuntas = grupos;
+        assert.throws(() => api.validarBackup(x), Error, JSON.stringify(grupos));
+    }
+});
