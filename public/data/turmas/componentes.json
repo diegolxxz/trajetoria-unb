@@ -1,6 +1,7 @@
 {
   "fonte": "https://sigaa.unb.br/sigaa/public/componentes/busca_componentes.jsf",
-  "atualizadoEm": "2026-12-15T03:28:12+00:00",
+  "atualizadoEm": "2026-12-17T06:41:13+00:00",
+  "corequisitosAtualizadoEm": "2026-12-15T07:26:49+00:00",
   "componentes": {
     "ADM0002": {
       "nome": "ESTUDOS E PESQUISAS EM ADMINISTRAÇÃO",
@@ -994,6 +995,10 @@
       "nome": "PEDAGOGIA DO TEATRO E DIVERSIDADE",
       "cargaHoraria": 60
     },
+    "CEN0013": {
+      "nome": "LABORATÓRIO DE TEATRO EDUCAÇÃO",
+      "cargaHoraria": 60
+    },
     "CEN0016": {
       "nome": "PRÁTICA DOCENTE EM JOGOS PARA A CENA",
       "cargaHoraria": 90
@@ -1006,6 +1011,10 @@
       "nome": "PRÁTICA DOCENTE EM TEATRO DO OPRIMIDO",
       "cargaHoraria": 90
     },
+    "CEN0021": {
+      "nome": "PRÁTICA DOCENTE EM DANÇA",
+      "cargaHoraria": 90
+    },
     "CEN0029": {
       "nome": "PRÁTICA DE MONTAGEM EM EDUCAÇÃO",
       "cargaHoraria": 60
@@ -1016,6 +1025,10 @@
     },
     "CEN0053": {
       "nome": "TECNICAS EXPERIMENTAIS DE ARTES CENICAS 1",
+      "cargaHoraria": 60
+    },
+    "CEN0055": {
+      "nome": "TECNICAS EXPERIMENTAIS DE ARTES CENICAS 2",
       "cargaHoraria": 60
     },
     "CEN0126": {
@@ -1060,6 +1073,10 @@
     },
     "CEN0173": {
       "nome": "INTERPRETAÇÃO TEATRAL 3",
+      "cargaHoraria": 90
+    },
+    "CEN0174": {
+      "nome": "INTERPRETAÇÃO TEATRAL 4",
       "cargaHoraria": 90
     },
     "CEN0175": {
@@ -1124,6 +1141,14 @@
     },
     "CEN0265": {
       "nome": "PRÁTICA DOCENTE EM INTERDISCIPLINARIDADES E HIBRIDISMOS ARTÍSTICOS",
+      "cargaHoraria": 90
+    },
+    "CEN0273": {
+      "nome": "PRÁTICA DOCENTE EM TEATRO DE FORMAS ANIMADAS 1 - TEATRO DE MÁSCARAS",
+      "cargaHoraria": 90
+    },
+    "CEN0289": {
+      "nome": "PRÁTICA DOCENTE EM TEATRO DE FORMAS ANIMADAS 3 – TEATRO DE SOMBRAS",
       "cargaHoraria": 90
     },
     "CER0001": {
@@ -1480,11 +1505,24 @@
     },
     "CIC0208": {
       "nome": "PRODUÇÃO DE MATERIAL DIDÁTICO",
-      "cargaHoraria": 75
+      "cargaHoraria": 75,
+      "coRequisitos": [
+        [
+          "CIC0209"
+        ],
+        [
+          "CIC0279"
+        ]
+      ]
     },
     "CIC0209": {
       "nome": "SUPERVISÃO DE PRODUÇÃO DE MATERIAL DIDÁTICO",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "CIC0208"
+        ]
+      ]
     },
     "CIC0212": {
       "nome": "SUPERVISÃO DE PRÁTICA PEDAGÓGICA EM COMPUTAÇÃO 1",
@@ -1520,7 +1558,12 @@
     },
     "CIC0231": {
       "nome": "LABORATÓRIO DE CIRCUITOS LÓGICOS",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "CIC0229"
+        ]
+      ]
     },
     "CIC0235": {
       "nome": "TELEINFORMÁTICA E REDES 1",
@@ -1776,7 +1819,15 @@
     },
     "DAP0055": {
       "nome": "FOTOGRAFIA E ILUMINACAO 2",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "DAP0093",
+          "DAP0174",
+          "DAP0175",
+          "DAP0176"
+        ]
+      ]
     },
     "DAP0060": {
       "nome": "PUBLICIDADE E SOCIEDADE",
@@ -1792,7 +1843,16 @@
     },
     "DAP0076": {
       "nome": "FOTOGRAFIA E ILUMINAÇÃO 1",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "DAP0105",
+          "DAP0107",
+          "DAP0108",
+          "DAP0110",
+          "DAP0111"
+        ]
+      ]
     },
     "DAP0079": {
       "nome": "INTRODUÇÃO A FOTOGRAFIA",
@@ -1804,7 +1864,15 @@
     },
     "DAP0093": {
       "nome": "PRODUÇÃO 2",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "DAP0055",
+          "DAP0174",
+          "DAP0175",
+          "DAP0176"
+        ]
+      ]
     },
     "DAP0096": {
       "nome": "OFICINA BÁSICA DE AUDIOVISUAL",
@@ -1828,23 +1896,68 @@
     },
     "DAP0105": {
       "nome": "OFICINA DE ARGUMENTO E ROTEIRO",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "DAP0076",
+          "DAP0107",
+          "DAP0108",
+          "DAP0110",
+          "DAP0111"
+        ]
+      ]
     },
     "DAP0107": {
       "nome": "DIREÇÃO",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "DAP0076",
+          "DAP0105",
+          "DAP0108",
+          "DAP0110",
+          "DAP0111"
+        ]
+      ]
     },
     "DAP0108": {
       "nome": "PRODUÇÃO",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "DAP0076",
+          "DAP0105",
+          "DAP0107",
+          "DAP0110",
+          "DAP0111"
+        ]
+      ]
     },
     "DAP0110": {
       "nome": "SOM 1",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "DAP0076",
+          "DAP0105",
+          "DAP0107",
+          "DAP0108",
+          "DAP0111"
+        ]
+      ]
     },
     "DAP0111": {
       "nome": "EDIÇÃO E MONTAGEM",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "DAP0076",
+          "DAP0105",
+          "DAP0107",
+          "DAP0108",
+          "DAP0110"
+        ]
+      ]
     },
     "DAP0115": {
       "nome": "PRÉ-PROJETO EM AUDIOVISUAL",
@@ -1928,15 +2041,39 @@
     },
     "DAP0174": {
       "nome": "SOM 2",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "DAP0055",
+          "DAP0093",
+          "DAP0175",
+          "DAP0176"
+        ]
+      ]
     },
     "DAP0175": {
       "nome": "DIREÇÃO EM AUDIOVISUAL 2",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "DAP0055",
+          "DAP0093",
+          "DAP0174",
+          "DAP0176"
+        ]
+      ]
     },
     "DAP0176": {
       "nome": "EDIÇÃO E MONTAGEM 2",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "DAP0055",
+          "DAP0093",
+          "DAP0174",
+          "DAP0175"
+        ]
+      ]
     },
     "DEG0236": {
       "nome": "QUÍMICA MEDICINAL",
@@ -3088,11 +3225,21 @@
     },
     "ENC0229": {
       "nome": "MATERIAIS DE CONSTRUÇÃO - TEORIA",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "ENC0230"
+        ]
+      ]
     },
     "ENC0230": {
       "nome": "MATERIAIS DE CONSTRUÇÃO - EXPERIMENTAL",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENC0229"
+        ]
+      ]
     },
     "ENC0235": {
       "nome": "GEOTECNIA 2",
@@ -3108,11 +3255,21 @@
     },
     "ENC0240": {
       "nome": "LABORATÓRIO DE GEOTECNIA 1",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENC0241"
+        ]
+      ]
     },
     "ENC0241": {
       "nome": "GEOTECNIA 1",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "ENC0240"
+        ]
+      ]
     },
     "ENC0243": {
       "nome": "PROJETO FINAL EM ENGENHARIA CIVIL 2",
@@ -3132,19 +3289,42 @@
     },
     "ENC0251": {
       "nome": "HIDRAULICA - TEORIA",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "ENC0252"
+        ],
+        [
+          "ENC0291"
+        ]
+      ]
     },
     "ENC0252": {
       "nome": "HIDRAULICA EXPERIMENTAL",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENC0251"
+        ]
+      ]
     },
     "ENC0254": {
       "nome": "MATERIAIS DE CONSTRUCAO CIVIL 1 - TEORIA",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "ENC0255"
+        ]
+      ]
     },
     "ENC0255": {
       "nome": "MATERIAIS DE CONSTRUCAO CIVIL 1 - EXPERIMENTAL",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENC0254"
+        ]
+      ]
     },
     "ENC0256": {
       "nome": "INTRODUÇÃO À REALIDADE VIRTUAL E A TÉCNICAS INTERATIVAS",
@@ -3176,7 +3356,12 @@
     },
     "ENC0269": {
       "nome": "MICROBIOLOGIA AMBIENTAL",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENC0270"
+        ]
+      ]
     },
     "ENC0271": {
       "nome": "MATERIAIS PARA CONSTRUÇÃO 1",
@@ -3184,11 +3369,21 @@
     },
     "ENC0272": {
       "nome": "ASPECTOS QUÍMICOS DE QUALIDADE DA ÁGUA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENC0273"
+        ]
+      ]
     },
     "ENC0273": {
       "nome": "ASPECTOS QUÍMICOS DE QUALIDADE DE ÁGUA-EXPERIMENTAL",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENC0272"
+        ]
+      ]
     },
     "ENC0274": {
       "nome": "ESTATÍSTICA APLICADA À ENGENHARIA AMBIENTAL",
@@ -3228,7 +3423,12 @@
     },
     "ENC0301": {
       "nome": "MICROBIOLOGIA AMBIENTAL E EXPERIMENTAL",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENC0269"
+        ]
+      ]
     },
     "ENC0302": {
       "nome": "RESÍDUOS SÓLIDOS URBANOS",
@@ -3300,7 +3500,12 @@
     },
     "ENE0040": {
       "nome": "LABORATÓRIO DE SISTEMAS DIGITAIS",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENE0039"
+        ]
+      ]
     },
     "ENE0045": {
       "nome": "ELETRÔNICA",
@@ -3308,7 +3513,12 @@
     },
     "ENE0046": {
       "nome": "LABORATÓRIO DE ELETRÔNICA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENE0045"
+        ]
+      ]
     },
     "ENE0048": {
       "nome": "LABORATÓRIO DE CONVERSÃO ELETROMECÂNICA DE ENERGIA",
@@ -3320,7 +3530,12 @@
     },
     "ENE0050": {
       "nome": "LABORATÓRIO DE MATERIAIS ELÉTRICOS E MAGNÉTICOS",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENE0049"
+        ]
+      ]
     },
     "ENE0053": {
       "nome": "ELETROMAGNETISMO 2",
@@ -3328,7 +3543,12 @@
     },
     "ENE0054": {
       "nome": "LABORATÓRIO DE ELETROMAGNETISMO 2",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENE0053"
+        ]
+      ]
     },
     "ENE0056": {
       "nome": "SISTEMAS MICROPROCESSADOS",
@@ -3460,7 +3680,12 @@
     },
     "ENE0282": {
       "nome": "LABORATÓRIO DE CIRCUITOS ELÉTRICOS",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENE0304"
+        ]
+      ]
     },
     "ENE0289": {
       "nome": "CIRCUITOS POLIFASICOS",
@@ -3524,7 +3749,12 @@
     },
     "ENE0440": {
       "nome": "LABORATÓRIO DE SISTEMAS MICROPROCESSADOS",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENE0056"
+        ]
+      ]
     },
     "ENE0442": {
       "nome": "LABORATÓRIO DE INSTALAÇÕES ELÉTRICAS",
@@ -3584,7 +3814,12 @@
     },
     "ENF0054": {
       "nome": "METODOLOGIA DA PESQUISA EM SAÚDE",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENF0058"
+        ]
+      ]
     },
     "ENF0057": {
       "nome": "GESTÃO EM POLITICAS DE SAÚDE",
@@ -3592,11 +3827,23 @@
     },
     "ENF0058": {
       "nome": "VIVÊNCIAS INTEGRADORAS 1",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENF0054",
+          "ENF0057"
+        ]
+      ]
     },
     "ENF0059": {
       "nome": "VIVÊNCIAS INTEGRADORAS 2",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENF0060",
+          "ENF0086"
+        ]
+      ]
     },
     "ENF0060": {
       "nome": "TECNOLOGIA DA EDUCAÇÃO EM SAÚDE",
@@ -3604,7 +3851,14 @@
     },
     "ENF0061": {
       "nome": "VIVÊNCIAS INTEGRADORAS 3",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ENF0051",
+          "ENF0085",
+          "ENF0087"
+        ]
+      ]
     },
     "ENF0062": {
       "nome": "CUIDADO DO ADULTO E IDOSO",
@@ -3612,7 +3866,14 @@
     },
     "ENF0063": {
       "nome": "VIVÊNCIAS INTEGRADORAS 4",
-      "cargaHoraria": 120
+      "cargaHoraria": 120,
+      "coRequisitos": [
+        [
+          "ENF0034",
+          "ENF0062",
+          "ENF0081"
+        ]
+      ]
     },
     "ENF0064": {
       "nome": "CUIDADO EM SITUAÇÕES CRÍTICAS E DE RISCO",
@@ -3620,7 +3881,14 @@
     },
     "ENF0065": {
       "nome": "VIVÊNCIAS INTEGRADORAS 5",
-      "cargaHoraria": 120
+      "cargaHoraria": 120,
+      "coRequisitos": [
+        [
+          "ENF0001",
+          "ENF0064",
+          "ENF0082"
+        ]
+      ]
     },
     "ENF0066": {
       "nome": "CUIDADO DA MULHER, DA CRIANÇA E DO ADOLESCENTE",
@@ -3628,11 +3896,21 @@
     },
     "ENF0067": {
       "nome": "VIVÊNCIAS INTEGRADORAS 6",
-      "cargaHoraria": 150
+      "cargaHoraria": 150,
+      "coRequisitos": [
+        [
+          "ENF0066"
+        ]
+      ]
     },
     "ENF0068": {
       "nome": "VIVÊNCIAS INTEGRADORAS 7",
-      "cargaHoraria": 90
+      "cargaHoraria": 90,
+      "coRequisitos": [
+        [
+          "ENF0084"
+        ]
+      ]
     },
     "ENF0069": {
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO 1",
@@ -3948,11 +4226,21 @@
     },
     "EPR0001": {
       "nome": "PROJETO DE SISTEMAS DE PRODUÇÃO 4",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "EPR0002"
+        ]
+      ]
     },
     "EPR0002": {
       "nome": "PLANEJAMENTO E CONTROLE DA PRODUÇÃO",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "EPR0001"
+        ]
+      ]
     },
     "EPR0004": {
       "nome": "SIMULAÇÃO DE SISTEMAS",
@@ -3964,15 +4252,30 @@
     },
     "EPR0007": {
       "nome": "PROJETO DE SISTEMAS DE PRODUÇÃO 5",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "EPR0030"
+        ]
+      ]
     },
     "EPR0008": {
       "nome": "PROJETO DE SISTEMAS DE PRODUÇÃO 6",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "EPR0013"
+        ]
+      ]
     },
     "EPR0009": {
       "nome": "PROJETO DE SISTEMAS DE PRODUÇÃO 7",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "EPR0065"
+        ]
+      ]
     },
     "EPR0012": {
       "nome": "LOGÍSTICA",
@@ -3980,7 +4283,12 @@
     },
     "EPR0013": {
       "nome": "ENGENHARIA DO PRODUTO",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "EPR0008"
+        ]
+      ]
     },
     "EPR0021": {
       "nome": "SEMINÁRIO EM ENGENHARIA DE PRODUÇÃO",
@@ -4000,7 +4308,12 @@
     },
     "EPR0030": {
       "nome": "GESTÃO DA QUALIDADE NA PRODUÇÃO",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "EPR0007"
+        ]
+      ]
     },
     "EPR0035": {
       "nome": "INOVAÇÃO EM SISTEMAS DE PRODUÇÃO",
@@ -4040,7 +4353,12 @@
     },
     "EPR0065": {
       "nome": "GESTÃO ESTRATÉGICA",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "EPR0009"
+        ]
+      ]
     },
     "EPR0066": {
       "nome": "PESQUISA OPERACIONAL EM ENGENHARIA 1",
@@ -4064,11 +4382,21 @@
     },
     "EPR0072": {
       "nome": "SISTEMAS DE INFORMAÇÃO EM ENGENHARIA DE PRODUÇÃO",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "EPR0073"
+        ]
+      ]
     },
     "EPR0073": {
       "nome": "PROJETO DE SISTEMAS DE PRODUÇÃO 2",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "EPR0072"
+        ]
+      ]
     },
     "EPR0074": {
       "nome": "PROJETO DE SISTEMAS DE PRODUÇÃO 3",
@@ -4712,7 +5040,12 @@
     },
     "FAV0165": {
       "nome": "TECNICA CIRURGICA VETERINARIA",
-      "cargaHoraria": 120
+      "cargaHoraria": 120,
+      "coRequisitos": [
+        [
+          "FAV0207"
+        ]
+      ]
     },
     "FAV0166": {
       "nome": "PATOLOGIA CLÍNICA VETERINÁRIA",
@@ -4768,7 +5101,12 @@
     },
     "FAV0207": {
       "nome": "ANESTESIOLOGIA VETERINARIA",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "FAV0165"
+        ]
+      ]
     },
     "FAV0208": {
       "nome": "INSPECAO DE CARNES E DERIVADOS",
@@ -7224,23 +7562,48 @@
     },
     "FGA0071": {
       "nome": "PRÁTICA DE ELETRÔNICA DIGITAL 1",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "FGA0073"
+        ]
+      ]
     },
     "FGA0072": {
       "nome": "PRÁTICA DE ELETRÔNICA DIGITAL 2",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "FGA0074"
+        ]
+      ]
     },
     "FGA0073": {
       "nome": "TEORIA DE ELETRÔNICA DIGITAL 1",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "FGA0071"
+        ]
+      ]
     },
     "FGA0074": {
       "nome": "TEORIA DE ELETRÔNICA DIGITAL 2",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "FGA0072"
+        ]
+      ]
     },
     "FGA0075": {
       "nome": "LABORATÓRIO DE MATERIAIS DE CONSTRUÇÃO",
-      "cargaHoraria": 15
+      "cargaHoraria": 15,
+      "coRequisitos": [
+        [
+          "FGA0078"
+        ]
+      ]
     },
     "FGA0076": {
       "nome": "EQUIPAMENTOS TERMOFLUIDOS AUTOMOTIVOS",
@@ -7252,7 +7615,12 @@
     },
     "FGA0078": {
       "nome": "TEORIA DE MATERIAIS DE CONSTRUÇÃO",
-      "cargaHoraria": 45
+      "cargaHoraria": 45,
+      "coRequisitos": [
+        [
+          "FGA0075"
+        ]
+      ]
     },
     "FGA0083": {
       "nome": "APRENDIZADO DE MÁQUINA",
@@ -7348,11 +7716,21 @@
     },
     "FGA0119": {
       "nome": "TEORIA DE ELETROMAGNETISMO",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "FGA0120"
+        ]
+      ]
     },
     "FGA0120": {
       "nome": "PRÁTICA DE ELETROMAGNETISMO",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "FGA0119"
+        ]
+      ]
     },
     "FGA0121": {
       "nome": "TÓPICOS ESPECIAIS 4 EM ENGENHARIA AEROESPACIAL",
@@ -7848,7 +8226,12 @@
     },
     "FMD0020": {
       "nome": "SAÚDE DO ADULTO - CLÍNICA MÉDICA 2",
-      "cargaHoraria": 180
+      "cargaHoraria": 180,
+      "coRequisitos": [
+        [
+          "FMD0023"
+        ]
+      ]
     },
     "FMD0021": {
       "nome": "URGÊNCIA E EMERGÊNCIA 4 - CIRURGIA",
@@ -7860,7 +8243,12 @@
     },
     "FMD0023": {
       "nome": "PATOLOGIA SISTÊMICA 2",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "FMD0020"
+        ]
+      ]
     },
     "FMD0024": {
       "nome": "SAÚDE DA FAMILIA E COMUNIDADE 5",
@@ -7880,7 +8268,12 @@
     },
     "FMD0029": {
       "nome": "SAÚDE DA MULHER - GINECOLOGIA E OBSTETRÍCIA",
-      "cargaHoraria": 180
+      "cargaHoraria": 180,
+      "coRequisitos": [
+        [
+          "FMD0047"
+        ]
+      ]
     },
     "FMD0030": {
       "nome": "INTERNATO - SAÚDE INTEGRAL 1",
@@ -7944,7 +8337,12 @@
     },
     "FMD0047": {
       "nome": "PATOLOGIA SISTÊMICA 3",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "FMD0029"
+        ]
+      ]
     },
     "FMD0048": {
       "nome": "INTERNATO - SAÚDE DA MULHER GINECOLOGIA E OBSTETRÍCIA",
@@ -8008,11 +8406,21 @@
     },
     "FMD0066": {
       "nome": "PROCESSOS PATOLÓGICOS PRÁTICA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "FMD0067"
+        ]
+      ]
     },
     "FMD0067": {
       "nome": "PROCESSOS PATOLÓGICOS TEÓRICA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "FMD0066"
+        ]
+      ]
     },
     "FMD0068": {
       "nome": "PRINCÍPIOS DE VIROLOGIA HUMANA",
@@ -8178,6 +8586,30 @@
       "nome": "CEBEP 2 - FORMAÇÃO NACIONAL E IDENTID CAMPONESA INDÍGENA E QUILOMBOLA",
       "cargaHoraria": 30
     },
+    "FUP0050": {
+      "nome": "LEITURA E PRODUÇÃO DE TEXTO 2",
+      "cargaHoraria": 15
+    },
+    "FUP0052": {
+      "nome": "FUNDAMENTOS BÁSICOS DAS ARTES PLÁSTICAS",
+      "cargaHoraria": 60
+    },
+    "FUP0054": {
+      "nome": "MATEMÁTICA BÁSICA E APLICAÇÕES NA VIDA DO CAMPO",
+      "cargaHoraria": 60
+    },
+    "FUP0056": {
+      "nome": "ARITMÉTICA 1",
+      "cargaHoraria": 30
+    },
+    "FUP0058": {
+      "nome": "HISTÓRIA E FILOSOFIA DAS CIÊNCIAS DA NATUREZA E DA MATEMÁTICA 1",
+      "cargaHoraria": 30
+    },
+    "FUP0060": {
+      "nome": "GEOMETRIA E A VIDA NO CAMPO 1",
+      "cargaHoraria": 60
+    },
     "FUP0062": {
       "nome": "PESQUISA E MEMÓRIA 2",
       "cargaHoraria": 30
@@ -8218,6 +8650,50 @@
       "nome": "CEBEP 3: RAÇA, GÊNERO E GERAÇÃO",
       "cargaHoraria": 30
     },
+    "FUP0079": {
+      "nome": "CEBEP 4 - QUESTÃO SOCIAL E QUESTÃO AGRÁRIA NO BRASIL",
+      "cargaHoraria": 30
+    },
+    "FUP0080": {
+      "nome": "LEITURA E PRODUÇÃO DE TEXTO 4",
+      "cargaHoraria": 15
+    },
+    "FUP0081": {
+      "nome": "MORFOSSINTAXE",
+      "cargaHoraria": 45
+    },
+    "FUP0083": {
+      "nome": "OFICINA BÁSICA DE ARTES CÊNICAS OBAC",
+      "cargaHoraria": 60
+    },
+    "FUP0084": {
+      "nome": "INTRODUÇÃO A LINGUAGEM AUDIOVISUAL",
+      "cargaHoraria": 15
+    },
+    "FUP0086": {
+      "nome": "BIOLOGIA VEGETAL E ANIMAL",
+      "cargaHoraria": 60
+    },
+    "FUP0088": {
+      "nome": "GEOCIÊNCIAS PARA EDUCAÇÃO DO CAMPO",
+      "cargaHoraria": 60
+    },
+    "FUP0090": {
+      "nome": "INTRODUÇÃO AO PENSAMENTO MATEMÁTICO",
+      "cargaHoraria": 30
+    },
+    "FUP0092": {
+      "nome": "EDUCAÇÃO MATEMÁTICA E EDUCAÇÃO DO CAMPO 1",
+      "cargaHoraria": 30
+    },
+    "FUP0094": {
+      "nome": "INTRODUÇÃO GEOMETRIA ANALÍTICA",
+      "cargaHoraria": 60
+    },
+    "FUP0096": {
+      "nome": "PESQUISA E MEMÓRIA 4",
+      "cargaHoraria": 30
+    },
     "FUP0098": {
       "nome": "EDUCAÇÃO MATEMÁTICA E EDUCAÇÃO DO CAMPO 2",
       "cargaHoraria": 30
@@ -8253,6 +8729,46 @@
     "FUP0110": {
       "nome": "PEDAGOGIA DO TEATRO",
       "cargaHoraria": 45
+    },
+    "FUP0111": {
+      "nome": "CEBEP 6: SOBERANIA, SEGURANÇA ALIMENTAR E NUTRICIONAL",
+      "cargaHoraria": 30
+    },
+    "FUP0112": {
+      "nome": "DESENVOLVIMENTO HUMANO E APRENDIZAGEM NA ESCOLA",
+      "cargaHoraria": 30
+    },
+    "FUP0113": {
+      "nome": "TEORIA PEDAGÓGICA 5",
+      "cargaHoraria": 15
+    },
+    "FUP0115": {
+      "nome": "GENÉTICA E MELHORAMENTO",
+      "cargaHoraria": 45
+    },
+    "FUP0116": {
+      "nome": "TÓPICOS EM QUÍMICA APLICADA E DO COTIDIANO 1",
+      "cargaHoraria": 30
+    },
+    "FUP0117": {
+      "nome": "GEOCIÊNCIAS E MEIO AMBIENTE",
+      "cargaHoraria": 45
+    },
+    "FUP0120": {
+      "nome": "SEMÂNTICA",
+      "cargaHoraria": 60
+    },
+    "FUP0121": {
+      "nome": "TEORIA E HISTÓRIA DO TEATRO",
+      "cargaHoraria": 45
+    },
+    "FUP0122": {
+      "nome": "PROJETO EXPERIMENTAL EM AUDIOVISUAL 1",
+      "cargaHoraria": 15
+    },
+    "FUP0124": {
+      "nome": "ÁLGEBRA ELEMENTAR",
+      "cargaHoraria": 60
     },
     "FUP0128": {
       "nome": "ECONOMIA BRASILEIRA CONTEMPORÂNEA",
@@ -8302,24 +8818,68 @@
       "nome": "LITERATURA COMO FORMAÇÃO: FUNDAMENTOS HISTÓRICO ONTOLÓGICO E ESTÉTICO",
       "cargaHoraria": 60
     },
+    "FUP0143": {
+      "nome": "ECOLOGIA POLÍTICA",
+      "cargaHoraria": 30
+    },
+    "FUP0144": {
+      "nome": "LÍNGUA BRASILEIRA DE SINAIS 2 LIBRAS",
+      "cargaHoraria": 30
+    },
+    "FUP0145": {
+      "nome": "MATEMÁTICA CONTEMPORÂNEA",
+      "cargaHoraria": 60
+    },
+    "FUP0147": {
+      "nome": "TÓPICOS AMBIENTAIS",
+      "cargaHoraria": 60
+    },
+    "FUP0148": {
+      "nome": "TÓPICOS EM ECOLINGUÍSTICA",
+      "cargaHoraria": 15
+    },
     "FUP0154": {
       "nome": "AGROECOLOGIA E ESCOLA DO CAMPO",
       "cargaHoraria": 45
+    },
+    "FUP0157": {
+      "nome": "EXPRESSÕES ESTÉTICA E CULTURA POLÍTICA",
+      "cargaHoraria": 60
     },
     "FUP0161": {
       "nome": "AGROECOLOGIA",
       "cargaHoraria": 60
     },
+    "FUP0163": {
+      "nome": "POLÍTICA EDUCACIONAL 2",
+      "cargaHoraria": 30
+    },
+    "FUP0165": {
+      "nome": "TEORIA PEDAGÓGICA 4",
+      "cargaHoraria": 15
+    },
     "FUP0166": {
       "nome": "TRABALHO DE CONCLUSÃO 1",
       "cargaHoraria": 30
+    },
+    "FUP0167": {
+      "nome": "PRÁTICAS PEDAGÓGICAS 6",
+      "cargaHoraria": 60
     },
     "FUP0169": {
       "nome": "ESTÁGIO CURRICULAR SUPERVISIONADO 2: EJA",
       "cargaHoraria": 90
     },
+    "FUP0171": {
+      "nome": "OUTRAS FORMAS DE ATIVIDADES ESPANHOL INSTRUMENTAL 1",
+      "cargaHoraria": 30
+    },
     "FUP0174": {
       "nome": "SINTAXE DA LINGUA PORTUGUESA",
+      "cargaHoraria": 60
+    },
+    "FUP0176": {
+      "nome": "ESTUDOS LITERÁRIOS 3: REPRESENTAÇÃO DO PERSONAGEM POPULAR BRASILEIRO",
       "cargaHoraria": 60
     },
     "FUP0181": {
@@ -8346,12 +8906,20 @@
       "nome": "ESTUDOS LITERÁRIOS 4",
       "cargaHoraria": 60
     },
+    "FUP0198": {
+      "nome": "ESTATÍSTICA E A VIDA NO CAMPO",
+      "cargaHoraria": 60
+    },
     "FUP0199": {
       "nome": "GENÉTICA E EVOLUÇÃO",
       "cargaHoraria": 60
     },
     "FUP0200": {
       "nome": "FUNDAMENTOS EM ECOLOGIA DE POPULAÇÕES E COMUNIDADES",
+      "cargaHoraria": 60
+    },
+    "FUP0202": {
+      "nome": "CÁLCULO INTEGRAL E A VIDA NO CAMPO",
       "cargaHoraria": 60
     },
     "FUP0203": {
@@ -8361,6 +8929,14 @@
     "FUP0205": {
       "nome": "OUTRAS FORMAS DE ATIVIDADE: ESPANHOL INSTRUMENTAL 2",
       "cargaHoraria": 30
+    },
+    "FUP0209": {
+      "nome": "ESCOLA E EDUCAÇÃO DO CAMPO 2",
+      "cargaHoraria": 30
+    },
+    "FUP0212": {
+      "nome": "PRÁTICAS PEDAGÓGICAS 8",
+      "cargaHoraria": 45
     },
     "FUP0214": {
       "nome": "ESTÁGIO C. S. 4 - GESTÃO E DOCÊNCIA",
@@ -8388,6 +8964,10 @@
     },
     "FUP0229": {
       "nome": "ESTUDOS LITERÁRIOS 2 :CONSOLIDAÇÃO DO SIST LIT E DESAGREGAÇÃO NACIONAL",
+      "cargaHoraria": 60
+    },
+    "FUP0233": {
+      "nome": "HIDRODINÂMICA E TERMODINÂMICA E A VIDA NO CAMPO",
       "cargaHoraria": 60
     },
     "FUP0236": {
@@ -8782,9 +9362,17 @@
       "nome": "GESTÃO DE NEGÓCIOS INTERNACIONAIS",
       "cargaHoraria": 60
     },
+    "FUP0458": {
+      "nome": "DESENVOLVIMENTO HUMANO E APRENDIZAGEM",
+      "cargaHoraria": 30
+    },
     "FUP0460": {
       "nome": "DESENVOLVIMENTO HUMANO E APRENDIZAGEM 2",
       "cargaHoraria": 45
+    },
+    "FUP0466": {
+      "nome": "FILOSOFIA 4",
+      "cargaHoraria": 30
     },
     "FUP0468": {
       "nome": "FILOSOFIA 5",
@@ -8794,9 +9382,33 @@
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO 2",
       "cargaHoraria": 30
     },
+    "FUP0493": {
+      "nome": "ORGANIZAÇÃO ESCOLAR E MÉTODO DE TRABALHO PEDAGÓGICO 3",
+      "cargaHoraria": 30
+    },
+    "FUP0499": {
+      "nome": "PRÁTICAS PEDAGÓGICAS 4",
+      "cargaHoraria": 60
+    },
     "FUP0501": {
       "nome": "EXTENSÃO RURAL NO AGRONEGÓCIO",
       "cargaHoraria": 30
+    },
+    "FUP0506": {
+      "nome": "FUNDAMENTOS DA LÍNGUÍSTICA",
+      "cargaHoraria": 60
+    },
+    "FUP0509": {
+      "nome": "ESTUDOS LITERÁRIOS 1: LITERATURA E NAÇÃO",
+      "cargaHoraria": 60
+    },
+    "FUP0513": {
+      "nome": "MECÂNICA E VIDA NO CAMPO",
+      "cargaHoraria": 60
+    },
+    "FUP0516": {
+      "nome": "COMPOSIÇÃO DO UNIVERSO",
+      "cargaHoraria": 60
     },
     "FUP0518": {
       "nome": "POLÍTICA INTERNACIONAL DESENVOLVIMENTO E AGRONEGÓCIO",
@@ -9746,6 +10358,14 @@
       "nome": "PRÁTICAS MUSICAIS DA CULTURA 3",
       "cargaHoraria": 60
     },
+    "IDA0298": {
+      "nome": "PERCEPÇÃO E ESTRUTURAÇÃO MUSICAL 4",
+      "cargaHoraria": 60
+    },
+    "IDA0301": {
+      "nome": "PRÁTICAS MUSICAIS DA CULTURA 4",
+      "cargaHoraria": 60
+    },
     "IDA0306": {
       "nome": "ARTE E CULTURA POPULAR",
       "cargaHoraria": 60
@@ -9818,6 +10438,18 @@
       "nome": "SEMINÁRIO PRESENCIAL DE CONCLUSÃO DE CURSO",
       "cargaHoraria": 60
     },
+    "IDA0439": {
+      "nome": "PRÁTICAS DE INSTRUMENTO DE PERCUSSÃO 1",
+      "cargaHoraria": 60
+    },
+    "IDA0440": {
+      "nome": "PROJETO DE EXTENSÃO EM MÚSICA 1",
+      "cargaHoraria": 90
+    },
+    "IDA0441": {
+      "nome": "PROJETO DE EXTENSÃO EM MÚSICA 2",
+      "cargaHoraria": 90
+    },
     "IFD0002": {
       "nome": "PRÁTICA DE APOIO DA FÍSICA 1- 2",
       "cargaHoraria": 30
@@ -9880,7 +10512,12 @@
     },
     "IFD0021": {
       "nome": "LABORATÓRIO DE FÍSICA MODERNA",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "IFD0018"
+        ]
+      ]
     },
     "IFD0022": {
       "nome": "LABORATÓRIO DE OSCILAÇÕES, ONDAS E FLUIDOS",
@@ -9896,7 +10533,15 @@
     },
     "IFD0025": {
       "nome": "TEORIA ELETROMAGNÉTICA A",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "IFD0017"
+        ],
+        [
+          "IFD0296"
+        ]
+      ]
     },
     "IFD0026": {
       "nome": "LABORATÓRIO DE ELETROMAGNETISMO A",
@@ -9904,7 +10549,15 @@
     },
     "IFD0027": {
       "nome": "LABORATÓRIO DE TERMODINÂMCIA E FÍSICA ESTATÍSTICA",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "IFD0013"
+        ],
+        [
+          "IFD0423"
+        ]
+      ]
     },
     "IFD0029": {
       "nome": "TEORIA ELETROMAGNÉTICA B",
@@ -9928,7 +10581,15 @@
     },
     "IFD0055": {
       "nome": "ELETROMAGNETISMO",
-      "cargaHoraria": 90
+      "cargaHoraria": 90,
+      "coRequisitos": [
+        [
+          "IFD0012"
+        ],
+        [
+          "MAT0027"
+        ]
+      ]
     },
     "IFD0056": {
       "nome": "RELATIVIDADE GERAL",
@@ -9972,7 +10633,12 @@
     },
     "IFD0177": {
       "nome": "FISICA 2 EXPERIMENTAL",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "IFD0175"
+        ]
+      ]
     },
     "IFD0179": {
       "nome": "FISICA 3",
@@ -9980,7 +10646,15 @@
     },
     "IFD0181": {
       "nome": "FISICA 3 EXPERIMENTAL",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "IFD0055"
+        ],
+        [
+          "IFD0179"
+        ]
+      ]
     },
     "IFD0247": {
       "nome": "METODOLOGIA DO ENSINO DE FÍSICA",
@@ -10380,11 +11054,21 @@
     },
     "IGD0224": {
       "nome": "INTRODUÇÃO A GEOLOGIA ESTRUTURAL",
-      "cargaHoraria": 75
+      "cargaHoraria": 75,
+      "coRequisitos": [
+        [
+          "IGD0226"
+        ]
+      ]
     },
     "IGD0226": {
       "nome": "INTRODUÇÃO À FOTOGEOLOGIA E AO SENSORIAMENTO REMOTO",
-      "cargaHoraria": 75
+      "cargaHoraria": 75,
+      "coRequisitos": [
+        [
+          "IGD0224"
+        ]
+      ]
     },
     "IGD0228": {
       "nome": "SÍSMICA DE REFLEXÃO",
@@ -10932,7 +11616,12 @@
     },
     "IQD0429": {
       "nome": "ESTÁGIO SUPERVISIONADO DE LICENCIATURA EM QUÍMICA 3",
-      "cargaHoraria": 120
+      "cargaHoraria": 120,
+      "coRequisitos": [
+        [
+          "IQD0296"
+        ]
+      ]
     },
     "IQD0430": {
       "nome": "ESTÁGIO SUPERVISIONADO DE LICENCIATURA EM QUÍMICA 4",
@@ -10940,11 +11629,21 @@
     },
     "IQD0437": {
       "nome": "TRABALHO PARA CONCLUSÃO DA LICENCIATURA EM QUÍMICA 1 – TEORIA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "IQD0438"
+        ]
+      ]
     },
     "IQD0438": {
       "nome": "TRABALHO PARA CONCLUSÃO DA LICENCIATURA EM QUÍMICA 1 – PRÁTICA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "IQD0437"
+        ]
+      ]
     },
     "IQD0445": {
       "nome": "COMPOSTOS ORGÂNICOS: ESTRUTURAS E REATIVIDADE",
@@ -12408,7 +13107,12 @@
     },
     "MAT0075": {
       "nome": "CALCULO DE PROBABILIDADE 1",
-      "cargaHoraria": 90
+      "cargaHoraria": 90,
+      "coRequisitos": [
+        [
+          "MAT0027"
+        ]
+      ]
     },
     "MAT0076": {
       "nome": "CALCULO DE PROBABILIDADE 2",
@@ -13558,6 +14262,14 @@
       "nome": "INSTRUMENTO SUPLEMENTAR 2",
       "cargaHoraria": 60
     },
+    "MUS0827": {
+      "nome": "PRATICA DE ENSINO E APRENDIZAGEM DA ARTE MUSICAL 2",
+      "cargaHoraria": 90
+    },
+    "MUS0828": {
+      "nome": "INSTRUMENTO PRINCIPAL 1",
+      "cargaHoraria": 60
+    },
     "MUS0829": {
       "nome": "ESTÁGIO SUPERVISIONADO EM MÚSICA 1",
       "cargaHoraria": 135
@@ -13565,6 +14277,14 @@
     "MUS0830": {
       "nome": "ESTÁGIO SUPERVISIONADO EM MÚSICA 2",
       "cargaHoraria": 135
+    },
+    "MUS0831": {
+      "nome": "INSTRUMENTO PRINCIPAL 2",
+      "cargaHoraria": 60
+    },
+    "MUS0832": {
+      "nome": "ARRANJO E CRIAÇÃO PARA O ENSINO E APRENDIZAGEM DA MÚSICA",
+      "cargaHoraria": 60
     },
     "MUS0833": {
       "nome": "INSTRUMENTO PRINCIPAL 3",
@@ -13581,6 +14301,10 @@
     "MUS0837": {
       "nome": "LEITURA E PRODUÇÃO DE TEXTO",
       "cargaHoraria": 60
+    },
+    "MUS0840": {
+      "nome": "TEORIAS DA EDUCAÇÃO MUSICAL",
+      "cargaHoraria": 90
     },
     "MUS1054": {
       "nome": "FUNDAMENTOS DA ARTE MUSICAL",
@@ -13616,6 +14340,10 @@
     },
     "MUS1154": {
       "nome": "PRÁTICA DE ENSINO E APRENDIZAGEM DA ARTE MUSICAL 2",
+      "cargaHoraria": 90
+    },
+    "MUS1203": {
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 2",
       "cargaHoraria": 90
     },
     "MUS1315": {
@@ -13756,11 +14484,21 @@
     },
     "NUT0136": {
       "nome": "AVALIAÇÃO ALIMENTAR E NUTRICIONAL PRÁTICA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "NUT0137"
+        ]
+      ]
     },
     "NUT0137": {
       "nome": "AVALIAÇÃO ALIMENTAR E NUTRICIONAL TEÓRICA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "NUT0136"
+        ]
+      ]
     },
     "NUT0138": {
       "nome": "GESTÃO DE PRODUÇÃO DE REFEIÇÕES 1 - TEÓRICA",
@@ -13772,7 +14510,12 @@
     },
     "NUT0140": {
       "nome": "GESTÃO DE PRODUÇÃO DE REFEIÇÕES 2 - TEÓRICA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "NUT0141"
+        ]
+      ]
     },
     "NUT0141": {
       "nome": "GESTÃO DE PRODUÇÃO DE REFEIÇÕES 2 - PRÁTICA",
@@ -13784,7 +14527,12 @@
     },
     "NUT0143": {
       "nome": "MICROBIOLOGIA E HIGIENE DOS ALIMENTOS PRÁTICA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "NUT0142"
+        ]
+      ]
     },
     "ODT0003": {
       "nome": "TÓPICOS COMPLEMENTARES EM PRÓTESE PARCIAL REMOVÍVEL",
@@ -13844,7 +14592,12 @@
     },
     "ODT0026": {
       "nome": "INTRODUÇÃO À PESQUISA CIENTÍFICA",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ODT0024"
+        ]
+      ]
     },
     "ODT0028": {
       "nome": "DENTÍSTICA",
@@ -13908,11 +14661,21 @@
     },
     "ODT0108": {
       "nome": "ORTODONTIA 1",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "ODT0034"
+        ]
+      ]
     },
     "ODT0145": {
       "nome": "ORTODONTIA 2",
-      "cargaHoraria": 60
+      "cargaHoraria": 60,
+      "coRequisitos": [
+        [
+          "ODT0039"
+        ]
+      ]
     },
     "ODT0146": {
       "nome": "ODONTOLOGIA PEDIATRICA 3",
@@ -13956,7 +14719,12 @@
     },
     "ODT0159": {
       "nome": "PROTESE TOTAL REMOVÍVEL",
-      "cargaHoraria": 30
+      "cargaHoraria": 30,
+      "coRequisitos": [
+        [
+          "ODT0087"
+        ]
+      ]
     },
     "ODT0237": {
       "nome": "POLÍTICAS DE SAÚDE BUCAL, GESTÃO E PLANEJAMENTO DE SERVIÇOS",

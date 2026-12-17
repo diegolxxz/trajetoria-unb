@@ -3639,6 +3639,30 @@
       ]
     },
     {
+      "codigo": "FMD0020",
+      "nome": "SAÚDE DO ADULTO - CLÍNICA MÉDICA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23456M1234",
+            "23T2345",
+            "4T234",
+            "56T23"
+          ],
+          "local": "A definir",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "402"
+          ],
+          "professores": [
+            "CIRO MARTINS GOMES"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FMD0054",
       "nome": "INTERNATO - ESTÁGIO ELETIVO",
       "turmas": [
@@ -4254,6 +4278,28 @@
       ]
     },
     {
+      "codigo": "IGD0166",
+      "nome": "ESTÁGIO SUPERVISIONADO AVANÇADO EM GEOCIÊNCIAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "23M345",
+            "456M34"
+          ],
+          "local": "A Definir",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "533"
+          ],
+          "professores": [
+            "ELDER YOKOYAMA"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "IGD0201",
       "nome": "MÉTODOS POTENCIAIS, RADIOMÉTRICOS E ELETROMAGNÉTICOS",
       "turmas": [
@@ -4538,7 +4584,7 @@
           "horarios": [
             "23456M234"
           ],
-          "local": "A definir",
+          "local": "BSA S BT-41/10",
           "vagas": 65,
           "matriculados": 0,
           "unidades": [
@@ -4553,7 +4599,7 @@
           "horarios": [
             "23456M234"
           ],
-          "local": "A definir",
+          "local": "BSA S BT-26/10",
           "vagas": 65,
           "matriculados": 0,
           "unidades": [
@@ -4574,7 +4620,7 @@
           "horarios": [
             "23456T234"
           ],
-          "local": "A definir",
+          "local": "BSA S BT-26/10",
           "vagas": 65,
           "matriculados": 0,
           "unidades": [
@@ -4589,7 +4635,7 @@
           "horarios": [
             "23456M234"
           ],
-          "local": "A definir",
+          "local": "BSA S BT-34/10",
           "vagas": 65,
           "matriculados": 0,
           "unidades": [
@@ -5477,6 +5523,27 @@
       ]
     },
     {
+      "codigo": "PRO0065",
+      "nome": "MODELAGEM DA INFORMAÇÃO DA CONSTRUÇÃO - BIM",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "234T23"
+          ],
+          "local": "Subsolo - Informática 1",
+          "vagas": 24,
+          "matriculados": 0,
+          "unidades": [
+            "360"
+          ],
+          "professores": [
+            "PEDRO PRAIA FIUZA DIAS PINTO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "PST0047",
       "nome": "TOPICOS EM PSICOLOGIA ORGANIZACIONAL",
       "turmas": [
@@ -5581,6 +5648,27 @@
           ],
           "professores": [
             "STEFAN FORNOS KLEIN"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "TAU0009",
+      "nome": "ARQUITERURA E URBANISMO NO BRASIL COLONIA E IMPERIO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "246M1234"
+          ],
+          "local": "Mezanino - Sala 01",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "362"
+          ],
+          "professores": [
+            "ISADORA BANDUCCI AMIZO"
           ]
         }
       ]
@@ -5695,9 +5783,9 @@
       "nome": "CONFORTO AMBIENTAL LUMINOSO",
       "turmas": [
         {
-          "numero": "01",
+          "numero": "02",
           "horarios": [
-            "35M234"
+            "246M12"
           ],
           "local": "Térreo - Sala 03",
           "vagas": 36,

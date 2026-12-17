@@ -1949,7 +1949,7 @@
             "327"
           ],
           "professores": [
-            "A DEFINIR DOCENTE"
+            "MARCUS VINICIUS SOARES SIQUEIRA"
           ]
         },
         {
@@ -2291,7 +2291,7 @@
             "327"
           ],
           "professores": [
-            "JOSIVANIA SILVA FARIAS"
+            "A DEFINIR DOCENTE"
           ]
         },
         {
@@ -4095,7 +4095,9 @@
             "1448"
           ],
           "professores": [
-            "SWEDENBERGER DO NASCIMENTO BARBOSA"
+            "SWEDENBERGER DO NASCIMENTO BARBOSA",
+            "OLAVO DE SOUZA PINTO FILHO",
+            "RUDHRA GALLINA"
           ]
         }
       ]
@@ -8513,7 +8515,7 @@
             "492"
           ],
           "professores": [
-            "ALICE STEFANIA CURI"
+            "FELICIA JOHANSSON CARNEIRO"
           ]
         }
       ]
@@ -8547,16 +8549,31 @@
         {
           "numero": "01",
           "horarios": [
-            "6M34"
+            "6T45"
           ],
-          "local": "B35 (A1 20/29)",
+          "local": "CEN-B1-34",
           "vagas": 26,
           "matriculados": 0,
           "unidades": [
             "492"
           ],
           "professores": [
-            "MARIA DA GUIA CAROLINA RODRIGUES RIBEIRO"
+            "LUANA MAFTOUM PROENCA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "7M45"
+          ],
+          "local": "CEN-B1-16",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "DIEGO PEREIRA BORGES"
           ]
         }
       ]
@@ -8570,7 +8587,7 @@
           "horarios": [
             "6T23"
           ],
-          "local": "CEN-BT-34",
+          "local": "CEN-B1-34",
           "vagas": 26,
           "matriculados": 0,
           "unidades": [
@@ -8578,6 +8595,21 @@
           ],
           "professores": [
             "LUANA MAFTOUM PROENCA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "7M23"
+          ],
+          "local": "CEN-B1-16",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "DIEGO PEREIRA BORGES"
           ]
         }
       ]
@@ -8591,8 +8623,44 @@
           "horarios": [
             "6T2345"
           ],
-          "local": "A02 (AT - 16/08)",
+          "local": "CEN-B1-16",
           "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "MARIA DA GUIA CAROLINA RODRIGUES RIBEIRO"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "6N1234"
+          ],
+          "local": "CEN-BT-34",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "LUCIANA HARTMANN"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEN0013",
+      "nome": "LABORATÓRIO DE TEATRO EDUCAÇÃO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "24T45"
+          ],
+          "local": "CEN-B1-16",
+          "vagas": 20,
           "matriculados": 0,
           "unidades": [
             "492"
@@ -8610,30 +8678,29 @@
         {
           "numero": "01",
           "horarios": [
-            "3T23",
-            "5T2345"
+            "24T456"
           ],
-          "local": "CEN-BSS-59",
+          "local": "CEN-B1-51",
           "vagas": 20,
           "matriculados": 0,
           "unidades": [
             "492"
           ],
           "professores": [
-            "JOSE JACKSON SILVA"
+            "JONAS DE LIMA SALES",
+            "LUCIANA HARTMANN"
           ]
         }
       ]
     },
     {
-      "codigo": "CEN0017",
-      "nome": "PRÁTICA DOCENTE EM MANIFESTAÇÕES CÊNICAS TRADICIONAIS",
+      "codigo": "CEN0021",
+      "nome": "PRÁTICA DOCENTE EM DANÇA",
       "turmas": [
         {
           "numero": "01",
           "horarios": [
-            "4N34",
-            "6N1234"
+            "35M345"
           ],
           "local": "CEN-B1-51",
           "vagas": 20,
@@ -8663,23 +8730,7 @@
             "492"
           ],
           "professores": [
-            "FABIANA MARRONI DELLA GIUSTINA",
-            "DIEGO PEREIRA BORGES"
-          ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "4N1234"
-          ],
-          "local": "CEN-BSS-51",
-          "vagas": 20,
-          "matriculados": 0,
-          "unidades": [
-            "492"
-          ],
-          "professores": [
-            "LUANA MAFTOUM PROENCA"
+            "ERICO JOSE SOUZA DE OLIVEIRA"
           ]
         }
       ]
@@ -8700,7 +8751,7 @@
             "492"
           ],
           "professores": [
-            "CECILIA DE ALMEIDA BORGES"
+            "DIEGO PEREIRA BORGES"
           ]
         }
       ]
@@ -8712,16 +8763,17 @@
         {
           "numero": "01",
           "horarios": [
-            "35N12"
+            "24T45"
           ],
-          "local": "CEN-BSS-59",
+          "local": "Núcleo de Dança - Sala A",
           "vagas": 20,
           "matriculados": 0,
           "unidades": [
             "492"
           ],
           "professores": [
-            "GABRIELA GUIMARAES LUQUE"
+            "MARCUS SANTOS MOTA",
+            "KENIA E SILVA DIAS"
           ]
         },
         {
@@ -8736,19 +8788,34 @@
             "492"
           ],
           "professores": [
-            "DIEGO PEREIRA BORGES"
+            "A DEFINIR DOCENTE"
           ]
         }
       ]
     },
     {
-      "codigo": "CEN0126",
-      "nome": "PRODUCAO TEATRAL",
+      "codigo": "CEN0055",
+      "nome": "TECNICAS EXPERIMENTAIS DE ARTES CENICAS 2",
       "turmas": [
         {
           "numero": "01",
           "horarios": [
-            "4T2345"
+            "35N12"
+          ],
+          "local": "CEN-B1-59",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "CECILIA DE ALMEIDA BORGES"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "24T23"
           ],
           "local": "CEN-BT-34",
           "vagas": 20,
@@ -8757,7 +8824,7 @@
             "492"
           ],
           "professores": [
-            "LUANA MAFTOUM PROENCA"
+            "GABRIELA GUIMARAES LUQUE"
           ]
         }
       ]
@@ -8770,21 +8837,6 @@
           "numero": "01",
           "horarios": [
             "6M1234"
-          ],
-          "local": "CEN-B1-16",
-          "vagas": 26,
-          "matriculados": 0,
-          "unidades": [
-            "492"
-          ],
-          "professores": [
-            "LUCIANA HARTMANN"
-          ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "6N1234"
           ],
           "local": "CEN-B1-16",
           "vagas": 26,
@@ -8816,6 +8868,21 @@
           "professores": [
             "MARCUS SANTOS MOTA"
           ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "35N12"
+          ],
+          "local": "CEN-B1-16",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "JULIA GUIMARAES MENDES"
+          ]
         }
       ]
     },
@@ -8827,21 +8894,6 @@
           "numero": "01",
           "horarios": [
             "24M34"
-          ],
-          "local": "CEN-B1-16",
-          "vagas": 26,
-          "matriculados": 0,
-          "unidades": [
-            "492"
-          ],
-          "professores": [
-            "GABRIELA GUIMARAES LUQUE"
-          ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "24N34"
           ],
           "local": "CEN-B1-16",
           "vagas": 26,
@@ -8873,21 +8925,6 @@
           "professores": [
             "JOSE FERNANDO MARQUES DE FREITAS FILHO"
           ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "35N12"
-          ],
-          "local": "CEN-B1-16",
-          "vagas": 26,
-          "matriculados": 0,
-          "unidades": [
-            "492"
-          ],
-          "professores": [
-            "JULIA GUIMARAES MENDES"
-          ]
         }
       ]
     },
@@ -8900,14 +8937,29 @@
           "horarios": [
             "35T23"
           ],
-          "local": "CEN-B1-59",
+          "local": "CEN-BSS-59",
           "vagas": 26,
           "matriculados": 0,
           "unidades": [
             "492"
           ],
           "professores": [
-            "A DEFINIR DOCENTE"
+            "PABLO DILSON DE ALMEIDA MAGALHAES"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "35N34"
+          ],
+          "local": "CEN-BSS-59",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "PABLO DILSON DE ALMEIDA MAGALHAES"
           ]
         }
       ]
@@ -8921,7 +8973,7 @@
           "horarios": [
             "24T23"
           ],
-          "local": "CEN-B1-59",
+          "local": "CEN-BSS-51",
           "vagas": 26,
           "matriculados": 0,
           "unidades": [
@@ -8940,9 +8992,9 @@
         {
           "numero": "01",
           "horarios": [
-            "24T23"
+            "24M12"
           ],
-          "local": "CEN-B1-51",
+          "local": "CEN-BSS-59",
           "vagas": 26,
           "matriculados": 0,
           "unidades": [
@@ -8963,14 +9015,30 @@
           "horarios": [
             "24M345"
           ],
-          "local": "CEN-B1-51",
+          "local": "CEN-B1-59",
           "vagas": 31,
           "matriculados": 0,
           "unidades": [
             "492"
           ],
           "professores": [
-            "PABLO DILSON DE ALMEIDA MAGALHAES"
+            "LUANA MAFTOUM PROENCA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "24N34",
+            "6N12"
+          ],
+          "local": "CEN-BSS-59",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "MARIA DA GUIA CAROLINA RODRIGUES RIBEIRO"
           ]
         }
       ]
@@ -8991,7 +9059,7 @@
             "492"
           ],
           "professores": [
-            "A DEFINIR DOCENTE"
+            "PABLO DILSON DE ALMEIDA MAGALHAES"
           ]
         }
       ]
@@ -9006,13 +9074,35 @@
             "35M345"
           ],
           "local": "CEN-B1-59",
-          "vagas": 14,
+          "vagas": 26,
           "matriculados": 0,
           "unidades": [
             "492"
           ],
           "professores": [
-            "FERNANDO ANTONIO PINHEIRO VILLAR DE QUEIROZ"
+            "ALICE STEFANIA CURI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEN0174",
+      "nome": "INTERPRETAÇÃO TEATRAL 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3T23",
+            "5T2345"
+          ],
+          "local": "CEN-BSS-51",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "CECILIA DE ALMEIDA BORGES"
           ]
         }
       ]
@@ -9034,7 +9124,7 @@
             "492"
           ],
           "professores": [
-            "FELICIA JOHANSSON CARNEIRO"
+            "FERNANDO ANTONIO PINHEIRO VILLAR DE QUEIROZ"
           ]
         }
       ]
@@ -9079,6 +9169,21 @@
           "professores": [
             "FABIANA MARRONI DELLA GIUSTINA"
           ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "24N12"
+          ],
+          "local": "CEN-B1-51",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "DIEGO PEREIRA BORGES"
+          ]
         }
       ]
     },
@@ -9110,7 +9215,7 @@
         {
           "numero": "01",
           "horarios": [
-            "35T23"
+            "24M34"
           ],
           "local": "CEN-B1-51",
           "vagas": 20,
@@ -9142,6 +9247,22 @@
           ],
           "professores": [
             "SONIA MARIA CALDEIRA PAIVA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "2N1234",
+            "4N12"
+          ],
+          "local": "CEN-BT-16",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
           ]
         }
       ]
@@ -9205,8 +9326,7 @@
             "492"
           ],
           "professores": [
-            "GABRIELA GUIMARAES LUQUE",
-            "RITA DE CASSIA DE ALMEIDA CASTRO"
+            "GABRIELA GUIMARAES LUQUE"
           ]
         }
       ]
@@ -9218,7 +9338,7 @@
         {
           "numero": "01",
           "horarios": [
-            "35T23"
+            "5T2345"
           ],
           "local": "CEN-B1-34",
           "vagas": 26,
@@ -9227,43 +9347,22 @@
             "492"
           ],
           "professores": [
-            "MARCUS SANTOS MOTA"
+            "JONAS DE LIMA SALES"
           ]
-        }
-      ]
-    },
-    {
-      "codigo": "CEN0199",
-      "nome": "LABORATÓRIO DE TEATRO",
-      "turmas": [
+        },
         {
-          "numero": "01",
+          "numero": "02",
           "horarios": [
-            "24M34"
+            "6N1234"
           ],
-          "local": "CEN-B1-59",
+          "local": "CEN-B1-16",
           "vagas": 26,
           "matriculados": 0,
           "unidades": [
             "492"
           ],
           "professores": [
-            "LUANA MAFTOUM PROENCA"
-          ]
-        },
-        {
-          "numero": "03",
-          "horarios": [
-            "6N1234"
-          ],
-          "local": "CEN-BSS-51",
-          "vagas": 10,
-          "matriculados": 0,
-          "unidades": [
-            "492"
-          ],
-          "professores": [
-            "ALISSON ARAUJO DE ALMEIDA"
+            "GABRIELA GUIMARAES LUQUE"
           ]
         }
       ]
@@ -9275,22 +9374,7 @@
         {
           "numero": "01",
           "horarios": [
-            "4M34"
-          ],
-          "local": "CEN-B1-34",
-          "vagas": 16,
-          "matriculados": 0,
-          "unidades": [
-            "492"
-          ],
-          "professores": [
-            "FRANCIANE SALGADO DE PAULA"
-          ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "3N34"
+            "5M12"
           ],
           "local": "CEN-B1-16",
           "vagas": 16,
@@ -9299,7 +9383,7 @@
             "492"
           ],
           "professores": [
-            "JULIA GUIMARAES MENDES"
+            "LUCIANA HARTMANN"
           ]
         }
       ]
@@ -9320,8 +9404,22 @@
             "492"
           ],
           "professores": [
-            "MARIA DA GUIA CAROLINA RODRIGUES RIBEIRO",
-            "DIEGO PEREIRA BORGES"
+            "FRANCIANE SALGADO DE PAULA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "4N123"
+          ],
+          "local": "CEN-B1-34",
+          "vagas": 16,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "LUANA MAFTOUM PROENCA"
           ]
         }
       ]
@@ -9335,30 +9433,14 @@
           "horarios": [
             "4M345"
           ],
-          "local": "CEN-BT-34",
+          "local": "CEN-B1-34",
           "vagas": 18,
           "matriculados": 0,
           "unidades": [
             "492"
           ],
           "professores": [
-            "DIEGO PEREIRA BORGES",
-            "FRANCIANE SALGADO DE PAULA"
-          ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "3N123"
-          ],
-          "local": "CEN-BT-34",
-          "vagas": 16,
-          "matriculados": 0,
-          "unidades": [
-            "492"
-          ],
-          "professores": [
-            "MARIA DA GUIA CAROLINA RODRIGUES RIBEIRO"
+            "DIEGO PEREIRA BORGES"
           ]
         }
       ]
@@ -9379,7 +9461,21 @@
             "492"
           ],
           "professores": [
-            "DIEGO PEREIRA BORGES",
+            "MARIA DA GUIA CAROLINA RODRIGUES RIBEIRO"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "4N12"
+          ],
+          "local": "CEN-B1-16",
+          "vagas": 16,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
             "JULIA GUIMARAES MENDES"
           ]
         }
@@ -9392,16 +9488,59 @@
         {
           "numero": "01",
           "horarios": [
-            "24T456"
+            "46M345"
           ],
-          "local": "CEN-B1-51",
+          "local": "CEN-BT-16",
           "vagas": 20,
           "matriculados": 0,
           "unidades": [
             "492"
           ],
           "professores": [
-            "MARIA DA GUIA CAROLINA RODRIGUES RIBEIRO"
+            "PABLO DILSON DE ALMEIDA MAGALHAES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEN0273",
+      "nome": "PRÁTICA DOCENTE EM TEATRO DE FORMAS ANIMADAS 1 - TEATRO DE MÁSCARAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5N1234",
+            "6N12"
+          ],
+          "local": "CEN-BSS-51",
+          "vagas": 26,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "ERICO JOSE SOUZA DE OLIVEIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CEN0289",
+      "nome": "PRÁTICA DOCENTE EM TEATRO DE FORMAS ANIMADAS 3 – TEATRO DE SOMBRAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "35N123"
+          ],
+          "local": "CEN-BT-16",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "492"
+          ],
+          "professores": [
+            "FABIANA LAZZARI DE OLIVEIRA"
           ]
         }
       ]
@@ -14776,21 +14915,6 @@
           "professores": [
             "BRENO TENORIO RAMALHO DE ABREU"
           ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "4T2345"
-          ],
-          "local": "Novo Prédio IDA, Laboratório LabModa (A23)",
-          "vagas": 16,
-          "matriculados": 0,
-          "unidades": [
-            "660"
-          ],
-          "professores": [
-            "SANDRA LUCENA LIMA"
-          ]
         }
       ]
     },
@@ -15339,16 +15463,16 @@
         {
           "numero": "01",
           "horarios": [
-            "4M1234"
+            "4T2345"
           ],
-          "local": "Novo Prédio IDA, Sala Aula/ Projeto DIN nº06 (B37)",
-          "vagas": 15,
+          "local": "Novo Prédio IDA, Sala Labortótio/Labmoda/DIN (A23)",
+          "vagas": 16,
           "matriculados": 0,
           "unidades": [
             "660"
           ],
           "professores": [
-            "NAYARA MORENO DE SIQUEIRA"
+            "SANDRA LUCENA LIMA"
           ]
         },
         {
@@ -19102,7 +19226,7 @@
             "3T23"
           ],
           "local": "Lab. de Propr. Físicas, Mecânicas e Ensaios Estrut",
-          "vagas": 5,
+          "vagas": 10,
           "matriculados": 0,
           "unidades": [
             "433"
@@ -22543,22 +22667,6 @@
           "professores": [
             "LAERTE PEOTTA DE MELO"
           ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "5T6",
-            "5N1"
-          ],
-          "local": "FT A1-24/25 (LabRedes)",
-          "vagas": 30,
-          "matriculados": 0,
-          "unidades": [
-            "443"
-          ],
-          "professores": [
-            "DANIEL ALVES DA SILVA"
-          ]
         }
       ]
     },
@@ -22631,12 +22739,42 @@
       "nome": "SISTEMAS DIGITAIS",
       "turmas": [
         {
+          "numero": "01",
+          "horarios": [
+            "24M12"
+          ],
+          "local": "SG-11 A1-28/11 (Sala de Aula)",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "443"
+          ],
+          "professores": [
+            "GUILLERMO ALVAREZ BESTARD"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "24M34"
+          ],
+          "local": "SG-11 A1-28/11 (Sala de Aula)",
+          "vagas": 50,
+          "matriculados": 0,
+          "unidades": [
+            "443"
+          ],
+          "professores": [
+            "GUILLERMO ALVAREZ BESTARD"
+          ]
+        },
+        {
           "numero": "03",
           "horarios": [
             "24T23"
           ],
           "local": "SG-11 A1-28/11 (Sala de Aula)",
-          "vagas": 58,
+          "vagas": 50,
           "matriculados": 0,
           "unidades": [
             "443"
@@ -22651,7 +22789,7 @@
             "24T45"
           ],
           "local": "SG-11 A1-28/11 (Sala de Aula)",
-          "vagas": 58,
+          "vagas": 50,
           "matriculados": 0,
           "unidades": [
             "443"
@@ -23021,7 +23159,7 @@
             "24M12"
           ],
           "local": "FT BT-13/15 (Auditório)",
-          "vagas": 60,
+          "vagas": 50,
           "matriculados": 0,
           "unidades": [
             "443"
@@ -23036,7 +23174,7 @@
             "35M34"
           ],
           "local": "FT BT-13/15 (Auditório)",
-          "vagas": 60,
+          "vagas": 50,
           "matriculados": 0,
           "unidades": [
             "443"
@@ -23450,7 +23588,7 @@
             "24T45"
           ],
           "local": "FT BT-52/15",
-          "vagas": 50,
+          "vagas": 40,
           "matriculados": 0,
           "unidades": [
             "443"
@@ -23492,7 +23630,7 @@
           "horarios": [
             "35M12"
           ],
-          "local": "FT A1-24/25 (LabRedes)",
+          "local": "** a definir **",
           "vagas": 30,
           "matriculados": 0,
           "unidades": [
@@ -23556,7 +23694,7 @@
             "35M12"
           ],
           "local": "FT BT-13/15 (Auditório)",
-          "vagas": 50,
+          "vagas": 40,
           "matriculados": 0,
           "unidades": [
             "443"
@@ -34719,9 +34857,9 @@
         {
           "numero": "01",
           "horarios": [
-            "4T23"
+            "5T23"
           ],
-          "local": "PJC BT 085",
+          "local": "a definir",
           "vagas": 40,
           "matriculados": 0,
           "unidades": [
@@ -36575,45 +36713,37 @@
       ]
     },
     {
-      "codigo": "FAV0316",
-      "nome": "FRUTICULTURA SUBTROPICAL",
+      "codigo": "FAV0319",
+      "nome": "FRUTICULTURA TROPICAL",
       "turmas": [
         {
           "numero": "01",
           "horarios": [
             "3T2345"
           ],
-          "local": "ICC B1 244",
+          "local": "a defini",
           "vagas": 40,
           "matriculados": 0,
           "unidades": [
             "363"
           ],
           "professores": [
-            "MARCIO DE CARVALHO PIRES",
             "OSVALDO KIYOSHI YAMANISHI"
           ]
-        }
-      ]
-    },
-    {
-      "codigo": "FAV0319",
-      "nome": "FRUTICULTURA TROPICAL",
-      "turmas": [
+        },
         {
           "numero": "02",
           "horarios": [
             "4T2345"
           ],
           "local": "ICC BT 192",
-          "vagas": 42,
+          "vagas": 40,
           "matriculados": 0,
           "unidades": [
             "363"
           ],
           "professores": [
-            "MARCIO DE CARVALHO PIRES",
-            "OSVALDO KIYOSHI YAMANISHI"
+            "MARCIO DE CARVALHO PIRES"
           ]
         }
       ]
@@ -47461,6 +47591,21 @@
           ]
         },
         {
+          "numero": "09",
+          "horarios": [
+            "7M1234"
+          ],
+          "local": "FCI",
+          "vagas": 1,
+          "matriculados": 0,
+          "unidades": [
+            "674"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
+          ]
+        },
+        {
           "numero": "11",
           "horarios": [
             "7M1234"
@@ -47522,7 +47667,7 @@
           "horarios": [
             "4M1234"
           ],
-          "local": "A definir",
+          "local": "PAT AT 133",
           "vagas": 32,
           "matriculados": 0,
           "unidades": [
@@ -48448,27 +48593,6 @@
           ],
           "professores": [
             "JAYME LEIRO VILAN FILHO"
-          ]
-        }
-      ]
-    },
-    {
-      "codigo": "FCI0084",
-      "nome": "POLÍTICAS E PRÁTICAS DO PATRIMONIO CULTURAL NO BRASIL",
-      "turmas": [
-        {
-          "numero": "01",
-          "horarios": [
-            "4T2345"
-          ],
-          "local": "FCI - LART",
-          "vagas": 32,
-          "matriculados": 0,
-          "unidades": [
-            "674"
-          ],
-          "professores": [
-            "ANA LUCIA DE ABREU GOMES"
           ]
         }
       ]
@@ -55076,6 +55200,21 @@
           ],
           "professores": [
             "MARISETE PERALTA SAFONS"
+          ]
+        },
+        {
+          "numero": "07",
+          "horarios": [
+            "24T6"
+          ],
+          "local": "sala de espelhos CO",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "393"
+          ],
+          "professores": [
+            "LIDIA MARA AGUIAR BEZERRA DE MELO"
           ]
         }
       ]
@@ -63509,6 +63648,147 @@
       ]
     },
     {
+      "codigo": "FUP0050",
+      "nome": "LEITURA E PRODUÇÃO DE TEXTO 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7M5"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MACRYSLA YOHANNA ARAUJO SILVA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "5M5"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MACRYSLA YOHANNA ARAUJO SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0052",
+      "nome": "FUNDAMENTOS BÁSICOS DAS ARTES PLÁSTICAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "FELIPE CANOVA GONCALVES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0054",
+      "nome": "MATEMÁTICA BÁSICA E APLICAÇÕES NA VIDA DO CAMPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ROGERIO FERREIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0056",
+      "nome": "ARITMÉTICA 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4M12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ANDREIA BORGES AVELAR DA SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0058",
+      "nome": "HISTÓRIA E FILOSOFIA DAS CIÊNCIAS DA NATUREZA E DA MATEMÁTICA 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4M34"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "NATHAN CARVALHO PINHEIRO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0060",
+      "nome": "GEOMETRIA E A VIDA NO CAMPO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "SUSANNE TAINA RAMALHO MACIEL"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FUP0062",
       "nome": "PESQUISA E MEMÓRIA 2",
       "turmas": [
@@ -63540,6 +63820,492 @@
           ],
           "professores": [
             "REGINA COELLY FERNANDES SARAIVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0079",
+      "nome": "CEBEP 4 - QUESTÃO SOCIAL E QUESTÃO AGRÁRIA NO BRASIL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3T34"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JOELMA RODRIGUES DA SILVA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "4T34"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JOELMA RODRIGUES DA SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0080",
+      "nome": "LEITURA E PRODUÇÃO DE TEXTO 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4T3"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MACRYSLA YOHANNA ARAUJO SILVA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "2T3"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MACRYSLA YOHANNA ARAUJO SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0081",
+      "nome": "MORFOSSINTAXE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "6T123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ROSINEIDE MAGALHAES DE SOUSA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0083",
+      "nome": "OFICINA BÁSICA DE ARTES CÊNICAS OBAC",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "RAFAEL LITVIN VILLAS BOAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0084",
+      "nome": "INTRODUÇÃO A LINGUAGEM AUDIOVISUAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "6T4"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "FELIPE CANOVA GONCALVES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0086",
+      "nome": "BIOLOGIA VEGETAL E ANIMAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "EDUARDO BESSA PEREIRA DA SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0088",
+      "nome": "GEOCIÊNCIAS PARA EDUCAÇÃO DO CAMPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "6T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "CAROLINE SIQUEIRA GOMIDE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0090",
+      "nome": "INTRODUÇÃO AO PENSAMENTO MATEMÁTICO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5T12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "SIMONE VASCONCELOS DA SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0092",
+      "nome": "EDUCAÇÃO MATEMÁTICA E EDUCAÇÃO DO CAMPO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5T34"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ROGERIO FERREIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0094",
+      "nome": "INTRODUÇÃO GEOMETRIA ANALÍTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "6T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ANDREIA BORGES AVELAR DA SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0096",
+      "nome": "PESQUISA E MEMÓRIA 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4T12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JULIANA ROCHET WIRTH CHAIBUB PAULINO"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "2T12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "KARLA DIAS LOPES CAETANO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0111",
+      "nome": "CEBEP 6: SOBERANIA, SEGURANÇA ALIMENTAR E NUTRICIONAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5T34"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JULIANA ROCHET WIRTH CHAIBUB PAULINO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0112",
+      "nome": "DESENVOLVIMENTO HUMANO E APRENDIZAGEM NA ESCOLA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7T12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ELIETE AVILA WOLFF"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0113",
+      "nome": "TEORIA PEDAGÓGICA 5",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7T5"
+          ],
+          "local": "faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "KARLA DIAS LOPES CAETANO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0115",
+      "nome": "GENÉTICA E MELHORAMENTO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2T123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0116",
+      "nome": "TÓPICOS EM QUÍMICA APLICADA E DO COTIDIANO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2T45"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0117",
+      "nome": "GEOCIÊNCIAS E MEIO AMBIENTE",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3T123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "CAROLINE SIQUEIRA GOMIDE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0120",
+      "nome": "SEMÂNTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ROSINEIDE MAGALHAES DE SOUSA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0121",
+      "nome": "TEORIA E HISTÓRIA DO TEATRO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4T123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "RAFAEL LITVIN VILLAS BOAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0122",
+      "nome": "PROJETO EXPERIMENTAL EM AUDIOVISUAL 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4T4"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "FELIPE CANOVA GONCALVES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0124",
+      "nome": "ÁLGEBRA ELEMENTAR",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ANDREIA BORGES AVELAR DA SILVA"
           ]
         }
       ]
@@ -63587,6 +64353,156 @@
       ]
     },
     {
+      "codigo": "FUP0143",
+      "nome": "ECOLOGIA POLÍTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M34"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "LUIS ANTONIO PASQUETTI"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0144",
+      "nome": "LÍNGUA BRASILEIRA DE SINAIS 2 LIBRAS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MACRYSLA YOHANNA ARAUJO SILVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0145",
+      "nome": "MATEMÁTICA CONTEMPORÂNEA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "SUSANNE TAINA RAMALHO MACIEL"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0147",
+      "nome": "TÓPICOS AMBIENTAIS",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "TAMIEL KHAN BAIOCCHI JACOBSON"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0148",
+      "nome": "TÓPICOS EM ECOLINGUÍSTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5M4"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "DJIBY MANE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0154",
+      "nome": "AGROECOLOGIA E ESCOLA DO CAMPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5M123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "KARLA DIAS LOPES CAETANO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0157",
+      "nome": "EXPRESSÕES ESTÉTICA E CULTURA POLÍTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "PAULO HENRIQUE VIEIRA DE SOUZA",
+            "FELIPE CANOVA GONCALVES",
+            "ANA AGUIAR COTRIM",
+            "RAFAEL LITVIN VILLAS BOAS"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FUP0161",
       "nome": "AGROECOLOGIA",
       "turmas": [
@@ -63603,6 +64519,192 @@
           ],
           "professores": [
             "FLAVIO MURILO PEREIRA DA COSTA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0163",
+      "nome": "POLÍTICA EDUCACIONAL 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3T56"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MONICA CASTAGNA MOLINA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "4T56"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MONICA CASTAGNA MOLINA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0165",
+      "nome": "TEORIA PEDAGÓGICA 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4T4"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JOAO BATISTA PEREIRA DE QUEIROZ"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "2T4"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JOAO BATISTA PEREIRA DE QUEIROZ"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0166",
+      "nome": "TRABALHO DE CONCLUSÃO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "6T12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "TAMIEL KHAN BAIOCCHI JACOBSON",
+            "JULIANA ROCHET WIRTH CHAIBUB PAULINO",
+            "SIMONE VASCONCELOS DA SILVA",
+            "RAFAEL LITVIN VILLAS BOAS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0167",
+      "nome": "PRÁTICAS PEDAGÓGICAS 6",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "6M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ROSINEIDE MAGALHAES DE SOUSA",
+            "KARLA DIAS LOPES CAETANO",
+            "HELIO RODRIGUES DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0169",
+      "nome": "ESTÁGIO CURRICULAR SUPERVISIONADO 2: EJA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3N1234",
+            "7N12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "DJIBY MANE",
+            "NATHAN CARVALHO PINHEIRO",
+            "ELIETE AVILA WOLFF",
+            "HELIO RODRIGUES DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0171",
+      "nome": "OUTRAS FORMAS DE ATIVIDADES ESPANHOL INSTRUMENTAL 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7T34"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "DJIBY MANE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0176",
+      "nome": "ESTUDOS LITERÁRIOS 3: REPRESENTAÇÃO DO PERSONAGEM POPULAR BRASILEIRO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ANA AGUIAR COTRIM"
           ]
         }
       ]
@@ -63628,6 +64730,27 @@
             "SIMONE VASCONCELOS DA SILVA",
             "KELCI ANNE PEREIRA",
             "ANA AGUIAR COTRIM"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0198",
+      "nome": "ESTATÍSTICA E A VIDA NO CAMPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "SIMONE VASCONCELOS DA SILVA"
           ]
         }
       ]
@@ -63691,6 +64814,124 @@
       ]
     },
     {
+      "codigo": "FUP0202",
+      "nome": "CÁLCULO INTEGRAL E A VIDA NO CAMPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "SUSANNE TAINA RAMALHO MACIEL"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0209",
+      "nome": "ESCOLA E EDUCAÇÃO DO CAMPO 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4M34"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MONICA CASTAGNA MOLINA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0212",
+      "nome": "PRÁTICAS PEDAGÓGICAS 8",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2M123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MACRYSLA YOHANNA ARAUJO SILVA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "3M123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "3M123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ROGERIO FERREIRA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0214",
+      "nome": "ESTÁGIO C. S. 4 - GESTÃO E DOCÊNCIA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "5N1234",
+            "7N123"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "PRISCILLA COPPOLA DE SOUZA RODRIGUES",
+            "FELIPE CANOVA GONCALVES",
+            "KELCI ANNE PEREIRA",
+            "HELIO RODRIGUES DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FUP0218",
       "nome": "SIMULAÇÃO EM ENSINO DE FÍSICA",
       "turmas": [
@@ -63734,6 +64975,48 @@
             "JULIANA ROCHET WIRTH CHAIBUB PAULINO",
             "CAROLINE SIQUEIRA GOMIDE",
             "HELIO RODRIGUES DOS SANTOS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0233",
+      "nome": "HIDRODINÂMICA E TERMODINÂMICA E A VIDA NO CAMPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "MIKHAEL AEL ROCHA ALVES"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0236",
+      "nome": "ELETROMAGNETISMO E A VIDA NO CAMPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
           ]
         }
       ]
@@ -65795,6 +67078,78 @@
       ]
     },
     {
+      "codigo": "FUP0458",
+      "nome": "DESENVOLVIMENTO HUMANO E APRENDIZAGEM",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2T56"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ELIETE AVILA WOLFF"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "3T56"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "ELIETE AVILA WOLFF"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0466",
+      "nome": "FILOSOFIA 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3T12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JAIR RECK"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "4T12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JAIR RECK"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FUP0473",
       "nome": "TRABALHO DE CONCLUSÃO DE CURSO 2",
       "turmas": [
@@ -65831,6 +67186,65 @@
       ]
     },
     {
+      "codigo": "FUP0493",
+      "nome": "ORGANIZAÇÃO ESCOLAR E MÉTODO DE TRABALHO PEDAGÓGICO 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "4M12"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 60,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "KARLA DIAS LOPES CAETANO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0499",
+      "nome": "PRÁTICAS PEDAGÓGICAS 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JOAO BATISTA PEREIRA DE QUEIROZ",
+            "ANA AGUIAR COTRIM"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [
+            "3T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "JOAO BATISTA PEREIRA DE QUEIROZ",
+            "ROGERIO FERREIRA"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "FUP0501",
       "nome": "EXTENSÃO RURAL NO AGRONEGÓCIO",
       "turmas": [
@@ -65847,6 +67261,90 @@
           ],
           "professores": [
             "REINALDO JOSE DE MIRANDA FILHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0506",
+      "nome": "FUNDAMENTOS DA LÍNGUÍSTICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "DJIBY MANE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0509",
+      "nome": "ESTUDOS LITERÁRIOS 1: LITERATURA E NAÇÃO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "2M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 30,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "PAULO HENRIQUE VIEIRA DE SOUZA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0513",
+      "nome": "MECÂNICA E VIDA NO CAMPO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "7T1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "NATHAN CARVALHO PINHEIRO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "FUP0516",
+      "nome": "COMPOSIÇÃO DO UNIVERSO",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [
+            "3M1234"
+          ],
+          "local": "Faculdade UnB Planaltina",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "666"
+          ],
+          "professores": [
+            "A DEFINIR DOCENTE"
           ]
         }
       ]
@@ -66487,27 +67985,6 @@
           ],
           "professores": [
             "MARIA EUGENIA DINIZ FIGUEIREDO CIRENO"
-          ]
-        }
-      ]
-    },
-    {
-      "codigo": "FUP0558",
-      "nome": "POLUIÇÃO AMBIENTAL",
-      "turmas": [
-        {
-          "numero": "01",
-          "horarios": [
-            "4N1234"
-          ],
-          "local": "FUP UAC: AT-42/12",
-          "vagas": 50,
-          "matriculados": 0,
-          "unidades": [
-            "666"
-          ],
-          "professores": [
-            "JOSE VICENTE ELIAS BERNARDI"
           ]
         }
       ]
@@ -70909,6 +72386,44 @@
       ]
     },
     {
+      "codigo": "IDA0298",
+      "nome": "PERCEPÇÃO E ESTRUTURAÇÃO MUSICAL 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "485"
+          ],
+          "professores": [
+            "VADIM DA COSTA ARSKY FILHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IDA0301",
+      "nome": "PRÁTICAS MUSICAIS DA CULTURA 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "485"
+          ],
+          "professores": [
+            "VADIM DA COSTA ARSKY FILHO"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "IDA0306",
       "nome": "ARTE E CULTURA POPULAR",
       "turmas": [
@@ -71063,6 +72578,89 @@
           ],
           "professores": [
             "A DEFINIR DOCENTE"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IDA0439",
+      "nome": "PRÁTICAS DE INSTRUMENTO DE PERCUSSÃO 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "485"
+          ],
+          "professores": [
+            "ULIANA DIAS CAMPOS FERLIM"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IDA0440",
+      "nome": "PROJETO DE EXTENSÃO EM MÚSICA 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "485"
+          ],
+          "professores": [
+            "ULIANA DIAS CAMPOS FERLIM"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "485"
+          ],
+          "professores": [
+            "PAULO ROBERTO AFFONSO MARINS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "IDA0441",
+      "nome": "PROJETO DE EXTENSÃO EM MÚSICA 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "485"
+          ],
+          "professores": [
+            "ULIANA DIAS CAMPOS FERLIM"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "485"
+          ],
+          "professores": [
+            "PAULO ROBERTO AFFONSO MARINS"
           ]
         }
       ]
@@ -74360,9 +75958,9 @@
           "numero": "02",
           "horarios": [
             "3M34",
-            "5M12"
+            "5T45"
           ],
-          "local": "FOTO",
+          "local": "A definir",
           "vagas": 20,
           "matriculados": 0,
           "unidades": [
@@ -74778,7 +76376,7 @@
           "numero": "01",
           "horarios": [
             "234M5",
-            "35T23"
+            "35T45"
           ],
           "local": "A definir",
           "vagas": 25,
@@ -79863,7 +81461,7 @@
             "669"
           ],
           "professores": [
-            "VERONICA KORBER GONCALVES"
+            "A DEFINIR DOCENTE"
           ]
         },
         {
@@ -80331,7 +81929,7 @@
             "669"
           ],
           "professores": [
-            "VERONICA KORBER GONCALVES"
+            "A DEFINIR DOCENTE"
           ]
         }
       ]
@@ -85140,7 +86738,7 @@
         {
           "numero": "01",
           "horarios": [
-            "2T23"
+            "3T23"
           ],
           "local": "BSA S BT 34/10",
           "vagas": 64,
@@ -86440,6 +88038,21 @@
           "professores": [
             "MACRYSLA YOHANNA ARAUJO SILVA"
           ]
+        },
+        {
+          "numero": "03",
+          "horarios": [
+            "2T1234"
+          ],
+          "local": "FUP",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "578"
+          ],
+          "professores": [
+            "MACRYSLA YOHANNA ARAUJO SILVA"
+          ]
         }
       ]
     },
@@ -86734,7 +88347,7 @@
             "578"
           ],
           "professores": [
-            "A DEFINIR DOCENTE"
+            "MESSIAS RAMOS COSTA"
           ]
         },
         {
@@ -88534,21 +90147,6 @@
           ]
         },
         {
-          "numero": "26",
-          "horarios": [
-            "35M12"
-          ],
-          "local": "5M12(ICC AT 158/19) 3M12(ICC AT 114/18)",
-          "vagas": 30,
-          "matriculados": 0,
-          "unidades": [
-            "578"
-          ],
-          "professores": [
-            "AMARILDO JOAO ESPINDOLA"
-          ]
-        },
-        {
           "numero": "28",
           "horarios": [
             "35M12"
@@ -88711,7 +90309,7 @@
             "518"
           ],
           "professores": [
-            "BENEDITO LEANDRO NETO"
+            "A DEFINIR DOCENTE"
           ]
         },
         {
@@ -88939,7 +90537,7 @@
           ],
           "professores": [
             "JANETE SOARES DE GAMBOA",
-            "LUCIANA MARIA DIAS DE AVILA RODRIGUES"
+            "ADAIL DE CASTRO CAVALHEIRO"
           ]
         },
         {
@@ -88954,7 +90552,6 @@
             "518"
           ],
           "professores": [
-            "ANDREA GENOVESE DE OLIVEIRA",
             "WANG QIAOLING"
           ]
         },
@@ -89021,8 +90618,7 @@
             "518"
           ],
           "professores": [
-            "MELISSA DE SOUSA LUIZ",
-            "WILLIAN CINTRA DA SILVA"
+            "ALBERTO MASAYOSHI FARIA OHASHI"
           ]
         },
         {
@@ -89053,8 +90649,7 @@
             "518"
           ],
           "professores": [
-            "RICARDO RUVIARO",
-            "LUCAS CONQUE SECO FERREIRA"
+            "WANG QIAOLING"
           ]
         },
         {
@@ -89149,7 +90744,6 @@
             "518"
           ],
           "professores": [
-            "RICARDO RUVIARO",
             "VANEZA DE CARLI TIBULO"
           ]
         },
@@ -89180,7 +90774,7 @@
             "518"
           ],
           "professores": [
-            "MANUELA CAETANO MARTINS DE REZENDE",
+            "ADAIL DE CASTRO CAVALHEIRO",
             "JULIA MITSUNO KATO AIZA ALVAREZ"
           ]
         },
@@ -89212,8 +90806,7 @@
             "518"
           ],
           "professores": [
-            "JANETE SOARES DE GAMBOA",
-            "WANG QIAOLING"
+            "JANETE SOARES DE GAMBOA"
           ]
         },
         {
@@ -89320,7 +90913,6 @@
             "518"
           ],
           "professores": [
-            "JANETE SOARES DE GAMBOA",
             "MELISSA DE SOUSA LUIZ"
           ]
         },
@@ -89502,7 +91094,7 @@
             "518"
           ],
           "professores": [
-            "KELLCIO OLIVEIRA ARAUJO"
+            "ALEXEI KRASSILNIKOV"
           ]
         },
         {
@@ -89517,7 +91109,7 @@
             "518"
           ],
           "professores": [
-            "MA TO FU"
+            "KELLCIO OLIVEIRA ARAUJO"
           ]
         },
         {
@@ -89608,7 +91200,7 @@
             "518"
           ],
           "professores": [
-            "ALEXEI KRASSILNIKOV"
+            "KELLCIO OLIVEIRA ARAUJO"
           ]
         },
         {
@@ -89624,7 +91216,7 @@
             "518"
           ],
           "professores": [
-            "KELLCIO OLIVEIRA ARAUJO"
+            "RICARDO PARREIRA DA SILVA"
           ]
         },
         {
@@ -89706,7 +91298,7 @@
             "518"
           ],
           "professores": [
-            "RADERSON RODRIGUES DA SILVA"
+            "ADAIL DE CASTRO CAVALHEIRO"
           ]
         },
         {
@@ -89751,7 +91343,7 @@
             "518"
           ],
           "professores": [
-            "RADERSON RODRIGUES DA SILVA"
+            "ANDRE CALDAS DE SOUZA"
           ]
         },
         {
@@ -89863,7 +91455,7 @@
             "518"
           ],
           "professores": [
-            "A DEFINIR DOCENTE"
+            "CARLOS ALBERTO PEREIRA DOS SANTOS"
           ]
         },
         {
@@ -89879,7 +91471,7 @@
             "518"
           ],
           "professores": [
-            "RICARDO PARREIRA DA SILVA"
+            "BENEDITO LEANDRO NETO"
           ]
         }
       ]
@@ -89930,7 +91522,7 @@
             "518"
           ],
           "professores": [
-            "VICTOR PETROGRADSKIY"
+            "ALEXEI KRASSILNIKOV"
           ]
         },
         {
@@ -89960,7 +91552,7 @@
             "518"
           ],
           "professores": [
-            "RICARDO PARREIRA DA SILVA"
+            "A DEFINIR DOCENTE"
           ]
         },
         {
@@ -90035,7 +91627,7 @@
             "518"
           ],
           "professores": [
-            "ANDRE CALDAS DE SOUZA"
+            "A DEFINIR DOCENTE"
           ]
         },
         {
@@ -90182,7 +91774,7 @@
             "518"
           ],
           "professores": [
-            "THEO ALLAN DARN ZAPATA"
+            "HEMAR TEIXEIRA GODINHO"
           ]
         }
       ]
@@ -90499,7 +92091,7 @@
             "518"
           ],
           "professores": [
-            "DANIELA AMORIM AMATO"
+            "DEIVID RODRIGUES DO VALE"
           ]
         }
       ]
@@ -90552,23 +92144,22 @@
             "518"
           ],
           "professores": [
-            "ARY VASCONCELOS MEDINO"
+            "RICARDO PARREIRA DA SILVA"
           ]
         },
         {
           "numero": "04",
           "horarios": [
-            "2T45",
             "3T23"
           ],
-          "local": "ICC ASS 415/10",
+          "local": "A definir",
           "vagas": 25,
           "matriculados": 0,
           "unidades": [
             "518"
           ],
           "professores": [
-            "MARCELO FERNANDES FURTADO"
+            "LUCIANA MARIA DIAS DE AVILA RODRIGUES"
           ]
         }
       ]
@@ -90718,7 +92309,7 @@
             "518"
           ],
           "professores": [
-            "RUI SEIMETZ"
+            "CLEYTON HERCULES GONTIJO"
           ]
         }
       ]
@@ -90805,7 +92396,7 @@
             "518"
           ],
           "professores": [
-            "LEANDRO MARTINS CIOLETTI"
+            "EDUARDO ANTONIO DA SILVA"
           ]
         }
       ]
@@ -91793,7 +93384,7 @@
             "3T1"
           ],
           "local": "A DEFINIR",
-          "vagas": 4,
+          "vagas": 2,
           "matriculados": 0,
           "unidades": [
             "495"
@@ -91829,7 +93420,7 @@
             "3T23"
           ],
           "local": "A DEFINIR",
-          "vagas": 4,
+          "vagas": 2,
           "matriculados": 0,
           "unidades": [
             "495"
@@ -93890,21 +95481,6 @@
           "professores": [
             "NADIA VASSILEVA NEDIALKOVA"
           ]
-        },
-        {
-          "numero": "02",
-          "horarios": [
-            "5T23"
-          ],
-          "local": "a definir",
-          "vagas": 2,
-          "matriculados": 0,
-          "unidades": [
-            "495"
-          ],
-          "professores": [
-            "NADIA VASSILEVA NEDIALKOVA"
-          ]
         }
       ]
     },
@@ -94517,15 +96093,15 @@
       ]
     },
     {
-      "codigo": "MUS0382",
-      "nome": "OBOE 5",
+      "codigo": "MUS0385",
+      "nome": "OBOE 6",
       "turmas": [
         {
           "numero": "01",
           "horarios": [
             "67T45"
           ],
-          "local": "SALA OBOÉ",
+          "local": "A definir",
           "vagas": 2,
           "matriculados": 0,
           "unidades": [
@@ -94533,27 +96109,6 @@
           ],
           "professores": [
             "BOJIN ILIEV NEDIALKOV"
-          ]
-        }
-      ]
-    },
-    {
-      "codigo": "MUS0385",
-      "nome": "OBOE 6",
-      "turmas": [
-        {
-          "numero": "01",
-          "horarios": [
-            "45T56"
-          ],
-          "local": "a definir",
-          "vagas": 2,
-          "matriculados": 0,
-          "unidades": [
-            "495"
-          ],
-          "professores": [
-            "A DEFINIR DOCENTE"
           ]
         }
       ]
@@ -98414,6 +99969,262 @@
       ]
     },
     {
+      "codigo": "MUS0826",
+      "nome": "INSTRUMENTO SUPLEMENTAR 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "GISELE PIRES DE OLIVEIRA MOTA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SIMONE LACORTE RECOVA"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 10,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "VADIM DA COSTA ARSKY FILHO"
+          ]
+        },
+        {
+          "numero": "04",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "PAULO ROBERTO AFFONSO MARINS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0827",
+      "nome": "PRATICA DE ENSINO E APRENDIZAGEM DA ARTE MUSICAL 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "FRANCINE KEMMER CERNEV"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0828",
+      "nome": "INSTRUMENTO PRINCIPAL 1",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "GISELE PIRES DE OLIVEIRA MOTA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SIMONE LACORTE RECOVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0831",
+      "nome": "INSTRUMENTO PRINCIPAL 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "GISELE PIRES DE OLIVEIRA MOTA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SIMONE LACORTE RECOVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0832",
+      "nome": "ARRANJO E CRIAÇÃO PARA O ENSINO E APRENDIZAGEM DA MÚSICA",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "VADIM DA COSTA ARSKY FILHO"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0833",
+      "nome": "INSTRUMENTO PRINCIPAL 3",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "GISELE PIRES DE OLIVEIRA MOTA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SIMONE LACORTE RECOVA"
+          ]
+        },
+        {
+          "numero": "03",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "PAULO ROBERTO AFFONSO MARINS"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0835",
+      "nome": "INSTRUMENTO PRINCIPAL 4",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 20,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "GISELE PIRES DE OLIVEIRA MOTA"
+          ]
+        },
+        {
+          "numero": "02",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "SIMONE LACORTE RECOVA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS0840",
+      "nome": "TEORIAS DA EDUCAÇÃO MUSICAL",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "FRANCINE KEMMER CERNEV"
+          ]
+        }
+      ]
+    },
+    {
       "codigo": "MUS1054",
       "nome": "FUNDAMENTOS DA ARTE MUSICAL",
       "turmas": [
@@ -98658,6 +100469,25 @@
           ],
           "professores": [
             "SARAH THAMIRES ALVES DE LIMA"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MUS1203",
+      "nome": "SEMINÁRIO EM EDUCAÇÃO MUSICAL 2",
+      "turmas": [
+        {
+          "numero": "01",
+          "horarios": [],
+          "local": "MULTIPOLO",
+          "vagas": 40,
+          "matriculados": 0,
+          "unidades": [
+            "495"
+          ],
+          "professores": [
+            "PAULO ROBERTO AFFONSO MARINS"
           ]
         }
       ]
